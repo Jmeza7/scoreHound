@@ -2,35 +2,25 @@
 
 Pégalos uno a uno dentro de la carpeta `scoreHound`, esperando a que termine cada paso.
 
-## 1. Contexto de producto (una sola vez)
-```
-/impeccable init
-```
-Cuando te haga preguntas, dile que lea `CLAUDE.md` y `docs/design-brief.md`: ahí está todo (quién la usa, para qué, qué no queremos). Al terminar habrá creado `PRODUCT.md`.
+## Hecho
+- `PRODUCT.md` con el contexto de producto.
+- Tres exploraciones en `explorations/`. Elegida: **Videomarcador** (`a-videomarcador.html`).
+- Decisión: una pestaña por competición para que cada pantalla vaya menos cargada.
 
-## 2. Dar forma al diseño (sin código todavía)
+## 1. Construir con Hallmark
 ```
-/impeccable shape la pantalla de una competición y la portada "Hoy" de scoreHound. Usa los datos reales de data/ y el prototipo docs/prototipo-v1.html solo como referencia de contenido. Propón 3 direcciones visuales claramente distintas y hazme un HTML estático por dirección en explorations/ para compararlas en el móvil. Espera a que elija una.
-```
-
-## 3. Construir la dirección elegida
-```
-Crea el proyecto Angular (standalone, signals, SCSS) en la raíz con la dirección <nombre de la elegida>. Empieza por los design tokens, luego la pantalla de LaLiga con data/laliga.json, y después la portada Hoy. Compruébalo a 390 px y 1280 px, en claro y oscuro, antes de enseñármelo.
+/hallmark custom: construye scoreHound en Angular (standalone, signals, SCSS) en la raíz. Es una app (App screens), no una landing. Dirección: el Videomarcador de explorations/a-videomarcador.html, limpiando los tics que marca sloplint. Una pestaña por competición más Hoy. Empieza por los design tokens, luego la pestaña de LaLiga con data/laliga.json, y después Hoy. Compruébalo a 390 px y 1280 px, en claro y oscuro, antes de enseñármelo.
 ```
 
-## 4. Revisar y pulir (cuando ya se vea la web)
+## 2. Revisar (cuando ya se vea la web)
 ```
-/impeccable critique la pantalla de LaLiga
+/hallmark audit src/
 ```
-Arregla lo que te parezca bien de su lista y luego:
+Arregla lo que te parezca bien de su informe. Para pulir sin cambiar el diseño:
 ```
-/impeccable adapt para móvil
-/impeccable animate las tarjetas de partido y el cambio entre competiciones
-/impeccable audit
-/impeccable polish
+/hallmark redesign src/ (polish)
 ```
 
-## Atajos útiles más adelante
-- `/impeccable quieter …` si algo grita demasiado; `/impeccable bolder …` si queda soso.
-- `/impeccable typeset …` para las tablas de clasificación.
-- `/impeccable document` para guardar el sistema visual en `DESIGN.md` cuando estés contento.
+## Recordatorio
+- "Refinar" = mantener el diseño y pulirlo. "Rediseñar" = cambiarlo.
+- Cuando el diseño esté cerrado, que Hallmark guarde el sistema en `DESIGN.md`.
