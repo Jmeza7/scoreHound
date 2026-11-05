@@ -7,7 +7,11 @@ import { TextoPipe } from '../shared/texto.pipe';
   selector: 'sh-clasificacion',
   imports: [TextoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[attr.data-lg]': 'liga().slug' },
   template: `
+    @if (!liga().standings.groups.length) {
+      <p class="vacio">Esta edición no trae la clasificación de {{ liga().name }}. Vuelve mañana a las 7:42.</p>
+    } @else {
     <div class="grupos" [class.varios]="liga().standings.groups.length > 1">
       @for (grupo of liga().standings.groups; track grupo.name; let gi = $index) {
         <div class="tabla" role="region" tabindex="0" [attr.aria-labelledby]="'tabla-' + gi">
@@ -48,12 +52,16 @@ import { TextoPipe } from '../shared/texto.pipe';
       }
     </ul>
     <p class="nota">{{ liga().standingsNote | texto }}</p>
+    }
   `,
   styles: `
     :host { display: grid; gap: var(--space-md); }
     .grupos { display: grid; gap: var(--space-xl); }
     @media (min-width: 60rem) { .grupos.varios { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-xl); } }
     .tabla { overflow-x: auto; overscroll-behavior-x: contain; }
+    /* Una sola tabla no se estira por todo el escritorio: equipo y puntos quedan cerca. */
+    .grupos:not(.varios) .tabla { max-width: 44rem; }
+    .vacio { color: var(--color-muted); }
     .tabla:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
     table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
     caption { text-align: left; font-weight: 700; font-size: var(--text-title); padding-bottom: var(--space-xs); }
@@ -65,7 +73,9 @@ import { TextoPipe } from '../shared/texto.pipe';
     tbody .equipo { font-weight: var(--weight-body); }
     .num { min-width: 2rem; padding-inline: var(--space-2xs); }
     .num:last-child { padding-right: 0; }
-    .puntos { font-weight: 700; }
+    /* La última columna se enciende: dígitos LED, en tinta sobre papel claro y en el LED de la liga sobre oscuro. */
+    .puntos { font-family: var(--font-display); font-weight: 900; font-size: var(--led-md); line-height: 1; color: var(--color-pts); }
+    thead .num:last-child { color: var(--color-ink-2); }
     .marca { display: inline-block; width: 10px; height: 10px; margin-right: var(--space-xs); vertical-align: 0; border-radius: 1px; }
     .marca[data-z="top"] { background: var(--color-zone-top); }
     .marca[data-z="mid"] { background: linear-gradient(135deg, var(--color-zone-mid) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--color-zone-mid); }
