@@ -24,7 +24,9 @@ No cambies la forma de los JSON sin actualizar `docs/data-contract.md` y avisar 
 
 ## Diseño
 - Lee `docs/design-brief.md` antes de tocar cualquier pantalla.
-- El skill de diseño del proyecto es **Impeccable** (`/impeccable …`). El contexto de producto está en `PRODUCT.md` y el sistema visual en `DESIGN.md`, cuando existan. No uses otros skills de dirección visual a la vez.
+- El skill de diseño del proyecto es **Hallmark** (`/hallmark …`, en `.claude/skills/hallmark`). Es una app (pantallas de uso), así que aplica su modo *App screens*. El contexto de producto está en `PRODUCT.md` y el sistema visual en `DESIGN.md`, cuando exista. No uses otros skills de dirección visual a la vez.
+- Dirección visual elegida: **Videomarcador** (`explorations/a-videomarcador.html`): dígitos LED de matriz de puntos sobre panel negro, un color por liga, el perdedor atenuado. Las exploraciones son referencia de dirección, no código final: tienen tics que el linter de Hallmark marca.
+- Navegación: una pestaña por competición (además de Hoy), para que cada pantalla vaya menos cargada.
 - Cuando pida "refinar", mantén el diseño y mejóralo; "rediseñar" significa cambiarlo. No confundas uno con otro.
 - El nombre de la app se escribe siempre **scoreHound** (s minúscula, H mayúscula).
 - `docs/prototipo-v1.html` es el primer prototipo: sirve de referencia de contenido y estructura, **no** de estilo final.

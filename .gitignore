@@ -4,6 +4,4 @@ dist/
 .DS_Store
 *.log
 .claude/settings.local.json
-.claude/skills/impeccable/scripts/bin/
-.impeccable/questions/
-.impeccable/config.local.json
+.hallmark/preflight.json
