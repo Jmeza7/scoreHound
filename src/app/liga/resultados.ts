@@ -35,7 +35,10 @@ import { TextoPipe } from '../shared/texto.pipe';
     @media (min-width: 60rem) {
       :host { columns: 2; column-gap: var(--space-xl); padding-inline: var(--space-xs); }
     }
-    section { padding-block: var(--space-xs); break-inside: avoid; }
+    /* Un día largo puede seguir en la segunda columna; nunca se corta una fila ni se queda un día sin partidos. */
+    section { padding-block: var(--space-xs); }
+    h3 { break-after: avoid; }
+    li { break-inside: avoid; }
     h3 {
       font-family: var(--font-body);
       font-size: var(--text-sm);

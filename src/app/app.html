@@ -25,7 +25,9 @@
   <ul class="container">
     @for (p of pestanas; track p.ruta) {
       <li>
-        <a [routerLink]="['/', p.ruta]" [attr.data-lg]="p.lg" [attr.aria-current]="activa() === p.ruta ? 'page' : null">{{ p.nombre }}</a>
+        <a [routerLink]="['/', p.ruta]" [attr.data-lg]="p.lg" [attr.aria-current]="activa() === p.ruta ? 'page' : null" [attr.aria-label]="p.corto !== p.nombre ? p.nombre : null">
+          <span class="largo">{{ p.nombre }}</span><span class="corto" aria-hidden="true">{{ p.corto }}</span>
+        </a>
       </li>
     }
   </ul>

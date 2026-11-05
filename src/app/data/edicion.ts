@@ -40,12 +40,12 @@ export function resultado(p: Partido): Resultado {
   return p.hs > p.as ? 'local' : p.hs < p.as ? 'visitante' : 'empate';
 }
 
-/** Nombre corto para la pestaña. */
-export const NOMBRE_PESTANA: Record<LigaSlug, string> = {
-  laliga: 'LaLiga',
-  premier: 'Premier',
-  championship: 'Championship',
-  champions: 'Champions',
-  nfl: 'NFL',
-  nba: 'NBA',
+/** Nombre de la pestaña, y su versión corta para que las siete quepan en un móvil. */
+export const NOMBRE_PESTANA: Record<LigaSlug, { largo: string; corto: string }> = {
+  laliga: { largo: 'LaLiga', corto: 'LaLiga' },
+  premier: { largo: 'Premier', corto: 'Premier' },
+  championship: { largo: 'Championship', corto: 'EFL' },
+  champions: { largo: 'Champions', corto: 'Champions' },
+  nfl: { largo: 'NFL', corto: 'NFL' },
+  nba: { largo: 'NBA', corto: 'NBA' },
 };

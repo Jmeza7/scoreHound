@@ -3,6 +3,7 @@
  * nav: pestaña por competición, abajo en el móvil y arriba en escritorio · signature: el marcador LED de dos líneas con el perdedor atenuado · states: vacío, sin vídeo oficial, sin clasificación
  * axes: light/pixel/chromatic-amber · posture: committed, el panel negro del marcador lleva entre un tercio y la mitad de cada pantalla y el LED de cada liga es la única señal · modes: light+dark · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: E, los textos del JSON traen rayas y puntos medios; se limpian al pintar sin tocar el formato de datos */
+/* Hallmark · finish-review: subagent, fix · 8 findings · 7 resolved, 1 dismissed (7: el nombre es scoreHound según CLAUDE.md) · gap: none */
 /* Hallmark · waive 47c · la retícula de puntos del panel es la matriz de LED apagados sobre la que se encienden los marcadores reales · es el material del videomarcador, siempre con resultados encima */
 @import url("./styles/tokens.css");
 @import url("./styles/base.css");

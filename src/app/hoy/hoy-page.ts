@@ -20,15 +20,17 @@ import { TextoPipe } from '../shared/texto.pipe';
 
     <div class="container rejilla">
       @for (lg of ligas; track lg.slug; let i = $index) {
-        @if (lg.featured[0]; as p) {
-          <section [attr.aria-labelledby]="'h-' + lg.slug">
-            <div class="cabeza">
-              <h2 [id]="'h-' + lg.slug">{{ lg.name }}</h2>
-              <a [routerLink]="['/', lg.slug]">Ver todo<span class="visually-hidden"> de {{ lg.name }}</span></a>
-            </div>
+        <section [attr.aria-labelledby]="'h-' + lg.slug">
+          <div class="cabeza">
+            <h2 [id]="'h-' + lg.slug">{{ lg.name }}</h2>
+            <a [routerLink]="['/', lg.slug]">Ver todo<span class="visually-hidden"> de {{ lg.name }}</span></a>
+          </div>
+          @if (lg.featured[0]; as p) {
             <sh-marcador [partido]="p" [liga]="lg.slug" [conNota]="false" [indice]="i" />
-          </section>
-        }
+          } @else {
+            <p class="vacio">Sin partidos destacados en esta edición.</p>
+          }
+        </section>
       }
     </div>
   `,
@@ -44,6 +46,7 @@ import { TextoPipe } from '../shared/texto.pipe';
     h2 { font-family: var(--font-body); font-size: var(--text-xl); font-weight: 700; line-height: 1.1; }
     .cabeza a { font-size: var(--text-sm); font-weight: 700; color: var(--color-ink-2); text-underline-offset: 0.2em; white-space: nowrap; }
     .cabeza a:hover { color: var(--color-ink); }
+    .vacio { color: var(--color-muted); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
   `,
 })
 export class HoyPage {

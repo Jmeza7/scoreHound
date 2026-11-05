@@ -78,4 +78,9 @@
 [data-lg="nfl"] { --led: var(--color-led-nfl); }
 [data-lg="nba"] { --led: var(--color-led-nba); }
 
+/* Puntos de la clasificación: tinta sobre papel claro, el LED de la liga sobre papel oscuro. */
+[data-lg] { --color-pts: var(--color-ink); }
+[data-mode="dark"] [data-lg] { --color-pts: var(--led); }
+@media (prefers-color-scheme: dark) { :root:not([data-mode]) [data-lg] { --color-pts: var(--led); } }
+
 @media (max-width: 40rem) { :root { --gutter: 16px; --gap-columns: 12px; --section-gap: 48px; --section-gap-l: 64px; } }

@@ -79,6 +79,21 @@
   background: radial-gradient(circle, var(--led) 1.2px, transparent 1.7px) 0 0 / 5px 3px repeat-x;
 }
 
+.pestanas .corto { display: none; }
+
+/* En el móvil caben las siete: celdas iguales y nombres cortos. */
+@media (max-width: 40rem) {
+  .pestanas ul { gap: 0; padding-inline: var(--space-2xs); }
+  .pestanas li { flex: 1 1 auto; }
+  .pestanas a { justify-content: center; padding: 0 var(--space-2xs); font-size: var(--text-sm); }
+  .pestanas .largo { display: none; }
+  .pestanas .corto { display: inline; }
+  .pestanas a[aria-current]::after { left: var(--space-2xs); right: var(--space-2xs); }
+}
+@media (max-width: 22rem) {
+  .pestanas a { font-size: var(--text-xs); padding: 0 var(--space-3xs); }
+}
+
 main { padding-bottom: calc(var(--nav-h) + var(--space-md) + env(safe-area-inset-bottom)); }
 
 @media (min-width: 60rem) {

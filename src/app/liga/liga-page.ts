@@ -32,12 +32,16 @@ type Vista = 'resultados' | 'clasificacion';
 
         @if (vistaActual() === 'resultados') {
           <section aria-labelledby="destacados">
-            <h2 id="destacados">Los partidos de la jornada</h2>
-            <div class="tira" data-noswipe>
-              @for (p of lg.featured; track $index) {
-                <sh-marcador [partido]="p" [liga]="lg.slug" [indice]="$index" />
-              }
-            </div>
+            <h2 id="destacados">Lo más destacado</h2>
+            @if (lg.featured.length) {
+              <div class="tira" data-noswipe [style.--cols]="lg.featured.length === 4 ? 4 : 3">
+                @for (p of lg.featured; track $index) {
+                  <sh-marcador [partido]="p" [liga]="lg.slug" [indice]="$index" />
+                }
+              </div>
+            } @else {
+              <p class="vacio">Hoy no hay partidos destacados de {{ lg.name }}.</p>
+            }
           </section>
           <section aria-labelledby="todos">
             <h2 id="todos">Todos los resultados</h2>
@@ -50,6 +54,11 @@ type Vista = 'resultados' | 'clasificacion';
             <sh-clasificacion [liga]="lg" />
           </section>
         }
+      </div>
+    } @else {
+      <div class="container cuerpo">
+        <h1 class="perdida">Esta competición no está en la edición de hoy</h1>
+        <p><a routerLink="/">Volver a Hoy</a></p>
       </div>
     }
   `,
@@ -64,6 +73,8 @@ type Vista = 'resultados' | 'clasificacion';
     .cuerpo > * { min-width: 0; }
     h2 { font-family: var(--font-body); font-size: var(--text-section); font-weight: 700; line-height: 1.15; margin-bottom: var(--space-md); }
     h2:has(+ .nota-periodo) { margin-bottom: var(--space-2xs); }
+    .perdida { font-family: var(--font-body); font-size: var(--text-section); }
+    .vacio { color: var(--color-muted); }
     .nota-periodo { font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-md); }
 
     .vistas { display: inline-flex; justify-self: start; padding: var(--space-3xs); gap: var(--space-3xs); background: var(--color-paper-2); border-radius: var(--radius-control); }
@@ -87,7 +98,7 @@ type Vista = 'resultados' | 'clasificacion';
     }
     .tira > * { scroll-snap-align: start; }
     @media (min-width: 60rem) {
-      .tira { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; }
+      .tira { grid-auto-flow: row; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; }
     }
   `,
 })

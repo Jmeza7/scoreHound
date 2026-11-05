@@ -19,8 +19,8 @@ export class App {
 
   protected readonly meta = META;
   protected readonly pestanas = [
-    { ruta: '', nombre: 'Hoy', lg: 'hoy' },
-    ...LIGAS.map((l) => ({ ruta: l.slug, nombre: NOMBRE_PESTANA[l.slug], lg: l.slug })),
+    { ruta: '', nombre: 'Hoy', corto: 'Hoy', lg: 'hoy' },
+    ...LIGAS.map((l) => ({ ruta: l.slug, nombre: NOMBRE_PESTANA[l.slug].largo, corto: NOMBRE_PESTANA[l.slug].corto, lg: l.slug })),
   ];
 
   /** Pestaña activa, leída de la URL. */
