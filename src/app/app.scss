@@ -1,0 +1,87 @@
+:host { display: block; min-height: 100dvh; }
+
+.mastil { border-bottom: var(--rule-hair) solid var(--color-board-rule); }
+.barra { display: flex; align-items: center; gap: var(--space-md); min-height: var(--nav-h); }
+.marca {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--text-xl);
+  line-height: 1;
+  color: var(--led);
+  text-decoration: none;
+  letter-spacing: 0;
+  margin-right: auto;
+}
+.marca:focus-visible { outline: 2px solid var(--led); outline-offset: 4px; }
+.edicion { position: relative; font-size: var(--text-sm); color: var(--color-board-muted); text-align: right; white-space: nowrap; }
+.modo {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: var(--rule-hair) solid var(--color-board-rule);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-board-ink);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.modo svg { width: 20px; height: 20px; }
+.modo:hover { background: var(--color-board-2); }
+.modo:active { transform: translateY(1px); }
+.modo:focus-visible { outline: 2px solid var(--led); outline-offset: 2px; }
+
+/* Pestañas: abajo al alcance del pulgar en el móvil; arriba y fijas en escritorio. */
+.pestanas {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: var(--z-sticky-nav);
+  border-top: var(--rule-hair) solid var(--color-board-rule);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pestanas ul {
+  list-style: none;
+  margin-block: 0;
+  min-width: 0;
+  display: flex;
+  gap: var(--space-3xs);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: var(--space-xs);
+}
+.pestanas ul::-webkit-scrollbar { display: none; }
+.pestanas a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-control);
+  white-space: nowrap;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--color-board-muted);
+  transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.pestanas a:hover { color: var(--color-board-ink); background: var(--color-board-2); }
+.pestanas a:focus-visible { outline: 2px solid var(--led); outline-offset: -2px; }
+.pestanas a[aria-current] { color: var(--led); }
+/* La pestaña activa se enciende: una fila de LED bajo el nombre. */
+.pestanas a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: var(--space-sm);
+  right: var(--space-sm);
+  bottom: var(--space-2xs);
+  height: 3px;
+  background: radial-gradient(circle, var(--led) 1.2px, transparent 1.7px) 0 0 / 5px 3px repeat-x;
+}
+
+main { padding-bottom: calc(var(--nav-h) + var(--space-md) + env(safe-area-inset-bottom)); }
+
+@media (min-width: 60rem) {
+  .pestanas { position: sticky; top: 0; inset: auto; border-top: 0; border-bottom: var(--rule-hair) solid var(--color-board-rule); padding-bottom: 0; }
+  main { padding-bottom: 0; }
+}

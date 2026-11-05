@@ -1,0 +1,31 @@
+[
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "custom",
+  "axes": "light/pixel/chromatic-amber",
+  "hero": "panel del marcador con el titular del día",
+  "nav": "pestaña por competición, abajo en móvil y arriba en escritorio",
+  "footer": "ninguno",
+  "imagery": "ninguna, los marcadores LED son la imagen",
+  "photos": [],
+  "entry": "Hoy",
+  "fingerprint": "videomarcador-led",
+  "sections": [
+   "Hoy",
+   "LaLiga",
+   "Premier",
+   "Championship",
+   "Champions",
+   "NFL",
+   "NBA"
+  ],
+  "signature": "el marcador LED de dos líneas con el perdedor atenuado",
+  "waived": [
+   "47c"
+  ],
+  "prompt": "scoreHound en Angular, Videomarcador, una pestaña por liga",
+  "date": "2026-11-05",
+  "mode": "build"
+ }
+]

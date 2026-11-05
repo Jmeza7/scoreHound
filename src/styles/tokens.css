@@ -1,0 +1,81 @@
+:root {
+  color-scheme: light dark;
+
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+
+  /* Escala de tipo: cuerpo 16 px, saltos grandes; los dígitos LED llevan su propia escala fija. */
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.1875rem; --text-xl: 1.5rem; --text-2xl: 2rem;
+  --text-display-s: 1.375rem; --text-display: clamp(2.75rem, 9vw, 4.75rem); --text-section: 1.5rem; --text-title: 1.0625rem; --text-lead: 1.1875rem;
+  --led-xl: 2.875rem; --led-lg: 1.625rem; --led-md: 1.25rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1200px; --gutter: 32px; --gap-columns: 24px; --section-gap-s: 40px; --section-gap: 64px; --section-gap-l: 96px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --nav-h: 64px;
+
+  /* Papel: hormigón de grada, gris con un punto de verde césped (tono 150). */
+  --color-paper: oklch(95% 0.006 150); --color-paper-2: oklch(91.5% 0.008 150); --color-paper-3: oklch(88% 0.009 150);
+  --color-ink: oklch(20% 0.012 150); --color-ink-2: oklch(34% 0.012 150); --color-muted: oklch(45% 0.012 150);
+  --color-rule: oklch(84% 0.01 150);
+
+  /* El panel del marcador: negro mate, igual en los dos modos, con la retícula de LED apagados. */
+  --color-board: oklch(19% 0.012 150); --color-board-2: oklch(23% 0.013 150); --color-board-rule: oklch(31% 0.014 150);
+  --color-board-ink: oklch(94% 0.008 150); --color-board-muted: oklch(74% 0.012 150); --color-board-dot: oklch(25% 0.012 150);
+
+  /* Un color de LED por competición; es la única señal de color. */
+  --color-led-hoy: oklch(84% 0.15 82);
+  --color-led-laliga: oklch(73% 0.17 42);
+  --color-led-premier: oklch(76% 0.13 305);
+  --color-led-championship: oklch(76% 0.12 240);
+  --color-led-champions: oklch(81% 0.09 268);
+  --color-led-nfl: oklch(71% 0.18 22);
+  --color-led-nba: oklch(79% 0.15 62);
+
+  /* Zonas de la clasificación: color más patrón, nunca solo color. */
+  --color-zone-top: oklch(55% 0.14 150); --color-zone-mid: oklch(52% 0.13 250); --color-zone-conf: oklch(62% 0.14 80); --color-zone-rel: oklch(54% 0.19 27);
+
+  --color-accent: var(--color-led-hoy); --color-accent-ink: var(--color-board); --color-focus: var(--color-ink);
+
+  --font-display: "Doto", ui-monospace, monospace;
+  --font-body: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-display);
+  --weight-body: 400;
+
+  --radius-card: 10px; --radius-control: 6px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: 0;
+}
+
+[data-mode="dark"] {
+  --color-paper: oklch(14% 0.01 150); --color-paper-2: oklch(17% 0.011 150); --color-paper-3: oklch(20% 0.012 150);
+  --color-ink: oklch(93% 0.008 150); --color-ink-2: oklch(82% 0.01 150); --color-muted: oklch(70% 0.012 150);
+  --color-rule: oklch(28% 0.012 150);
+  --color-board: oklch(19% 0.012 150); --color-board-2: oklch(23% 0.013 150);
+  --color-zone-top: oklch(72% 0.14 150); --color-zone-mid: oklch(72% 0.11 250); --color-zone-conf: oklch(80% 0.12 80); --color-zone-rel: oklch(70% 0.16 27);
+  --color-focus: var(--color-ink);
+  --weight-body: 380;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    --color-paper: oklch(14% 0.01 150); --color-paper-2: oklch(17% 0.011 150); --color-paper-3: oklch(20% 0.012 150);
+    --color-ink: oklch(93% 0.008 150); --color-ink-2: oklch(82% 0.01 150); --color-muted: oklch(70% 0.012 150);
+    --color-rule: oklch(28% 0.012 150);
+    --color-board: oklch(19% 0.012 150); --color-board-2: oklch(23% 0.013 150);
+    --color-zone-top: oklch(72% 0.14 150); --color-zone-mid: oklch(72% 0.11 250); --color-zone-conf: oklch(80% 0.12 80); --color-zone-rel: oklch(70% 0.16 27);
+    --color-focus: var(--color-ink);
+    --weight-body: 380;
+  }
+}
+
+/* Cada competición enciende su LED. */
+[data-lg="hoy"] { --led: var(--color-led-hoy); }
+[data-lg="laliga"] { --led: var(--color-led-laliga); }
+[data-lg="premier"] { --led: var(--color-led-premier); }
+[data-lg="championship"] { --led: var(--color-led-championship); }
+[data-lg="champions"] { --led: var(--color-led-champions); }
+[data-lg="nfl"] { --led: var(--color-led-nfl); }
+[data-lg="nba"] { --led: var(--color-led-nba); }
+
+@media (max-width: 40rem) { :root { --gutter: 16px; --gap-columns: 12px; --section-gap: 48px; --section-gap-l: 64px; } }

@@ -1,0 +1,36 @@
+<header class="mastil board" data-lg="hoy">
+  <div class="container barra">
+    <a class="marca" routerLink="/" aria-label="scoreHound, ir a Hoy">scoreHound</a>
+    <p class="edicion"><span class="visually-hidden">Edición del </span><time [attr.datetime]="meta.updated">{{ meta.updatedLabel }}</time></p>
+    <button
+      type="button"
+      class="modo"
+      (click)="cambiarModo()"
+      [attr.aria-pressed]="modo() === 'dark'"
+      [attr.aria-label]="modo() === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+    >
+      @if (modo() === 'dark') {
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="10" cy="10" r="3.6" fill="currentColor" />
+          <path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      } @else {
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9z" fill="currentColor" /></svg>
+      }
+    </button>
+  </div>
+</header>
+
+<nav class="pestanas board" aria-label="Competiciones">
+  <ul class="container">
+    @for (p of pestanas; track p.ruta) {
+      <li>
+        <a [routerLink]="['/', p.ruta]" [attr.data-lg]="p.lg" [attr.aria-current]="activa() === p.ruta ? 'page' : null">{{ p.nombre }}</a>
+      </li>
+    }
+  </ul>
+</nav>
+
+<main (touchstart)="tocar($event)" (touchend)="soltar($event)">
+  <router-outlet />
+</main>

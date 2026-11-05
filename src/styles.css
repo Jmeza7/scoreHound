@@ -1,0 +1,58 @@
+/* Hallmark · shape: app screen · genre: atmospheric · theme: custom · idea: "cada mañana se encienden los marcadores: los números son luz y el resto se lee en calma" · vibe: "videomarcador de estadio, nocturno, preciso, deportivo"
+ * paper: oklch(95% 0.006 150) · accent: oklch(84% 0.15 82) · display: Doto · body: Atkinson Hyperlegible Next
+ * nav: pestaña por competición, abajo en el móvil y arriba en escritorio · signature: el marcador LED de dos líneas con el perdedor atenuado · states: vacío, sin vídeo oficial, sin clasificación
+ * axes: light/pixel/chromatic-amber · posture: committed, el panel negro del marcador lleva entre un tercio y la mitad de cada pantalla y el LED de cada liga es la única señal · modes: light+dark · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: E, los textos del JSON traen rayas y puntos medios; se limpian al pintar sin tocar el formato de datos */
+/* Hallmark · waive 47c · la retícula de puntos del panel es la matriz de LED apagados sobre la que se encienden los marcadores reales · es el material del videomarcador, siempre con resultados encima */
+@import url("./styles/tokens.css");
+@import url("./styles/base.css");
+
+body { font-weight: var(--weight-body); }
+
+/* El panel: negro mate con la retícula de LED apagados. */
+.board {
+  --color-focus: var(--led);
+  background-color: var(--color-board);
+  background-image: radial-gradient(circle at center, var(--color-board-dot) 1.1px, transparent 1.6px);
+  background-size: 7px 7px;
+  color: var(--color-board-ink);
+}
+.board ::selection { background: var(--led); color: var(--color-board); }
+
+/* Dígitos LED: una sola escala fija ordena la jerarquía. */
+.led {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--led);
+  letter-spacing: 0;
+}
+
+/* Enlace al vídeo: relleno si es oficial, contorno si es una búsqueda. */
+.video {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 40px;
+  padding: 0 var(--space-md) 0 var(--space-sm);
+  border: 1.5px solid var(--led);
+  border-radius: var(--radius-control);
+  background: var(--led);
+  color: var(--color-board);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.video.busqueda { background: transparent; color: var(--led); }
+.video:hover { background: var(--color-board-ink); border-color: var(--color-board-ink); color: var(--color-board); }
+.video:active { transform: translateY(1px); }
+.video:focus-visible { outline: 2px solid var(--led); outline-offset: 2px; }
+.video svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+.container { padding-inline: var(--gutter); }
+
+@media (prefers-reduced-motion: reduce) {
+  .video { transition: background-color var(--dur-short) linear; }
+}
