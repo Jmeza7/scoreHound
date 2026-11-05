@@ -1,0 +1,261 @@
+<title>Marcador Matinal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sticky league switcher on top; each league is one long column — league band, highlight cards, results by day, standings table. */
+:root {
+  --bg: #eef2f0;
+  --surface: #ffffff;
+  --sunk: #f5f7f6;
+  --ink: #13201a;
+  --muted: #5b6a63;
+  --line: #d9e0dc;
+  --top: #1d8a52;
+  --mid: #2667cc;
+  --conf: #b07a10;
+  --rel: #c63e2c;
+  --lg-laliga: #e0492a;
+  --lg-premier: #5f2a8a;
+  --lg-championship: #1d58a6;
+  --lg-champions: #1b3a8c;
+  --lg-nfl: #b81d2a;
+  --lg-nba: #d2601a;
+  --lg-hoy: #13201a;
+  --on-accent: #ffffff;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Public Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --accent: var(--lg-hoy);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1412; --surface: #161f1b; --sunk: #121a17; --ink: #e6eee9; --muted: #92a199; --line: #26322c;
+    --top: #4cc187; --mid: #6a9cf0; --conf: #e0aa3e; --rel: #f0745f;
+    --lg-laliga: #f2704f; --lg-premier: #b98ae6; --lg-championship: #6fa2ea; --lg-champions: #8aa3f0;
+    --lg-nfl: #f06a6f; --lg-nba: #f28d48; --lg-hoy: #e6eee9; --on-accent: #0e1412;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1412; --surface: #161f1b; --sunk: #121a17; --ink: #e6eee9; --muted: #92a199; --line: #26322c;
+  --top: #4cc187; --mid: #6a9cf0; --conf: #e0aa3e; --rel: #f0745f;
+  --lg-laliga: #f2704f; --lg-premier: #b98ae6; --lg-championship: #6fa2ea; --lg-champions: #8aa3f0;
+  --lg-nfl: #f06a6f; --lg-nba: #f28d48; --lg-hoy: #e6eee9; --on-accent: #0e1412;
+  color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Header */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block: 12px 4px; }
+.brand h1 { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: .5px; text-transform: uppercase; margin: 0; line-height: 1; }
+.brand .stamp { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+nav.tabs { display: flex; gap: 6px; overflow-x: auto; padding-block: 8px 10px; scrollbar-width: none; }
+nav.tabs::-webkit-scrollbar { display: none; }
+nav.tabs a { flex: none; font-family: var(--display); font-weight: 600; font-size: 16px; letter-spacing: .6px; text-transform: uppercase; text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+nav.tabs a:hover { color: var(--ink); }
+nav.tabs a[aria-current="page"] { background: var(--tab); border-color: var(--tab); color: var(--on-accent); }
+nav.tabs a:focus-visible, a.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main { padding-block: 20px 48px; display: grid; gap: 28px; }
+
+/* League band */
+.band { display: grid; gap: 4px; padding-block: 4px; border-left: 6px solid var(--accent); padding-left: 14px; }
+.band .kicker { font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.band h2 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 7vw, 52px); line-height: .95; margin: 0; text-transform: uppercase; color: var(--accent); text-wrap: balance; }
+.band p { margin: 4px 0 0; color: var(--muted); max-width: 62ch; }
+
+section > h3 { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: .8px; text-transform: uppercase; margin: 0 0 10px; display: flex; align-items: baseline; gap: 10px; }
+section > h3 small { font-family: var(--body); font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 500; }
+
+/* Highlight cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card .lg { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; color: var(--card-accent, var(--accent)); }
+.score { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; }
+.score .t { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.score .n { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.05; font-variant-numeric: tabular-nums; text-align: right; color: var(--muted); }
+.score .win { font-weight: 700; color: var(--ink); }
+.card .note { font-size: 13px; color: var(--muted); margin: 0; }
+a.btn { justify-self: start; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 13px; padding: 8px 12px; border-radius: 8px; background: var(--card-accent, var(--accent)); color: var(--on-accent); }
+a.btn.search { background: transparent; color: var(--card-accent, var(--accent)); border: 1px solid currentColor; }
+a.btn .tri { width: 0; height: 0; border-left: 8px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+
+/* Results */
+.days { display: grid; gap: 14px; }
+.day { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.day h4 { margin: 0; padding: 8px 14px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); background: var(--sunk); border-bottom: 1px solid var(--line); font-weight: 600; }
+.game { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 10px; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); }
+.game:first-of-type { border-top: 0; }
+.game .h { text-align: right; overflow-wrap: anywhere; }
+.game .a { overflow-wrap: anywhere; }
+.game .w { font-weight: 700; }
+.game .s { font-family: var(--display); font-weight: 700; font-size: 19px; font-variant-numeric: tabular-nums; min-width: 64px; text-align: center; padding: 2px 8px; border-radius: 6px; background: var(--sunk); }
+.game .tag { grid-column: 1 / -1; text-align: center; font-size: 11px; color: var(--muted); margin-top: -4px; }
+
+/* Standings */
+.groups { display: grid; gap: 16px; }
+.tblwrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+caption { text-align: left; padding: 10px 14px 6px; font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .6px; text-transform: uppercase; }
+th { font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); font-weight: 600; text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th.team, td.team { text-align: left; }
+td { padding: 7px 10px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+tr:first-child td { border-top: 0; }
+td.pos { width: 34px; text-align: center; font-weight: 600; color: var(--muted); box-shadow: inset 4px 0 0 var(--zone, transparent); }
+td.team { white-space: normal; min-width: 130px; }
+td.pts { font-weight: 700; }
+tbody tr:nth-child(even) td { background: var(--sunk); }
+tr.z-top { --zone: var(--top); } tr.z-mid { --zone: var(--mid); } tr.z-conf { --zone: var(--conf); } tr.z-rel { --zone: var(--rel); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--zone); }
+.legend .z-top { --zone: var(--top); } .legend .z-mid { --zone: var(--mid); } .legend .z-conf { --zone: var(--conf); } .legend .z-rel { --zone: var(--rel); }
+
+/* Today overview */
+.overview { display: grid; gap: 24px; }
+.ov-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.ov-head h3 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 22px; text-transform: uppercase; letter-spacing: .6px; color: var(--card-accent); }
+.ov-head a { font-size: 13px; color: var(--muted); }
+
+.empty, .notice { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 18px; color: var(--muted); }
+.notice { border-style: solid; font-size: 13px; padding: 10px 14px; }
+footer { color: var(--muted); font-size: 12px; padding-block: 0 32px; }
+@media (max-width: 480px) { .game .s { min-width: 56px; font-size: 17px; } td, th { padding-left: 7px; padding-right: 7px; } }
+@media (prefers-reduced-motion: no-preference) { nav.tabs a { transition: background .15s, color .15s; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><h1>Marcador Matinal</h1><span class="stamp" id="stamp">Cargando…</span></div>
+    <nav class="tabs" id="tabs" aria-label="Competiciones"></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="notice" class="notice" hidden></div>
+  <main id="view">
+    <div class="empty">Aquí aparecen cada mañana, de lunes a viernes a las 7:42, los resultados, las clasificaciones y los highlights de LaLiga, Premier, Championship, Champions, NFL y NBA.</div>
+  </main>
+</div>
+<div class="wrap"><footer>Datos: SportRadar, UEFA, Sky Sports y webs oficiales. Se actualiza solo de lunes a viernes por la mañana.</footer></div>
+
+<script>
+(function () {
+  const ORDER = ["laliga", "premier", "championship", "champions", "nfl", "nba"];
+  const LABEL = { hoy: "Hoy", laliga: "LaLiga", premier: "Premier", championship: "Championship", champions: "Champions", nfl: "NFL", nba: "NBA" };
+  const ZONE_CLASS = { top: "z-top", mid: "z-mid", conf: "z-conf", rel: "z-rel" };
+  let leagues = {};
+  let meta = null;
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => /^https:\/\//i.test(String(u || "")) ? u : "";
+  const accentVar = (id) => `var(--lg-${id})`;
+
+  function current() {
+    const h = location.hash.replace("#", "");
+    return h === "hoy" || ORDER.includes(h) ? h : "hoy";
+  }
+
+  function renderTabs(active) {
+    $("tabs").innerHTML = ["hoy", ...ORDER].map((id) =>
+      `<a href="#${id}" style="--tab:${accentVar(id)}"${id === active ? ' aria-current="page"' : ""}>${LABEL[id]}</a>`
+    ).join("");
+    const cur = $("tabs").querySelector('[aria-current="page"]');
+    if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {} }
+  }
+
+  function card(g, id) {
+    const hw = Number(g.hs) > Number(g.as), aw = Number(g.as) > Number(g.hs);
+    const url = safeUrl(g.video);
+    const btn = url ? (g.videoKind === "busqueda"
+      ? `<a class="btn search" href="${esc(url)}" target="_blank" rel="noopener"><span class="tri"></span>Buscar highlights</a>`
+      : `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener"><span class="tri"></span>Ver highlights</a>`) : "";
+    return `<article class="card" style="--card-accent:${accentVar(id)}">
+      ${g.label ? `<div class="lg">${esc(g.label)}</div>` : ""}
+      <div class="score">
+        <span class="t ${hw ? "win" : ""}">${esc(g.home)}</span><span class="n ${hw ? "win" : ""}">${esc(g.hs)}</span>
+        <span class="t ${aw ? "win" : ""}">${esc(g.away)}</span><span class="n ${aw ? "win" : ""}">${esc(g.as)}</span>
+      </div>
+      ${g.note ? `<p class="note">${esc(g.note)}</p>` : ""}
+      ${btn}
+    </article>`;
+  }
+
+  function results(days) {
+    if (!days || !days.length) return `<div class="empty">Sin partidos en este periodo.</div>`;
+    return `<div class="days">${days.map((d) => `<div class="day"><h4>${esc(d.day)}</h4>${(d.games || []).map((g) => {
+      const hw = Number(g.hs) > Number(g.as), aw = Number(g.as) > Number(g.hs);
+      return `<div class="game"><span class="h ${hw ? "w" : ""}">${esc(g.home)}</span><span class="s">${esc(g.hs)} – ${esc(g.as)}</span><span class="a ${aw ? "w" : ""}">${esc(g.away)}</span>${g.tag ? `<span class="tag">${esc(g.tag)}</span>` : ""}</div>`;
+    }).join("")}</div>`).join("")}</div>`;
+  }
+
+  function standings(st) {
+    if (!st || !st.groups) return "";
+    const cols = st.columns || [];
+    const ptsIdx = cols.length - 1;
+    const tables = st.groups.map((g) => `<div class="tblwrap"><table>
+      ${g.name ? `<caption>${esc(g.name)}</caption>` : ""}
+      <thead><tr><th>#</th><th class="team">Equipo</th>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+      <tbody>${(g.rows || []).map((r) => `<tr class="${ZONE_CLASS[r.zone] || ""}"><td class="pos">${esc(r.pos)}</td><td class="team">${esc(r.team)}</td>${(r.cells || []).map((c, i) => `<td class="${i === ptsIdx ? "pts" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+    </table></div>`).join("");
+    const legend = (st.legend || []).length ? `<div class="legend">${st.legend.map((l) => `<span class="${ZONE_CLASS[l.zone] || ""}">${esc(l.label)}</span>`).join("")}</div>` : "";
+    return `<div class="groups">${tables}</div>${legend}`;
+  }
+
+  function leagueView(id) {
+    const L = leagues[id];
+    document.documentElement.style.setProperty("--accent", accentVar(id));
+    if (!L) return `<div class="band"><span class="kicker">Competición</span><h2>${LABEL[id]}</h2></div><div class="empty">Todavía no hay datos de ${LABEL[id]}. Llegarán con el próximo resumen de la mañana.</div>`;
+    return `
+      <div class="band"><span class="kicker">${esc(L.kicker || "")}</span><h2>${esc(L.name || LABEL[id])}</h2>${L.period ? `<p>${esc(L.period)}</p>` : ""}</div>
+      ${(L.featured || []).length ? `<section><h3>Partidos destacados</h3><div class="cards">${L.featured.map((g) => card(g, id)).join("")}</div></section>` : ""}
+      <section><h3>Resultados <small>${esc(L.resultsNote || "")}</small></h3>${results(L.results)}</section>
+      <section><h3>Clasificación <small>${esc(L.standingsNote || "")}</small></h3>${standings(L.standings)}</section>`;
+  }
+
+  function hoyView() {
+    document.documentElement.style.setProperty("--accent", "var(--lg-hoy)");
+    const have = ORDER.filter((id) => leagues[id]);
+    if (!have.length) return `<div class="empty">Aquí aparecen cada mañana, de lunes a viernes a las 7:42, los resultados, las clasificaciones y los highlights de LaLiga, Premier, Championship, Champions, NFL y NBA.</div>`;
+    const intro = meta && meta.headline ? `<div class="band" style="--accent:var(--lg-hoy)"><span class="kicker">${esc(meta.dateLabel || "Resumen")}</span><h2>Lo mejor de la jornada</h2><p>${esc(meta.headline)}</p></div>` : "";
+    const sorted = have.slice().sort((a, b) => String(leagues[b].updated || "").localeCompare(String(leagues[a].updated || "")) || ORDER.indexOf(a) - ORDER.indexOf(b));
+    return intro + `<div class="overview">${sorted.map((id) => {
+      const L = leagues[id];
+      const f = (L.featured || []).slice(0, 3);
+      return `<section style="--card-accent:${accentVar(id)}"><div class="ov-head"><h3>${esc(L.name || LABEL[id])}</h3><a href="#${id}">Resultados y tabla →</a></div>
+        ${f.length ? `<div class="cards">${f.map((g) => card(g, id)).join("")}</div>` : `<div class="empty">Sin partidos destacados.</div>`}</section>`;
+    }).join("")}</div>`;
+  }
+
+  function render() {
+    const id = current();
+    renderTabs(id);
+    $("view").innerHTML = id === "hoy" ? hoyView() : leagueView(id);
+    $("stamp").textContent = meta && meta.updatedLabel ? `Actualizado ${meta.updatedLabel}` : (Object.keys(leagues).length ? "" : "Sin datos todavía");
+  }
+
+  function note(msg) { const n = $("notice"); n.textContent = msg || ""; n.hidden = !msg; }
+
+  window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+  render();
+
+  (async () => {
+    const db = window.claude && window.claude.use ? await window.claude.use("db") : null;
+    if (!db) { $("stamp").textContent = ""; note("Abre esta página con tu cuenta de Claude para ver los datos."); return; }
+    let gotLeagues = false;
+    const timer = setTimeout(() => { if (!gotLeagues) note("No se pueden cargar los datos ahora mismo. Inténtalo de nuevo en un rato."); }, 10000);
+    db.collection("leagues").onSnapshot((snap) => {
+      const next = {};
+      snap.docs.forEach((d) => { if (d.exists) next[d.id] = d.data(); });
+      leagues = next;
+      if (!snap.metadata.fromCache) { gotLeagues = true; clearTimeout(timer); note(""); }
+      render();
+    }, () => { clearTimeout(timer); note("Se perdió la conexión con los datos. Recarga la página para volver a intentarlo."); });
+    db.doc("meta/latest").onSnapshot((d) => { meta = d.exists ? d.data() : null; render(); }, () => {});
+  })();
+})();
+</script>
