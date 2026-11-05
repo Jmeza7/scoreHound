@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>scoreHound · Videomarcador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.screen{display:none}
+.screen:target,main:not(:has(.screen:target)) #hoy{display:block}
+.ic{width:1em;height:1em;flex:none}
+.tbl{overflow-x:auto;overscroll-behavior-x:contain}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left}
+th.team,td.pos{position:sticky;z-index:1}
+td.pos{left:0}
+th.team{left:var(--pos-w,44px)}
+td.pos,th.pos{width:var(--pos-w,44px);min-width:var(--pos-w,44px)}
+.legend{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.legend li{display:flex;align-items:center;gap:8px}
+ul{margin:0}
+.dock ul{list-style:none;padding:0;display:flex;overflow-x:auto;scrollbar-width:none}
+.dock ul::-webkit-scrollbar{display:none}
+.dock a{display:block;white-space:nowrap;text-decoration:none}
+a:focus-visible,.tbl:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--body:"Atkinson Hyperlegible Next",system-ui,sans-serif;--led-font:"Doto",monospace;
+--ground:#e4e7e3;--ink:#121513;--muted:#4a524d;--line:#c9cfc9;--panel:#0f1210;--panel-2:#171b18;--panel-line:#262c27;--p-ink:#eef1ec;--p-muted:#a3aca5;--focus:#0f1210;--led:#ffbf3c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ground:#060706;--ink:#e8ece7;--muted:#9ea7a0;--line:#222823;--panel:#111412;--panel-2:#191d1a;--panel-line:#272d28;--focus:#ffbf3c;color-scheme:dark}}
+[data-lg=hoy]{--led:#ffbf3c}[data-lg=laliga]{--led:#ff6f42}[data-lg=premier]{--led:#c99bff}[data-lg=championship]{--led:#62bcff}[data-lg=champions]{--led:#9fb4ff}[data-lg=nfl]{--led:#ff6268}[data-lg=nba]{--led:#ffa640}
+::selection{background:var(--led);color:#0f1210}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:16px}
+.dots{background-color:var(--panel);background-image:radial-gradient(circle at center,rgb(255 255 255/.045) 1.1px,transparent 1.5px);background-size:7px 7px}
+.mast{color:var(--p-ink)}
+.mast .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px 12px}
+.brand{font-family:var(--led-font);font-weight:900;font-size:30px;line-height:1;color:var(--led);letter-spacing:.02em;margin:0;text-shadow:0 0 14px color-mix(in oklab,var(--led) 45%,transparent)}
+.stamp{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-muted);text-align:right;font-variant-numeric:tabular-nums}
+.dock{position:fixed;inset:auto 0 0;z-index:20;background:var(--panel);border-top:1px solid var(--panel-line);padding-bottom:env(safe-area-inset-bottom)}
+.dock ul{gap:2px;padding:8px 10px;max-width:1160px;margin:0 auto}
+.dock a{color:var(--p-muted);font-weight:700;font-size:15px;padding:10px 12px 12px;border-radius:6px;position:relative}
+.dock a:hover{color:var(--p-ink)}
+.dock a[aria-current]{color:var(--led)}
+.dock a[aria-current]::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;background:radial-gradient(circle,var(--led) 1.2px,transparent 1.6px) 0 0/5px 3px repeat-x}
+.dock a:focus-visible{outline-color:var(--led)}
+@media (min-width:900px){body{padding-bottom:0}.dock{position:sticky;top:0;inset:auto;border-top:0;border-bottom:1px solid var(--panel-line)}}
+
+.lede{padding-block:4px 22px}
+.lede p{margin:0;max-width:34ch;font-size:clamp(21px,2.4vw,28px);line-height:1.28;font-weight:700;color:var(--p-ink);text-wrap:balance}
+.lede small{display:block;margin-top:10px;font-size:13px;color:var(--p-muted)}
+.blk{padding-block:26px 6px}
+.blk-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px}
+.blk-h h2{margin:0;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.blk-h h2 i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--led);margin-right:10px;vertical-align:2px;box-shadow:0 0 8px var(--led)}
+.blk-h small{font-size:14px;color:var(--muted)}
+.more{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.more:hover{text-decoration:underline;text-underline-offset:3px}
+.boards{display:grid;gap:10px}
+@media (min-width:700px){.boards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+.board{border-radius:10px;padding:12px 14px 14px;color:var(--p-ink);display:grid;gap:4px;align-content:start}
+.board .when{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--p-muted);margin-bottom:4px}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;min-height:40px}
+.row .team{font-size:17px;font-weight:700;line-height:1.2}
+.row .pts{font-family:var(--led-font);font-weight:900;font-size:38px;line-height:1;color:var(--led);font-variant-numeric:tabular-nums;text-shadow:0 0 12px color-mix(in oklab,var(--led) 40%,transparent)}
+.row.lose .team{color:var(--p-muted);font-weight:500}
+.row.lose .pts{color:color-mix(in oklab,var(--led) 62%,var(--panel));text-shadow:none}
+.board .note{margin:6px 0 10px;font-size:15px;line-height:1.45;color:var(--p-ink)}
+.vid{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;text-decoration:none;color:var(--panel);background:var(--led);padding:9px 14px 9px 12px;border-radius:6px;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.vid.is-search{background:transparent;color:var(--led);box-shadow:inset 0 0 0 1.5px var(--led)}
+.vid:active{transform:scale(.97)}
+.vid:focus-visible{outline-color:var(--led)}
+@media (hover:hover){.vid:hover{transform:translateY(-1px)}}
+
+.chead{padding-block:22px 26px;color:var(--p-ink)}
+.chead h1{font-family:var(--led-font);font-weight:900;font-size:clamp(46px,9vw,84px);line-height:.95;margin:0 0 10px;color:var(--led);text-shadow:0 0 18px color-mix(in oklab,var(--led) 45%,transparent);letter-spacing:-.01em}
+.chead .k{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--p-muted);margin:0 0 6px}
+.chead p.per{margin:0;font-size:18px;line-height:1.45;max-width:58ch}
+h2.sec{font-size:22px;font-weight:800;margin:34px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2.sec small{font-size:14px;font-weight:500;color:var(--muted)}
+.days{display:grid;gap:12px}
+@media (min-width:900px){.days{grid-template-columns:1fr 1fr;align-items:start}}
+.day{border-radius:10px;color:var(--p-ink);padding:6px 0}
+.day h3{margin:0;padding:8px 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--p-muted)}
+.day ul{list-style:none;padding:0}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);align-items:center;gap:8px;padding:9px 16px;border-top:1px solid var(--panel-line)}
+.g .h{text-align:right}.g .h,.g .a{font-size:15px;line-height:1.25;color:var(--p-muted)}
+.g .w{color:var(--p-ink);font-weight:700}
+.g .s{font-family:var(--led-font);font-weight:900;font-size:25px;line-height:1;color:var(--led);text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.g .tag{grid-column:1/-1;text-align:center;font-size:12px;color:var(--p-muted);margin-top:-2px}
+.groups{display:grid;gap:12px}
+@media (min-width:900px){.groups:has(.tbl+.tbl){grid-template-columns:1fr 1fr}}
+.tbl{border-radius:10px;color:var(--p-ink)}
+caption{font-weight:800;font-size:15px;padding:12px 16px 8px;color:var(--p-ink)}
+th,td{padding:8px 10px;text-align:right;white-space:nowrap;font-size:15px;border-top:1px solid var(--panel-line)}
+thead th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--p-muted);font-weight:700;border-top:0}
+th.team{text-align:left;font-weight:600;white-space:normal;min-width:136px;background:var(--panel)}
+thead th.team{background:var(--panel)}
+td.pos{text-align:left;padding-left:12px;color:var(--p-muted);font-weight:700;background:var(--panel)}
+td.last{font-weight:800;color:var(--p-ink)}
+tr[data-z] td.pos{color:var(--p-ink)}
+.zm{display:inline-block;width:4px;height:16px;margin-right:8px;vertical-align:-3px;border-radius:1px}
+.zm[data-z=top]{background:var(--top)}
+.zm[data-z=mid]{background:repeating-linear-gradient(var(--mid) 0 3px,transparent 3px 5px)}
+.zm[data-z=conf]{background:radial-gradient(circle,var(--conf) 1.6px,transparent 2px) 0 0/4px 5px}
+.zm[data-z=rel]{box-shadow:inset 0 0 0 1.5px var(--rel)}
+.zm[data-z=""]{background:transparent}
+:root{--top:#3ee08a;--mid:#6fb1ff;--conf:#ffcf4a;--rel:#ff6a5c}
+.legend{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.legend .zm{margin:0}
+.fine{font-size:14px;color:var(--muted);margin:6px 0 0}
+.endcap{padding-block:30px 40px;color:var(--muted);font-size:14px}
+@keyframes lit{from{opacity:.15;filter:blur(1px)}to{opacity:1;filter:none}}
+.screen:target .pts,.screen:target .g .s,main:not(:has(.screen:target)) #hoy .pts{animation:lit .7s cubic-bezier(.16,1,.3,1) both}
+html,body{height:844px;overflow:hidden}.dock{display:none}</style>
+</head>
+<body class="dir-a">
+<header class="mast dots" data-lg="hoy"><div class="wrap"><p class="brand">scoreHound</p><p class="stamp">jue 5 nov<br>7:42</p></div></header><nav class="dock" aria-label="Competiciones"><ul><li><a href="#hoy" data-lg="hoy">Hoy</a></li><li><a href="#laliga" data-lg="laliga">LaLiga</a></li><li><a href="#premier" data-lg="premier">Premier</a></li><li><a href="#championship" data-lg="championship">Championship</a></li><li><a href="#champions" data-lg="champions">Champions</a></li><li><a href="#nfl" data-lg="nfl">NFL</a></li><li><a href="#nba" data-lg="nba">NBA</a></li></ul></nav><main><section class="screen" id="hoy" aria-labelledby="hoy-h">
+<div class="dots lede" data-lg="hoy"><div class="wrap"><h1 class="sr" id="hoy-h">Hoy</h1><p>El Como hace historia con un 1-9 en Lens, el Madrid sigue perfecto en Europa y el Barça manda en LaLiga antes de visitar al Atlético.</p></div></div>
+<div class="wrap"><section class="blk" data-lg="laliga" aria-labelledby="h-laliga"><div class="blk-h"><h2 id="h-laliga"><i aria-hidden="true"></i>LaLiga <small>· Jornada 11</small></h2><a class="more" href="#laliga">Todo<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> LaLiga</span></a></div>
+<div class="boards"><article class="board dots" data-lg="laliga"><div class="when">Sáb 31 oct</div>
+<div class="row"><span class="team">FC Barcelona</span><span class="pts">6</span></div>
+<div class="row lose"><span class="team">Alavés</span><span class="pts">1</span></div>
+<p class="note">Doblete de Lamine Yamal y de Raphinha. Líder otra vez.</p><a class="vid is-search" href="https://www.youtube.com/results?search_query=Barcelona+vs+Alav%C3%A9s+6-1+resumen+LaLiga+noviembre+2026" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar highlights</span><span class="sr"> de FC Barcelona – Alavés (se abre en una pestaña nueva)</span></a></article><article class="board dots" data-lg="laliga"><div class="when">Dom 1 nov</div>
+<div class="row lose"><span class="team">Racing</span><span class="pts">0</span></div>
+<div class="row"><span class="team">Real Madrid</span><span class="pts">3</span></div>
+<p class="note">El Madrid cumple en El Sardinero antes de viajar a Atenas.</p><a class="vid is-search" href="https://www.youtube.com/results?search_query=Racing+Santander+vs+Real+Madrid+0-3+resumen+2026" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar highlights</span><span class="sr"> de Racing – Real Madrid (se abre en una pestaña nueva)</span></a></article><article class="board dots" data-lg="laliga"><div class="when">Dom 1 nov</div>
+<div class="row"><span class="team">Athletic Club</span><span class="pts">2</span></div>
+<div class="row lose"><span class="team">Real Sociedad</span><span class="pts">1</span></div>
+<p class="note">El derbi vasco se queda en San Mamés.</p><a class="vid is-search" href="https://www.youtube.com/results?search_query=Athletic+Club+vs+Real+Sociedad+2-1+resumen+derbi+2026" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar highlights</span><span class="sr"> de Athletic Club – Real Sociedad (se abre en una pestaña nueva)</span></a></article></div></section><section class="blk" data-lg="premier" aria-labelledby="h-premier"><div class="blk-h"><h2 id="h-premier"><i aria-hidden="true"></i>Premier League <small>· Jornada 9</small></h2><a class="more" href="#premier">Todo<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Premier League</span></a></div>
+<div class="boards"><article class="board dots" data-lg="premier"><div class="when">Dom 1 nov</div>
+<div class="row lose"><span class="team">Liverpool</span><span class="pts">0</span></div>
+<div class="row"><span class="team">Arsenal</span><span class="pts">1</span></div>
+<p class="note">El líder asalta Anfield y amplía su ventaja.</p><a class="vid is-search" href="https://www.youtube.com/results?search_query=Liverpool+vs+Arsenal+0-1+highlights+Premier+League+November+2026" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar highlights</span><span class="sr"> de Liverpool – Arsenal (se abre en una pestaña nueva)</span></a></article><article class="board dots" data-lg="premier"><div class="when">Sáb 31 oct</div>
+<div class="row lose"><span class="team">Man City</span><span class="pts">0</span></div>
+<div class="row"><span class="team">Brighton</span><span class="pts">1</span></div>
+<p class="note">Sorpresa en el Etihad: el Brighton se mete tercero.</p><a class="vid is-search" href="https://www.youtube.com/results?search_query=Man+City+vs+Brighton+0-1+highlights+2026" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar highlights</span><span class="sr"> de Man City – Brighton (se abre en una pestaña nueva)</span></a></article><article class="board dots" data-lg="premier"><div class="when">Sáb 31 oct</div>
+<div class="row"><span class="team">Chelsea</span><span class="pts">2</span></div>
+<div class="row lose"><span class="team">Man United</span><span class="pts">0</span></div>
+<p class="note">El United sigue hundido en la zona baja.</p><a class="vid is-search" href="https://www.youtube.com/results?search_query=Chelsea+vs+Man+United+2-0+highlights+October+2026" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar highlights</span><span class="sr"> de Chelsea – Man United (se abre en una pestaña nueva)</span></a></article></div></section><section class="blk" data-lg="championship" aria-labelledby="h-championship"><div class="blk-h"><h2 id="h-championship"><i aria-hidden="true"></i>Championship <small>· Jornada entre semana</small></h2><a class="more" href="#championship">Todo<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Championship</span></a></div>
+<div class="boards"><article class="board dots" data-lg="championship"><div class="when">Mié 4 nov</div>
+<div class="row"><span class="team">Wrexham</span><span class="pts">2</span></div>
+<div class="row lose"><span class="team">Middlesbrough</span><span class="pts">0</span></div>
+<p class="note">El líder pierde sin Lankshear.</p><a class="vid" href="https://www.skysports.com/football/video/13608152/wrexham-2-0-middlesbrough-championship-highlights" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><span>Ver highlights</span><span class="sr"> de Wrexham – Middlesbrough (se abre en una pestaña nueva)</span></a></article><article class="board dots" data-lg="championship"><div class="when">Mié 4 nov</div>
+<div class="row"><span class="team">Cardiff</span><span class="pts">3</span></div>
+<div class="row"><span class="team">West Ham</span><span class="pts">3</span></div>
+<p class="note">Seis goles en Cardiff.</p><a class="vid is-search" href="https://www.youtube.com/results?search_query=Cardiff+vs+West+Ham+3-3+highlights+Championship" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar highlights</span><span class="sr"> de Cardiff – West Ham (se abre en una pestaña nueva)</span></a></article><article class="board dots" data-lg="championship"><div class="when">Mar 3 nov</div>
+<div class="row lose"><span class="team">Preston</span><span class="pts">2</span></div>
+<div class="row"><span class="team">Sheffield United</span><span class="pts">3</span></div>
+<p class="note">Partidazo en Deepdale; el colista sigue sin reaccionar.</p><a class="vid is-search" href="https://www.youtube.com/results?search_query=Preston+vs+Sheffield+United+2-3+highlights+Championship" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar highlights</span><span class="sr"> de Preston – Sheffield United (se abre en una pestaña nueva)</span></a></article></div></section><section class="blk" data-lg="champions" aria-labelledby="h-champions"><div class="blk-h"><h2 id="h-champions"><i aria-hidden="true"></i>Champions League <small>· Fase liga · Jornada 4</small></h2><a class="more" href="#champions">Todo<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> Champions League</span></a></div>
+<div class="boards"><article class="board dots" data-lg="champions"><div class="when">Mié 4 nov</div>
+<div class="row lose"><span class="team">Lens</span><span class="pts">1</span></div>
+<div class="row"><span class="team">Como</span><span class="pts">9</span></div>
+<p class="note">Hat-trick de Douvikas. Récord histórico igualado.</p><a class="vid" href="https://www.uefa.com/uefachampionsleague/match/2049623--lens-vs-como/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><span>Ver highlights</span><span class="sr"> de Lens – Como (se abre en una pestaña nueva)</span></a></article><article class="board dots" data-lg="champions"><div class="when">Mié 4 nov</div>
+<div class="row lose"><span class="team">AEK Atenas</span><span class="pts">2</span></div>
+<div class="row"><span class="team">Real Madrid</span><span class="pts">3</span></div>
+<p class="note">Bellingham, Mbappé y Valverde al final. 4 de 4.</p><a class="vid" href="https://www.uefa.com/uefachampionsleague/match/2049622--aek-athens-vs-real-madrid/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><span>Ver highlights</span><span class="sr"> de AEK Atenas – Real Madrid (se abre en una pestaña nueva)</span></a></article><article class="board dots" data-lg="champions"><div class="when">Mié 4 nov</div>
+<div class="row"><span class="team">Fenerbahçe</span><span class="pts">3</span></div>
+<div class="row lose"><span class="team">Liverpool</span><span class="pts">2</span></div>
+<p class="note">Greenwood, Archie Brown y Muriqi tumban al Liverpool.</p><a class="vid" href="https://www.uefa.com/uefachampionsleague/match/2049620--fenerbahce-vs-liverpool/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><span>Ver highlights</span><span class="sr"> de Fenerbahçe – Liverpool (se abre en una pestaña nueva)</span></a></article></div></section><section class="blk" data-lg="nfl" aria-labelledby="h-nfl"><div class="blk-h"><h2 id="h-nfl"><i aria-hidden="true"></i>NFL <small>· Semana 9</small></h2><a class="more" href="#nfl">Todo<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> NFL</span></a></div>
+<div class="boards"><article class="board dots" data-lg="nfl"><div class="when">Dom 1 nov</div>
+<div class="row lose"><span class="team">Cowboys</span><span class="pts">30</span></div>
+<div class="row"><span class="team">Cardinals</span><span class="pts">33</span></div>
+<p class="note">Ryland gana el partido en la prórroga tras fallar un extra que la forzó.</p><a class="vid is-search" href="https://www.youtube.com/results?search_query=Cardinals+vs+Cowboys+highlights+Week+9+2026+overtime" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar highlights</span><span class="sr"> de Cowboys – Cardinals (se abre en una pestaña nueva)</span></a></article><article class="board dots" data-lg="nfl"><div class="when">Dom 1 nov</div>
+<div class="row"><span class="team">Bengals</span><span class="pts">43</span></div>
+<div class="row lose"><span class="team">Titans</span><span class="pts">36</span></div>
+<p class="note">79 puntos en Cincinnati.</p><a class="vid is-search" href="https://www.youtube.com/results?search_query=Titans+vs+Bengals+highlights+Week+9+2026" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar highlights</span><span class="sr"> de Bengals – Titans (se abre en una pestaña nueva)</span></a></article><article class="board dots" data-lg="nfl"><div class="when">Dom 1 nov</div>
+<div class="row"><span class="team">Broncos</span><span class="pts">28</span></div>
+<div class="row lose"><span class="team">Chiefs</span><span class="pts">24</span></div>
+<p class="note">Denver gana el duelo de la AFC West.</p><a class="vid is-search" href="https://www.youtube.com/results?search_query=Chiefs+vs+Broncos+highlights+Week+9+2026" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar highlights</span><span class="sr"> de Broncos – Chiefs (se abre en una pestaña nueva)</span></a></article></div></section><section class="blk" data-lg="nba" aria-labelledby="h-nba"><div class="blk-h"><h2 id="h-nba"><i aria-hidden="true"></i>NBA <small>· Noche del miércoles</small></h2><a class="more" href="#nba">Todo<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr"> NBA</span></a></div>
+<div class="boards"><article class="board dots" data-lg="nba"><div class="when">Mié 4 nov</div>
+<div class="row"><span class="team">Spurs</span><span class="pts">112</span></div>
+<div class="row lose"><span class="team">Mavericks</span><span class="pts">111</span></div>
+<p class="note">Triunfo por la mínima en San Antonio.</p><a class="vid is-search" href="https://www.youtube.com/results?search_query=Mavericks+vs+Spurs+highlights+November+4+2026" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar highlights</span><span class="sr"> de Spurs – Mavericks (se abre en una pestaña nueva)</span></a></article><article class="board dots" data-lg="nba"><div class="when">Mié 4 nov</div>
+<div class="row lose"><span class="team">Clippers</span><span class="pts">116</span></div>
+<div class="row"><span class="team">Heat</span><span class="pts">117</span></div>
+<p class="note">Miami se lo lleva por un punto.</p><a class="vid is-search" href="https://www.youtube.com/results?search_query=Heat+vs+Clippers+highlights+November+4+2026" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar highlights</span><span class="sr"> de Clippers – Heat (se abre en una pestaña nueva)</span></a></article><article class="board dots" data-lg="nba"><div class="when">Mié 4 nov</div>
+<div class="row lose"><span class="team">Pistons</span><span class="pts">106</span></div>
+<div class="row"><span class="team">76ers</span><span class="pts">112</span></div>
+<p class="note">Duelo de líderes del Este: Philadelphia, 8-1.</p><a class="vid is-search" href="https://www.youtube.com/results?search_query=76ers+vs+Pistons+highlights+November+4+2026" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Buscar highlights</span><span class="sr"> de Pistons – 76ers (se abre en una pestaña nueva)</span></a></article></div></section><p class="endcap">Eso es todo por hoy. Mañana a las 7:42, más.</p></div></section></main>
+</body>
+</html>
