@@ -22,11 +22,12 @@ scoreHound es el resumen deportivo personal de cada mañana: resultados, clasifi
 
 ## Positioning
 
-No es una app deportiva generalista: es un resumen curado para una sola persona, escrito cada mañana en tono editorial y que cubre a la vez fútbol europeo y deportes de EE. UU. en hora de Madrid. No hay directo, ni notificaciones, ni publicidad: es una edición diaria cerrada, como un periódico que llega a las 7:42.
+No es una app deportiva generalista: es un resumen curado para una sola persona, escrito en tono editorial y que cubre a la vez fútbol europeo y deportes de EE. UU. en hora de Madrid. Sin notificaciones ni publicidad: es una edición semanal cerrada, como un periódico que llega el lunes a las 7:42, con un único añadido vivo: el bloque «En directo», que solo aparece cuando hay partidos jugándose.
 
 ## Operating Context
 
-- Una tarea programada de Claude se ejecuta de lunes a viernes a las 7:42 (Europe/Madrid), busca resultados, clasificaciones y vídeos, escribe `data/*.json` y hace commit; Vercel publica solo.
+- Una rutina de Claude en la nube se ejecuta los lunes a las 7:42 (Europe/Madrid), recoge la semana (resultados, clasificaciones y vídeos), escribe `data/*.json` y hace push a main; Vercel publica solo.
+- Marcadores en directo: función de Vercel `api/directo.mjs` sobre la API pública de ESPN (no oficial), cacheada 30 s.
 - Calendario de contenido: lunes (LaLiga, Premier, Championship, NFL domingo + MNF, NBA del fin de semana); martes (NBA + MNF); miércoles/jueves (Champions si hubo + NBA); viernes (NFL del jueves + NBA). Las competiciones sin novedades siguen mostrando su última jornada.
 - Uso principal en móvil a primera hora; también puede abrirse en escritorio (se comprueba a 390 px y 1280 px).
 

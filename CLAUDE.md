@@ -12,13 +12,10 @@ Web personal de Juan con el resumen deportivo de cada mañana: resultados, clasi
 - Estilos: SCSS con design tokens en CSS custom properties. Sin librerías de componentes pesadas.
 - Despliegue: **Vercel** (igual que su proyecto Liga Caiman). Build estático / prerender.
 - Los datos se leen de `data/*.json` (ver `docs/data-contract.md`). La app **no llama a APIs deportivas en el navegador**.
+- **Marcadores en directo**: la función de Vercel `api/directo.mjs` consulta la API pública (no oficial) de ESPN y la cachea 30 s; la app solo llama a `/api/directo` cada 30 s con la pestaña visible. El bloque «En directo» solo aparece si hay partidos en juego. En local: `npm run api` (puerto 4300) junto a `npm start`; `proxy.conf.json` los enlaza.
 
 ## De dónde salen los datos
-Una tarea programada de Claude se ejecuta de lunes a viernes a las 7:42 (Madrid). Busca resultados, clasificaciones y vídeos, escribe los JSON de `data/` y hace commit en este repo. Vercel redespliega solo con cada commit.
-- Lunes: LaLiga, Premier, Championship, NFL (domingo + MNF), NBA del fin de semana.
-- Martes: NBA + Monday Night Football.
-- Miércoles / jueves: Champions (si hubo) + NBA.
-- Viernes: NFL del jueves (TNF) + NBA.
+Una rutina de Claude en la nube («scoreHound: datos de los lunes») se ejecuta **los lunes a las 7:42** (Madrid). Cubre todo lo jugado desde la edición anterior (normalmente la semana de lunes a domingo) en las seis competiciones, escribe los JSON de `data/`, comprueba el build y hace commit y push a `main`. Vercel redespliega solo con cada commit. Entre semana, lo que pasa en vivo lo cubre el bloque «En directo».
 
 No cambies la forma de los JSON sin actualizar `docs/data-contract.md` y avisar a Juan, porque la tarea diaria depende de ese formato.
 
