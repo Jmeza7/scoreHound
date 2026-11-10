@@ -4,11 +4,12 @@ import { Title } from '@angular/platform-browser';
 import { LIGAS_RECIENTES, META } from '../data/edicion';
 import { Marcador } from '../shared/marcador';
 import { TextoPipe } from '../shared/texto.pipe';
+import { EnDirecto } from '../directo/en-directo';
 
 /** Portada: el titular del día y un marcador por competición; el detalle vive en cada pestaña. */
 @Component({
   selector: 'sh-hoy-page',
-  imports: [RouterLink, Marcador, TextoPipe],
+  imports: [RouterLink, Marcador, TextoPipe, EnDirecto],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="board cabecera" data-lg="hoy">
@@ -17,6 +18,8 @@ import { TextoPipe } from '../shared/texto.pipe';
         <p class="titular">{{ meta.headline | texto }}</p>
       </div>
     </header>
+
+    <sh-en-directo class="container directo" />
 
     <div class="container rejilla">
       @for (lg of ligas; track lg.slug; let i = $index) {
@@ -38,6 +41,7 @@ import { TextoPipe } from '../shared/texto.pipe';
     :host { display: block; }
     .cabecera { padding-block: var(--space-xl); }
     .titular { font-size: clamp(1.375rem, 3.2vw, 2rem); line-height: 1.25; font-weight: 700; max-width: 34ch; text-wrap: balance; }
+    .directo:has(section) { display: block; padding-top: var(--space-xl); }
     .rejilla { display: grid; gap: var(--space-xl) var(--gap-columns); padding-block: var(--space-xl) var(--space-2xl); }
     @media (min-width: 44rem) { .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 68rem) { .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

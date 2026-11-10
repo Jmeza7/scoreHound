@@ -7,12 +7,13 @@ import { Marcador } from '../shared/marcador';
 import { TextoPipe } from '../shared/texto.pipe';
 import { Resultados } from './resultados';
 import { Clasificacion } from './clasificacion';
+import { EnDirecto } from '../directo/en-directo';
 
 type Vista = 'resultados' | 'clasificacion';
 
 @Component({
   selector: 'sh-liga-page',
-  imports: [RouterLink, Marcador, Resultados, Clasificacion, TextoPipe],
+  imports: [RouterLink, Marcador, Resultados, Clasificacion, TextoPipe, EnDirecto],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (datos(); as lg) {
@@ -25,6 +26,8 @@ type Vista = 'resultados' | 'clasificacion';
       </header>
 
       <div class="container cuerpo">
+        <sh-en-directo [liga]="lg.slug" />
+
         <nav class="vistas" aria-label="Contenido de {{ lg.name }}">
           <a [routerLink]="[]" [queryParams]="{ vista: null }" [attr.aria-current]="vistaActual() === 'resultados' ? 'page' : null">Resultados</a>
           <a [routerLink]="[]" [queryParams]="{ vista: 'clasificacion' }" [attr.aria-current]="vistaActual() === 'clasificacion' ? 'page' : null">Clasificación</a>

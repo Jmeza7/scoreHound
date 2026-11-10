@@ -32,6 +32,7 @@
   --color-led-champions: oklch(81% 0.09 268);
   --color-led-nfl: oklch(71% 0.18 22);
   --color-led-nba: oklch(79% 0.15 62);
+  --color-live: oklch(68% 0.21 27);
 
   /* Zonas de la clasificación: color más patrón, nunca solo color. */
   --color-zone-top: oklch(55% 0.14 150); --color-zone-mid: oklch(52% 0.13 250); --color-zone-conf: oklch(62% 0.14 80); --color-zone-rel: oklch(54% 0.19 27);
