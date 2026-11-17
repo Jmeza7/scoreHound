@@ -44,6 +44,45 @@ export function estadoDesdeEspn(tipo) {
   return 'programado';
 }
 
+/** Goles de un partido de fútbol, en orden: minuto, jugador, equipo, en propia y de penalti. */
+function golesDesdeEspn(comp) {
+  return (comp?.details ?? [])
+    .filter((d) => d.scoringPlay)
+    .map((d) => ({
+      minuto: d.clock?.displayValue ?? '',
+      segundos: d.clock?.value ?? 0,
+      jugador: d.athletesInvolved?.[0]?.displayName ?? '',
+      equipo: d.team?.id ? idEquipo('futbol', d.team.id) : null,
+      propia: !!d.ownGoal,
+      penalti: !!d.penaltyKick,
+    }))
+    .sort((a, b) => a.segundos - b.segundos);
+}
+
+/**
+ * El jugador del partido en NBA (más puntos) o NFL (más yardas de pase). ESPN da los líderes del
+ * partido (NFL) o de cada equipo (NBA): se miran los dos y gana el mayor.
+ */
+function estrellaDesdeEspn(comp, deporte) {
+  const stat = deporte === 'nba' ? 'points' : 'passingYards';
+  const grupos = [
+    ...(comp?.leaders ?? []),
+    ...(comp?.competitors ?? []).flatMap((x) => (x.leaders ?? []).map((l) => ({ ...l, equipo: x.team?.id }))),
+  ];
+  const lider = grupos
+    .filter((l) => l.name === stat)
+    .flatMap((l) => (l.leaders ?? []).map((x) => ({ ...x, equipo: l.equipo ?? x.team?.id })))
+    .sort((a, b) => (b.value ?? 0) - (a.value ?? 0))[0];
+  if (!lider?.athlete) return null;
+  return {
+    nombre: lider.athlete.displayName,
+    foto: lider.athlete.headshot?.href ?? lider.athlete.headshot ?? null,
+    dato: lider.displayValue ?? null,
+    valor: lider.value ?? 0,
+    equipo: lider.equipo ? idEquipo(deporte, lider.equipo) : null,
+  };
+}
+
 /** Evento de ESPN -> Partido. Devuelve null si el evento no trae los dos equipos. */
 export function partidoDesdeEspn(ev, liga, deporte) {
   const comp = ev?.competitions?.[0];
@@ -58,7 +97,7 @@ export function partidoDesdeEspn(ev, liga, deporte) {
   const conMarcador = estado === 'en_juego' || estado === 'final';
   const marcador = (c) => (conMarcador && c.score !== undefined && c.score !== '' ? Number(c.score) : null);
 
-  return {
+  const p = {
     id: `${deporte}:${ev.id}`,
     liga,
     inicio: ev.date,
@@ -69,4 +108,10 @@ export function partidoDesdeEspn(ev, liga, deporte) {
     jornada: ev.week?.number ?? null,
     sede: comp?.venue?.fullName ?? null,
   };
+  // Lo que pasó en el partido: solo cuando ya se juega o ha terminado.
+  if (conMarcador) {
+    if (deporte === 'futbol') p.goles = golesDesdeEspn(comp);
+    else p.estrella = estrellaDesdeEspn(comp, deporte);
+  }
+  return p;
 }

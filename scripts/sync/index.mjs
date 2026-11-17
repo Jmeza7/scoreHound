@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { COLUMNAS, ESPN_SITE, ESPN_STANDINGS, LIGAS, NOMBRE_GRUPO, VENTANA } from './config.mjs';
 import { cortoEs, nombreEs } from './nombres.mjs';
 import { idEquipo, partidoDesdeEspn } from '../../api/_lib/partido.mjs';
+import { importancia, rangos } from './importancia.mjs';
 import { validaCalendario, validaClasificacion, validaEquipos, validaEstado } from './valida.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -198,6 +199,9 @@ async function main() {
         clasificacionDeLiga(liga, ahora),
         calendarioDeLiga(liga, ahora),
       ]);
+      // Cada partido terminado lleva su importancia y sus motivos (scripts/sync/importancia.mjs).
+      const rango = rangos(clasificacion, liga.deporte);
+      for (const p of calendario.partidos) if (p.estado === 'final') p.importancia = importancia(p, liga.deporte, rango);
       validaClasificacion(clasificacion);
       validaCalendario(calendario);
 
