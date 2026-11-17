@@ -17,6 +17,41 @@ interface RespuestaDirecto {
   ligas: Partial<Record<LigaSlug, PartidoDirecto[] | null>>;
 }
 
+/** Formato v2 de /api/directo (mismo «Partido» que public/data; ver docs/data-contract.md). */
+interface PartidoV2 {
+  id: string;
+  estado: 'programado' | 'en_juego' | 'final' | 'aplazado' | 'cancelado';
+  detalle: string | null;
+  inicio: string;
+  local: { equipo: string; marcador: number | null };
+  visitante: { equipo: string; marcador: number | null };
+}
+interface RespuestaV2 {
+  actualizadoEn: string;
+  ligas: Partial<Record<LigaSlug, PartidoV2[] | null>>;
+  equipos: Record<string, { corto: string }>;
+}
+
+/** Puente hasta el rediseño: la interfaz v1 sigue leyendo su formato antiguo. */
+function aV1(r: RespuestaV2): RespuestaDirecto {
+  const nombre = (id: string) => r.equipos[id]?.corto ?? '';
+  const ligas: RespuestaDirecto['ligas'] = {};
+  for (const [slug, partidos] of Object.entries(r.ligas) as [LigaSlug, PartidoV2[] | null][]) {
+    ligas[slug] =
+      partidos?.map((p) => ({
+        id: p.id,
+        local: nombre(p.local.equipo),
+        visitante: nombre(p.visitante.equipo),
+        gl: p.local.marcador ?? 0,
+        gv: p.visitante.marcador ?? 0,
+        estado: p.estado === 'en_juego' || p.estado === 'final' ? p.estado : 'programado',
+        reloj: p.detalle ?? '',
+        inicio: p.inicio,
+      })) ?? null;
+  }
+  return { actualizado: r.actualizadoEn, ligas };
+}
+
 const CADA_MS = 30_000;
 const DESTELLO_MS = 4_000;
 
@@ -71,7 +106,7 @@ export class DirectoService {
     try {
       const r = await fetch('/api/directo', { headers: { accept: 'application/json' } });
       if (!r.ok) return;
-      const nuevo = (await r.json()) as RespuestaDirecto;
+      const nuevo = aV1((await r.json()) as RespuestaV2);
       this.marcarCambios(nuevo);
       this.datos.set(nuevo);
     } catch {

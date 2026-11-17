@@ -4,7 +4,6 @@ dist/
 .DS_Store
 *.log
 .claude/settings.local.json
-.hallmark/preflight.json
 
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 # Compiled output
@@ -43,7 +42,6 @@ testem.log
 __screenshots__/
 # System files
 Thumbs.db
-.hallmark/shots/
 
 .vercel
 .env*

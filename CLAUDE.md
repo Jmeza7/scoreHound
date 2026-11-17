@@ -1,34 +1,38 @@
 # scoreHound
 
-Web personal de Juan con el resumen deportivo de cada mañana: resultados, clasificaciones y vídeos de highlights de **LaLiga, Premier League, Championship, Champions League, NFL y NBA**. Una sección por competición y una portada "Hoy" con lo mejor del día.
+Web de resultados de **LaLiga, Premier League, Championship, Champions League, NFL y NBA** para Juan y un grupo de amigos (pública, uso privado, sin anuncios, no comercial). En v2 se rediseña como **revista**.
+
+**Lee `ROADMAP.md` antes de trabajar.** Es la fuente de verdad del alcance: trabaja SOLO en la fase ACTIVA y apunta lo demás en «Ideas para después».
 
 ## Quién la usa y cómo
-- Un solo usuario (Juan), sobre todo **desde el móvil por la mañana**. Mobile-first siempre.
+- Juan y sus amigos, sobre todo **desde el móvil**. Mobile-first siempre.
 - Idioma de la interfaz: **español de España**. Nombres de equipos en español cuando es lo habitual (Atlético de Madrid, FC Barcelona, Athletic Club).
-- Zona horaria: Europe/Madrid. Las horas de partidos de EE. UU. se muestran en hora de Madrid.
+- Zona horaria: Europe/Madrid. Los datos van en UTC y la interfaz los muestra en hora de Madrid.
 
 ## Stack
-- **Angular 20+** (standalone components, signals, control flow `@if/@for`), TypeScript estricto. Juan es senior en Angular: código idiomático, sin NgModules.
-- Estilos: SCSS con design tokens en CSS custom properties. Sin librerías de componentes pesadas.
-- Despliegue: **Vercel** (igual que su proyecto Liga Caiman). Build estático / prerender.
-- Los datos se leen de `data/*.json` (ver `docs/data-contract.md`). La app **no llama a APIs deportivas en el navegador**.
-- **Marcadores en directo**: la función de Vercel `api/directo.mjs` consulta la API pública (no oficial) de ESPN y la cachea 30 s; la app solo llama a `/api/directo` cada 30 s con la pestaña visible. El bloque «En directo» solo aparece si hay partidos en juego. En local: `npm run api` (puerto 4300) junto a `npm start`; `proxy.conf.json` los enlaza.
+- **Angular 22** (standalone, signals, `@if/@for`), TypeScript estricto. Juan es senior en Angular: código idiomático, sin NgModules.
+- Estilos: SCSS con design tokens en CSS custom properties (OKLCH). Sin librerías de componentes.
+- Despliegue: **Vercel Hobby** (gratis), `https://scorehound.vercel.app`. Push a `main` = producción. Repo privado `Jmeza7/scoreHound`.
 
-## De dónde salen los datos
-Una rutina de Claude en la nube («scoreHound: datos de los lunes») se ejecuta **los lunes a las 7:42** (Madrid). Cubre todo lo jugado desde la edición anterior (normalmente la semana de lunes a domingo) en las seis competiciones, escribe los JSON de `data/`, comprueba el build y hace commit y push a `main`. Vercel redespliega solo con cada commit. Entre semana, lo que pasa en vivo lo cubre el bloque «En directo».
-
-No cambies la forma de los JSON sin actualizar `docs/data-contract.md` y avisar a Juan, porque la tarea diaria depende de ese formato.
+## Arquitectura de datos (v2)
+Contrato completo en `docs/data-contract.md`. No cambies la forma de los JSON sin actualizarlo.
+- **Fuente:** API pública de ESPN (no oficial, sin clave). **Cero datos inventados**: si falta algo, se muestra que falta.
+- **Sync diario** → `public/data/`: `scripts/sync/index.mjs` (Node 22, sin dependencias) descarga calendario (14 días atrás y 21 adelante), resultados, clasificaciones y equipos; valida (`scripts/sync/valida.mjs`) y escribe JSON estáticos. Lo ejecuta GitHub Actions (`.github/workflows/sync-datos.yml`) a las 08:00 y 22:45 UTC y hace commit solo si hay cambios; Vercel redespliega. Si una liga falla, se conserva su último dato bueno y `estado.json` lo marca. Ejecutarlo a mano: `node scripts/sync/index.mjs` (o «Run workflow» en GitHub).
+- **Directo** → `GET /api/directo` (`api/directo.mjs`): partidos de hoy, con caché en el CDN de Vercel de 30 s (`s-maxage=30, stale-while-revalidate=30`), así que ESPN se consulta como mucho cada 30 s por región, haya los usuarios que haya. En local: `npm run api` (puerto 4300) junto a `npm start`; `proxy.conf.json` los enlaza.
+- **Formato de partido único** para el sync y el directo: `api/_lib/partido.mjs`.
+- **Reglas de coste (no negociables):** el cliente solo hace polling del directo si hay partidos en juego y lo pausa con la pestaña oculta. Las imágenes no pasan por el optimizador de Vercel. Objetivo: menos del 25 % de cualquier límite de Hobby.
+- **Rutina de los lunes: RETIRADA** (17 nov 2026). La rutina en la nube «scoreHound: datos de los lunes» está en pausa y ya no es fuente de datos ni capa editorial.
+- `data/*.json` es el formato v1: congelado y pendiente de borrar cuando la interfaz v2 lea `public/data/`.
 
 ## Diseño
-- Lee `docs/design-brief.md` antes de tocar cualquier pantalla.
-- El skill de diseño del proyecto es **Hallmark** (`/hallmark …`, en `.claude/skills/hallmark`). Es una app (pantallas de uso), así que aplica su modo *App screens*. El contexto de producto está en `PRODUCT.md` y el sistema visual en `DESIGN.md`, cuando exista. No uses otros skills de dirección visual a la vez.
-- Dirección visual elegida: **Videomarcador** (`explorations/a-videomarcador.html`): dígitos LED de matriz de puntos sobre panel negro, un color por liga, el perdedor atenuado. Las exploraciones son referencia de dirección, no código final: tienen tics que el linter de Hallmark marca.
-- Navegación: una pestaña por competición (además de Hoy), para que cada pantalla vaya menos cargada.
-- Cuando pida "refinar", mantén el diseño y mejóralo; "rediseñar" significa cambiarlo. No confundas uno con otro.
+- Dirección: **la revista** (ver `ROADMAP.md`). El diseño v1 «Videomarcador» está **descartado**.
+- Skill de diseño del proyecto, para **todo** (portada, secciones e interiores): **huashu-design** (`~/.claude/skills/huashu-design`). Siempre 3 direcciones antes de construir. No uses otras skills de dirección visual (ni Hallmark ni Impeccable).
+- Movimiento (pasar página, entradas): skills oficiales de **GSAP** (`gsap-core`, `gsap-timeline`, `gsap-plugins`, `gsap-performance`, `gsap-frameworks`). Con `prefers-reduced-motion`, fundido simple.
+- Imágenes: solo Wikimedia Commons, Unsplash, Pexels, logos y headshots de ESPN o generadas por IA, cada una con su entrada en el registro de créditos. Cutouts de futbolistas: fotos de Wikimedia Commons con el fondo quitado (CC BY-SA: crédito y misma licencia para el recorte). ESPN no tiene fotos de futbolistas; sí de NBA y NFL.
+- Sonido activado por defecto, control de silencio siempre visible, preferencia en localStorage, efectos libres de derechos con crédito.
 - El nombre de la app se escribe siempre **scoreHound** (s minúscula, H mayúscula).
-- `docs/prototipo-v1.html` es el primer prototipo: sirve de referencia de contenido y estructura, **no** de estilo final.
-- Accesibilidad: contraste AA, foco visible, `prefers-reduced-motion`, tablas con `<caption>`/`<th>`.
-- Modo claro y oscuro.
+- Accesibilidad: contraste AA, foco visible, `prefers-reduced-motion`, tablas con `<caption>`/`<th>`. Modo claro y oscuro.
+- Cuando pida "refinar", mantén el diseño y mejóralo; "rediseñar" significa cambiarlo.
 
 ## Reglas de trabajo
 - Antes de un cambio grande, propón el plan en pocas líneas.

@@ -1,61 +1,98 @@
-# Formato de los datos (`data/*.json`)
+# Contrato de datos (v2)
 
-La tarea diaria escribe estos archivos. La web solo los lee.
+Los datos salen **automáticamente de la API pública de ESPN** (no oficial, sin clave). Nada se escribe a mano y **nada se inventa**: si un dato no está, la web muestra que no está.
 
-## `data/meta.json`
+| Qué | Dónde | Quién lo genera | Frecuencia |
+|---|---|---|---|
+| Calendario, resultados, clasificaciones y equipos | `public/data/**.json` (estáticos, CDN) | `scripts/sync/index.mjs` en GitHub Actions (`.github/workflows/sync-datos.yml`) | 08:00 y 22:45 UTC; commit solo si cambia |
+| Partidos de hoy en directo | `GET /api/directo` | Función de Vercel `api/directo.mjs` | Caché CDN 30 s (`s-maxage=30, stale-while-revalidate=30`) |
+
+El formato de partido es el mismo en los dos sitios: lo genera `api/_lib/partido.mjs`.
+
+Si una competición falla en el sync, **no se sobrescriben** sus archivos: se conserva el último dato bueno y `estado.json` lo marca (`ok: false`). Si fallan las seis, el job falla y GitHub avisa por correo.
+
+## Identificadores
+- Equipo: `<deporte>:<id ESPN>` → `futbol:83` (FC Barcelona), `nba:2` (Celtics), `nfl:33` (Ravens). Los ids de fútbol de ESPN son comunes a todas las competiciones, así que un equipo que juega liga y Champions es uno solo.
+- Partido: `<deporte>:<id evento ESPN>`.
+- Competición (`liga`): `laliga` | `premier` | `championship` | `champions` | `nfl` | `nba`.
+- Deporte: `futbol` | `nfl` | `nba`.
+- Fechas: ISO 8601 en **UTC**. La interfaz las muestra en Europe/Madrid.
+
+## `public/data/estado.json`
 ```json
 {
-  "updated": "2026-11-05",
-  "updatedLabel": "jue 5 nov",
-  "dateLabel": "Jueves 5 de noviembre",
-  "headline": "Una o dos frases con lo mejor del día."
-}
-```
-
-## `data/<liga>.json`
-Archivos: `laliga`, `premier`, `championship`, `champions`, `nfl`, `nba`.
-
-```json
-{
-  "order": 1,
-  "name": "LaLiga",
-  "kicker": "Jornada 11",
-  "updated": "2026-11-05",
-  "period": "Frase resumen de la jornada.",
-  "featured": [
-    {
-      "home": "FC Barcelona", "away": "Alavés", "hs": 6, "as": 1,
-      "note": "Doblete de Lamine Yamal y de Raphinha.",
-      "video": "https://…",
-      "videoKind": "oficial | busqueda",
-      "label": "Sáb 31 oct"
-    }
-  ],
-  "resultsNote": "30 oct – 2 nov",
-  "results": [
-    { "day": "Sábado 31 oct", "games": [ { "home": "…", "away": "…", "hs": 2, "as": 1, "tag": "Prórroga (opcional)" } ] }
-  ],
-  "standingsNote": "Próxima jornada: …",
-  "standings": {
-    "columns": ["PJ", "V", "E", "D", "Pts"],
-    "groups": [
-      { "name": "", "rows": [ { "pos": 1, "team": "FC Barcelona", "cells": [11, 10, 0, 1, 30], "zone": "top" } ] }
-    ],
-    "legend": [ { "zone": "top", "label": "Champions" } ]
+  "generadoEn": "2026-11-17T08:00:12.000Z",
+  "fuente": "ESPN (API pública no oficial)",
+  "ligas": {
+    "laliga": { "ok": true, "actualizadoEn": "2026-11-17T08:00:12.000Z", "partidos": 42 },
+    "nba": { "ok": false, "actualizadoEn": "2026-11-16T22:45:30.000Z", "error": "…" }
   }
 }
 ```
+`actualizadoEn` de una liga caída es el de su último dato bueno: sirve para el «actualizado hace X».
 
-- `hs` / `as`: goles o puntos del local y del visitante.
-- `videoKind`: `oficial` = enlace directo al vídeo del partido; `busqueda` = búsqueda de YouTube de ese partido (cuando no se encontró el vídeo exacto). La UI debe distinguirlos ("Ver highlights" / "Buscar highlights").
-- `cells`: valores en el mismo orden que `columns`. El último suele ser los puntos (o % en NFL/NBA).
-- `zone`: `top` | `mid` | `conf` | `rel` | `""`. El significado lo da `legend` de cada liga.
+## `public/data/equipos.json`
+```json
+{
+  "actualizadoEn": "…",
+  "equipos": [
+    { "id": "futbol:83", "deporte": "futbol", "nombre": "FC Barcelona", "corto": "Barça", "abrev": "BAR",
+      "escudo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png", "color": "#a50044", "color2": "#004d98",
+      "ligas": ["champions", "laliga"] }
+  ]
+}
+```
+Nombres en español cuando es lo habitual (`scripts/sync/nombres.mjs`). Escudos: CDN de ESPN (permitido por el ROADMAP).
 
-| Liga | columns | Zonas |
-|---|---|---|
-| LaLiga | PJ V E D Pts | 1-4 top, 5-6 mid, 7 conf, 18-20 rel |
-| Premier | PJ V E D Pts | 1-4 top, 5 mid, 18-20 rel |
-| Championship | PJ V E D DG Pts | 1-2 top, 3-6 mid, 22-24 rel |
-| Champions | PJ V E D Pts | 1-8 top, 9-24 mid, 25-36 rel |
-| NFL | V D % Conf | un grupo por división; top = líder, mid = top 7 de conferencia |
-| NBA | V D % | grupos Este/Oeste; 1-6 top, 7-10 mid |
+## `public/data/ligas/<liga>/calendario.json`
+Ventana: 14 días atrás y 21 adelante desde el día del sync.
+```json
+{
+  "liga": "laliga", "actualizadoEn": "…", "desde": "2026-11-03", "hasta": "2026-12-08",
+  "partidos": [
+    { "id": "futbol:401882809", "liga": "laliga", "inicio": "2026-11-06T20:00Z",
+      "estado": "final", "detalle": "Final",
+      "local": { "equipo": "futbol:243", "marcador": 0 },
+      "visitante": { "equipo": "futbol:96", "marcador": 0 },
+      "jornada": null, "sede": "Ramón Sánchez Pizjuán Stadium" }
+  ]
+}
+```
+- `estado`: `programado` | `en_juego` | `final` | `aplazado` | `cancelado`.
+- `marcador`: número si `en_juego` o `final`; `null` en el resto (nunca 0 inventado).
+- `detalle`: texto corto en español («67'», «Descanso», «9:36, 1.er cuarto», «Final, prórroga», «Aplazado») o `null`.
+- `jornada`: semana de la NFL; `null` donde ESPN no la da.
+- Los partidos con un equipo «por decidir» (ids negativos de ESPN) no se incluyen.
+
+## `public/data/ligas/<liga>/clasificacion.json`
+```json
+{
+  "liga": "laliga", "temporada": "2026-27", "actualizadoEn": "…",
+  "columnas": [ { "clave": "pj", "etiqueta": "PJ", "titulo": "Partidos jugados" } ],
+  "grupos": [ { "nombre": "", "filas": [ { "pos": 1, "equipo": "futbol:83", "valores": { "pj": 12, "pts": 33 }, "zona": "top" } ] } ],
+  "leyenda": [ { "zona": "top", "etiqueta": "Champions League" } ]
+}
+```
+| Competición | columnas | grupos | zonas |
+|---|---|---|---|
+| LaLiga | pj v e d dg pts | uno | 1-4 top, 5-6 mid, 7 conf, 18-20 rel |
+| Premier | pj v e d dg pts | uno | 1-4 top, 5 mid, 18-20 rel |
+| Championship | pj v e d dg pts | uno | 1-2 top, 3-6 mid, 22-24 rel |
+| Champions | pj v e d dg pts | uno (fase liga) | 1-8 top, 9-24 mid, 25-36 rel |
+| NFL | v d e pct conf | 8 divisiones | top = líder de división, mid = puesto de conferencia ≤ 7 |
+| NBA | v d pct dif | Conferencia Este / Oeste | 1-6 top, 7-10 mid |
+
+`pct`, `dg` y `dif` llegan como texto tal cual los da ESPN (`".889"`, `"+35"`, `"-"`); el resto, números. Un valor ausente es `null`.
+
+## `GET /api/directo`
+```json
+{
+  "actualizadoEn": "…",
+  "ligas": { "nba": [ /* Partido, como en calendario.json */ ], "laliga": null },
+  "equipos": { "nba:2": { "corto": "Celtics", "abrev": "BOS" } }
+}
+```
+`null` en una liga = ESPN no respondió para esa liga.
+
+## Legado (v1)
+`data/*.json` es el formato de la v1 («Videomarcador»). Ya no se actualiza (la rutina de los lunes está retirada) y se borrará cuando la interfaz v2 lea `public/data/`.
