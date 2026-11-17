@@ -22,7 +22,7 @@ Contrato completo en `docs/data-contract.md`. No cambies la forma de los JSON si
 - **Formato de partido único** para el sync y el directo: `api/_lib/partido.mjs`.
 - **Reglas de coste (no negociables):** el cliente solo hace polling del directo si hay partidos en juego y lo pausa con la pestaña oculta. Las imágenes no pasan por el optimizador de Vercel. Objetivo: menos del 25 % de cualquier límite de Hobby.
 - **Rutina de los lunes: RETIRADA** (17 nov 2026). La rutina en la nube «scoreHound: datos de los lunes» está en pausa y ya no es fuente de datos ni capa editorial.
-- `data/*.json` es el formato v1: congelado y pendiente de borrar cuando la interfaz v2 lea `public/data/`.
+- La interfaz (Angular) lee `public/data/` con señales (`src/app/datos/`); el formato v1 (`data/*.json`) ya está borrado. Cada página es su propio `<main>` para que el CSS del kit de taste (`public/assets`, archivos planos) encuentre `main > section`.
 
 ## Diseño
 - Dirección: **la revista** (ver `ROADMAP.md`). El diseño v1 «Videomarcador» está **descartado**.
