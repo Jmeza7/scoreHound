@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scoreHound v2 · segunda ronda</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:28px 24px 48px;background:#e9e9e4;color:#111;font:16px/1.5 system-ui,sans-serif}
+h1{font-size:30px;margin:0 0 6px}
+.intro{margin:0 0 24px;max-width:70ch}
+.rej{display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,724px),724px));justify-content:center}
+figure{margin:0;background:#fff;border:2px solid #111}
+.marco{height:540px;overflow:hidden;position:relative}
+.marco iframe{width:1440px;height:1440px;border:0;transform:scale(.5);transform-origin:0 0;position:absolute;left:0;top:0;pointer-events:none}
+figcaption{padding:12px 16px;border-top:2px solid #111;line-height:1.45}
+figcaption b{display:block;font-size:18px}
+figcaption a{color:inherit}
+@media (max-width:760px){.marco{height:300px}.marco iframe{transform:scale(.25)}}
+</style>
+</head>
+<body>
+<h1>Segunda ronda: tres direcciones para web</h1>
+<p class="intro">Pensadas para la pantalla del ordenador, aunque también se ven bien en el móvil. Entra en cada una: en la portada, la portadilla de la sección que está activa pasa la página. Los datos son reales y salen de ESPN.</p>
+<div class="rej">
+  <figure><div class="marco"><iframe src="dir-4-recortes.html" title="Miniatura de Recortes" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><b><a href="dir-4-recortes.html">A · Recortes (art-pop)</a></b>Cada bloque es un trozo de revista arrancado y pegado con celo sobre fondo de trama. La cabecera es una nota de rescate. Sección: Fútbol.</figcaption></figure>
+  <figure><div class="marco"><iframe src="dir-5-lujo.html" title="Miniatura de Lujo" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><b><a href="dir-5-lujo.html">B · Lujo (tienda de moda)</a></b>Como la web de una firma de ropa: foto a sangre, mucho aire, serif fina y jugadores presentados como «la selección de la semana». Sección: NBA.</figcaption></figure>
+  <figure><div class="marco"><iframe src="dir-6-setenta.html" title="Miniatura de Setenta" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><b><a href="dir-6-setenta.html">C · Setenta (maximalista)</a></b>Marrones, verdes y naranjas, con ondas, soles, damero, cinta de resultados y letras gordas en capas. Sección: NFL.</figcaption></figure>
+</div>
+<p class="intro" style="margin-top:24px"><a href="miniaturas.html">Ver la primera ronda</a></p>
+</body>
+</html>
