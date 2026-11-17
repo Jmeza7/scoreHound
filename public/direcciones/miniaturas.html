@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scoreHound v2 · las seis candidatas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,800&family=Archivo:wdth,wght@62..125,800..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 40px;background:#e9e9e4;color:#111;font-family:"Familjen Grotesk",system-ui,sans-serif}
+h1{font-size:28px;margin:0 0 4px}
+.intro{margin:0 0 20px;font-size:15px;max-width:60ch}
+.rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+figure{margin:0;background:#fff;border:2px solid #111}
+.marco{height:420px;overflow:hidden;position:relative}
+.marco iframe{width:390px;height:844px;border:0;transform:scale(.5);transform-origin:0 0;position:absolute;left:0;top:0;pointer-events:none}
+figcaption{padding:10px 12px;border-top:2px solid #111;font-size:14px;line-height:1.4}
+figcaption b{display:block;font-size:16px}
+figcaption a{color:inherit}
+.alt{opacity:.92}
+/* miniaturas estáticas de las alternativas */
+.m{position:absolute;inset:0;padding:16px}
+.panenka{background:#f6f1e7;color:#123}
+.panenka .logo{font-family:"Newsreader",serif;font-weight:800;font-size:46px;color:#0f8a3c;letter-spacing:-.02em}
+.panenka .sello{position:absolute;right:16px;top:16px;width:64px;height:84px;background:#0f8a3c;color:#fff;font-weight:700;font-size:28px;display:grid;place-items:end center;padding-bottom:10px;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)}
+.panenka img{width:100%;height:230px;object-fit:cover;margin-top:10px}
+.panenka p{font-family:"Newsreader",serif;font-size:22px;line-height:1.05;margin:10px 0 0}
+.once{background:#111;color:#fff;padding:0}
+.once img{width:100%;height:100%;object-fit:cover;opacity:.8}
+.once .logo{position:absolute;left:16px;top:16px;background:#fff;color:#111;font-family:"Archivo";font-stretch:80%;font-weight:900;font-size:24px;padding:4px 8px}
+.once p{position:absolute;left:16px;right:16px;bottom:18px;margin:0;font-family:"Archivo";font-stretch:70%;font-weight:900;font-size:40px;line-height:.9;text-transform:uppercase}
+.diag{background:linear-gradient(115deg,#6a3bff,#22b7ff 60%,#7ef0c8);clip-path:polygon(0 0,100% 0,100% 55%,0 75%);color:#fff}
+.diag b{display:block;font-size:30px;margin-top:40px}
+.diag .t{position:absolute;right:16px;top:150px;width:62%;background:#fff;color:#111;border-radius:14px;padding:12px;box-shadow:0 10px 30px rgb(0 0 0/.2);clip-path:none}
+</style>
+</head>
+<body>
+<h1>Las seis candidatas</h1>
+<p class="intro">Las tres primeras son prototipos completos y navegables (toca para abrirlos). Las tres de abajo son las alternativas descartadas, en miniatura; si te gusta alguna, la hago completa.</p>
+<div class="rej">
+  <figure><div class="marco"><iframe src="dir-1-quiosco.html" title="Miniatura de Quiosco" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><b><a href="dir-1-quiosco.html">1 · Quiosco</a></b>Mirko Borsche. Collage: el jugador recortado muerde la cabecera; resultados como titulares. Sección: Fútbol.</figcaption></figure>
+  <figure><div class="marco"><iframe src="dir-2-rejilla.html" title="Miniatura de Rejilla" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><b><a href="dir-2-rejilla.html">2 · Rejilla</a></b>Experimental Jetset. El marcador es la imagen; su tamaño lo decide el partido. Sección: NBA.</figcaption></figure>
+  <figure><div class="marco"><iframe src="dir-3-neon.html" title="Miniatura de Neón" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><b><a href="dir-3-neon.html">3 · Neón</a></b>Sorteo: letreros de Hong Kong. Cada resultado es un letrero de noche. Sección: NFL.</figcaption></figure>
+  <figure class="alt"><div class="marco"><div class="m panenka"><div class="logo">scoreHound</div><div class="sello">47</div><img src="img/wiki/camp-nou.jpg" alt=""><p>Fermín López se lleva el Metropolitano</p></div></div>
+    <figcaption><b>4 · Revista de lectura (Panenka)</b>Logotipo verde, número de edición como sello, foto y titular. Descartada: papel cálido y serif, la familia que más repite la IA.</figcaption></figure>
+  <figure class="alt"><div class="marco"><div class="m once"><img src="img/wiki/lamine-yamal.jpg" alt=""><div class="logo">scoreHound</div><p>El Barça manda en el Metropolitano</p></div></div>
+    <figcaption><b>5 · Foto a sangre (11FREUNDE)</b>Fondo oscuro, foto completa, logotipo en caja. Descartada: se solapa con Quiosco.</figcaption></figure>
+  <figure class="alt"><div class="marco"><div class="m diag"><b>scoreHound</b>Resultados de hoy<div class="t">AEK Atenas 2-3 Real Madrid</div></div></div>
+    <figcaption><b>6 · Diagonal fluida (sorteo, web n.º 14)</b>Degradado en ángulo y tarjeta que cruza el corte. Descartada: parece una web de software.</figcaption></figure>
+</div>
+<p class="intro" style="margin-top:20px">Fotos de las miniaturas: Camp Nou, Paolo Costa Baldi, CC BY-SA 3.0; Lamine Yamal, Biso, CC BY 4.0 (Wikimedia Commons).</p>
+</body>
+</html>
