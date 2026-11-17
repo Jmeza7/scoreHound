@@ -1,19 +1,33 @@
 <!doctype html>
-<html lang="es">
+<!-- Página de tipo software (skill taste): html con su tipo, radio, fondo iluminado y botones repartidos. -->
+<html lang="es" data-type="software" data-radius="round" data-ground="sage" data-buttons="arrow" data-tone="dark" data-motion>
 <head>
   <meta charset="utf-8">
-  <title>scoreHound</title>
-  <meta name="description" content="Los resultados de cada mañana: LaLiga, Premier, Championship, Champions, NFL y NBA, en hora de Madrid.">
+  <title>scoreHound: resultados de fútbol, NBA y NFL para un grupo de amigos</title>
+  <meta name="description" content="LaLiga, Premier League, Championship, Champions League, NBA y NFL en una sola página, con datos de ESPN que se actualizan cada día.">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#17201b">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="theme-color" content="#0a0a09">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="scoreHound: resultados de fútbol, NBA y NFL">
+  <meta property="og:description" content="Seis ligas en una sola página, con datos de ESPN que se actualizan cada día.">
+  <meta property="og:image" content="share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@380;400;700&family=Doto:wght@900&display=swap">
-  <script>
-    try { var m = localStorage.getItem('sh-modo'); if (m === 'dark' || m === 'light') document.documentElement.dataset.mode = m; } catch (e) {}
-  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wdth,wght@75..100,400..600&family=JetBrains+Mono:wght@400..500&display=swap">
+  <!-- el kit de taste, como archivos planos (en el orden que pide starter.html) -->
+  <link data-beasties-skip rel="stylesheet" href="assets/system.css">
+  <link data-beasties-skip rel="stylesheet" href="assets/ui/cards.css">
+  <link data-beasties-skip rel="stylesheet" href="assets/motion/motion.css">
+  <link data-beasties-skip rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+  <link data-beasties-skip rel="stylesheet" href="assets/layout/layout.css">
+  <link data-beasties-skip rel="stylesheet" href="assets/icons/icon.css">
+  <link data-beasties-skip rel="stylesheet" href="assets/layout/demo.css">
+  <script>window.__momentsManual = true; document.documentElement.classList.add('mo-js'); setTimeout(function () { document.documentElement.classList.add('mo-safe'); }, 2500);</script>
 </head>
 <body>
   <app-root></app-root>
