@@ -40,9 +40,11 @@ function relevancia(p, tablaPos) {
   return Math.round(s * 10) / 10;
 }
 
-async function json(url) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
-  return r.ok ? r.json() : null;
+// Un scoreboard por día y liga sirve para todos sus partidos: se guarda la promesa.
+const cache = new Map();
+function json(url) {
+  if (!cache.has(url)) cache.set(url, fetch(url, { signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r.json() : null)));
+  return cache.get(url);
 }
 
 /** Jugador destacado (NBA/NFL) o goleadores (fútbol) de un partido, desde el scoreboard de su día. */
@@ -117,6 +119,10 @@ for (const p of salida.destacados) Object.assign(p, await protagonistas(p));
 // Los mismos protagonistas dentro de cada liga.
 const porId = Object.fromEntries(salida.destacados.map((p) => [p.id, p]));
 for (const l of Object.values(salida.ligas)) l.ultimos = l.ultimos.map((p) => porId[p.id] ?? p);
+// Más protagonistas para la portada: hasta 12 por liga de NBA y NFL, y 6 por liga de fútbol.
+for (const l of Object.values(salida.ligas)) {
+  for (const p of l.ultimos.slice(0, l.deporte === 'futbol' ? 6 : 12)) if (!porId[p.id]) Object.assign(p, await protagonistas(p));
+}
 
 const usados = new Set();
 const marca = (p) => [p.local.equipo, p.visitante.equipo].forEach((id) => usados.add(id));
