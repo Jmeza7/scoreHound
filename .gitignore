@@ -45,3 +45,9 @@ Thumbs.db
 
 .vercel
 .env*
+
+# skill taste: el kit (39 MB) se reinstala con skills-lock.json; sus perfiles de Chrome y capturas no se suben
+.claude/skills/design-taste-frontend/
+.taste-skill/
+explorations/v3/shots/
+.playwright-mcp/

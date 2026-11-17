@@ -26,8 +26,8 @@ Contrato completo en `docs/data-contract.md`. No cambies la forma de los JSON si
 
 ## Diseño
 - Dirección: **la revista** (ver `ROADMAP.md`). El diseño v1 «Videomarcador» está **descartado**.
-- Skill de diseño del proyecto, para **todo** (portada, secciones e interiores): **huashu-design** (`~/.claude/skills/huashu-design`). Siempre 3 direcciones antes de construir. No uses otras skills de dirección visual (ni Hallmark ni Impeccable).
-- Movimiento (pasar página, entradas): skills oficiales de **GSAP** (`gsap-core`, `gsap-timeline`, `gsap-plugins`, `gsap-performance`, `gsap-frameworks`). Con `prefers-reduced-motion`, fundido simple.
+- Skills de diseño (desde el 17 nov 2026): **taste** (`design-taste-frontend`, en `.claude/skills`) manda en la página: su proceso, su reparto (deal) y su revisión final (`gate.mjs`). **Emil Kowalski** (`emil-design-eng`) para el movimiento y el pulido de interacciones, e **Impeccable** para revisar. huashu-design queda retirada. El kit de taste no se sube al repo: se reinstala con `npx skills install` (lee `skills-lock.json`).
+- Movimiento: el del kit de taste (entrada del héroe, capa de hover, momentos) con los criterios de Emil Kowalski; GSAP solo si hace falta algo que el kit no da. Con `prefers-reduced-motion`, todo quieto.
 - Imágenes: solo Wikimedia Commons, Unsplash, Pexels, logos y headshots de ESPN o generadas por IA, cada una con su entrada en el registro de créditos. Cutouts de futbolistas: fotos de Wikimedia Commons con el fondo quitado (CC BY-SA: crédito y misma licencia para el recorte). ESPN no tiene fotos de futbolistas; sí de NBA y NFL.
 - Sonido activado por defecto, control de silencio siempre visible, preferencia en localStorage, efectos libres de derechos con crédito.
 - El nombre de la app se escribe siempre **scoreHound** (s minúscula, H mayúscula).
