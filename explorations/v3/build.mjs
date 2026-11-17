@@ -37,9 +37,9 @@ const OJO = '<svg class="ojo" viewBox="0 0 100 100" aria-hidden="true"><ellipse 
 const marca = `<span class="sr-only">scoreHound</span><span class="logo-ojos" aria-hidden="true">sc${OJO}reH${OJO}und</span>`;
 
 // ---------- héroe: lo más importante de cada liga, en la ventana de la app
-const filasHeroe = Object.entries(D.ligas).map(([slug, l]) => {
+const filasHeroe = Object.entries(D.ligas).map(([slug, l], i) => {
   const p = [...l.ultimos].sort(porRelevancia)[0];
-  return `<div class="d-row">${escudo(p.local.equipo)}<div><b>${esc(eq(p.local.equipo).corto)} - ${esc(eq(p.visitante.equipo).corto)}</b><small>${esc(l.nombre)}, ${esc(dia(p.inicio))}</small></div><span class="num">${p.local.marcador}-${p.visitante.marcador}</span><span class="d-chip">${esc(motivoCorto(p))}</span></div>`;
+  return `<div class="d-row${slug === 'laliga' ? ' is-open' : ''}">${escudo(p.local.equipo)}<div><b>${esc(eq(p.local.equipo).corto)} - ${esc(eq(p.visitante.equipo).corto)}</b><small>${esc(l.nombre)}, ${esc(dia(p.inicio))}</small></div><span class="num">${p.local.marcador}-${p.visitante.marcador}</span><span class="d-chip d-chip--out">${esc(motivoCorto(p))}</span></div>`;
 }).join('\n              ');
 const top = [...D.ligas.laliga.ultimos].sort(porRelevancia)[0];
 let gl = 0, gv = 0;
@@ -121,7 +121,7 @@ const html = `<!doctype html>
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wdth,wght@75..100,400..600&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -134,12 +134,12 @@ const html = `<!doctype html>
   --p-accent: #d8232b; --p-accent-ink: #ffffff; --p-action: #d8232b; --p-action-ink: #ffffff;
   --p-inv-bg: #ece9e2; --p-inv-surface: #dad7d0; --p-inv-ink: #0a0a09; --p-inv-muted: #555451;
   --p-inv-accent: #d8232b; --p-inv-accent-ink: #ffffff; --p-inv-action: #d8232b; --p-inv-action-ink: #ffffff;
-  --font-display: "Reddit Sans", system-ui, sans-serif;
-  --font-text: "Reddit Sans", system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
+  --display-weight: 400;
+  --display-tracking: -0.012em;
+  --display-tracking-xl: -0.016em;
 }
 </style>
 <link rel="stylesheet" href="assets/layout/demo.css">
@@ -148,15 +148,22 @@ const html = `<!doctype html>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<link rel="modulepreload" href="assets/moments/cursor-spotlight/moment.js">
 <link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
 <!-- page CSS: solo lo que va dentro de un visual y el kit no trae -->
 <style>
   /* el logotipo de scoreHound: las dos o son los ojos del sabueso */
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .logo-ojos { white-space: nowrap; }
-  .ojo { display: inline-block; width: .5em; height: .5em; vertical-align: -.02em; margin: 0 .03em; }
-  /* la ventana del héroe: el arte iluminado y la nota del partido */
+  .ojo { display: inline-block; width: .44em; height: .44em; vertical-align: 0; margin: 0 .03em; }
+  .nav__logo { font-family: var(--font-display); font-size: 26px; letter-spacing: .01em; }
+  /* el héroe: la foto a oscuras y una luz que sigue al puntero (cursor-spotlight), encima de la foto */
+  .hero--product .hero__stage { background: #000; }
+  .hero--product .hero__stage img { filter: brightness(.3) saturate(.8) contrast(1.1); }
+  .hero--product .hero__stage.mo-cs { --mo-light: rgb(255 226 180 / .42); }
+  .hero--product .hero__stage.mo-cs > .mo-cs__light { z-index: 2; mix-blend-mode: screen; }
+  @media (max-width: 639px) { .hero--product .hero__stage { aspect-ratio: 4 / 3; } }
+  /* la ventana de la app: el partido de cada liga y, al lado, sus goles uno a uno */
   .hero__art { background:
       radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
       radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
@@ -167,10 +174,21 @@ const html = `<!doctype html>
   .d-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #fbe6e3; color: #a3271b; font-style: normal; font-size: 13px; font-weight: 600; }
   .d-note__line b { font-weight: 500; color: #16181a; }
   .hero__proof { font-size: var(--t-small); color: var(--muted); }
-  .ly-piece--main .d-row { grid-template-columns: 36px minmax(0, 1fr) 56px 128px; }
-  .ly-piece--main .d-main { padding-right: var(--ly-cut-room); }
+  #portada .frame { background:
+      radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+      radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+      var(--ground-bg); padding: var(--s-7); border-radius: var(--r-lg); }
+  .app .d-win__body { grid-template-columns: 170px minmax(0, 1fr) 300px; min-height: 0; }
+  .app .d-row { grid-template-columns: 36px minmax(0, 1fr) 56px 150px; }
+  .app .d-row.is-open { background: rgb(255 255 255 / .05); box-shadow: inset 2px 0 0 var(--accent); }
+  .app .d-det { border-left: 1px solid rgb(255 255 255 / .07); padding: 16px 18px; display: grid; align-content: start; gap: 4px; font-size: 13px; color: #aeb3b8; }
+  .app .d-det h5 { margin: 0 0 6px; font: 600 15px/1.3 var(--font-text); color: #eceef0; }
+  .app .d-det .d-note__line { color: #c9cdd1; border-color: rgb(255 255 255 / .07); }
+  .app .d-det .d-note__line b { color: #eceef0; }
+  .app .d-det .porque { margin-top: 10px; color: #aeb3b8; }
+  @media (max-width: 1023px) { .app .d-win__body { grid-template-columns: minmax(0, 1fr); } .app .d-side, .app .d-det { display: none; } }
+  @media (max-width: 639px) { #portada .frame { padding: var(--s-3); } .app .d-row { grid-template-columns: 36px minmax(0, 1fr) 48px; } .app .d-chip { display: none; } }
   .d-row img { object-fit: contain; background: transparent; }
-  @media (max-width: 639px) { .hero__art > .ly-piece--main { max-width: calc(100% - 32px); } .ly-piece--main .d-row { grid-template-columns: 36px minmax(0, 1fr) 56px; } .ly-piece--main .d-chip { display: none; } }
   /* resultados: cada fila llega escalonada cuando se abre su deporte (Emil Kowalski: ease-out, menos de 300 ms) */
   #resultados .frame { --ratio: 100%; background:
       radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
@@ -183,7 +201,7 @@ const html = `<!doctype html>
   .d-win--dark .d-row b { color: #eceef0; white-space: normal; }
   .d-win--dark .d-row small { color: #9aa0a6; display: block; margin-top: 2px; white-space: normal; }
   #resultados .r-slot { --w: calc(100% - 48px); }
-  .ly-piece--main .d-row small { white-space: nowrap; }
+  .app .d-row small { white-space: nowrap; }
   .d-win--dark .d-row { border-color: rgb(255 255 255 / .07); }
   .r-pierde { color: #8d9298; font-weight: 400; }
   .r-res { font: 500 18px/1 var(--font-mono); color: #eceef0; }
@@ -193,16 +211,11 @@ const html = `<!doctype html>
   html:not([data-motion="off"]) .r-slot:not([hidden]) .r-row { animation: r-llega 260ms cubic-bezier(.23, 1, .32, 1) both; animation-delay: calc(var(--i) * 40ms); }
   @media (prefers-reduced-motion: reduce) { .r-slot .r-row { animation: none !important; } }
   @media (max-width: 639px) { .r-row { grid-template-columns: 52px minmax(0, 1fr) 56px; } .r-liga { display: none; } }
-  #ligas .mo-la__sub { color: var(--ink); font-size: var(--t-lead); line-height: 1.5; max-width: 62ch; }
-  .ligas-logos { list-style: none; margin: var(--s-6) 0 var(--s-5); padding: var(--s-4) var(--s-6); display: flex; justify-content: space-between; align-items: center; background: var(--p-inv-bg); border-radius: var(--r-lg); }
-  .ligas-logos img { display: block; width: 64px; height: 64px; object-fit: contain; }
-  @media (max-width: 639px) { .ligas-logos { flex-wrap: wrap; justify-content: space-around; gap: var(--s-4); padding: var(--s-4); } .ligas-logos img { width: 52px; height: 52px; } }
   .tabs .tab { border-color: transparent; border-radius: 0; background: none; padding-inline: 2px; margin-right: var(--s-4); }
   .tabs .tab[aria-selected="true"] { color: var(--ink); background: none; border-color: transparent; }
   .tabs .m-tab-ind { background: none; border-radius: 0; border-bottom: 2px solid var(--accent); }
   .tab-panel { margin-top: var(--s-5); }
   @media (max-width: 639px) { #resultados .frame { margin-top: var(--s-7); } .r-slot .r-row:nth-of-type(n+5) { display: none; } }
-  .footer--statement .btn--primary { background: var(--p-action); color: var(--p-action-ink); }
   /* jugadores: tres listas sobre el fondo claro */
   #jugadores .panel { --p-h: 330px; background: var(--g-alt, #dad7d0); padding: var(--s-4); }
   .j-win { box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
@@ -212,22 +225,24 @@ const html = `<!doctype html>
   .j-row .j-cara { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 10%; background: #eef0ee; }
   .j-row .j-escudo { width: 34px; height: 34px; object-fit: contain; background: transparent; }
   .j-row .num { font-weight: 500; color: #16181a; white-space: nowrap; }
-  @media (max-width: 639px) { #jugadores .panel { --p-h: 196px; } .j-row:nth-of-type(n+4) { display: none; } }
+  @media (max-width: 639px) { #jugadores .panel { --p-h: 296px; } #jugadores .card > p { display: none; } }
 </style>
 </head>
 <body>
 <!-- type: software (una web de resultados: la app es el producto)
-     deal: hero collage, nav nav-mega, close close-type, footer footer-statement, rhythm dark-band, buttons arrow, mark wordmark (el logotipo con ojos de scoreHound), ground sage
-     palette: los colores del cliente (start.mjs brand): noche #0a0a09, marfil #ece9e2, rojo #d8232b; pairing reddit (Reddit Sans + JetBrains Mono)
-     moments: letters-assemble en #ligas (la frase de las seis ligas se arma sola), iris-opens en #jugadores (el ojo del sabueso se abre sobre los jugadores)
-     plan: hero (1), resultados (1, pestañas por deporte), ligas (1, frase), jugadores (1, fondo claro), footer.closing (1) -->
+     deal: hero product (re-repartido: Juan pidió volver a la foto a sangre y la luz de la versión de lujo), nav nav-mega, close close-type,
+           footer footer-columns (re-repartido: el fondo iluminado de footer-statement choca con la noche de la marca), rhythm dark-band, buttons arrow,
+           mark wordmark (el logotipo con ojos de scoreHound), ground sage
+     palette: los colores del cliente (start.mjs brand): noche #0a0a09, marfil #ece9e2, rojo #d8232b; pairing instrument-serif (--force: el logotipo del cliente es una serif de alto contraste)
+     moments: cursor-spotlight en el héroe (la luz del sabueso sobre la foto), iris-opens en #jugadores (el ojo se abre)
+     plan: hero (1), portada (1, app-frame: el partido de cada liga), resultados (1, pestañas por deporte), jugadores (1, fondo claro), footer.closing (1) -->
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Saltar al contenido</a>
     <a class="nav__logo" href="#top">${marca}</a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item">
-        <a class="nav__link" href="#ligas">Ligas <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav__link" href="#portada">Ligas <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
             <div class="menu-col span-3">
@@ -256,36 +271,50 @@ const html = `<!doctype html>
 </header>
 
 <main id="top">
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <h1 id="hero-h">Resultados de fútbol, NBA y NFL para amigos</h1>
-        <p class="hero__lead">LaLiga, Premier League, Championship, Champions League, NBA y NFL con datos de ESPN. Se actualiza cada día a las 9:00 y a las 23:45, y en directo cuando hay partido.</p>
+  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">Resultados de fútbol, NBA y NFL</h1>
+          <p class="hero__lead">Seis ligas en una página, con datos de ESPN a las 9:00 y a las 23:45. Para que nadie vuelva a preguntar en el grupo cómo quedó el Barça.</p>
+        </div>
         <div class="btn-row"><a class="btn btn--primary" href="#resultados">Ver los resultados<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
-        <p class="hero__proof">${nPartidos} partidos de la última jornada, sin anuncios.</p>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="La portada de scoreHound con el partido más importante de cada liga, y los goles del ${esc(eq(top.local.equipo).corto)} ${top.local.marcador}-${top.visitante.marcador} ${esc(eq(top.visitante.equipo).corto)} uno a uno">
-        <div class="ly-piece ly-piece--main d-win d-win--dark ui ui-portada" aria-hidden="true">
-          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>scoreHound, lo más importante</span></div>
+      <div class="hero__stage" data-moment="cursor-spotlight" data-moment-opts='{"rest": [0.62, 0.32], "radius": 380, "grid": false}'>
+        <img src="img/lamine-yamal.jpg" alt="Lamine Yamal conduce el balón con la selección española en 2025" style="--ly-pos: 50% 28%" fetchpriority="high" data-source="library" data-subject="futbolista con la selección española">
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="portada" aria-labelledby="port-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="port-h">El partido de cada liga. <span class="muted">${esc(eq(top.local.equipo).corto)} ${top.local.marcador}-${top.visitante.marcador} ${esc(eq(top.visitante.equipo).corto)}, el primero.</span></h2>
+      </div>
+      <div class="frame" role="img" aria-label="La portada de scoreHound: el partido más importante de cada liga y, al lado, los goles del ${esc(eq(top.local.equipo).corto)} ${top.local.marcador}-${top.visitante.marcador} ${esc(eq(top.visitante.equipo).corto)}">
+        <div class="d-win d-win--dark ui ui-portada app" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>scoreHound, portada del ${esc(dia(D.generadoEn))}</span></div>
           <div class="d-win__body">
             <div class="d-side">
               <span class="is-on"><i></i>Portada</span><span><i></i>Resultados</span><span><i></i>Jugadores</span>
-              <span class="d-side__label">Ligas</span><span><i></i>LaLiga</span><span><i></i>Premier</span><span><i></i>Champions</span><span><i></i>NBA</span><span><i></i>NFL</span>
+              <span class="d-side__label">Ligas</span><span><i></i>LaLiga</span><span><i></i>Premier</span><span><i></i>Championship</span><span><i></i>Champions</span><span><i></i>NBA</span><span><i></i>NFL</span>
             </div>
             <div class="d-main">
-              <div class="d-main__head"><h4>El partido de cada liga</h4><span class="d-btn">${esc(dia(D.generadoEn))}</span></div>
+              <div class="d-main__head"><h4>Lo más importante</h4><span class="d-btn">${nPartidos} partidos</span></div>
               <div class="d-rows">
               ${filasHeroe}
               </div>
             </div>
+            <div class="d-det">
+              <h5>${esc(eq(top.local.equipo).nombre)} ${top.local.marcador}-${top.visitante.marcador} ${esc(eq(top.visitante.equipo).nombre)}</h5>
+              <span>${esc(D.ligas[top.liga].nombre)}, ${esc(dia(top.inicio))}${top.sede ? `, ${esc(top.sede)}` : ''}</span>
+              ${pasos}
+              <p class="porque">Por qué es el partido: ${esc((top.motivos ?? []).join(', '))}.</p>
+            </div>
           </div>
         </div>
-        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
-          <div class="d-card__row"><h5>${esc(eq(top.local.equipo).corto)} ${top.local.marcador}-${top.visitante.marcador} ${esc(eq(top.visitante.equipo).corto)}</h5><span class="d-chip d-chip--out" data-step data-step-at="${top.goles.length + 1}">Final</span></div>
-          ${pasos}
-        </div>
       </div>
-    </div></div>
+    </div>
   </section>
 
   <section class="section" id="resultados" aria-labelledby="res-h">
@@ -307,22 +336,7 @@ const html = `<!doctype html>
     </div>
   </section>
 
-  <section class="section" id="ligas" data-moment="letters-assemble" aria-labelledby="ligas-h">
-    <div class="wrap">
-      <h2 class="mo-la__type" id="ligas-h">Seis ligas, cada mañana</h2>
-      <ul class="ligas-logos" aria-label="Las seis ligas">
-        <li><img src="img/ligas/laliga.png" alt="LaLiga" width="80" height="80"></li>
-        <li><img src="img/ligas/premier.png" alt="Premier League" width="80" height="80"></li>
-        <li><img src="img/ligas/championship.png" alt="Championship" width="80" height="80"></li>
-        <li><img src="img/ligas/champions.png" alt="Champions League" width="80" height="80"></li>
-        <li><img src="img/ligas/nba.png" alt="NBA" width="80" height="80"></li>
-        <li><img src="img/ligas/nfl.png" alt="NFL" width="80" height="80"></li>
-      </ul>
-      <p class="mo-la__sub">Los partidos de la noche americana ya están cuando te levantas: la NBA y la NFL terminan de madrugada en Madrid y scoreHound los recoge a las 9:00.</p>
-    </div>
-  </section>
-
-  <section class="section ground-inverse" id="jugadores" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="jug-h">
+  <section class="section ground-inverse" id="jugadores" style="--h: 1; --hm: 2" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="jug-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="jug-h">Jugadores de la jornada. <span class="muted">Los que más marcaron en cada deporte.</span></h2>
@@ -334,7 +348,7 @@ const html = `<!doctype html>
   </section>
 </main>
 
-<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
@@ -347,10 +361,10 @@ const html = `<!doctype html>
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top">${marca}</a>
-          <p class="footer__lede">Resultados de seis ligas para Juan y sus amigos, sin anuncios.</p>
+          <p class="footer__lede">Resultados de seis ligas para Juan y sus amigos. Sin anuncios y sin cuentas.</p>
         </div>
         <div class="span-4 footer__col"><h3>Deportes</h3><ul><li><a href="#tp-futbol">Fútbol</a></li><li><a href="#tp-nba">NBA</a></li><li><a href="#tp-nfl">NFL</a></li></ul></div>
-        <div class="span-4 footer__col"><h3>Secciones</h3><ul><li><a href="#ligas">Ligas</a></li><li><a href="#jugadores">Jugadores</a></li></ul></div>
+        <div class="span-4 footer__col"><h3>Secciones</h3><ul><li><a href="#portada">Ligas</a></li><li><a href="#jugadores">Jugadores</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 scoreHound</span>
@@ -384,6 +398,7 @@ writeFileSync(join(AQUI, 'credits.html'), `<!doctype html>
 <style>body{margin:0;background:#0a0a09;color:#ece9e2;font:16px/1.6 system-ui,sans-serif}main{max-width:62ch;margin:0 auto;padding:48px 24px}a{color:#ece9e2}h1{font-size:32px;line-height:1.1}</style></head>
 <body><main><h1>Créditos</h1>
 <p>Datos, escudos, logotipos de las ligas y retratos de jugadores de NBA y NFL: API pública de ESPN. Los nombres y logotipos son marcas de sus dueños.</p>
+<p>Lamine Yamal con la selección española: Biso, CC BY 4.0, Wikimedia Commons.</p>
 <p>Santiago Bernabéu de noche: Luis García (Zaqarbal), CC BY-SA 3.0, Wikimedia Commons.</p>
 <p><a href="index.html">Volver a scoreHound</a></p></main></body></html>
 `);
