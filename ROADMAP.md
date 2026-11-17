@@ -39,18 +39,18 @@
 **Objetivo:** que la web esté siempre al día sola y luzca como la revista.
 
 ### Checklist de terminado
-- [ ] Datos de las 6 competiciones (resultados, calendario y clasificaciones) se actualizan automáticamente cada día sin intervención
+- [x] Datos de las 6 competiciones (resultados, calendario y clasificaciones) se actualizan automáticamente cada día sin intervención
 - [ ] Directo funcionando con las reglas de coste (caché CDN, solo con partidos en juego, pausa con la pestaña oculta)
-- [ ] Indicador visible de «actualizado hace X» y estados de carga, vacío y error
+- [x] Indicador visible de «actualizado hace X» y estados de carga, vacío y error
 - [x] Decidido y documentado el futuro de la rutina de los lunes
-- [ ] Portada revista con resultados relevantes y favoritos primero
+- [x] Portada revista con resultados relevantes y favoritos primero (diseño v3 con taste)
 - [ ] Transición de pasar página entre la portada y las secciones Fútbol, NBA y NFL
 - [ ] Cada sección de deporte con estilo y sonido propios; sonido activado por defecto con control de silencio visible
-- [ ] Favoritos: marcar equipos (localStorage, sin login), que aparecen destacados en la portada y las secciones
-- [ ] Búsqueda de cualquier equipo de las 6 competiciones, con sus resultados recientes y próximos partidos
-- [ ] Registro de créditos de imágenes y sonidos, y página de créditos
+- [x] Favoritos: marcar equipos (localStorage, sin login), que aparecen destacados en la portada y las secciones
+- [x] Búsqueda de cualquier equipo de las 6 competiciones, con sus resultados recientes y próximos partidos
+- [x] Registro de créditos de imágenes y sonidos, y página de créditos
 - [ ] Probado en móvil y escritorio; build y deploy en verde
-- [ ] `CLAUDE.md` actualizado con la nueva arquitectura de datos
+- [x] `CLAUDE.md` actualizado con la nueva arquitectura de datos
 
 ## FASE 2 — Profundidad
 - [ ] **Página de partido:** marcador, eventos y stats del partido, también en directo
