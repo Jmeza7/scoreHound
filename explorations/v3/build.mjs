@@ -225,7 +225,7 @@ const html = `<!doctype html>
   .j-row .j-cara { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 10%; background: #eef0ee; }
   .j-row .j-escudo { width: 34px; height: 34px; object-fit: contain; background: transparent; }
   .j-row .num { font-weight: 500; color: #16181a; white-space: nowrap; }
-  @media (max-width: 639px) { #jugadores .panel { --p-h: 296px; } #jugadores .card > p { display: none; } }
+  @media (max-width: 639px) { #jugadores .panel { --p-h: 286px; } #jugadores .card > p { display: none; } }
 </style>
 </head>
 <body>

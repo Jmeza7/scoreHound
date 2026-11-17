@@ -25,3 +25,6 @@ Hecho en `dir-7-rastreo.html` (la versión anterior está en `dir-7-rastreo-v1.h
 - 16 jugadores pequeños.
 - Se quita Territorios: se entra a cada deporte desde el carrusel, los jugadores y las pestañas del rastro.
 - Hay una página para cada deporte. Fútbol tiene pestañas por competición.
+
+## Iteración 3: v3 con la skill taste (17 nov 2026)
+Juan cambió las skills (taste, Emil Kowalski, Impeccable). La primera v3 le pareció «muy seria»; pidió «un feel similar al que teníamos antes pero con la estructura de taste». Se rehízo: héroe «product» con la foto a sangre a oscuras y cursor-spotlight, Instrument Serif, ojos en el logotipo, rojo, fondo noche y voz con humor. Respuesta de Juan: «Sí, sigamos». Prototipo aprobado: `explorations/v3/index.html` (generado con `explorations/v3/build.mjs`).
