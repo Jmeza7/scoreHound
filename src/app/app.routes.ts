@@ -1,12 +1,14 @@
 import { Routes } from '@angular/router';
-import { SLUGS } from './data/models';
 
 export const routes: Routes = [
-  { path: '', loadComponent: () => import('./hoy/hoy-page').then((m) => m.HoyPage) },
-  ...SLUGS.map((slug) => ({
-    path: slug,
-    data: { liga: slug },
-    loadComponent: () => import('./liga/liga-page').then((m) => m.LigaPage),
+  { path: '', title: 'scoreHound: resultados de fútbol, NBA y NFL', loadComponent: () => import('./portada/portada-page').then((m) => m.PortadaPage) },
+  ...(['futbol', 'nba', 'nfl'] as const).map((deporte) => ({
+    path: deporte,
+    data: { deporte },
+    title: `scoreHound: ${deporte === 'futbol' ? 'fútbol' : deporte.toUpperCase()}`,
+    loadComponent: () => import('./deporte/deporte-page').then((m) => m.DeportePage),
   })),
+  { path: 'equipos', title: 'scoreHound: equipos y favoritos', loadComponent: () => import('./equipos/equipos-page').then((m) => m.EquiposPage) },
+  { path: 'creditos', title: 'scoreHound: créditos', loadComponent: () => import('./creditos/creditos-page').then((m) => m.CreditosPage) },
   { path: '**', redirectTo: '' },
 ];
