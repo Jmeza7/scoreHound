@@ -46,8 +46,8 @@ export interface GrupoPartidos {
                   @for (p of g.partidos.slice(0, limite()); track p.id; let i = $index) {
                     <div class="d-row r-row" [style.--i]="i" [class.r-cambio]="cambiados().has(p.id)">
                       <span class="r-escudos">
-                        @if (store.equipo(p.local.equipo)?.escudo; as e) { <img [src]="e" alt="" loading="lazy" /> }
-                        @if (store.equipo(p.visitante.equipo)?.escudo; as e) { <img [src]="e" alt="" loading="lazy" /> }
+                        @if (store.equipo(p.local.equipo)?.escudo; as e) { <img [src]="e" alt="" /> }
+                        @if (store.equipo(p.visitante.equipo)?.escudo; as e) { <img [src]="e" alt="" /> }
                       </span>
                       <div>
                         <b><span [class.r-pierde]="pierde(p, 'local')">{{ nombre(p.local.equipo) }}</span>{{ ' ' }}<span [class.r-pierde]="pierde(p, 'visitante')">contra {{ nombre(p.visitante.equipo) }}</span></b>

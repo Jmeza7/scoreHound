@@ -6,6 +6,14 @@ interface Momentos {
 }
 
 let modulo: Promise<Momentos> | null = null;
+let movimiento: Promise<void> | null = null;
+
+/** La entrada del héroe (motion.js de taste): una vez, en la primera página que se pinta. */
+function entradaDelHeroe(doc: Document): void {
+  movimiento ??= (import(/* @vite-ignore */ new URL('assets/motion/motion.js', doc.baseURI).href) as Promise<{ init(): void }>)
+    .then((m) => m.init())
+    .catch(() => doc.documentElement.classList.add('m-enter-done'));
+}
 
 /**
  * Monta los momentos de taste (public/assets/moments: cursor-spotlight, iris-opens) de una página
@@ -24,6 +32,7 @@ export function usarMomentos(listo: () => boolean): void {
       afterNextRender(
         () => {
           // Una URL calculada: el compilador no la toca y el navegador carga el módulo tal cual.
+          entradaDelHeroe(doc);
           const url = new URL('assets/moments/moments.js', doc.baseURI).href;
           modulo ??= import(/* @vite-ignore */ url) as Promise<Momentos>;
           void modulo.then((m) => m.mountAll(host)).catch(() => doc.documentElement.classList.add('mo-safe'));
