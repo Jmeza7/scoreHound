@@ -1,0 +1,242 @@
+// Sync diario de scoreHound: descarga de la API pública de ESPN (no oficial) el calendario,
+// los resultados, las clasificaciones y los equipos de las seis competiciones, y escribe JSON
+// estáticos en public/data/. Lo ejecuta GitHub Actions dos veces al día (.github/workflows/sync-datos.yml).
+//
+// Reglas: cero datos inventados. Si una competición falla, NO se sobrescriben sus archivos:
+// se conserva el último dato bueno y estado.json lo marca como desactualizado.
+//
+// Uso: node scripts/sync/index.mjs [--salida public/data]
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { COLUMNAS, ESPN_SITE, ESPN_STANDINGS, LIGAS, NOMBRE_GRUPO, VENTANA } from './config.mjs';
+import { cortoEs, nombreEs } from './nombres.mjs';
+import { idEquipo, partidoDesdeEspn } from '../../api/_lib/partido.mjs';
+import { validaCalendario, validaClasificacion, validaEquipos, validaEstado } from './valida.mjs';
+
+const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const argSalida = process.argv.indexOf('--salida');
+const SALIDA = resolve(RAIZ, argSalida > -1 ? process.argv[argSalida + 1] : 'public/data');
+
+// ---------------------------------------------------------------- red
+async function json(url, intentos = 3) {
+  let ultimo;
+  for (let i = 0; i < intentos; i++) {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(15_000), headers: { accept: 'application/json' } });
+      if (r.status === 400 || r.status === 404) return null; // ESPN responde 400 en días sin eventos
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.json();
+    } catch (e) {
+      ultimo = e;
+      await new Promise((ok) => setTimeout(ok, 800 * (i + 1)));
+    }
+  }
+  throw new Error(`${url}: ${ultimo?.message ?? ultimo}`);
+}
+
+/** Ejecuta tareas con como mucho `n` en paralelo (para no saturar a ESPN). */
+async function enParalelo(tareas, n = 4) {
+  const res = new Array(tareas.length);
+  let i = 0;
+  await Promise.all(
+    Array.from({ length: n }, async () => {
+      while (i < tareas.length) {
+        const k = i++;
+        res[k] = await tareas[k]();
+      }
+    }),
+  );
+  return res;
+}
+
+// ---------------------------------------------------------------- utilidades
+const fechaEspn = (d) => d.toISOString().slice(0, 10).replaceAll('-', '');
+
+function diasVentana(hoy = new Date()) {
+  const base = Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate());
+  const out = [];
+  for (let k = -VENTANA.atras; k <= VENTANA.adelante; k++) out.push(new Date(base + k * 86_400_000));
+  return out;
+}
+
+const stat = (entry, nombre) => entry.stats?.find((s) => s.name === nombre);
+const numero = (s) => (s && typeof s.value === 'number' && Number.isFinite(s.value) ? s.value : null);
+
+function valorColumna(entry, col) {
+  const s = stat(entry, col.espn);
+  if (!s) return null;
+  if (col.clave === 'pct') return s.displayValue ?? null; // ".889" tal cual
+  if (col.clave === 'dg') return s.displayValue ?? numero(s); // "+35"
+  if (col.clave === 'dif') return s.displayValue === '-' ? '-' : (s.displayValue ?? numero(s));
+  return numero(s);
+}
+
+function zonaPorPuesto(pos, zonas = []) {
+  for (const [desde, hasta, zona] of zonas) if (pos >= desde && pos <= hasta) return zona;
+  return '';
+}
+
+// ---------------------------------------------------------------- descarga por liga
+async function equiposDeLiga(liga) {
+  const j = await json(`${ESPN_SITE}/${liga.espn}/teams?limit=200`);
+  const teams = j?.sports?.[0]?.leagues?.[0]?.teams?.map((t) => t.team) ?? [];
+  if (!teams.length) throw new Error(`${liga.slug}: ESPN no devolvió equipos`);
+  return teams.map((t) => ({
+    id: idEquipo(liga.deporte, t.id),
+    deporte: liga.deporte,
+    nombre: nombreEs(t),
+    corto: cortoEs(t),
+    abrev: t.abbreviation ?? null,
+    escudo: t.logos?.[0]?.href ?? null,
+    color: t.color ? `#${t.color}` : null,
+    color2: t.alternateColor ? `#${t.alternateColor}` : null,
+  }));
+}
+
+function filasOrdenadas(entries, deporte) {
+  const clave = (e) =>
+    deporte === 'futbol' ? (numero(stat(e, 'rank')) ?? 999) : (numero(stat(e, 'playoffSeed')) ?? 999);
+  return [...entries].sort((a, b) => clave(a) - clave(b));
+}
+
+async function clasificacionDeLiga(liga, ahora) {
+  const q = liga.standingsQuery ? `?${liga.standingsQuery}` : '';
+  const j = await json(`${ESPN_STANDINGS}/${liga.espn}/standings${q}`);
+  if (!j) throw new Error(`${liga.slug}: ESPN no devolvió clasificación`);
+  const columnas = COLUMNAS[liga.deporte];
+
+  // NFL: conferencia > división. NBA: conferencias. Fútbol: un solo grupo.
+  const hojas = [];
+  const recorre = (nodo) => {
+    if (nodo.standings?.entries?.length) hojas.push(nodo);
+    for (const h of nodo.children ?? []) recorre(h);
+  };
+  recorre(j);
+  if (!hojas.length) throw new Error(`${liga.slug}: clasificación vacía`);
+
+  const grupos = hojas.map((g) => {
+    const filas = filasOrdenadas(g.standings.entries, liga.deporte).map((e, i) => {
+      const pos = liga.deporte === 'futbol' ? (numero(stat(e, 'rank')) ?? i + 1) : i + 1;
+      let zona = zonaPorPuesto(pos, liga.zonas);
+      if (liga.slug === 'nfl') {
+        const seed = numero(stat(e, 'playoffSeed'));
+        zona = i === 0 ? 'top' : seed !== null && seed <= 7 ? 'mid' : '';
+      }
+      return {
+        pos,
+        equipo: idEquipo(liga.deporte, e.team.id),
+        valores: Object.fromEntries(columnas.map((c) => [c.clave, valorColumna(e, c)])),
+        zona,
+      };
+    });
+    const nombre = hojas.length === 1 ? '' : (NOMBRE_GRUPO[g.name] ?? g.name ?? '');
+    return { nombre, filas };
+  });
+
+  const leyenda = Object.entries(liga.leyenda).map(([zona, etiqueta]) => ({ zona, etiqueta }));
+  return {
+    liga: liga.slug,
+    temporada: j.seasons?.[0]?.displayName ?? j.season?.displayName ?? null,
+    actualizadoEn: ahora,
+    columnas: columnas.map(({ clave, etiqueta, titulo }) => ({ clave, etiqueta, titulo })),
+    grupos,
+    leyenda,
+  };
+}
+
+async function calendarioDeLiga(liga, ahora) {
+  const dias = diasVentana(new Date(ahora));
+  const respuestas = await enParalelo(
+    dias.map((d) => () => json(`${ESPN_SITE}/${liga.espn}/scoreboard?dates=${fechaEspn(d)}&limit=300`)),
+    4,
+  );
+  const vistos = new Map();
+  for (const r of respuestas) {
+    for (const ev of r?.events ?? []) {
+      const p = partidoDesdeEspn(ev, liga.slug, liga.deporte);
+      if (p) vistos.set(p.id, p);
+    }
+  }
+  const partidos = [...vistos.values()].sort((a, b) => a.inicio.localeCompare(b.inicio));
+  return {
+    liga: liga.slug,
+    actualizadoEn: ahora,
+    desde: dias[0].toISOString().slice(0, 10),
+    hasta: dias.at(-1).toISOString().slice(0, 10),
+    partidos,
+  };
+}
+
+// ---------------------------------------------------------------- escritura
+async function leeJson(ruta) {
+  try {
+    return JSON.parse(await readFile(ruta, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+async function escribe(ruta, datos) {
+  await mkdir(dirname(ruta), { recursive: true });
+  await writeFile(ruta, JSON.stringify(datos) + '\n', 'utf8');
+}
+
+// ---------------------------------------------------------------- principal
+async function main() {
+  const ahora = new Date().toISOString();
+  const rutaEstado = join(SALIDA, 'estado.json');
+  const estadoPrevio = (await leeJson(rutaEstado)) ?? { ligas: {} };
+  const estado = { generadoEn: ahora, fuente: 'ESPN (API pública no oficial)', ligas: {} };
+  const equipos = new Map((await leeJson(join(SALIDA, 'equipos.json')))?.equipos?.map((e) => [e.id, e]) ?? []);
+  const errores = [];
+
+  for (const liga of LIGAS) {
+    try {
+      const [eqs, clasificacion, calendario] = await Promise.all([
+        equiposDeLiga(liga),
+        clasificacionDeLiga(liga, ahora),
+        calendarioDeLiga(liga, ahora),
+      ]);
+      validaClasificacion(clasificacion);
+      validaCalendario(calendario);
+
+      for (const e of eqs) {
+        const previo = equipos.get(e.id);
+        const ligas = new Set([...(previo?.ligas ?? []).filter((l) => l !== liga.slug), liga.slug]);
+        equipos.set(e.id, { ...e, ligas: [...ligas].sort() });
+      }
+      await escribe(join(SALIDA, 'ligas', liga.slug, 'clasificacion.json'), clasificacion);
+      await escribe(join(SALIDA, 'ligas', liga.slug, 'calendario.json'), calendario);
+      estado.ligas[liga.slug] = { ok: true, actualizadoEn: ahora, partidos: calendario.partidos.length };
+      console.log(`ok ${liga.slug}: ${eqs.length} equipos, ${calendario.partidos.length} partidos`);
+    } catch (e) {
+      const previo = estadoPrevio.ligas?.[liga.slug];
+      estado.ligas[liga.slug] = {
+        ok: false,
+        actualizadoEn: previo?.actualizadoEn ?? null,
+        error: String(e?.message ?? e).slice(0, 300),
+      };
+      errores.push(liga.slug);
+      console.error(`ERROR ${liga.slug}: ${e?.message ?? e}`);
+    }
+  }
+
+  const listaEquipos = { actualizadoEn: ahora, equipos: [...equipos.values()].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')) };
+  validaEquipos(listaEquipos);
+  validaEstado(estado);
+  await escribe(join(SALIDA, 'equipos.json'), listaEquipos);
+  await escribe(rutaEstado, estado);
+
+  // Si fallan todas, que el job falle (y GitHub avise por correo). Si fallan algunas, se publica lo bueno.
+  if (errores.length === LIGAS.length) {
+    console.error('Han fallado todas las competiciones.');
+    process.exit(1);
+  }
+  if (errores.length) console.warn(`Desactualizadas: ${errores.join(', ')}`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

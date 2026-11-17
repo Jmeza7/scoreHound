@@ -1,0 +1,88 @@
+# scoreHound v2 — ROADMAP
+
+> Fuente de verdad del alcance. Claude Code: lee este archivo junto con `CLAUDE.md` antes de trabajar.
+> Trabaja SOLO en la fase marcada como ACTIVA. Lo que se salga de ella va a «Ideas para después», no se implementa.
+> Las decisiones de producto ya están tomadas aquí; las técnicas (arquitectura, librerías, estructura) son tuyas, pero propónmelas antes de cambios grandes.
+
+## Contexto
+- Web de resultados para Juan y un grupo de amigos. Pública, uso privado, no comercial, sin anuncios.
+- Competiciones: LaLiga, Premier League, Championship, Champions League, NFL, NBA.
+- Stack actual: Angular 22 (standalone, signals, `@if/@for`), TS estricto, SCSS + tokens en CSS custom properties (OKLCH). Sin librerías de componentes.
+- Deploy: Vercel Hobby (gratis), push a `main` = producción.
+- Datos v1: rutina semanal de Claude (lunes) que genera `data/*.json` + `api/directo.mjs` (ESPN, caché 30 s).
+- Diseño v1 «Videomarcador» se DESCARTA por completo.
+
+## Principios no negociables
+1. **Cero datos inventados.** Si un dato no está, se muestra que no está.
+2. **Gratis para siempre en Vercel Hobby:**
+   - Directo con caché compartida en el CDN (`s-maxage` o equivalente): ESPN se consulta como máximo cada 30 s, sin importar cuántos usuarios haya.
+   - El cliente solo hace polling si hay partidos en juego y lo pausa con la pestaña oculta (Page Visibility API).
+   - Lo que no es en vivo (clasificaciones, líderes, plantillas, calendario) se genera con un cron diario como JSON estático.
+   - Margen objetivo: menos del 25 % de cualquier límite mensual de Hobby.
+3. **La rutina de Claude deja de ser la fuente de datos.** Los datos salen automáticamente de ESPN. Decide en la fase 1 si la rutina sigue como capa editorial opcional (frases, highlights) o se retira.
+4. **Imágenes legales y con crédito:** solo Wikimedia Commons, Unsplash o Pexels, logos y headshots de la API de ESPN, o imágenes generadas por IA. Nada de fotos de agencia (Getty, AP, Reuters, prensa). Cada imagen tiene su entrada en `assets/CREDITS.md` (o JSON) con fuente, autor y licencia, y hay una página de créditos en la web.
+5. **Nada de estética típica de webs hechas con Claude.** Usa skills de diseño de terceros (como Hallmark en v1). Propón cuáles antes de empezar.
+6. Mobile first. Rendimiento cuidado: lazy loading por sección y animaciones que respeten `prefers-reduced-motion`.
+
+## Dirección visual: la revista
+- **Portada:** como una revista, con imágenes y los resultados más relevantes del momento (los favoritos primero).
+- **Pasar página:** animación de pasar página para ir a cada sección de deporte.
+- **Secciones de deporte (Fútbol, NBA, NFL)** con identidad propia cada una: tipografía, color, composición y **sonido propio**.
+  - Fútbol: cutouts de jugadores mezclados con resultados actuales.
+- Desde cada sección se accede a Clasificación, Equipos, Líderes, etc.
+- **Páginas interiores** (clasificación, partido, equipo, liga): interfaz funcional y limpia, sin formato revista, coherente con la marca.
+- **Sonido:** ACTIVADO por defecto. Control de silencio muy visible y siempre accesible, con la preferencia guardada en localStorage. Respeta la política de autoplay: suena desde la primera interacción. Efectos libres de derechos, también con su crédito.
+
+---
+
+## FASE 1 — Cimientos y rediseño  ⟵ ACTIVA
+**Objetivo:** que la web esté siempre al día sola y luzca como la revista.
+
+### Checklist de terminado
+- [ ] Datos de las 6 competiciones (resultados, calendario y clasificaciones) se actualizan automáticamente cada día sin intervención
+- [ ] Directo funcionando con las reglas de coste (caché CDN, solo con partidos en juego, pausa con la pestaña oculta)
+- [ ] Indicador visible de «actualizado hace X» y estados de carga, vacío y error
+- [x] Decidido y documentado el futuro de la rutina de los lunes
+- [ ] Portada revista con resultados relevantes y favoritos primero
+- [ ] Transición de pasar página entre la portada y las secciones Fútbol, NBA y NFL
+- [ ] Cada sección de deporte con estilo y sonido propios; sonido activado por defecto con control de silencio visible
+- [ ] Favoritos: marcar equipos (localStorage, sin login), que aparecen destacados en la portada y las secciones
+- [ ] Búsqueda de cualquier equipo de las 6 competiciones, con sus resultados recientes y próximos partidos
+- [ ] Registro de créditos de imágenes y sonidos, y página de créditos
+- [ ] Probado en móvil y escritorio; build y deploy en verde
+- [ ] `CLAUDE.md` actualizado con la nueva arquitectura de datos
+
+## FASE 2 — Profundidad
+- [ ] **Página de partido:** marcador, eventos y stats del partido, también en directo
+- [ ] **Página de liga:** clasificación y 3 líderes por liga
+  - Fútbol: goleadores, asistentes, mejor portero
+  - NFL: passing yards, rushing yards, receiving yards
+  - NBA: puntos por partido, tapones, asistencias
+- [ ] **Página de equipo:** plantilla, mejores jugadores, camiseta, resultados y calendario
+- [ ] Todo accesible desde las tarjetas de partido, liga y equipo
+
+## FASE 3 — Brackets
+- [ ] Bracket NBA «si terminara hoy», con play-in incluido
+- [ ] Bracket NFL «si terminara hoy», aplicando los desempates principales (récord, división, conferencia)
+- [ ] Aviso visible de «Proyección, no oficial»
+
+## FASE 4 — Fantasy (Sleeper)
+- [ ] Pestaña Fantasy: cada usuario introduce su nombre de usuario de Sleeper (API pública de solo lectura, sin login) y se guarda en localStorage
+- [ ] Ver sus ligas, su roster y el matchup de la semana
+- [ ] Marcador de fantasy en vivo en día de partido: puntos de cada jugador que suben o bajan en directo, con el scoring de su liga
+- [ ] Puntos de fantasy visibles también dentro de las stats NFL de partidos y jugadores
+- [ ] Las mismas reglas de coste que el directo
+
+---
+
+## Ideas para después
+- (vacío)
+
+## Decisiones tomadas
+- 2026-11-17 · **Rutina de los lunes: retirada.** Ni fuente de datos ni capa editorial. Rutina en pausa.
+- 2026-11-17 · **Arquitectura de datos:** sync diario de ESPN con GitHub Actions (08:00 y 22:45 UTC) → JSON estáticos en `public/data/`; directo en `api/directo.mjs` con caché CDN de 30 s. Detalle en `docs/data-contract.md`.
+- 2026-11-17 · **Cutouts de fútbol:** fotos de Wikimedia Commons con el fondo quitado (CC BY-SA, con crédito). ESPN no tiene fotos de futbolistas.
+- 2026-11-17 · **Skill de diseño:** huashu-design para todo (portada, secciones e interiores), con las skills oficiales de GSAP para el movimiento. Hallmark retirada.
+
+## Registro de cambios de alcance
+- 2026-11-17: Alcance v2 definido (4 fases).

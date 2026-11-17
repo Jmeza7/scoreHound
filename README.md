@@ -1,28 +1,26 @@
 # scoreHound
 
-Resumen deportivo de cada mañana: LaLiga, Premier, Championship, Champions, NFL y NBA.
+Resultados de LaLiga, Premier, Championship, Champions, NFL y NBA. https://scorehound.vercel.app
 
-## Arrancar con Claude Code
+- Alcance y fases: `ROADMAP.md` (fuente de verdad).
+- Instrucciones para Claude Code: `CLAUDE.md`.
+- Formato de los datos: `docs/data-contract.md`.
 
-Necesitas Node.js 22 o superior (Angular 20 lo pide).
+## Desarrollo
 
-1. **Instala Claude Code**
-   - macOS / Linux / WSL: `curl -fsSL https://claude.ai/install.sh | bash`
-   - Windows PowerShell: `irm https://claude.ai/install.ps1 | iex`
-   - Comprueba con `claude --version`.
+Necesitas Node.js 22 o superior.
 
-2. **Clona el repo**
-   ```bash
-   gh repo clone Jmeza7/scoreHound
-   cd scoreHound
-   ```
+```bash
+npm install
+npm run api     # directo en local (puerto 4300)
+npm start       # app en http://localhost:4200 (usa proxy.conf.json para /api)
+```
 
-3. **Skill de diseño: Hallmark** ([nutlope/hallmark](https://github.com/nutlope/hallmark), MIT)
-   Ya viene dentro del repo en `.claude/skills/hallmark`, con su hook de revisión en `.claude/settings.json`. No hay que instalar nada.
-   Para las comprobaciones en navegador (`sloplint --render`) hace falta además `puppeteer-core` y Chrome o Edge.
+## Datos
 
-4. **Abre Claude Code** en la carpeta y escribe `/hallmark` para comprobar que aparece.
+- Sync diario desde ESPN: `node scripts/sync/index.mjs` escribe `public/data/`. En producción lo ejecuta GitHub Actions (`.github/workflows/sync-datos.yml`) a las 08:00 y 22:45 UTC; también se puede lanzar a mano con «Run workflow».
+- Directo: `api/directo.mjs` (función de Vercel, caché CDN de 30 s).
 
-5. **Sigue `docs/KICKOFF.md`**, paso a paso.
+## Diseño
 
-Para actualizar Hallmark: vuelve a copiar `skills/hallmark` del repo original sobre `.claude/skills/hallmark` (la versión instalada está en `.claude/skills/hallmark/.source`).
+Skill de diseño: **huashu-design** (instalada a nivel de usuario en `~/.claude/skills/huashu-design`), con las skills oficiales de GSAP para el movimiento.
