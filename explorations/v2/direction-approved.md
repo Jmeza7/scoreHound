@@ -15,3 +15,13 @@ Se mantiene la estructura de B: web de tienda de lujo, foto a sangre, catálogo 
 - Logotipo: las dos o de scoreHound son los ojos del sabueso.
 - Metáfora: la información está a oscuras y scoreHound la rastrea y la ilumina, como una linterna sobre la foto o un barrido de luz.
 - Prototipo de la iteración: `dir-7-rastreo.html`.
+
+## Iteración 2 (17 nov 2026)
+> «me gusta asi, me gustaria ponerle un poco mas de rojo, como si fueran los colmillos del hound y que tenga detalles rojos la pagina [...] 1. el hero grande deberia ser un carrusel con un partido importante de cada deporte, futbol, nba, nfl, fantasy 2. [...] prefiero tener varios pequeños que cuadro grandes 3. [...] quitemos eso [Territorios] y hagamos que la entrada a cada deporte sea atravez de los sectores anteriores con los resultados y jugadores 4. el rastro debe tener tabs para cambiar de deporte»
+
+Hecho en `dir-7-rastreo.html` (la versión anterior está en `dir-7-rastreo-v1.html`):
+- Colmillos rojos bajo los ojos del logotipo, y detalles rojos en el guion del marcador, las pestañas, la barra del carrusel, el borde de las filas y los títulos.
+- Un carrusel con Fútbol, NBA, NFL y Fantasy. Fantasy aún no tiene datos: llega en la fase 4, con Sleeper.
+- 16 jugadores pequeños.
+- Se quita Territorios: se entra a cada deporte desde el carrusel, los jugadores y las pestañas del rastro.
+- Hay una página para cada deporte. Fútbol tiene pestañas por competición.
