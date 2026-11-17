@@ -161,3 +161,6 @@ a.d-row:hover { background: rgb(255 255 255 / .04); }
 .eq-partidos li { display: flex; justify-content: space-between; gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
 .eq-partidos time { color: var(--muted); white-space: nowrap; }
 .creditos { padding-left: 1.2em; line-height: 1.7; }
+/* un móvil estrecho: el botón principal vive en el menú y en el héroe, no en la barra */
+@media (max-width: 639px) { .nav:not(.is-open) .nav__actions { display: none; } }
+@media (max-width: 1023px) { .nav.is-open .nav__actions .btn { width: 100%; justify-content: center; } }
