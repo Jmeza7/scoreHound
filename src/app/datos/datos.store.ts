@@ -1,0 +1,168 @@
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { DirectoService } from './directo.service';
+import { FavoritosService } from './favoritos.service';
+import {
+  Calendario,
+  Clasificacion,
+  DEPORTES,
+  Deporte,
+  Equipo,
+  EstadoDatos,
+  INFO_LIGA,
+  LIGAS,
+  LigaSlug,
+  Partido,
+} from './tipos';
+
+export type Carga = 'cargando' | 'listo' | 'error';
+
+const DIA = 86_400_000;
+
+/** Un jugador en un ranking de la jornada (goles, puntos o yardas), con el partido de donde sale. */
+export interface JugadorRanking {
+  nombre: string;
+  valor: number;
+  partido: Partido;
+  foto: string | null;
+  equipo: string | null;
+}
+
+async function json<T>(url: string): Promise<T> {
+  const r = await fetch(url, { headers: { accept: 'application/json' } });
+  if (!r.ok) throw new Error(`${url}: ${r.status}`);
+  return (await r.json()) as T;
+}
+
+/**
+ * Los datos de public/data (sync diario de ESPN) más el directo encima.
+ * Todo son señales: la interfaz se recalcula sola cuando llega el directo o cambian los favoritos.
+ */
+@Injectable({ providedIn: 'root' })
+export class DatosStore {
+  private readonly directo = inject(DirectoService);
+  private readonly favoritos = inject(FavoritosService);
+
+  readonly carga = signal<Carga>('cargando');
+  readonly estado = signal<EstadoDatos | null>(null);
+  private readonly equiposPorId = signal<ReadonlyMap<string, Equipo>>(new Map());
+  private readonly calendarios = signal<Partial<Record<LigaSlug, Calendario>>>({});
+  readonly clasificaciones = signal<Partial<Record<LigaSlug, Clasificacion>>>({});
+
+  constructor() {
+    void this.cargar();
+  }
+
+  async cargar(): Promise<void> {
+    this.carga.set('cargando');
+    try {
+      const [estado, equipos, ...porLiga] = await Promise.all([
+        json<EstadoDatos>('data/estado.json'),
+        json<{ equipos: Equipo[] }>('data/equipos.json'),
+        ...LIGAS.map((l) =>
+          Promise.all([
+            json<Calendario>(`data/ligas/${l}/calendario.json`).catch(() => null),
+            json<Clasificacion>(`data/ligas/${l}/clasificacion.json`).catch(() => null),
+          ]),
+        ),
+      ]);
+      const cal: Partial<Record<LigaSlug, Calendario>> = {};
+      const clas: Partial<Record<LigaSlug, Clasificacion>> = {};
+      LIGAS.forEach((l, i) => {
+        const [c, t] = porLiga[i];
+        if (c) cal[l] = c;
+        if (t) clas[l] = t;
+      });
+      this.estado.set(estado);
+      this.equiposPorId.set(new Map(equipos.equipos.map((e) => [e.id, e])));
+      this.calendarios.set(cal);
+      this.clasificaciones.set(clas);
+      this.carga.set('listo');
+      this.directo.vigilar(() => this.todos());
+    } catch {
+      this.carga.set('error');
+    }
+  }
+
+  equipo(id: string | null | undefined): Equipo | undefined {
+    return id ? this.equiposPorId().get(id) : undefined;
+  }
+
+  /** Todos los partidos de la ventana del sync, con el directo encima. */
+  readonly todos = computed<Partido[]>(() => {
+    const vivos = this.directo.porId();
+    return Object.values(this.calendarios()).flatMap((c) => c!.partidos.map((p) => {
+      const v = vivos.get(p.id);
+      return v ? { ...p, ...v, importancia: p.importancia } : p;
+    }));
+  });
+
+  partidosDe(liga: LigaSlug): Partido[] {
+    return this.todos().filter((p) => p.liga === liga);
+  }
+
+  /** Favoritos primero; luego la importancia; a igualdad, el más reciente. */
+  readonly orden = computed(() => {
+    const fav = this.favoritos.ids();
+    const esFav = (p: Partido) => (fav.has(p.local.equipo) || fav.has(p.visitante.equipo) ? 1 : 0);
+    return (a: Partido, b: Partido) =>
+      esFav(b) - esFav(a) || (b.importancia?.puntos ?? 0) - (a.importancia?.puntos ?? 0) || b.inicio.localeCompare(a.inicio);
+  });
+
+  /** La última jornada de una liga: los terminados hasta 4 días antes del último partido jugado. */
+  ultimos(liga: LigaSlug): Partido[] {
+    const finales = this.partidosDe(liga).filter((p) => p.estado === 'final');
+    if (!finales.length) return [];
+    const ultimo = Math.max(...finales.map((p) => Date.parse(p.inicio)));
+    return finales.filter((p) => Date.parse(p.inicio) >= ultimo - 4 * DIA).sort(this.orden());
+  }
+
+  ultimosDeporte(dep: Deporte): Partido[] {
+    return DEPORTES[dep].ligas.flatMap((l) => this.ultimos(l)).sort(this.orden());
+  }
+
+  enJuego(liga?: LigaSlug): Partido[] {
+    return this.todos().filter((p) => p.estado === 'en_juego' && (!liga || p.liga === liga));
+  }
+
+  proximos(liga: LigaSlug, dias = 7): Partido[] {
+    const ahora = Date.now();
+    return this.partidosDe(liga)
+      .filter((p) => p.estado === 'programado' && Date.parse(p.inicio) > ahora && Date.parse(p.inicio) < ahora + dias * DIA)
+      .sort((a, b) => a.inicio.localeCompare(b.inicio));
+  }
+
+  /** El partido más importante de cada liga en su última jornada (favoritos primero). */
+  readonly destacados = computed(() =>
+    LIGAS.map((l) => ({ liga: l, partido: this.ultimos(l)[0] })).filter((x): x is { liga: LigaSlug; partido: Partido } => !!x.partido),
+  );
+
+  /** Ranking de la jornada: goleadores (fútbol), anotadores (NBA) o pasadores (NFL). */
+  ranking(dep: Deporte, ligas: LigaSlug[] = DEPORTES[dep].ligas): JugadorRanking[] {
+    const partidos = ligas.flatMap((l) => this.ultimos(l));
+    if (dep !== 'futbol') {
+      return partidos
+        .filter((p) => p.estrella)
+        .map((p) => ({ nombre: p.estrella!.nombre, valor: p.estrella!.valor, partido: p, foto: p.estrella!.foto, equipo: p.estrella!.equipo }))
+        .sort((a, b) => b.valor - a.valor);
+    }
+    const g = new Map<string, JugadorRanking>();
+    for (const p of partidos) {
+      for (const gol of p.goles ?? []) {
+        if (gol.propia || !gol.jugador) continue;
+        const v = g.get(gol.jugador) ?? { nombre: gol.jugador, valor: 0, partido: p, foto: null, equipo: gol.equipo };
+        v.valor++;
+        if (this.orden()(p, v.partido) < 0) v.partido = p;
+        g.set(gol.jugador, v);
+      }
+    }
+    return [...g.values()].sort((a, b) => b.valor - a.valor || this.orden()(a.partido, b.partido));
+  }
+
+  /** Cuándo se actualizó por última vez el dato más viejo que se está mostrando. */
+  readonly actualizadoEn = computed(() => this.directo.actualizadoEn() ?? this.estado()?.generadoEn ?? null);
+
+  /** Ligas cuyo último sync falló: se muestran con su último dato bueno y un aviso. */
+  readonly ligasCaidas = computed(() =>
+    LIGAS.filter((l) => this.estado()?.ligas[l]?.ok === false).map((l) => INFO_LIGA[l].nombre),
+  );
+}

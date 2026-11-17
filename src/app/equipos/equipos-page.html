@@ -1,0 +1,73 @@
+<section class="section sec-simple" aria-labelledby="eq-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h1 id="eq-h" class="h-pagina">Equipos y favoritos.</h1>
+      <p>Busca cualquier equipo de las seis competiciones. Marca la estrella y sus partidos saldrán siempre primero.</p>
+    </div>
+
+    <div class="buscador">
+      <label for="buscar">Equipo</label>
+      <input id="buscar" type="search" autocomplete="off" [value]="texto()" (input)="texto.set($any($event.target).value)" aria-describedby="buscar-ayuda" aria-controls="buscar-lista" />
+      <p id="buscar-ayuda" class="t-small muted">Escribe dos letras o más: «betis», «lakers», «chiefs».</p>
+    </div>
+
+    @if (texto().trim().length >= 2) {
+      <ul class="eq-lista" id="buscar-lista" aria-live="polite">
+        @for (e of encontrados(); track e.id) {
+          <li>
+            <button type="button" class="eq-fila" (click)="elegir(e)">
+              @if (e.escudo) { <img [src]="e.escudo" alt="" loading="lazy" /> }
+              <span><b>{{ e.nombre }}</b><small>{{ ligas(e) }}</small></span>
+            </button>
+          </li>
+        } @empty {
+          <li class="r-vacio">Ningún equipo se llama así en las seis competiciones.</li>
+        }
+      </ul>
+    }
+
+    @if (equipo(); as e) {
+      <article class="eq-ficha" aria-labelledby="ficha-h">
+        <div class="eq-cab">
+          @if (e.escudo) { <img [src]="e.escudo" alt="" /> }
+          <h2 id="ficha-h">{{ e.nombre }}</h2>
+          <button class="fav" type="button" [attr.aria-pressed]="fav.es(e.id)" [attr.aria-label]="(fav.es(e.id) ? 'Quitar de favoritos ' : 'Añadir a favoritos ') + e.nombre" (click)="fav.alternar(e.id)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg></button>
+        </div>
+        <div class="grid grid--top">
+          <div class="span-6">
+            <h3>Últimos resultados</h3>
+            <ul class="eq-partidos">
+              @for (p of recientes(); track p.id) {
+                <li><span>{{ nombre(p.local.equipo) }} contra {{ nombre(p.visitante.equipo) }}<small>{{ info[p.liga].nombre }}, {{ dia(p.inicio) }}</small></span><b>{{ p.local.marcador }}-{{ p.visitante.marcador }}</b></li>
+              } @empty { <li class="r-vacio">Sin partidos en las dos últimas semanas.</li> }
+            </ul>
+          </div>
+          <div class="span-6">
+            <h3>Próximos partidos</h3>
+            <ul class="eq-partidos">
+              @for (p of siguientes(); track p.id) {
+                <li><span>{{ nombre(p.local.equipo) }} contra {{ nombre(p.visitante.equipo) }}<small>{{ info[p.liga].nombre }}</small></span><time [attr.datetime]="p.inicio">{{ dia(p.inicio) }}, {{ hora(p.inicio) }}</time></li>
+              } @empty { <li class="r-vacio">Sin partidos en las próximas tres semanas.</li> }
+            </ul>
+          </div>
+        </div>
+      </article>
+    }
+
+    <h2 class="eq-sub">Tus favoritos</h2>
+    @if (favoritos().length) {
+      <ul class="eq-lista">
+        @for (e of favoritos(); track e.id) {
+          <li>
+            <button type="button" class="eq-fila" (click)="elegir(e)">
+              @if (e.escudo) { <img [src]="e.escudo" alt="" loading="lazy" /> }
+              <span><b>{{ e.nombre }}</b><small>{{ ligas(e) }}</small></span>
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="r-vacio">Todavía no tienes ninguno. Se guardan solo en este navegador, sin cuentas.</p>
+    }
+  </div>
+</section>

@@ -1,0 +1,97 @@
+<!-- héroe «product» de taste: la foto a sangre hasta el pliegue, a oscuras, y la luz que sigue al puntero -->
+<section class="hero hero--product" aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text hero__in">
+    <sh-aviso-datos />
+    <div class="hero__head">
+      <div>
+        <h1 id="hero-h">Resultados de fútbol, NBA y NFL</h1>
+        <p class="hero__lead">Seis ligas en una página, con datos de ESPN a las 9:00 y a las 23:45. Para que nadie vuelva a preguntar en el grupo cómo quedó el Barça.</p>
+      </div>
+      <div class="btn-row"><a class="btn btn--primary" routerLink="/" fragment="resultados">Ver los resultados<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8" /><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a></div>
+    </div>
+    <div class="hero__stage" data-moment="cursor-spotlight" data-moment-opts='{"rest": [0.62, 0.32], "radius": 380, "grid": false}'>
+      <img src="img/fotos/lamine-yamal.jpg" alt="Lamine Yamal conduce el balón con la selección española en 2025" style="--ly-pos: 50% 28%" fetchpriority="high" />
+    </div>
+  </div></div>
+</section>
+
+<!-- app-frame: el partido más importante de cada liga y, abierto al lado, el primero -->
+<section class="section" id="portada" aria-labelledby="port-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="port-h">El partido de cada liga.
+        @if (abierto(); as p) { <span class="muted">{{ corto(p.local.equipo) }} {{ p.local.marcador }}-{{ p.visitante.marcador }} {{ corto(p.visitante.equipo) }}, el primero.</span> }
+      </h2>
+    </div>
+    <div class="frame">
+      <div class="d-win d-win--dark ui ui-portada app">
+        <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>scoreHound, portada</span></div>
+        <div class="d-win__body">
+          <nav class="d-side" aria-label="Ligas">
+            @for (d of deportes; track d.id) {
+              <a [routerLink]="['/', d.id]"><i></i>{{ d.nombre }}</a>
+            }
+          </nav>
+          <div class="d-main">
+            <div class="d-main__head"><h3 class="d-h">Lo más importante</h3>@if (store.estado(); as e) { <span class="d-btn">{{ dia(e.generadoEn) }}</span> }</div>
+            <div class="d-rows">
+              @for (d of store.destacados(); track d.liga; let i = $index) {
+                <a class="d-row" [class.is-open]="i === 0" [routerLink]="['/', info[d.liga].deporte]">
+                  @if (store.equipo(d.partido.local.equipo)?.escudo; as e) { <img [src]="e" alt="" /> } @else { <span class="d-thumb"></span> }
+                  <div><b>{{ corto(d.partido.local.equipo) }} - {{ corto(d.partido.visitante.equipo) }}</b><small>{{ info[d.liga].nombre }}, {{ dia(d.partido.inicio) }}</small></div>
+                  <span class="num">{{ d.partido.local.marcador }}-{{ d.partido.visitante.marcador }}</span>
+                  <span class="d-chip d-chip--out">{{ motivo(d.partido) }}</span>
+                </a>
+              } @empty {
+                <p class="r-vacio">{{ store.carga() === 'error' ? 'No se han podido cargar los partidos.' : 'Cargando los partidos…' }}</p>
+              }
+            </div>
+          </div>
+          @if (abierto(); as p) {
+            <div class="d-det">
+              <h4 class="d-h">{{ store.equipo(p.local.equipo)?.nombre }} {{ p.local.marcador }}-{{ p.visitante.marcador }} {{ store.equipo(p.visitante.equipo)?.nombre }}</h4>
+              <span>{{ info[p.liga].nombre }}, {{ dia(p.inicio) }}@if (p.sede) {, {{ p.sede }}}</span>
+              @for (g of pasos(); track $index) {
+                <div class="d-note__line"><i>{{ $index + 1 }}</i><span><b>{{ g.jugador }}</b> {{ g.minuto }}, {{ g.marcador }}</span></div>
+              }
+              @if (p.estrella; as s) {
+                <div class="d-note__line"><i>★</i><span><b>{{ s.nombre }}</b>, {{ s.dato }}</span></div>
+              }
+              @if (p.importancia?.motivos?.length) {
+                <p class="porque">Por qué es el partido: {{ p.importancia!.motivos.join(', ') }}.</p>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="resultados" aria-labelledby="res-h">
+  <div class="wrap">
+    <sh-partidos [grupos]="grupos()">
+      <div class="section-head">
+        <h2 id="res-h">Resultados de la jornada. <span class="muted">Con escudos y goles.</span></h2>
+      </div>
+    </sh-partidos>
+  </div>
+</section>
+
+<!-- dark-band con el momento iris-opens: el ojo del sabueso se abre sobre los jugadores -->
+<section class="section ground-inverse" id="jugadores" style="--h: 1; --hm: 2" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="jug-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="jug-h">Jugadores de la jornada. <span class="muted">Los que más marcaron en cada deporte.</span></h2>
+    </div>
+    <div class="grid">
+      @for (d of deportes; track d.id) {
+        <article class="card card--open span-4">
+          <h3>{{ d.id === 'futbol' ? 'Marcaron más goles' : d.id === 'nba' ? 'Anotaron más puntos' : 'Pasaron más yardas' }}</h3>
+          <p>{{ d.id === 'futbol' ? 'Fútbol, cuatro ligas.' : d.nombre + ', última jornada.' }}</p>
+          <div class="panel"><sh-ranking [deporte]="d.id" [filas]="store.ranking(d.id)" /></div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
