@@ -83,6 +83,7 @@
 - 2026-11-17 · **Arquitectura de datos:** sync diario de ESPN con GitHub Actions (08:00 y 22:45 UTC) → JSON estáticos en `public/data/`; directo en `api/directo.mjs` con caché CDN de 30 s. Detalle en `docs/data-contract.md`.
 - 2026-11-17 · **Cutouts de fútbol:** fotos de Wikimedia Commons con el fondo quitado (CC BY-SA, con crédito). ESPN no tiene fotos de futbolistas.
 - 2026-11-17 · **Skill de diseño:** huashu-design para todo (portada, secciones e interiores), con las skills oficiales de GSAP para el movimiento. Hallmark retirada.
+- 2026-11-17 · **Cambio de skills (Juan):** taste (`design-taste-frontend`) para la página, Emil Kowalski (`emil-design-eng`) para el movimiento e Impeccable para revisar; huashu-design retirada. Estructura que se mantiene: inicio con lo más importante de cada liga, resultados con pestañas por deporte y jugadores de la jornada. Prototipo: `explorations/v3`.
 
 ## Registro de cambios de alcance
 - 2026-11-17: Alcance v2 definido (4 fases).
