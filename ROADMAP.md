@@ -77,6 +77,10 @@
 ---
 
 ## Ideas para después
+- **Revisión de diseño con una skill** (Impeccable): auditoría de toda la interfaz (portada, Fantasy, Créditos) con lo que se puede mejorar, antes de seguir puliendo. Pedido por Juan el 18 nov 2026.
+- **Fantasy mucho más visual**: rediseñar la página de Fantasy (matchup, directo, tendencias) para que esté a la altura de la portada. Pedido por Juan el 18 nov 2026.
+- **Pestaña de LoL Esports**: resultados, calendario y clasificación de League of Legends (LEC, LCK, Worlds…). Fuente posible: la API pública de lolesports.com (no oficial, con clave pública en su web); comprobar antes qué da y con qué condiciones. Pedido por Juan el 18 nov 2026.
+- **Apuestas (Winamax u otra casa)**: avisos cuando cambia, se gana o se pierde una apuesta. Ojo: Winamax no tiene API pública; conectarse a la cuenta de cada usuario exigiría sus credenciales (no se pueden pedir ni guardar) y probablemente choca con sus condiciones. Habría que mirar alternativas (que cada uno apunte sus apuestas a mano y scoreHound las siga con los marcadores, o alguna integración oficial si existe). Además, scoreHound es no comercial y sin publicidad: nada de enlaces de afiliación. Pedido por Juan el 18 nov 2026.
 - **Avisos de fantasy con la web cerrada** (notificaciones push en el móvil): hace falta un service worker y un servidor que mande las notificaciones; hoy los avisos solo salen con scoreHound abierto y visible.
 
 ## Decisiones tomadas
