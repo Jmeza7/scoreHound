@@ -29,7 +29,7 @@
         }
       </div>
     }
-    <h2 class="izq__h" id="izq-h">Lo más importante <span>{{ info[liga()].nombre }}</span></h2>
+    <h2 class="izq__h" id="izq-h">{{ modo() === 'proximos' ? 'Lo que viene' : modo() === 'vivo' ? 'Ahora mismo' : 'Lo más importante' }} <span>{{ info[liga()].nombre }}</span></h2>
     <ol class="partidos">
       @for (p of destacados(); track p.id; let i = $index) {
         <li>
@@ -51,7 +51,7 @@
         <li class="vacio">{{ store.carga() === 'cargando' ? 'Rastreando los partidos…' : 'Esta competición no tiene partidos terminados en las dos últimas semanas.' }}</li>
       }
     </ol>
-    @if (proximo(); as p) {
+    @if (modo() !== 'proximos' && proximo(); as p) {
       <div class="proximo">
         <p class="proximo__h">Próximo partido</p>
         <p class="proximo__eq">
@@ -111,7 +111,6 @@
       <h2>{{ info[liga()].nombre }}</h2>
       @if (clasificacion()?.temporada; as t) { <p>Temporada {{ t.split(' ')[0] }}</p> }
     </div>
-    <a class="fondo__seccion" [routerLink]="'/' + deporte()">Abrir la sección de {{ nombreDeporte() }}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5" /></svg></a>
   </header>
 
   <!-- pegada arriba al hacer scroll: cambiar de liga y saltar de sección sin volver al principio -->
@@ -318,9 +317,17 @@
     <div class="capa__texto">
       <p class="capa__ante">{{ ligaNombre(e.partido.liga) }}, {{ dia(e.partido.inicio) }}@if (e.partido.estado === 'en_juego') { <span class="vivo"> en juego</span> }</p>
       <h2 class="capa__titular" [id]="copia ? null : 'titular'">{{ t }}</h2>
-      <p class="capa__marcador">
-        {{ corto(e.partido.local.equipo) }} <b>{{ e.partido.local.marcador }}<i>-</i>{{ e.partido.visitante.marcador }}</b> {{ corto(e.partido.visitante.equipo) }}
-      </p>
+      @if (e.partido.estado === 'programado') {
+        <p class="capa__marcador">{{ corto(e.partido.local.equipo) }} <span class="capa__contra">contra</span> {{ corto(e.partido.visitante.equipo) }}</p>
+        <p class="capa__cuenta" [attr.aria-label]="'Empieza el ' + dia(e.partido.inicio) + ' a las ' + hora(e.partido.inicio)">
+          <span class="capa__hora">{{ hora(e.partido.inicio) }}</span>
+          @for (c of cuenta(e.partido); track c.u) { <span><b>{{ c.n < 10 ? '0' + c.n : c.n }}</b>{{ c.u }}</span> }
+        </p>
+      } @else {
+        <p class="capa__marcador">
+          {{ corto(e.partido.local.equipo) }} <b>{{ e.partido.local.marcador }}<i>-</i>{{ e.partido.visitante.marcador }}</b> {{ corto(e.partido.visitante.equipo) }}
+        </p>
+      }
       @if (e.partido.importancia?.motivos?.length) {
         <p class="capa__porque">{{ e.partido.importancia.motivos.join(', ') }}</p>
       }

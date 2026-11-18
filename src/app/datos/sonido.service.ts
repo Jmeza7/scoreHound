@@ -4,6 +4,8 @@ import { Deporte } from './tipos';
 const CLAVE = 'sh-sonido';
 const VOL_MUSICA = 0.32;
 const FUNDIDO = 0.8;
+/** Lo que suena al hacer clic: elegir un partido, un equipo o una pestaña. */
+const CON_SONIDO = '[role="tab"], .partido, .escudo, .tabla__eq, .tarjeta__nombre, .capa__accion, .fondo__indice a, [data-sonido]';
 
 /** public/sonidos.json, que escribe scripts/sonidos.mjs con lo que haya en soundtrack/ y soundeffects/. */
 export interface Manifiesto {
@@ -48,12 +50,13 @@ export class SonidoService {
     this.doc.addEventListener('pointerdown', desbloquear, true);
     this.doc.addEventListener('keydown', desbloquear, true);
     this.doc.addEventListener('visibilitychange', () => this.aplicarEstado());
-    // Un clic dentro de un deporte suena a ese deporte. Un enlace a otra página no: ya sonará la llegada.
+    // Un clic dentro de un deporte suena a ese deporte, pero solo en lo que elige algo: un partido, un
+    // equipo, una pestaña. Cerrar, volver o abrir un menú no suena. Para sumar un control: data-sonido.
     this.doc.addEventListener('click', (e) => {
       const d = this.doc.documentElement.dataset['deporte'] as Deporte | undefined;
-      const el = (e.target as Element | null)?.closest('a, button, [role="tab"], summary');
-      if (!d || !el || el.closest('.sonido')) return;
-      if (el instanceof HTMLAnchorElement && el.href && new URL(el.href).pathname !== location.pathname) return;
+      const el = (e.target as Element | null)?.closest(CON_SONIDO);
+      if (!d || !el || el.closest('[data-sin-sonido]')) return;
+      if (el.getAttribute('aria-selected') === 'true' || (el.matches('.partido') && el.getAttribute('aria-pressed') === 'true')) return; // ya estaba elegido
       void this.efecto(d, 'clic');
     });
     fetch('sonidos.json')
