@@ -40,12 +40,12 @@
 
 ### Checklist de terminado
 - [x] Datos de las 6 competiciones (resultados, calendario y clasificaciones) se actualizan automáticamente cada día sin intervención
-- [ ] Directo funcionando con las reglas de coste (caché CDN, solo con partidos en juego, pausa con la pestaña oculta)
+- [x] Directo funcionando con las reglas de coste (caché CDN, solo con partidos en juego, pausa con la pestaña oculta)
 - [x] Indicador visible de «actualizado hace X» y estados de carga, vacío y error
 - [x] Decidido y documentado el futuro de la rutina de los lunes
 - [x] Portada revista con resultados relevantes y favoritos primero (diseño v3 con taste)
-- [ ] Transición de pasar página entre la portada y las secciones Fútbol, NBA y NFL
-- [ ] Cada sección de deporte con estilo y sonido propios; sonido activado por defecto con control de silencio visible
+- [x] Transición de pasar página entre la portada y las secciones Fútbol, NBA y NFL
+- [x] Cada sección de deporte con estilo y sonido propios; sonido activado por defecto con control de silencio visible
 - [x] Favoritos: marcar equipos (localStorage, sin login), que aparecen destacados en la portada y las secciones
 - [x] Búsqueda de cualquier equipo de las 6 competiciones, con sus resultados recientes y próximos partidos
 - [x] Registro de créditos de imágenes y sonidos, y página de créditos
@@ -84,6 +84,9 @@
 - 2026-11-17 · **Cutouts de fútbol:** fotos de Wikimedia Commons con el fondo quitado (CC BY-SA, con crédito). ESPN no tiene fotos de futbolistas.
 - 2026-11-17 · **Skill de diseño:** huashu-design para todo (portada, secciones e interiores), con las skills oficiales de GSAP para el movimiento. Hallmark retirada.
 - 2026-11-17 · **Cambio de skills (Juan):** taste (`design-taste-frontend`) para la página, Emil Kowalski (`emil-design-eng`) para el movimiento e Impeccable para revisar; huashu-design retirada. Estructura que se mantiene: inicio con lo más importante de cada liga, resultados con pestañas por deporte y jugadores de la jornada. Prototipo: `explorations/v3`.
+- 2026-11-18 · **Cambio de skills (Juan):** interface-design para la estructura (la portada es una pantalla tipo app), GSAP y Emil Kowalski para el movimiento, Impeccable para revisar. taste queda fuera de la estructura.
+- 2026-11-18 · **Sonido:** sintetizado en el navegador con Web Audio (paso de página, silbato, bote, bocina y aviso de tanto): sin grabaciones de terceros que acreditar.
+- 2026-11-18 · **Pasar página:** View Transitions del router de Angular; la página gira sobre su lomo izquierdo (420 ms) y, con movimiento reducido, un fundido.
 
 ## Registro de cambios de alcance
 - 2026-11-17: Alcance v2 definido (4 fases).

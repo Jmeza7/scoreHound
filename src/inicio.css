@@ -332,6 +332,7 @@ tr.es-fav .tabla__eq { color: var(--sangre-txt); }
 }
 .fondo__ligas { display: flex; gap: 4px; padding: 3px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 999px; }
 .fondo__liga { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 6px; border-radius: 999px; font-weight: 500; font-size: 13px; color: var(--ceniza); white-space: nowrap; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.fondo__liga, .fondo__liga img { flex: none; }
 .fondo__liga img { width: 22px; height: 22px; padding: 2px; object-fit: contain; background: var(--marfil); border-radius: 50%; }
 .fondo__liga:hover { color: var(--marfil); }
 .fondo__liga[aria-selected="true"] { background: var(--noche-3); color: var(--marfil); box-shadow: 0 0 0 1px var(--hilo-2); }
@@ -377,3 +378,11 @@ a.capa__noticia:hover { background: rgb(10 10 9 / .75); }
 a.capa__noticia:hover .capa__noticia-titulo { text-decoration: underline; text-decoration-color: var(--sangre); text-underline-offset: 4px; }
 .capa__noticia-titulo { font-weight: 500; font-size: 15px; line-height: 1.35; color: var(--marfil); text-wrap: pretty; }
 @media (max-width: 639px) { .capa__noticia { margin-top: 12px; } .capa__noticia-titulo { font-size: 14px; } .capa__porque { display: none; } }
+
+/* el salto a la sección completa del deporte (con su paso de página) */
+.fondo__seccion { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--hilo-2); color: var(--marfil); text-decoration: none; font-weight: 500; transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
+.fondo__seccion:hover { border-color: var(--sangre); background: rgb(236 233 226 / .04); }
+.fondo__seccion:active { transform: scale(.97); }
+.fondo__seccion svg { width: 12px; height: 12px; fill: none; stroke: var(--sangre-txt); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms var(--ease); }
+.fondo__seccion:hover svg { transform: translateX(2px); }
+@media (max-width: 639px) { .fondo__seccion { margin-left: 0; width: 100%; justify-content: center; } }
