@@ -237,6 +237,25 @@ export class InicioPage {
   private readonly panel = viewChild<ElementRef<HTMLDialogElement>>('panel');
   protected readonly equipoAbierto = signal<string | null>(null);
 
+  // ---------------------------------------------------------------- el vídeo resumen
+  private readonly reproductor = viewChild<ElementRef<HTMLDialogElement>>('reproductor');
+  protected readonly videoAbierto = signal<Partido | null>(null);
+  protected verResumen(p: Partido): void {
+    this.videoAbierto.set(p);
+    this.reproductor()?.nativeElement.showModal();
+  }
+  protected cerrarResumen(): void {
+    this.reproductor()?.nativeElement.close();
+  }
+  protected clicReproductor(e: MouseEvent): void {
+    if (e.target === this.reproductor()?.nativeElement) this.cerrarResumen();
+  }
+  /** Sin vídeo de ESPN: la búsqueda del resumen en YouTube, con los nombres de los equipos. */
+  protected buscarResumen(p: Partido): string {
+    const q = `${this.nombreEquipo(this.store.equipo(p.local.equipo))} ${this.nombreEquipo(this.store.equipo(p.visitante.equipo))} ${INFO_LIGA[p.liga].deporte === 'futbol' ? 'resumen' : 'highlights'} ${dia(p.inicio)}`;
+    return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+  }
+
   // ---------------------------------------------------------------- el cuadro de playoffs
   private readonly cuadro = viewChild<ElementRef<HTMLDialogElement>>('cuadro');
   protected readonly cuadroAbierto = signal(false);

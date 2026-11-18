@@ -149,3 +149,15 @@ Una por equipo de LaLiga, Premier, Championship, NBA y NFL (los de Champions que
 ```
 
 Fuentes: `site/v2/.../teams/<id>/roster` (plantilla y, en fútbol, las cifras de cada jugador en la liga), `site/v2/.../teams/<id>` (a favor y en contra), `core/v2/.../teams/<id>/leaders` (líderes de NBA y NFL) y `site/v2/sports/soccer/<copa>/teams/<id>/schedule` (copas, jugados y con `?fixture=true` los próximos).
+
+
+## `video` en los partidos de `calendario.json`
+
+Los partidos terminados llevan `video`: el resumen de ESPN (`summary?event=`, solo si su titular dice «Highlights»), o `null` si ESPN no tiene. Lo pone `scripts/sync/videos.mjs`; lo que ya había se reutiliza y los que van sin vídeo se vuelven a mirar durante dos días.
+
+```jsonc
+"video": { "titulo": "Sevilla vs. Alavés - Game Highlights", "mp4": "https://espnmedia-cdn.akamaized.net/….mp4",
+           "poster": "https://….jpg", "web": "https://www.espn.com/video/clip/_/id/…", "duracion": 74 }
+```
+
+El `.mp4` se reproduce desde el CDN de ESPN (no pasa por Vercel) y solo cuando se le da al play.
