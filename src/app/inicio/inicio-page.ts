@@ -34,8 +34,6 @@ interface Escena {
   credito: string | null;
   /** Los colores de los dos equipos, para teñir el escenario (local a la izquierda). */
   colores: [string, string];
-  /** Un jugador de cada equipo (NBA y NFL, retratos de ESPN): la estrella del partido o su líder. */
-  jugadores: [string | null, string | null];
   /** La noticia de ESPN o AS que habla de este partido o de sus equipos, si la hay. */
   noticia: Noticia | null;
 }
@@ -124,7 +122,6 @@ export class InicioPage {
       foto,
       credito,
       colores: [this.color(p.local.equipo), this.color(p.visitante.equipo)],
-      jugadores: dep === 'futbol' ? [null, null] : [this.jugador(p, 'local'), this.jugador(p, 'visitante')],
       noticia: this.noticiaDe(p),
     };
   });
@@ -138,14 +135,7 @@ export class InicioPage {
     const luz = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
     return luz < 28 ? this.store.equipo(id)?.color2 ? `#${this.store.equipo(id)!.color2!.replace('#', '')}` : '#3a3935' : hex;
   }
-  /** La cara de cada lado: la estrella del partido si es suya; si no, el primer líder de su ficha. */
-  private jugador(p: Partido, lado: 'local' | 'visitante'): string | null {
-    const id = p[lado].equipo;
-    if (p.estrella?.foto && p.estrella.equipo === id) return p.estrella.foto;
-    const f = this.store.ficha(id);
-    if (!f || f === 'cargando') return null;
-    return f.lideres.flatMap((c) => c.jugadores).find((j) => j.foto)?.foto ?? null;
-  }
+
 
   protected readonly titular = computed(() => {
     const e = this.escena();
@@ -316,15 +306,42 @@ export class InicioPage {
     const d = this.diaElegido();
     return (d ? this.porDia().get(d) : null) ?? [];
   });
+  // ---------------------------------------------------------------- por jornada (fútbol) o por semana (NFL)
+  /** La NBA juega cada noche: no tiene jornadas, solo el calendario. */
+  protected readonly conJornadas = computed(() => this.deporte() !== 'nba');
+  protected readonly modoLista = linkedSignal<string, 'dia' | 'jornada'>({ source: () => this.liga(), computation: () => 'dia' });
+  protected readonly modos = ['dia', 'jornada'] as const;
+  protected readonly irModo = (i: number) => this.modoLista.set(this.modos[i]);
+  /** Las jornadas (o semanas) de la ventana del sync, de la más antigua a la más nueva. */
+  protected readonly bloquesLiga = computed(() => {
+    const c = this.clasificacion();
+    const equipos = c ? c.grupos.reduce((n, g) => n + g.filas.length, 0) : 0;
+    return agrupar(this.store.partidosDe(this.liga()), this.deporte(), Math.floor(equipos / 2));
+  });
+  /** La jornada del día elegido; al cambiar de día en el calendario, la jornada lo sigue. */
+  protected readonly bloqueElegido = linkedSignal<string, string | null>({
+    source: () => `${this.liga()}|${this.store.carga()}|${this.diaElegido()}`,
+    computation: () =>
+      untracked(() => {
+        const primero = this.partidosDelDia()[0];
+        return this.bloquesLiga().find((b) => b.partidos.some((p) => p.id === primero?.id))?.clave ?? this.bloquesLiga().at(-1)?.clave ?? null;
+      }),
+  });
+  protected readonly bloque = computed(() => this.bloquesLiga().find((b) => b.clave === this.bloqueElegido()) ?? null);
+  /** Los partidos de la jornada elegida, por días. */
+  protected readonly diasDelBloque = computed(() => {
+    const m = new Map<string, Partido[]>();
+    for (const p of this.bloque()?.partidos ?? []) {
+      const k = claveDia(p, this.deporte());
+      m.set(k, [...(m.get(k) ?? []), p]);
+    }
+    return [...m].map(([clave, partidos]) => ({ clave, partidos }));
+  });
   /** Jornada (fútbol, por fechas) o semana (NFL) del día elegido, para situarlo. */
   protected readonly contextoDia = computed(() => {
     const ps = this.partidosDelDia();
-    if (!ps.length) return null;
-    if (this.deporte() === 'nfl') return ps[0].jornada !== null ? `Semana ${ps[0].jornada}` : null;
-    if (this.deporte() !== 'futbol') return null;
-    const c = this.clasificacion();
-    const equipos = c ? c.grupos.reduce((n, g) => n + g.filas.length, 0) : 0;
-    return agrupar(this.store.partidosDe(this.liga()), 'futbol', Math.floor(equipos / 2)).find((b) => b.partidos.some((p) => p.id === ps[0].id))?.titulo ?? null;
+    if (!ps.length || !this.conJornadas()) return null;
+    return this.bloquesLiga().find((b) => b.partidos.some((p) => p.id === ps[0].id))?.titulo ?? null;
   });
   protected readonly tituloDia = (k: string) => tituloDia(k, this.deporte());
   protected irAVivo(): void {

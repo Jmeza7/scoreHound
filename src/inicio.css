@@ -112,12 +112,6 @@
   radial-gradient(70% 90% at 0% 40%, color-mix(in oklab, var(--c1, #3a3935) 75%, black), transparent 70%),
   radial-gradient(70% 90% at 100% 40%, color-mix(in oklab, var(--c2, #3a3935) 75%, black), transparent 70%); opacity: .75; }
 .capa--foto .capa__tinte { opacity: .45; mix-blend-mode: color; }
-/* NBA y NFL: un jugador de cada equipo, cada uno en su lado y fundido abajo */
-.capa__texto { z-index: 2; }
-.capa__jugador { position: absolute; top: 5%; height: min(46%, 380px); width: auto; z-index: 1; filter: brightness(.92) drop-shadow(0 20px 40px rgb(0 0 0 / .6)); -webkit-mask-image: linear-gradient(#000 62%, transparent 92%); mask-image: linear-gradient(#000 62%, transparent 92%); }
-.capa__jugador--local { right: calc(4% + min(24%, 280px)); }
-.capa__jugador--visit { right: 4%; }
-.capa--foto:has(.capa__jugador) .capa__foto { filter: brightness(.3) saturate(.7) contrast(1.06); }
 .capa__credito { position: absolute; right: 12px; top: 10px; z-index: 3; max-width: 46%; font-size: 10px; line-height: 1.3; color: rgb(236 233 226 / .55); text-align: right; }
 /* la luz del sabueso: un foco cálido que se queda sobre lo importante */
 .capa__luz { position: absolute; inset: 0; pointer-events: none; background:
@@ -203,7 +197,6 @@
   .escudo { width: 48px; flex: none; }
   .izq { order: 3; border: 0; padding: 16px; overflow: visible; }
   .proximo { margin-top: 8px; }
-  .capa__jugador { height: 24%; top: 4%; } .capa__jugador--local { right: 34%; } .capa__jugador--visit { right: 4%; }
   .ficha { width: 100%; border-left: 0; }
 }
 @media (max-width: 479px) {
@@ -489,8 +482,9 @@ a.capa__noticia:hover .capa__noticia-titulo { text-decoration: underline; text-d
 
 /* ---------------------------------------------------------------- partidos por día: el calendario y el día elegido */
 .partidos-dia { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }
-.partidos-dia__cal { position: sticky; top: calc(var(--barra-h) + 76px); }
-@media (max-width: 899px) { .partidos-dia { grid-template-columns: minmax(0, 1fr); gap: 20px; } .partidos-dia__cal { position: static; } }
+.partidos-dia__nav { position: sticky; top: calc(var(--barra-h) + 76px); display: grid; gap: 12px; align-content: start; }
+.partidos-dia__nav > .segmento { justify-self: start; }
+@media (max-width: 899px) { .partidos-dia { grid-template-columns: minmax(0, 1fr); gap: 20px; } .partidos-dia__nav { position: static; } }
 .cal { display: grid; gap: 6px; padding: 14px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 16px; }
 .cal__mes { font: 400 18px/1 var(--serif); margin: 4px 2px 2px; }
 .cal__mes::first-letter { text-transform: uppercase; }
@@ -513,3 +507,41 @@ button.cal__dia:active { transform: scale(.95); }
 .ficha sh-calendario { display: block; max-width: 360px; }
 .ficha .cal { background: var(--noche-2); }
 .ficha button.cal__dia:not([aria-pressed="true"]) { background: var(--noche-3); }
+
+/* el escenario: los escudos siempre, también sobre la foto (más pequeños, en la parte de arriba) */
+.capa__escudos { z-index: 1; }
+.capa--foto .capa__escudos { inset: 0 0 48% 0; gap: clamp(24px, 6vw, 96px); }
+.capa--foto .capa__escudos img { width: clamp(84px, 11vw, 164px); filter: drop-shadow(0 12px 28px rgb(0 0 0 / .85)); }
+@media (max-width: 639px) { .capa__escudos, .capa--foto .capa__escudos { inset: 3% 0 auto 0; height: 17%; gap: 40px; } .capa__escudos img, .capa--foto .capa__escudos img { width: auto; height: 100%; max-width: 30%; object-fit: contain; } }
+
+/* por jornada o por semana: la lista de jornadas en el sitio del calendario */
+.jornadas { display: grid; gap: 6px; max-height: 420px; overflow-y: auto; padding: 6px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 16px; scrollbar-width: thin; }
+.jornada-btn { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 12px; text-align: left; transition: background-color 140ms var(--ease); }
+.jornada-btn:hover { background: var(--noche-2); }
+.jornada-btn b { font-weight: 500; }
+.jornada-btn small { flex: none; font-size: 12px; color: var(--ceniza); }
+.jornada-btn[aria-pressed="true"] { background: var(--sangre); color: var(--noche); }
+.jornada-btn[aria-pressed="true"] small { color: var(--noche); }
+.jornada-btn:active { transform: scale(.98); }
+@media (max-width: 899px) {
+  .jornadas { grid-auto-flow: column; grid-auto-columns: minmax(200px, 72%); max-height: none; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; }
+  .jornadas li { scroll-snap-align: start; }
+}
+.jornada__dia { margin: 22px 0 10px; font: 500 13px/1.2 var(--sans); color: var(--marfil-2); }
+.jornada__dia:first-of-type { margin-top: 4px; }
+.jornada__dia::first-letter { text-transform: uppercase; }
+
+/* la cabecera de cada liga: su color y su logo de fondo, como una portada de sección */
+.fondo__cab { --liga: #3a3935; position: relative; overflow: hidden; isolation: isolate; min-height: 168px; padding: 28px clamp(20px, 3vw, 36px); border-radius: 20px; border: 1px solid rgb(255 255 255 / .08);
+  background: radial-gradient(120% 140% at 100% 50%, color-mix(in oklab, var(--liga) 80%, black), color-mix(in oklab, var(--liga) 38%, var(--noche)) 55%, var(--noche-1)); }
+.fondo__cab .fondo__marca { position: absolute; z-index: -1; right: -2%; top: 50%; width: min(46%, 340px); height: auto; aspect-ratio: 1; padding: 0; object-fit: contain; background: none; border-radius: 0; transform: translateY(-50%) rotate(-8deg); filter: grayscale(1) invert(1) contrast(1.4); mix-blend-mode: screen; opacity: .22; }
+.fondo__cab p { color: rgb(236 233 226 / .7); }
+.fondo__cab[data-liga="laliga"] { --liga: #ff4b44; }
+.fondo__cab[data-liga="premier"] { --liga: #7a2bb8; }
+.fondo__cab[data-liga="championship"] { --liga: #1f5bd8; }
+.fondo__cab[data-liga="champions"] { --liga: #1b3fa8; }
+.fondo__cab[data-liga="nba"] { --liga: #1d5ad6; }
+.fondo__cab[data-liga="nfl"] { --liga: #1a4a9e; }
+@media (max-width: 639px) { .fondo__cab { min-height: 136px; padding: 22px 18px; } .fondo__cab .fondo__marca { width: 62%; right: -14%; } }
+.capa__texto { z-index: 2; }
+@media (max-width: 639px) { .capa__credito { top: auto; bottom: 6px; right: 10px; max-width: 70%; } }
