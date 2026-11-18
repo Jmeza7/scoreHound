@@ -10,3 +10,8 @@
 
 <!-- los avisos del directo de fantasy, encima de cualquier página -->
 <sh-avisos />
+
+<!-- el inicio tipo videojuego: la intro una vez por sesión y el menú desde el logo de la barra -->
+@if (juego.modo()) {
+  <sh-inicio-juego />
+}

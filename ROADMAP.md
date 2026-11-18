@@ -77,7 +77,7 @@
 ## FASE 5 — Pulido final (crítica de diseño del 18 nov 2026)
 Crítica hecha con Design Critique. Skills: design-critique, frontend-design, impeccable e interface-design para el diseño; transitions-dev, ui-animation, motion-design, GSAP y Emil Kowalski para el movimiento.
 - [x] **A. Arreglos rápidos:** imágenes nítidas (logos de liga a 500 px, estadios a 2560 px con srcset) y sonidos solo en momentos puntuales
-- [ ] **B. Inicio tipo videojuego:** el logo de scoreHound animado se convierte en los accesos a Fútbol, NFL, NBA, Fantasy y LoL; cada uno entra directo a su pantalla
+- [x] **B. Inicio tipo videojuego** (`piezas/inicio-juego.ts`, `src/juego.css`; la carta de LoL queda «Muy pronto» hasta la E): el logo de scoreHound animado se convierte en los accesos a Fútbol, NFL, NBA, Fantasy y LoL; cada uno entra directo a su pantalla
 - [ ] **C. Rework visual de Fantasy:** pestañas en vez de una página de 16 pantallas, fotos de jugadores, iconos de jugada, gráficos, avisos que no tapen nada, decimales coherentes, robot de Sleeper nítido
 - [ ] **D. Movimiento y pulido de toda la web:** entradas escalonadas, marcadores que cuentan, transición entre deportes, pulso en directo; un solo selector de liga en móvil; revisión final con Impeccable
 - [ ] **E. Pestaña de LoL Esports:** resultados, calendario y clasificación (LEC, LCK, Worlds…). Fuente posible: la API de lolesports.com (no oficial, con clave pública en su web); comprobar antes qué da y con qué condiciones

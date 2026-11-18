@@ -47,6 +47,8 @@ import { Pie } from '../piezas/pie';
           <li>Tipografías Instrument Serif, Instrument Sans y JetBrains Mono, de Google Fonts (SIL Open Font License).</li>
           <li>Logotipo de scoreHound: propio.</li>
           <li>Logotipo de Sleeper (en Fantasy): marca de Sleeper, tomado de sleeper.com solo para señalar de dónde salen los datos de tu liga.</li>
+          <li>Logotipos de LaLiga, Premier League, Championship, Champions League, NBA y NFL: de ESPN, como los escudos de los equipos.</li>
+          <li>Logotipo de League of Legends: Riot Games, dominio público (texto), <a href="https://commons.wikimedia.org/wiki/File:League_of_Legends_2019_vector.svg" target="_blank" rel="noopener">Wikimedia Commons</a>.</li>
         </ul>
       </div>
     </section>
