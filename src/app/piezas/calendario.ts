@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output } from '@angular/core';
 
 /** Un día con partidos: su clave (AAAA-MM-DD en hora de Madrid) y cuántos hay. */
 export interface DiaConPartidos {
@@ -26,10 +26,18 @@ export function claveHoy(desplazamientoH = 0): string {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="cal" [attr.aria-label]="etiqueta()" role="group" (keydown)="teclas($event)">
-      @for (m of meses(); track m.titulo) {
-        <p class="cal__mes">{{ m.titulo }}</p>
+      @if (meses()[indiceMes()]; as m) {
+        <div class="cal__cab">
+          @if (meses().length > 1) {
+            <button type="button" class="paso__flecha" aria-label="Mes anterior" [disabled]="indiceMes() === 0" (click)="indiceMes.set(indiceMes() - 1)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" /></svg></button>
+          }
+          <p class="cal__mes" aria-live="polite">{{ m.titulo }}</p>
+          @if (meses().length > 1) {
+            <button type="button" class="paso__flecha" aria-label="Mes siguiente" [disabled]="indiceMes() === meses().length - 1" (click)="indiceMes.set(indiceMes() + 1)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg></button>
+          }
+        </div>
         <div class="cal__rejilla">
-          @if ($first) { @for (d of semana; track $index) { <span class="cal__dsem" aria-hidden="true">{{ d }}</span> } }
+          @for (d of semana; track $index) { <span class="cal__dsem" aria-hidden="true">{{ d }}</span> }
           @for (c of m.celdas; track c.clave) {
             @if (c.fuera) {
               <span class="cal__hueco"></span>
@@ -59,7 +67,7 @@ export class Calendario {
   protected readonly semana = SEMANA;
   protected readonly hoy = computed(() => claveHoy(this.desplazamiento()));
 
-  /** Las semanas completas que cubren los días con partidos, partidas por meses. */
+  /** Los meses que cubren los días con partidos, cada uno en su rejilla de lunes a domingo. */
   protected readonly meses = computed(() => {
     const dias = [...this.dias()].sort((a, b) => a.clave.localeCompare(b.clave));
     if (!dias.length) return [];
@@ -67,8 +75,11 @@ export class Calendario {
     const t = (k: string) => Date.parse(`${k}T00:00:00Z`);
     const desde = t(dias[0].clave);
     const hasta = t(dias.at(-1)!.clave);
-    const lunes = desde - ((new Date(desde).getUTCDay() + 6) % 7) * 86_400_000;
-    const domingo = hasta + (6 - ((new Date(hasta).getUTCDay() + 6) % 7)) * 86_400_000;
+    // Meses enteros, del día 1 al último: con un mes a la vista no quedan meses de cuatro días sueltos.
+    const d0 = new Date(desde);
+    const d1 = new Date(hasta);
+    const lunes = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), 1);
+    const domingo = Date.UTC(d1.getUTCFullYear(), d1.getUTCMonth() + 1, 0);
     const out: { titulo: string; celdas: { clave: string; num: number; n: number; vivo: boolean; largo: string; fuera: boolean }[] }[] = [];
     for (let x = lunes; x <= domingo; x += 86_400_000) {
       const f = new Date(x);
@@ -78,7 +89,7 @@ export class Calendario {
         // Un mes nuevo empieza en su propia rejilla, con huecos hasta su primer día de la semana.
         m = { titulo, celdas: [] };
         const hueco = (f.getUTCDay() + 6) % 7;
-        if (out.length) for (let i = 0; i < hueco; i++) m.celdas.push({ clave: `h${x}-${i}`, num: 0, n: 0, vivo: false, largo: '', fuera: true });
+        for (let i = 0; i < hueco; i++) m.celdas.push({ clave: `h${x}-${i}`, num: 0, n: 0, vivo: false, largo: '', fuera: true });
         out.push(m);
       }
       const clave = f.toISOString().slice(0, 10);
@@ -86,6 +97,18 @@ export class Calendario {
       m.celdas.push({ clave, num: f.getUTCDate(), n: d?.n ?? 0, vivo: !!d?.vivo, largo: fLargo.format(f), fuera: false });
     }
     return out;
+  });
+
+  /**
+   * Un mes a la vista (antes, todos apilados: en el móvil eran dos meses enteros). Abre en el del día elegido o,
+   * si no hay, en el de hoy; las flechas pasan de mes.
+   */
+  protected readonly indiceMes = linkedSignal(() => {
+    const ms = this.meses();
+    const buscar = (k: string | null) => (k ? ms.findIndex((m) => m.celdas.some((c) => c.clave === k)) : -1);
+    const i = buscar(this.elegido());
+    const j = i < 0 ? buscar(this.hoy()) : i;
+    return j < 0 ? 0 : j;
   });
 
   protected teclas(e: KeyboardEvent): void {

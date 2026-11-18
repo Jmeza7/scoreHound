@@ -106,6 +106,15 @@
                       }
                     }
                   </div>
+                  @if (grafica(); as g) {
+                    <figure class="evo">
+                      <figcaption class="evo__cab"><span class="evo__a">{{ l.a?.eq?.nombre }}</span><span class="evo__b">{{ l.b?.eq?.nombre }}</span><small>Así va desde que abriste la página · {{ g.n }} actualizaciones</small></figcaption>
+                      <svg viewBox="0 0 300 80" preserveAspectRatio="none" role="img" [attr.aria-label]="'Evolución de los puntos: ' + l.a?.eq?.nombre + ' ' + puntos(l.a?.actual ?? 0) + ', ' + l.b?.eq?.nombre + ' ' + puntos(l.b?.actual ?? 0)">
+                        <path class="evo__linea evo__linea--b" [attr.d]="g.b" />
+                        <path class="evo__linea evo__linea--a" [attr.d]="g.a" />
+                      </svg>
+                    </figure>
+                  }
                   @if (l.prob !== null && !terminado()) {
                     <p class="fx__nota mu__nota">El donut es la probabilidad de victoria de {{ l.a?.eq?.nombre }}: lo que lleva cada titular más lo que le queda de su proyección de Sleeper.</p>
                   }
