@@ -1,0 +1,89 @@
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { Reloj, haceCuanto } from '../datos/formato';
+import { SleeperService, avatarSleeper } from '../datos/sleeper.service';
+import { usarMarcaDeporte } from '../piezas/marca-deporte';
+
+interface Jugador {
+  n: string;
+  p: string;
+  e: string | null;
+  l: string | null;
+}
+interface NoticiaFantasy {
+  titulo: string;
+  entradilla: string;
+  enlace: string;
+  imagen: string | null;
+  fecha: string;
+  premium: boolean;
+}
+interface Tendencias {
+  temporada: string | null;
+  semana: number | null;
+  altas: { id: string; veces: number }[];
+  bajas: { id: string; veces: number }[];
+}
+
+async function json<T>(url: string): Promise<T | null> {
+  try {
+    const r = await fetch(url, { headers: { accept: 'application/json' } });
+    return r.ok ? ((await r.json()) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Fantasy football: tu cuenta de Sleeper (ligas, tu matchup de la semana, tu plantilla y la tabla),
+ * los jugadores que más se fichan y se sueltan, y las noticias de fantasy de ESPN.
+ */
+@Component({
+  selector: 'main[sh-fantasy]',
+  host: { id: 'top', class: 'app fantasy' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './fantasy-page.html',
+})
+export class FantasyPage {
+  protected readonly sleeper = inject(SleeperService);
+  private readonly reloj = inject(Reloj);
+  protected readonly avatar = avatarSleeper;
+  protected readonly jugadores = signal<Record<string, Jugador>>({});
+  protected readonly noticias = signal<NoticiaFantasy[] | null>(null);
+  protected readonly tendencias = signal<Tendencias | null>(null);
+  protected readonly nombre = signal('');
+
+  protected readonly semana = computed(() => this.sleeper.nfl()?.display_week ?? this.tendencias()?.semana ?? null);
+
+  constructor() {
+    usarMarcaDeporte(() => 'nfl');
+    void json<{ jugadores: Record<string, Jugador> }>('data/fantasy/jugadores.json').then((j) => this.jugadores.set(j?.jugadores ?? {}));
+    void json<{ noticias: NoticiaFantasy[] }>('data/fantasy/noticias.json').then((j) => this.noticias.set(j?.noticias ?? []));
+    void json<Tendencias>('data/fantasy/tendencias.json').then((j) => this.tendencias.set(j));
+  }
+
+  protected conectar(e: Event): void {
+    e.preventDefault();
+    void this.sleeper.conectar(this.nombre());
+  }
+  protected leerNombre(e: Event): void {
+    this.nombre.set((e.target as HTMLInputElement).value);
+  }
+  protected cambiarLiga(e: Event): void {
+    void this.sleeper.elegirLiga((e.target as HTMLSelectElement).value);
+  }
+
+  protected jugador(id: string): Jugador {
+    return this.jugadores()[id] ?? { n: id.length <= 3 ? `Defensa ${id}` : 'Jugador desconocido', p: id.length <= 3 ? 'DEF' : '?', e: id.length <= 3 ? id : null, l: null };
+  }
+  protected puntos(v: number | null): string {
+    return v === null ? '–' : v.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+  }
+  protected hace(iso: string): string {
+    return haceCuanto(iso, this.reloj.ahora());
+  }
+  /** Las lesiones de Sleeper, en corto y en español. */
+  protected lesion(l: string | null): string | null {
+    if (!l) return null;
+    return ({ Questionable: 'Duda', Doubtful: 'Muy dudoso', Out: 'Baja', IR: 'Lesionado (IR)', PUP: 'PUP', Sus: 'Sancionado', NA: null } as Record<string, string | null>)[l] ?? l;
+  }
+}

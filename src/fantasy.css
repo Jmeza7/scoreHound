@@ -1,0 +1,80 @@
+/* scoreHound, la página Fantasy: el mismo sistema que la portada (noche, marfil, un acento), en una columna. */
+.fantasy { min-height: auto; padding-top: var(--nav-h, 72px); }
+.fx { max-width: 1120px; margin: 0 auto; padding: 48px clamp(16px, 4vw, 40px) 96px; display: grid; gap: 56px; }
+.fx__cab { display: grid; gap: 10px; }
+.fx__ante { font-size: 13px; color: var(--ceniza); }
+.fx__cab h1 { font: 400 clamp(48px, 7vw, 88px)/1 var(--serif); letter-spacing: -0.015em; }
+.fx__lead { max-width: 60ch; font-size: 16px; color: var(--marfil-2); }
+.fx__bloque { display: grid; gap: 16px; align-content: start; }
+.fx__h { font: 400 32px/1.1 var(--serif); letter-spacing: -0.01em; }
+.fx__h span { margin-left: 8px; font: 400 13px/1 var(--sans); color: var(--ceniza); }
+.fx__h3 { font: 500 13px/1.2 var(--sans); color: var(--marfil-2); margin: 8px 0 0; }
+.fx__nota { font-size: 12px; color: var(--ceniza); }
+.fx__error { font-size: 14px; color: var(--sangre-txt); }
+
+/* la cuenta */
+.fx__form { display: grid; gap: 8px; max-width: 560px; }
+.fx__form label { font-size: 14px; color: var(--marfil-2); }
+.fx__fila { display: flex; gap: 8px; }
+.fx__fila input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; font: 16px var(--sans); color: var(--marfil); background: var(--noche-1); border: 1px solid var(--hilo-2); border-radius: 12px; }
+.fx__fila input:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.fx__boton { height: 48px; padding: 0 20px; border-radius: 12px; background: var(--sangre); color: var(--noche); font-weight: 600; transition: transform 140ms var(--ease), opacity 140ms var(--ease); }
+.fx__boton:active { transform: scale(.97); }
+.fx__boton:disabled { opacity: .5; cursor: default; }
+.fx__boton--sec { height: 40px; padding: 0 14px; background: none; color: var(--marfil-2); border: 1px solid var(--hilo-2); font-weight: 500; }
+.fx__usuario { display: flex; align-items: center; gap: 14px; padding: 14px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 16px; max-width: 560px; }
+.fx__usuario img, .fx__inicial { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--noche-3); }
+.fx__inicial { display: grid; place-items: center; font: 400 24px/1 var(--serif); }
+.fx__usuario > div { flex: 1; min-width: 0; }
+.fx__usuario b { display: block; font-weight: 500; font-size: 16px; }
+.fx__usuario small { font-size: 13px; color: var(--ceniza); }
+
+/* la liga */
+.fx__liga-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.fx__select { height: 40px; padding: 0 12px; font: 14px var(--sans); color: var(--marfil); background: var(--noche-1); border: 1px solid var(--hilo-2); border-radius: 10px; }
+.fx__matchup { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fx__equipo { padding: 16px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 16px; display: grid; gap: 12px; align-content: start; }
+.fx__equipo--mio { border-color: color-mix(in oklab, var(--sangre) 50%, transparent); }
+.fx__equipo-cab { display: flex; align-items: center; gap: 12px; }
+.fx__equipo-cab img { width: 40px; height: 40px; border-radius: 50%; }
+.fx__equipo-cab > div { flex: 1; min-width: 0; }
+.fx__equipo-cab b { display: block; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fx__equipo-cab small { font-size: 12px; color: var(--ceniza); }
+.fx__total { font: 500 32px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.fx__equipo--mio .fx__total { color: var(--sangre-txt); }
+.fx__titulares li, .fx__tend li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--hilo); }
+.fx__pos { font: 500 11px/1 var(--mono); color: var(--ceniza); text-align: center; padding: 5px 0; background: var(--noche-2); border-radius: 6px; }
+.fx__nombre { overflow: hidden; }
+.fx__nombre, .fx__banquillo li { white-space: nowrap; text-overflow: ellipsis; }
+.fx__nombre small, .fx__banquillo small { display: block; font-size: 12px; color: var(--ceniza); }
+.fx em { font-style: normal; color: var(--sangre-txt); }
+.fx__pts { font: 500 16px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.fx__banquillo { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 6px; }
+.fx__banquillo li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 8px 10px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 10px; overflow: hidden; }
+.fx__banquillo li small { grid-column: 2; }
+.fx__banquillo .fx__pos { grid-row: span 2; }
+.fx__tabla { margin-top: 8px; }
+
+/* tendencias */
+.fx__tendencias { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.fx__tend-pos { font: 500 13px/1 var(--mono); color: var(--ceniza); text-align: right; }
+.fx__veces { font: 500 14px/1 var(--mono); }
+.fx__tend[data-tipo="alta"] .fx__veces { color: var(--zona-top, #3ecf7a); }
+.fx__tend[data-tipo="baja"] .fx__veces { color: var(--sangre-txt); }
+
+/* noticias */
+.fx__noticias { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.fx__noticia { display: grid; height: 100%; color: inherit; text-decoration: none; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 16px; overflow: hidden; transition: border-color 160ms var(--ease); }
+.fx__noticia:hover { border-color: var(--hilo-2); }
+.fx__noticia img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.fx__noticia-txt { display: grid; gap: 6px; padding: 14px 16px 16px; align-content: start; }
+.fx__noticia-txt small { font-size: 12px; color: var(--ceniza); }
+.fx__noticia-txt b { font: 500 16px/1.3 var(--sans); }
+.fx__noticia-txt span { font-size: 13px; color: var(--marfil-2); }
+
+@media (max-width: 767px) {
+  .fx { padding-top: 32px; gap: 44px; }
+  .fx__matchup, .fx__tendencias { grid-template-columns: minmax(0, 1fr); }
+  .fx__fila { flex-direction: column; }
+  .fx__usuario { flex-wrap: wrap; }
+}

@@ -53,6 +53,7 @@
 - [x] `CLAUDE.md` actualizado con la nueva arquitectura de datos
 
 ## FASE 2 — Profundidad
+- [x] **Highlights:** el resumen en vídeo de ESPN dentro de la página; si no hay, su búsqueda en YouTube
 - [ ] **Página de partido:** marcador, eventos y stats del partido, también en directo
 - [ ] **Página de liga:** clasificación y 3 líderes por liga
   - Fútbol: goleadores, asistentes, mejor portero
@@ -67,8 +68,8 @@
 - [x] Aviso visible de «Proyección, no oficial»
 
 ## FASE 4 — Fantasy (Sleeper)
-- [ ] Pestaña Fantasy: cada usuario introduce su nombre de usuario de Sleeper (API pública de solo lectura, sin login) y se guarda en localStorage
-- [ ] Ver sus ligas, su roster y el matchup de la semana
+- [x] Pestaña Fantasy: cada usuario introduce su nombre de usuario de Sleeper (API pública de solo lectura, sin login) y se guarda en localStorage
+- [x] Ver sus ligas, su roster y el matchup de la semana (más noticias de fantasy de ESPN y tendencias de Sleeper)
 - [ ] Marcador de fantasy en vivo en día de partido: puntos de cada jugador que suben o bajan en directo, con el scoring de su liga
 - [ ] Puntos de fantasy visibles también dentro de las stats NFL de partidos y jugadores
 - [ ] Las mismas reglas de coste que el directo
@@ -90,3 +91,4 @@
 ## Registro de cambios de alcance
 - 2026-11-17: Alcance v2 definido (4 fases).
 - 2026-11-18: Juan adelanta trabajo de las fases 2 y 3 mientras la 1 espera el deploy: partidos por jornada, semana o noche (antes en «Ideas»), ficha de equipo ampliada (fase 2) y cuadro de playoffs NBA y NFL (fase 3).
+- 2026-11-18: Juan pide para la fase 2 highlights de los partidos y la pestaña Fantasy con Sleeper (adelanta parte de la fase 4; el marcador de fantasy en directo sigue pendiente).

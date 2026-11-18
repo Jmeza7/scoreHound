@@ -8,6 +8,7 @@
       <div class="nav__item"><a class="nav__link" routerLink="/futbol" routerLinkActive #f="routerLinkActive" [attr.aria-current]="f.isActive ? 'page' : null" (click)="cerrarMenu()">Fútbol</a></div>
       <div class="nav__item"><a class="nav__link" routerLink="/nba" routerLinkActive #b="routerLinkActive" [attr.aria-current]="b.isActive ? 'page' : null" (click)="cerrarMenu()">NBA</a></div>
       <div class="nav__item"><a class="nav__link" routerLink="/nfl" routerLinkActive #n="routerLinkActive" [attr.aria-current]="n.isActive ? 'page' : null" (click)="cerrarMenu()">NFL</a></div>
+      <div class="nav__item"><a class="nav__link" routerLink="/fantasy" routerLinkActive #fx="routerLinkActive" [attr.aria-current]="fx.isActive ? 'page' : null" (click)="cerrarMenu()">Fantasy</a></div>
       <div class="nav__item"><a class="nav__link" routerLink="/equipos" routerLinkActive #e="routerLinkActive" [attr.aria-current]="e.isActive ? 'page' : null" (click)="cerrarMenu()">Equipos</a></div>
     </nav>
     <div class="nav__actions">
@@ -41,7 +42,7 @@
           <p class="footer__lede">Resultados de seis ligas para Juan y sus amigos. Sin anuncios y sin cuentas.</p>
         </div>
         <div class="span-4 footer__col"><h3>Deportes</h3><ul><li><a routerLink="/futbol">Fútbol</a></li><li><a routerLink="/nba">NBA</a></li><li><a routerLink="/nfl">NFL</a></li></ul></div>
-        <div class="span-4 footer__col"><h3>Más</h3><ul><li><a routerLink="/equipos">Equipos y favoritos</a></li><li><a routerLink="/creditos">Créditos</a></li></ul></div>
+        <div class="span-4 footer__col"><h3>Más</h3><ul><li><a routerLink="/fantasy">Fantasy</a></li><li><a routerLink="/equipos">Equipos y favoritos</a></li><li><a routerLink="/creditos">Créditos</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; {{ anio }} scoreHound</span>

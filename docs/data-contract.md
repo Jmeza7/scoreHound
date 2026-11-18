@@ -161,3 +161,14 @@ Los partidos terminados llevan `video`: el resumen de ESPN (`summary?event=`, so
 ```
 
 El `.mp4` se reproduce desde el CDN de ESPN (no pasa por Vercel) y solo cuando se le da al play.
+
+
+## `fantasy/` (página Fantasy)
+
+Lo escribe `scripts/sync/fantasy.mjs` en cada sync; si algo falla, se queda el archivo anterior.
+
+- `noticias.json`: `{ actualizadoEn, idioma: "en", fuente: "ESPN", noticias: [{ titulo, entradilla, enlace, imagen, fecha, premium }] }`. Las del feed de noticias de la NFL de ESPN con categoría «fantasy» (máx. 20).
+- `tendencias.json`: `{ actualizadoEn, temporada, semana, altas: [{ id, veces }], bajas: [...] }`. Los más fichados y soltados en Sleeper en 24 h (`/players/nfl/trending/add|drop`).
+- `jugadores.json`: `{ actualizadoEn, jugadores: { "<id de Sleeper>": { n: nombre, p: posición, e: equipo|null, l: lesión|null } } }`. Solo activos de QB, RB, WR, TE, K y DEF. Se baja como mucho una vez cada 20 h (la lista completa de Sleeper pesa 14 MB).
+
+Lo de cada usuario (ligas, plantillas, matchups) no se guarda: lo pide el navegador a la API pública de Sleeper (`api.sleeper.app/v1`, sin clave), con el nombre de usuario guardado en localStorage.
