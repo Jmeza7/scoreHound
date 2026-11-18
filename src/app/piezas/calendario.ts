@@ -34,7 +34,7 @@ export function claveHoy(desplazamientoH = 0): string {
             @if (c.fuera) {
               <span class="cal__hueco"></span>
             } @else if (c.n) {
-              <button type="button" class="cal__dia" [class.es-hoy]="c.clave === hoy()" [class.cal__dia--vivo]="c.vivo" [attr.aria-pressed]="c.clave === elegido()" [attr.aria-label]="c.largo + ', ' + c.n + (c.n === 1 ? ' partido' : ' partidos')" [attr.data-clave]="c.clave" data-sonido (click)="elegir.emit(c.clave)">
+              <button type="button" class="cal__dia" [class.es-hoy]="c.clave === hoy()" [class.cal__dia--vivo]="c.vivo" [attr.aria-pressed]="c.clave === elegido()" [attr.aria-label]="c.largo + ', ' + c.n + (c.n === 1 ? ' partido' : ' partidos')" [attr.data-clave]="c.clave" (click)="elegir.emit(c.clave)">
                 {{ c.num }}<i aria-hidden="true">@if (marcarNumero() && c.n > 1) { {{ c.n }} }</i>
               </button>
             } @else {

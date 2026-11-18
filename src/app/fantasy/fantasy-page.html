@@ -154,7 +154,7 @@
                   <tr [class.es-fav]="e.rosterId === sleeper.enfrentamiento()?.yo?.rosterId" [class.fx__fila--abierta]="abierto() === e.rosterId">
                     <td class="tabla__pos">{{ i + 1 }}</td>
                     <th scope="row">
-                      <button type="button" class="fx__eq-boton" data-sonido [attr.aria-expanded]="abierto() === e.rosterId" [attr.aria-controls]="'fx-eq-' + e.rosterId" (click)="alternar(e.rosterId)">
+                      <button type="button" class="fx__eq-boton" [attr.aria-expanded]="abierto() === e.rosterId" [attr.aria-controls]="'fx-eq-' + e.rosterId" (click)="alternar(e.rosterId)">
                         <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5" /></svg>{{ e.nombre }}
                       </button>
                     </th>
@@ -254,7 +254,7 @@
       </div>
       <div class="fx__posiciones" role="tablist" aria-label="Posición">
         @for (pos of posiciones; track pos) {
-          <button type="button" role="tab" class="fx__pos-tab" [attr.aria-selected]="pos === rkPos()" [tabIndex]="pos === rkPos() ? 0 : -1" aria-controls="fx-rk-lista" data-sonido (click)="rkPos.set(pos)">{{ pos }}</button>
+          <button type="button" role="tab" class="fx__pos-tab" [attr.aria-selected]="pos === rkPos()" [tabIndex]="pos === rkPos() ? 0 : -1" aria-controls="fx-rk-lista" (click)="rkPos.set(pos)">{{ pos }}</button>
         }
       </div>
       <ol class="fx__tend fx__rk-lista" id="fx-rk-lista" role="tabpanel" [attr.aria-busy]="ranking.cargando()">

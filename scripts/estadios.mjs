@@ -3,11 +3,13 @@
 // Busca el estadio donde cada equipo juega en casa según ESPN (la «sede» de public/data), su artículo en
 // la Wikipedia inglesa y la imagen principal de ese artículo en Commons. Escribe:
 //   public/img/estadios/<id-espn>.jpg      (1280 px de ancho)
+//   public/img/estadios/<id-espn>@2x.jpg   (2560 px, para pantallas grandes y retina: node scripts/estadios.mjs --hd)
 //   public/img/estadios/estadios.json      { "futbol:83": { archivo, estadio, autor, licencia, enlace } }
 // Revisa el resultado a ojo antes de publicarlo: un nombre de estadio ambiguo puede traer otra foto.
 // Node 22, sin dependencias.
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 
 const RAIZ = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
@@ -32,7 +34,7 @@ const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 /** Con reintentos: si Wikimedia pide calma (429), se espera lo que diga o unos segundos más cada vez. */
 async function pide(u, intentos = 5) {
   for (let i = 0; ; i++) {
-    const r = await fetch(u, { headers: UA });
+    const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30_000) });
     if (r.status !== 429 || i >= intentos) {
       if (!r.ok) throw new Error(`${r.status} ${u}`);
       return r;
@@ -108,4 +110,44 @@ async function main() {
   console.log(`${Object.keys(registro).length} estadios en public/img/estadios`);
 }
 
-main();
+/**
+ * --hd: la misma foto de cada estadio del registro, a 2560 px (o la original si es más pequeña), recomprimida con
+ * ffmpeg para que no pese de más. Se apunta como `hd` en estadios.json y la portada la sirve con srcset.
+ */
+async function hd() {
+  const ruta = join(SALIDA, 'estadios.json');
+  const registro = JSON.parse(await readFile(ruta, 'utf8'));
+  for (const [id, e] of Object.entries(registro)) {
+    const nombre = `${id.split(':')[1]}@2x.jpg`;
+    if (existsSync(join(SALIDA, nombre))) {
+      registro[id] = { ...e, hd: `img/estadios/${nombre}` }; // ya bajada en una pasada anterior
+      continue;
+    }
+    try {
+      const titulo = decodeURIComponent(e.enlace.split('/wiki/')[1]);
+      const c = new URL('https://commons.wikimedia.org/w/api.php');
+      Object.entries({ action: 'query', format: 'json', titles: titulo, prop: 'imageinfo', iiprop: 'url|size', iiurlwidth: '2560' }).forEach(([k, v]) => c.searchParams.set(k, v));
+      const info = Object.values((await json(c)).query?.pages ?? {})[0]?.imageinfo?.[0];
+      if (!info) throw new Error('sin imageinfo');
+      const ancho = Math.min(2560, info.width);
+      if (ancho <= 1400) {
+        console.log(`sin hd ${id}: el original mide ${info.width} px`);
+        continue;
+      }
+      const bruto = join(SALIDA, `_${nombre}`);
+      await writeFile(bruto, Buffer.from(await (await pide(info.thumburl ?? info.url)).arrayBuffer()));
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', bruto, '-vf', `scale=${ancho}:-2`, '-q:v', '4', join(SALIDA, nombre)]);
+      await import('node:fs/promises').then((f) => f.rm(bruto));
+      registro[id] = { ...e, hd: `img/estadios/${nombre}` };
+      console.log(`hd ${id}: ${ancho} px`);
+      await espera(1200);
+    } catch (err) {
+      console.warn(`error hd ${id}: ${err.message}`);
+    }
+    await writeFile(ruta, JSON.stringify(registro, null, 2) + '\n'); // se guarda cada paso: se puede cortar y relanzar
+  }
+  await writeFile(ruta, JSON.stringify(registro, null, 2) + '\n');
+}
+
+if (process.argv.includes('--hd')) hd();
+else main();

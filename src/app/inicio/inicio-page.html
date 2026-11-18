@@ -139,7 +139,7 @@
           <ol class="jornadas" [attr.aria-label]="deporte() === 'nfl' ? 'Semanas' : 'Jornadas'">
             @for (b of bloquesLiga(); track b.clave) {
               <li>
-                <button type="button" class="jornada-btn" [attr.aria-pressed]="b.clave === bloqueElegido()" data-sonido (click)="bloqueElegido.set(b.clave)">
+                <button type="button" class="jornada-btn" [attr.aria-pressed]="b.clave === bloqueElegido()" (click)="bloqueElegido.set(b.clave)">
                   <b>{{ b.titulo }}</b><small>{{ b.partidos.length }} {{ b.partidos.length === 1 ? 'partido' : 'partidos' }}</small>
                 </button>
               </li>
@@ -358,7 +358,7 @@
 <ng-template #capa let-e let-t="titular" let-copia="copia">
   <div class="capa" [class.capa--foto]="e.foto" [style.--c1]="e.colores[0]" [style.--c2]="e.colores[1]">
     @if (e.foto) {
-      <img class="capa__foto" [src]="e.foto.src" [alt]="copia ? '' : e.foto.alt" [style.object-position]="e.foto.pos" />
+      <img class="capa__foto" [src]="e.foto.src" [attr.srcset]="e.foto.srcset ?? null" sizes="(min-width: 900px) 80vw, 100vw" [alt]="copia ? '' : e.foto.alt" [style.object-position]="e.foto.pos" />
     }
     <div class="capa__tinte" aria-hidden="true"></div>
     <div class="capa__escudos" aria-hidden="true">

@@ -50,7 +50,7 @@ const plano = (t: string) => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').t
         <ul class="buscador__lista" role="list">
           @for (e of resultados(); track e.id) {
             <li>
-              <button type="button" class="buscador__eq" data-sonido (click)="abrirEquipo(e.id)">
+              <button type="button" class="buscador__eq" (click)="abrirEquipo(e.id)">
                 @if (e.escudo) { <img [src]="e.escudo" alt="" /> } @else { <span class="buscador__hueco"></span> }
                 <span><b>{{ e.nombre }}</b><small>{{ ligas(e.ligas) }}</small></span>
                 @if (fav.es(e.id)) { <span class="buscador__fav" aria-label="Favorito">★</span> }
