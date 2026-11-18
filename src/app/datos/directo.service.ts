@@ -1,4 +1,5 @@
 import { DOCUMENT, DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
+import { SonidoService } from './sonido.service';
 import { Partido, RespuestaDirecto } from './tipos';
 
 const CADA_MS = 30_000;
@@ -13,6 +14,7 @@ const HORA = 3_600_000;
 @Injectable({ providedIn: 'root' })
 export class DirectoService {
   private readonly doc = inject(DOCUMENT);
+  private readonly sonido = inject(SonidoService);
   private readonly ultima = signal<RespuestaDirecto | null>(null);
 
   /** Partidos de hoy tal como llegan del directo, por id. */
@@ -96,6 +98,7 @@ export class DirectoService {
       }
     }
     if (!cambiados.size) return;
+    this.sonido.tanto();
     this.cambiados.set(cambiados);
     setTimeout(() => this.cambiados.set(new Set()), 4_000);
   }
