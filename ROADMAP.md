@@ -74,12 +74,17 @@
 - [ ] Puntos de fantasy visibles también dentro de las stats NFL de partidos y jugadores
 - [x] Las mismas reglas de coste que el directo (solo con partidos de la NFL en juego y la pestaña visible; todo va del navegador a Sleeper, nada pasa por Vercel)
 
+## FASE 5 — Pulido final (crítica de diseño del 18 nov 2026)
+Crítica hecha con Design Critique. Skills: design-critique, frontend-design, impeccable e interface-design para el diseño; transitions-dev, ui-animation, motion-design, GSAP y Emil Kowalski para el movimiento.
+- [x] **A. Arreglos rápidos:** imágenes nítidas (logos de liga a 500 px, estadios a 2560 px con srcset) y sonidos solo en momentos puntuales
+- [ ] **B. Inicio tipo videojuego:** el logo de scoreHound animado se convierte en los accesos a Fútbol, NFL, NBA, Fantasy y LoL; cada uno entra directo a su pantalla
+- [ ] **C. Rework visual de Fantasy:** pestañas en vez de una página de 16 pantallas, fotos de jugadores, iconos de jugada, gráficos, avisos que no tapen nada, decimales coherentes, robot de Sleeper nítido
+- [ ] **D. Movimiento y pulido de toda la web:** entradas escalonadas, marcadores que cuentan, transición entre deportes, pulso en directo; un solo selector de liga en móvil; revisión final con Impeccable
+- [ ] **E. Pestaña de LoL Esports:** resultados, calendario y clasificación (LEC, LCK, Worlds…). Fuente posible: la API de lolesports.com (no oficial, con clave pública en su web); comprobar antes qué da y con qué condiciones
+
 ---
 
 ## Ideas para después
-- **Revisión de diseño con una skill** (Impeccable): auditoría de toda la interfaz (portada, Fantasy, Créditos) con lo que se puede mejorar, antes de seguir puliendo. Pedido por Juan el 18 nov 2026.
-- **Fantasy mucho más visual**: rediseñar la página de Fantasy (matchup, directo, tendencias) para que esté a la altura de la portada. Pedido por Juan el 18 nov 2026.
-- **Pestaña de LoL Esports**: resultados, calendario y clasificación de League of Legends (LEC, LCK, Worlds…). Fuente posible: la API pública de lolesports.com (no oficial, con clave pública en su web); comprobar antes qué da y con qué condiciones. Pedido por Juan el 18 nov 2026.
 - **Apuestas (Winamax u otra casa)**: avisos cuando cambia, se gana o se pierde una apuesta. Ojo: Winamax no tiene API pública; conectarse a la cuenta de cada usuario exigiría sus credenciales (no se pueden pedir ni guardar) y probablemente choca con sus condiciones. Habría que mirar alternativas (que cada uno apunte sus apuestas a mano y scoreHound las siga con los marcadores, o alguna integración oficial si existe). Además, scoreHound es no comercial y sin publicidad: nada de enlaces de afiliación. Pedido por Juan el 18 nov 2026.
 - **Avisos de fantasy con la web cerrada** (notificaciones push en el móvil): hace falta un service worker y un servidor que mande las notificaciones; hoy los avisos solo salen con scoreHound abierto y visible.
 
@@ -101,3 +106,4 @@
 - 2026-11-18: Juan pide para la fase 2 highlights de los partidos y la pestaña Fantasy con Sleeper (adelanta parte de la fase 4; el marcador de fantasy en directo sigue pendiente).
 - 2026-11-18: Juan pide el directo de fantasy (fase 4): puntos en vivo, todos los matchups uno a uno, rival y proyección de cada jugador, % de victoria, «Mis jugadores en directo» y avisos.
 - 2026-11-18: Juan pide las estadísticas de los partidos jugados (goles, asistencias, tarjetas, puntos, TD… de cada jugador) y que vayan a producción.
+- 2026-11-18: Tras probarla con amigos, Juan pide cerrar el proyecto con la fase 5: inicio tipo videojuego, menos sonidos, más movimiento, imágenes nítidas, rework visual de Fantasy y la pestaña de LoL (sale de «Ideas»). Antes, revisión de skills de diseño y animación.
