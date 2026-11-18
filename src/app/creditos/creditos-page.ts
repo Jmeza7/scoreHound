@@ -46,6 +46,7 @@ import { Pie } from '../piezas/pie';
         <ul class="creditos">
           <li>Tipografías Instrument Serif, Instrument Sans y JetBrains Mono, de Google Fonts (SIL Open Font License).</li>
           <li>Logotipo de scoreHound: propio.</li>
+          <li>Logotipo de Sleeper (en Fantasy): marca de Sleeper, tomado de sleeper.com solo para señalar de dónde salen los datos de tu liga.</li>
         </ul>
       </div>
     </section>

@@ -54,6 +54,11 @@ export class FantasyPage {
   protected readonly noticias = signal<NoticiaFantasy[] | null>(null);
   protected readonly tendencias = signal<Tendencias | null>(null);
   protected readonly nombre = signal('');
+  /** El equipo desplegado en la clasificación. */
+  protected readonly abierto = signal<number | null>(null);
+  protected alternar(id: number): void {
+    this.abierto.update((a) => (a === id ? null : id));
+  }
 
   protected readonly semana = computed(() => this.sleeper.nfl()?.display_week ?? this.tendencias()?.semana ?? null);
 
