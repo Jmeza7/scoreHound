@@ -1,7 +1,7 @@
 /* scoreHound, la página Fantasy: el mismo sistema que la portada (noche, marfil, un acento), en una columna. */
 .fantasy { min-height: 100dvh; }
-.fx { max-width: 1180px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 56px) 96px; display: grid; gap: 56px; }
-.fx > .fx__bloque { scroll-margin-top: calc(var(--barra-h) + 16px); }
+.fx { max-width: 1180px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 56px) 96px; display: grid; gap: 28px; }
+.creditos-pag { gap: 56px; }
 .fx__bloque { display: grid; gap: 16px; align-content: start; }
 .fx__h { font: 400 32px/1.1 var(--serif); letter-spacing: -0.01em; }
 .fx__h span { margin-left: 8px; font: 400 13px/1 var(--sans); color: var(--ceniza); }
@@ -26,6 +26,7 @@
 .fx__boton:active { transform: scale(.97); }
 .fx__boton:disabled { opacity: .5; cursor: default; }
 .fx__boton--sec { height: 40px; padding: 0 14px; background: none; color: var(--marfil-2); border: 1px solid var(--hilo-2); font-weight: 500; }
+.fx__mas { justify-self: center; }
 .fx__usuario { display: flex; align-items: center; gap: 14px; padding: 14px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 16px; max-width: 560px; }
 .fx__usuario img, .fx__inicial { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--noche-3); }
 .fx__inicial { display: grid; place-items: center; font: 400 24px/1 var(--serif); }
@@ -46,25 +47,14 @@
 .fx__equipo-cab small { font-size: 12px; color: var(--ceniza); }
 .fx__total { font: 500 32px/1 var(--mono); font-variant-numeric: tabular-nums; }
 .fx__equipo--mio .fx__total { color: var(--sangre-txt); }
-.fx__titulares li, .fx__tend li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--hilo); }
-.fx__pos { font: 500 11px/1 var(--mono); color: var(--ceniza); text-align: center; padding: 5px 0; background: var(--noche-2); border-radius: 6px; }
-.fx__nombre { overflow: hidden; }
-.fx__nombre, .fx__banquillo li { white-space: nowrap; text-overflow: ellipsis; }
-.fx__nombre small, .fx__banquillo small { display: block; font-size: 12px; color: var(--ceniza); }
 .fx em { font-style: normal; color: var(--sangre-txt); }
-.fx__pts { font: 500 16px/1 var(--mono); font-variant-numeric: tabular-nums; }
 .fx__banquillo { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 6px; }
-.fx__banquillo li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 8px 10px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 10px; overflow: hidden; }
-.fx__banquillo li small { grid-column: 2; }
-.fx__banquillo .fx__pos { grid-row: span 2; }
+.fx__banquillo li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 12px; overflow: hidden; }
+.fx__banquillo .cara { --cara: 34px; }
 .fx__tabla { margin-top: 8px; }
 
 /* tendencias */
 .fx__tendencias { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.fx__tend-pos { font: 500 13px/1 var(--mono); color: var(--ceniza); text-align: right; }
-.fx__veces { font: 500 14px/1 var(--mono); }
-.fx__tend[data-tipo="alta"] .fx__veces { color: var(--zona-top, #3ecf7a); }
-.fx__tend[data-tipo="baja"] .fx__veces { color: var(--sangre-txt); }
 
 /* noticias */
 .fx__noticias { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
@@ -77,7 +67,7 @@
 .fx__noticia-txt span { font-size: 13px; color: var(--marfil-2); }
 
 @media (max-width: 767px) {
-  .fx { padding-top: 20px; gap: 44px; }
+  .fx { padding-top: 20px; gap: 20px; }
   .fx__matchup, .fx__tendencias { grid-template-columns: minmax(0, 1fr); }
   .fx__fila { flex-direction: column; }
   .fx__fila input, .fx__fila .fx__boton { flex: none; width: 100%; }
@@ -93,19 +83,9 @@
 
 /* ---------------------------------------------------------------- Sleeper: la cabecera con su robot y su marca */
 .fondo__cab[data-liga="sleeper"] { --liga: #1f3b73; }
-.fondo__cab .fx__marca { filter: none; mix-blend-mode: normal; opacity: .2; width: min(40%, 300px); right: 2%; }
 .fx__con { margin: 0 0 6px; }
 .fx__con img { display: block; height: 18px; width: auto; opacity: .85; }
 
-
-/* todos los resultados de la semana */
-.fx__resultados { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px; }
-.fx__resultados li { display: grid; gap: 4px; padding: 12px 14px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 14px; }
-.fx__resultado--mio { border-color: color-mix(in oklab, var(--sangre) 50%, transparent) !important; }
-.fx__res-eq { display: flex; justify-content: space-between; gap: 12px; color: var(--ceniza); }
-.fx__res-eq b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fx__res-eq .num { font: 500 16px/1.2 var(--mono); }
-.fx__res-eq--gana { color: var(--marfil); }
 
 /* la clasificación, con cada equipo desplegable */
 .fx__eq-boton { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; text-align: left; }
@@ -119,10 +99,10 @@
 @media (prefers-reduced-motion: reduce) { .fx__plantilla { animation: none; } }
 .fx__plantilla h4 { margin: 0 0 6px; font: 500 12px/1.3 var(--sans); color: var(--ceniza); }
 .fx__banquillo--lista { grid-template-columns: minmax(0, 1fr); }
-.fx__banquillo--lista li { background: none; border: 0; border-top: 1px solid var(--hilo); border-radius: 0; padding: 8px 0; }
+.fx__banquillo--lista li { background: none; border: 0; border-top: 1px solid var(--hilo); border-radius: 0; padding: 6px 0; }
 @media (max-width: 767px) { .fx__plantilla { grid-template-columns: minmax(0, 1fr); } }
 .fx__desplegado td { font: 400 14px/1.4 var(--sans) !important; color: var(--marfil) !important; }
-.fx__desplegado .fx__pts { font: 500 15px/1 var(--mono); }
+
 
 /* ---------------------------------------------------------------- elegir semana, en poco sitio */
 .paso { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
@@ -144,72 +124,184 @@
 /* ---------------------------------------------------------------- los mejores de la semana */
 .fx__rk { display: grid; gap: 12px; padding: 16px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 16px; }
 .fx__rk-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.fx__rk-cab .fx__h3 { margin: 0; font: 400 24px/1.1 var(--serif); color: var(--marfil); }
+.fx__rk-cab .fx__h { font-size: 26px; }
 .fx__rk-filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .segmento--peq button { height: 30px; padding: 0 10px; font-size: 13px; }
 .fx__posiciones { display: flex; gap: 6px; flex-wrap: wrap; }
 .fx__pos-tab { height: 32px; min-width: 48px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--hilo-2); font: 500 13px/1 var(--mono); color: var(--marfil-2); transition: background-color 140ms var(--ease), color 140ms var(--ease); }
 .fx__pos-tab:hover { color: var(--marfil); }
 .fx__pos-tab[aria-selected="true"] { background: var(--sangre); border-color: var(--sangre); color: var(--noche); }
-.fx__rk-lista li { border-top-color: var(--hilo); }
-.fx__rk-lista .fx__veces { color: var(--marfil); }
-.fx__rk-lista li:first-child .fx__veces { color: var(--sangre-txt); }
-.fx__h3--sep { margin-top: 20px; }
-.fx__rk .fx__nombre small { white-space: normal; }
+.fx__h--sep { margin-top: 12px; }
 @media (max-width: 639px) {
   .fx__rk { padding: 12px; }
   .fx__posiciones { flex-wrap: nowrap; gap: 4px; }
   .fx__pos-tab { flex: 1; min-width: 0; padding: 0 4px; }
 }
 
-/* ---------------------------------------------------------------- el matchup, uno a uno */
-.mu { display: grid; gap: 12px; }
+
+/* ================================================================ fase 5C: Fantasy por pestañas, con caras y gráficos */
+
+/* ---------------------------------------------------------------- las pestañas: la píldora se desliza a la elegida (transitions-dev, «tabs sliding») */
+.fx-tabs {
+  position: sticky; top: calc(var(--barra-h) + 8px); z-index: 10;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px; border-radius: 14px;
+  background: color-mix(in oklab, var(--noche-1) 88%, transparent); backdrop-filter: blur(12px); border: 1px solid var(--hilo-2);
+}
+.fx-tabs__pildora {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: 10px;
+  background: var(--sangre); transform: translateX(calc(var(--n, 0) * 100%));
+  transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+}
+.fx-tabs__tab { position: relative; z-index: 1; height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; font-weight: 500; font-size: 14px; color: var(--marfil-2); transition: color 200ms var(--ease); white-space: nowrap; }
+.fx-tabs__tab[aria-selected="true"] { color: var(--noche); }
+.fx-tabs__tab:not([aria-selected="true"]):hover { color: var(--marfil); }
+.fx-tabs__vivo { width: 7px; height: 7px; border-radius: 50%; background: #3ecf7a; box-shadow: 0 0 0 0 rgb(62 207 122 / .6); animation: fx-latido 1.6s ease-out infinite; }
+@keyframes fx-latido { to { box-shadow: 0 0 0 8px rgb(62 207 122 / 0); } }
+@media (max-width: 479px) { .fx-tabs__tab { font-size: 13px; } }
+
+/* cada pestaña entra escalonada: los bloques suben 8 px y se funden (260 ms, 40 ms de uno a otro) */
+.fx-panel { display: grid; gap: 28px; align-content: start; min-height: 60vh; }
+.fx-panel > * { animation: fx-entra 260ms var(--ease) both; }
+.fx-panel > :nth-child(2) { animation-delay: 40ms; }
+.fx-panel > :nth-child(3) { animation-delay: 80ms; }
+.fx-panel > :nth-child(n + 4) { animation-delay: 120ms; }
+@keyframes fx-entra { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------------------------------------------------------------- el matchup */
+.mu { display: grid; gap: 14px; }
 .mu__nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .mu__cual { min-width: 150px; text-align: center; font-weight: 500; display: grid; }
 .mu__cual small { font-size: 11px; color: var(--ceniza); font-weight: 400; }
 .mu--mio .mu__cual { color: var(--sangre-txt); }
-.mu__marcador { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.mu__lado { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "av nombre" "av meta" "total total" "proy proy"; column-gap: 10px; align-items: center; padding: 14px 16px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 16px; }
-.mu--mio .mu__lado:first-child { border-color: color-mix(in oklab, var(--sangre) 50%, transparent); }
-.mu__lado img { grid-area: av; width: 40px; height: 40px; border-radius: 50%; }
+.mu__marcador { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.mu__lado {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "av nombre" "av meta" "total total" "proy proy";
+  column-gap: 10px; align-items: center; padding: 16px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 18px;
+}
+.mu--mio .mu__lado:first-child { border-color: color-mix(in oklab, var(--sangre) 50%, transparent); background: linear-gradient(160deg, color-mix(in oklab, var(--sangre) 10%, var(--noche-1)), var(--noche-1) 60%); }
+.mu__lado--gana { box-shadow: 0 0 0 1px #3ecf7a; }
+.mu__lado > img, .mu__lado > .fx__inicial { grid-area: av; width: 40px; height: 40px; border-radius: 50%; }
 .mu__nombre { grid-area: nombre; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mu__lado > small { grid-area: meta; font-size: 12px; color: var(--ceniza); }
-.mu__total { grid-area: total; margin-top: 10px; font: 500 40px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.mu__total { grid-area: total; margin-top: 12px; font: 500 44px/1 var(--mono); }
 .mu--mio .mu__lado:first-child .mu__total { color: var(--sangre-txt); }
-.mu__lado .mu__proy { grid-area: proy; margin-top: 4px; font-size: 12px; color: var(--ceniza); }
+.mu__lado .mu__proy { grid-area: proy; margin-top: 6px; font-size: 12px; color: var(--ceniza); }
 .mu__lado--b { text-align: right; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nombre av" "meta av" "total total" "proy proy"; }
-.mu__prob { display: flex; align-items: center; gap: 10px; font: 500 14px/1 var(--mono); }
-.mu__barra { flex: 1; height: 8px; border-radius: 999px; background: color-mix(in oklab, var(--marfil) 18%, transparent); overflow: hidden; }
-.mu__barra i { display: block; height: 100%; background: var(--sangre); border-radius: inherit; transition: width 600ms var(--ease); }
+.mu__lado--b .mu__total { justify-content: flex-end; }
+.mu__centro { display: grid; place-items: center; width: 112px; }
+.mu__vs, .mu__final { font: 400 22px/1 var(--serif); color: var(--ceniza); }
+.mu__final { color: var(--marfil); }
 .mu__nota { margin-top: -6px; }
-.mu__resultado { font: 400 22px/1.2 var(--serif); }
-.mu__filas li { grid-template-columns: 40px minmax(0, 1fr) auto; }
-.mu__fila--juega .fx__pos, .dir__j--juega .fx__pos { background: color-mix(in oklab, var(--sangre) 22%, transparent); color: var(--marfil); }
-.fx__nombre .mu__linea { color: var(--marfil-2); }
-.mu__pts { display: grid; justify-items: end; gap: 3px; }
-.mu__proy-j { font-size: 11px; color: var(--ceniza); }
-.mu__delta { font: 600 12px/1 var(--mono); color: #3ecf7a; animation: aviso-entra 220ms var(--ease); }
-.mu__delta--baja { color: #ff7686; }
-@keyframes fx-destello { 0% { color: #3ecf7a; transform: scale(1.12); } 100% { color: inherit; transform: none; } }
-.fx__pts--sube { animation: fx-destello 900ms var(--ease); display: inline-block; }
-@media (prefers-reduced-motion: reduce) { .fx__pts--sube, .mu__delta { animation: none; } }
-@media (max-width: 639px) {
-  .mu__total { font-size: 30px; }
-  .mu__lado { padding: 12px; }
-  .mu__lado img { width: 32px; height: 32px; }
-}
+/* el donut: la probabilidad de victoria del equipo de la izquierda */
+.dona { width: 112px; height: 112px; }
+.dona circle { fill: none; stroke-width: 9; }
+.dona__fondo { stroke: color-mix(in oklab, var(--marfil) 14%, transparent); }
+.dona__arco { stroke: var(--sangre); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dasharray 700ms cubic-bezier(.22, 1, .36, 1); }
+.dona__pct { font: 500 19px/1 var(--mono); fill: var(--marfil); text-anchor: middle; }
+.dona__txt { font: 400 10px/1 var(--sans); fill: var(--ceniza); text-anchor: middle; letter-spacing: .08em; text-transform: uppercase; }
 
-/* ---------------------------------------------------------------- mis jugadores en directo */
-.dir__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 8px; }
-.dir__j { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 14px; }
+/* los titulares de cada lado */
+.fx__matchup { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fx__equipo { padding: 6px 14px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 18px; align-content: start; }
+.fx__equipo--mio { border-color: color-mix(in oklab, var(--sangre) 40%, transparent); }
+.jug { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0 12px; border-top: 1px solid var(--hilo); }
+.mu__filas > .jug:first-child { border-top: 0; }
+.jug--peq { padding: 6px 0; }
+.jug--peq .cara { --cara: 32px; }
+.jug__txt { min-width: 0; display: grid; gap: 1px; }
+.jug__txt b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jug__txt b em { margin-left: 6px; font-size: 11px; font-weight: 500; }
+.jug__txt small { font-size: 12px; color: var(--ceniza); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jug__partido { display: flex; align-items: center; gap: 5px; }
+.jug__partido img { width: 16px; height: 16px; flex: none; }
+.jug__linea { color: var(--marfil-2) !important; }
+.jug__pts { display: grid; justify-items: end; gap: 3px; }
+.jug__pts small { font-size: 11px; color: var(--ceniza); }
+.jug__num { font: 500 17px/1 var(--mono); }
+.jug__num--sube { color: #3ecf7a; transition: color 900ms var(--ease); }
+.jug--juega .cara { box-shadow: 0 0 0 2px var(--sangre); }
+/* la barrita: lo que lleva sobre su proyección */
+.jug__barra { position: absolute; left: 52px; right: 0; bottom: 4px; height: 2px; border-radius: 2px; background: color-mix(in oklab, var(--marfil) 8%, transparent); overflow: hidden; }
+.jug__barra i { display: block; height: 100%; border-radius: inherit; background: color-mix(in oklab, var(--sangre) 80%, transparent); transition: width 600ms cubic-bezier(.22, 1, .36, 1); }
+.jug__barra i.jug__barra--supera { background: #3ecf7a; }
+.mu__delta { font: 600 12px/1 var(--mono); color: #3ecf7a; animation: fx-entra 220ms var(--ease); }
+.mu__delta--baja { color: #ff7686; }
+
+/* ---------------------------------------------------------------- el duelo por posición: barras enfrentadas */
+.duelo { display: grid; gap: 10px; padding: 16px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 18px; }
+.duelo .fx__h3 { margin: 0; }
+.duelo__cab { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--ceniza); }
+.duelo__cab span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.duelo__filas { display: grid; gap: 8px; }
+.duelo__filas li { display: grid; grid-template-columns: 56px minmax(0, 1fr) 44px minmax(0, 1fr) 56px; align-items: center; gap: 8px; }
+.duelo__num { font: 500 13px/1 var(--mono); color: var(--ceniza); }
+.duelo__num:last-child { text-align: right; }
+.duelo__num--gana { color: var(--marfil); }
+.duelo__pos { font: 600 11px/1 var(--mono); text-align: center; color: var(--marfil-2); padding: 5px 0; border-radius: 6px; background: var(--noche-2); }
+.duelo__barra { height: 10px; border-radius: 999px; background: color-mix(in oklab, var(--marfil) 7%, transparent); display: flex; overflow: hidden; }
+.duelo__barra--a { justify-content: flex-end; }
+.duelo__barra i { display: block; height: 100%; border-radius: inherit; animation: duelo-crece 600ms cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--i, 0) * 50ms); }
+.duelo__barra--a i { background: var(--sangre); transform-origin: right; }
+.duelo__barra--b i { background: color-mix(in oklab, var(--marfil) 45%, transparent); transform-origin: left; }
+@keyframes duelo-crece { from { transform: scaleX(0); } }
+
+/* ---------------------------------------------------------------- en directo */
+.fx__invita { display: grid; gap: 14px; justify-items: start; padding: 24px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 18px; }
+.fx__invita p { max-width: 52ch; color: var(--marfil-2); }
+.dir__cab { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+.dir__estado { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ceniza); }
+.dir__estado--vivo { color: #3ecf7a; }
+.dir__estado i { width: 8px; height: 8px; border-radius: 50%; background: #3ecf7a; animation: fx-latido 1.6s ease-out infinite; }
+.dir__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.dir__j { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px 16px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 18px; animation: fx-entra 260ms var(--ease) both; animation-delay: calc(var(--i, 0) * 30ms); }
 .dir__j--juega { border-color: color-mix(in oklab, var(--sangre) 45%, transparent); }
-.dir__jugadas { display: grid; gap: 6px; max-height: 420px; overflow-y: auto; }
-.dir__jugada { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--noche-1); border: 1px solid var(--hilo); font-size: 14px; }
-.dir__jugada time { font-size: 12px; color: var(--ceniza); }
-.dir__jugada b { font-weight: 600; }
-.dir__pts { font: 600 15px/1 var(--mono); color: #3ecf7a; }
-.dir__jugada--grande { border-color: #3ecf7a; background: color-mix(in oklab, #3ecf7a 10%, var(--noche-1)); }
-.dir__jugada--mala { border-color: #ee4559; }
-.dir__jugada--mala .dir__pts { color: #ff7686; }
-.dir__ligas { display: block; margin-top: 2px; font-size: 11px; color: var(--foco); }
-@media (max-width: 639px) { .fx__banner .fondo__indice { flex-wrap: wrap; } .fx__banner .fondo__indice a { flex: 1 1 auto; white-space: nowrap; } }
+.dir__j .jug__barra { left: 14px; right: 14px; bottom: 7px; }
+.cara--grande { --cara: 56px; }
+.dir__num { font: 500 24px/1 var(--mono); }
+.dir__j--juega .dir__num { color: var(--sangre-txt); }
+/* el historial de jugadas, cada una con su icono */
+.dir__jugadas { display: grid; gap: 6px; }
+.jugada { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--noche-1); border: 1px solid var(--hilo); font-size: 14px; animation: fx-entra 260ms var(--ease) both; }
+.jugada__icono { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--noche-3); color: var(--marfil-2); }
+.jugada--grande .jugada__icono { background: #3ecf7a; color: var(--noche); }
+.jugada--mala .jugada__icono { background: #ee4559; color: #fff; }
+.jugada__cara { --cara: 32px; }
+.jugada__txt b { font-weight: 600; }
+.jugada__txt small { display: block; margin-top: 2px; font-size: 11px; color: var(--foco); }
+.jugada__txt small time { color: var(--ceniza); }
+.jugada__pts { font: 600 15px/1 var(--mono); color: #3ecf7a; }
+.jugada--grande { border-color: color-mix(in oklab, #3ecf7a 60%, transparent); background: color-mix(in oklab, #3ecf7a 8%, var(--noche-1)); }
+.jugada--mala { border-color: color-mix(in oklab, #ee4559 60%, transparent); }
+.jugada--mala .jugada__pts { color: #ff7686; }
+
+/* ---------------------------------------------------------------- rankings con barras */
+.rk { display: grid; }
+.rk li { position: relative; display: grid; grid-template-columns: 22px auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 0 12px; border-top: 1px solid var(--hilo); animation: fx-entra 240ms var(--ease) both; animation-delay: calc(var(--i, 0) * 25ms); }
+.rk li:first-child { border-top: 0; }
+.rk__n { font: 500 13px/1 var(--mono); color: var(--ceniza); text-align: right; }
+.rk__pts { font: 500 15px/1 var(--mono); }
+.rk--primero .rk__pts { color: var(--sangre-txt); }
+.rk[data-tipo="alta"] .rk__pts { color: #3ecf7a; }
+.rk[data-tipo="baja"] .rk__pts { color: #ff7686; }
+.rk__barra { position: absolute; left: 82px; right: 0; bottom: 4px; height: 3px; border-radius: 3px; overflow: hidden; }
+.rk__barra i { display: block; height: 100%; border-radius: inherit; background: color-mix(in oklab, var(--sangre) 70%, transparent); transform-origin: left; animation: duelo-crece 600ms cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(80ms + var(--i, 0) * 25ms); }
+.rk[data-tipo="alta"] .rk__barra i { background: color-mix(in oklab, #3ecf7a 70%, transparent); }
+.rk[data-tipo="baja"] .rk__barra i { background: color-mix(in oklab, #ee4559 70%, transparent); }
+.fx__noticias li { animation: fx-entra 260ms var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms); }
+
+@media (max-width: 767px) {
+  .mu__marcador { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .mu__centro { grid-column: 1 / -1; grid-row: 1; width: auto; }
+  .mu__total { font-size: 32px; }
+  .mu__lado { padding: 12px; }
+  .dona { width: 96px; height: 96px; }
+  .fx__matchup { grid-template-columns: minmax(0, 1fr); }
+  .duelo__filas li { grid-template-columns: 48px minmax(0, 1fr) 40px minmax(0, 1fr) 48px; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-panel > *, .dir__j, .jugada, .rk li, .fx__noticias li, .mu__delta { animation: fx-funde 160ms ease-out both !important; animation-delay: 0ms !important; }
+  @keyframes fx-funde { from { opacity: 0; } }
+  .duelo__barra i, .rk__barra i { animation: none; }
+  .fx-tabs__pildora, .dona__arco, .jug__barra i { transition: none; }
+  .fx-tabs__vivo, .dir__estado i { animation: none; }
+}

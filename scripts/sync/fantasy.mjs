@@ -57,6 +57,8 @@ export async function jugadoresFantasy(ruta, ahora) {
       p: p.position,
       e: p.team ?? null,
       l: p.injury_status ?? null,
+      // El id de ESPN, para su retrato (a.espncdn.com/i/headshots/nfl/players/full/<x>.png). Las defensas no tienen.
+      x: p.espn_id ? String(p.espn_id) : null,
     };
   }
   return { actualizadoEn: ahora, jugadores };
