@@ -54,7 +54,7 @@
 
 ## FASE 2 — Profundidad
 - [x] **Highlights:** el resumen en vídeo de ESPN dentro de la página; si no hay, su búsqueda en YouTube
-- [ ] **Página de partido:** marcador, eventos y stats del partido, también en directo
+- [x] **Página de partido** (panel «Estadísticas», no página aparte): marcador y parciales, cronología (goles con asistente, tarjetas, cambios; en la NFL, jugadas de anotación), stats de equipo y de cada jugador, también en directo
 - [ ] **Página de liga:** clasificación y 3 líderes por liga
   - Fútbol: goleadores, asistentes, mejor portero
   - NFL: passing yards, rushing yards, receiving yards
@@ -100,3 +100,4 @@
 - 2026-11-18: Juan adelanta trabajo de las fases 2 y 3 mientras la 1 espera el deploy: partidos por jornada, semana o noche (antes en «Ideas»), ficha de equipo ampliada (fase 2) y cuadro de playoffs NBA y NFL (fase 3).
 - 2026-11-18: Juan pide para la fase 2 highlights de los partidos y la pestaña Fantasy con Sleeper (adelanta parte de la fase 4; el marcador de fantasy en directo sigue pendiente).
 - 2026-11-18: Juan pide el directo de fantasy (fase 4): puntos en vivo, todos los matchups uno a uno, rival y proyección de cada jugador, % de victoria, «Mis jugadores en directo» y avisos.
+- 2026-11-18: Juan pide las estadísticas de los partidos jugados (goles, asistencias, tarjetas, puntos, TD… de cada jugador) y que vayan a producción.

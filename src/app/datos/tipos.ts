@@ -196,3 +196,37 @@ export const DEPORTES: Record<Deporte, { nombre: string; ligas: LigaSlug[]; unid
   nba: { nombre: 'NBA', ligas: ['nba'], unidad: 'puntos', metrica: 'Puntos' },
   nfl: { nombre: 'NFL', ligas: ['nfl'], unidad: 'yardas', metrica: 'Yardas de pase' },
 };
+
+/** GET /api/partido: el detalle de un partido (api/_lib/detalle.mjs). */
+export interface EventoPartido {
+  minuto: string | null;
+  tipo: 'gol' | 'gol_propia' | 'penalti' | 'penalti_fallado' | 'amarilla' | 'roja' | 'cambio' | 'var' | 'descanso' | 'td' | 'fg' | 'safety' | 'dos' | 'otro';
+  etiqueta: string;
+  equipo: string | null;
+  jugador: string | null;
+  /** En un gol, quien asiste; en un cambio, quien sale. */
+  otro: string | null;
+  /** NFL: la jugada tal como la cuenta ESPN (en inglés). */
+  texto?: string | null;
+  marcador: string | null;
+}
+export interface GrupoJugadores {
+  titulo: string;
+  columnas: { clave: string; etiqueta: string; titulo: string }[];
+  filas: { nombre: string; dorsal: string | null; posicion: string | null; titular: boolean; entra: boolean; sale: boolean; foto: string | null; valores: Record<string, string | number | null> }[];
+}
+export interface DetallePartido {
+  id: string;
+  liga: LigaSlug;
+  deporte: Deporte;
+  estado: EstadoPartido;
+  detalle: string | null;
+  actualizadoEn: string;
+  local: { equipo: string; marcador: number | null; parciales: (number | null)[] };
+  visitante: { equipo: string; marcador: number | null; parciales: (number | null)[] };
+  asistencia: number | null;
+  arbitro: string | null;
+  eventos: EventoPartido[];
+  equipo: { clave: string; etiqueta: string; local: string | null; visitante: string | null }[];
+  jugadores: { local: GrupoJugadores[]; visitante: GrupoJugadores[]; formacion: { local: string | null; visitante: string | null } };
+}

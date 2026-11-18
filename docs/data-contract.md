@@ -6,6 +6,7 @@ Los datos salen **automáticamente de la API pública de ESPN** (no oficial, sin
 |---|---|---|---|
 | Calendario, resultados, clasificaciones y equipos | `public/data/**.json` (estáticos, CDN) | `scripts/sync/index.mjs` en GitHub Actions (`.github/workflows/sync-datos.yml`) | 08:00 y 22:45 UTC; commit solo si cambia |
 | Partidos de hoy en directo | `GET /api/directo` | Función de Vercel `api/directo.mjs` | Caché CDN 30 s (`s-maxage=30, stale-while-revalidate=30`) |
+| Un partido a fondo (eventos, stats de equipo y de jugadores) | `GET /api/partido?liga=&id=` | Función de Vercel `api/partido.mjs` (formato en `api/_lib/detalle.mjs`) | Caché CDN: 24 h si ha terminado, 30 s en juego, 10 min si no ha empezado |
 
 El formato de partido es el mismo en los dos sitios: lo genera `api/_lib/partido.mjs`.
 
@@ -119,6 +120,28 @@ Titulares de los últimos 10 días (`scripts/sync/noticias.mjs`), como mucho 40,
 }
 ```
 `null` en una liga = ESPN no respondió para esa liga.
+
+## `GET /api/partido?liga=<liga>&id=<id ESPN>`
+Lo pide el panel «Estadísticas» de un partido (solo al abrirlo; si está en juego, cada 30 s con el panel abierto y la pestaña visible). Sale del `summary` de ESPN.
+```json
+{
+  "id": "futbol:401882809", "liga": "laliga", "deporte": "futbol", "estado": "final", "detalle": "Final", "actualizadoEn": "…",
+  "local":     { "equipo": "futbol:83", "marcador": 2, "parciales": [1, 1] },
+  "visitante": { "equipo": "futbol:1068", "marcador": 1, "parciales": [1, 0] },
+  "asistencia": 60120, "arbitro": "…",
+  "eventos": [ { "tipo": "gol", "etiqueta": "Gol", "minuto": "10'", "equipo": "futbol:1068", "jugador": "…", "otro": "asistente o jugador que sale", "marcador": "1-0" } ],
+  "equipo":  [ { "clave": "possessionPct", "etiqueta": "Posesión (%)", "local": "63", "visitante": "37" } ],
+  "jugadores": {
+    "local": [ { "titulo": "Titulares", "columnas": [ { "clave": "goles", "etiqueta": "G", "titulo": "Goles" } ],
+                 "filas": [ { "nombre": "…", "dorsal": "8", "posicion": "CM", "foto": null, "titular": true, "entra": false, "sale": true, "valores": { "goles": 1 } } ] } ],
+    "visitante": [],
+    "formacion": { "local": "4-3-3", "visitante": "4-4-2" }
+  }
+}
+```
+- `tipo` de evento: fútbol `gol`, `gol_propia`, `penalti`, `penalti_fallado`, `amarilla`, `roja`, `cambio`, `var`, `descanso`; NFL `td`, `fg`, `safety`, `dos` (jugadas de anotación, con `texto`: la descripción en inglés de ESPN). La NBA no trae eventos.
+- Grupos de jugadores: fútbol Portero / Titulares / Entraron; NBA Titulares / Banquillo; NFL Pase, Carrera, Recepción, Defensa, Intercepciones, Fumbles, Pateo.
+- Errores: `400` liga o id no válidos, `502` ESPN falla, `504` ESPN tarda.
 
 ## Legado (v1)
 `data/*.json` es el formato de la v1 («Videomarcador»). Ya no se actualiza (la rutina de los lunes está retirada) y se borrará cuando la interfaz v2 lea `public/data/`.
