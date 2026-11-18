@@ -1,0 +1,319 @@
+<sh-barra />
+
+<div class="fx">
+  <header class="fondo__cab fx__banner" data-liga="sleeper">
+    <img class="fondo__marca fx__marca" src="img/sleeper/robot.png" alt="" aria-hidden="true" />
+    <span class="fx__icono" aria-hidden="true"><img src="img/sleeper/robot.png" alt="" /></span>
+    <div>
+      <p class="fx__con"><img src="img/sleeper/logo-horizontal-blanco.png" alt="Sleeper" /></p>
+      <h1>Fantasy</h1>
+      <p>{{ semana() ? 'Fantasy football de la NFL, semana ' + semana() : 'Fantasy football de la NFL' }}. Tu liga de Sleeper, lo que todo el mundo ficha y las noticias que mueven el waiver.</p>
+    </div>
+    <nav class="fondo__indice" aria-label="Secciones de Fantasy">
+      <a href="#fx-cuenta" (click)="irA($event, 'fx-cuenta')">Mi liga</a>
+      <a href="#fx-directo" (click)="irA($event, 'fx-directo')">En directo</a>
+      <a href="#fx-tendencias" (click)="irA($event, 'fx-tendencias')">Tendencias</a>
+      <a href="#fx-noticias" (click)="irA($event, 'fx-noticias')">Noticias</a>
+    </nav>
+  </header>
+
+  <!-- la cuenta de Sleeper -->
+  <section class="fx__bloque" id="fx-cuenta" aria-labelledby="fx-cuenta-h">
+    <h2 id="fx-cuenta-h" class="fx__h">Tu cuenta de Sleeper</h2>
+    @if (sleeper.usuario(); as u) {
+      <div class="fx__usuario">
+        @if (avatar(u.avatar); as a) { <img [src]="a" alt="" /> } @else { <span class="fx__inicial" aria-hidden="true">{{ u.display_name.charAt(0) }}</span> }
+        <div><b>{{ u.display_name }}</b><small>{{ sleeper.ligas().length }} {{ sleeper.ligas().length === 1 ? 'liga' : 'ligas' }} de NFL en {{ sleeper.nfl()?.season }}</small></div>
+        <button type="button" class="fx__boton fx__boton--sec" (click)="sleeper.desconectar()">Cambiar de cuenta</button>
+      </div>
+    } @else {
+      <form class="fx__form" (submit)="conectar($event)">
+        <label for="fx-usuario">Tu nombre de usuario en Sleeper</label>
+        <div class="fx__fila">
+          <input id="fx-usuario" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" [value]="nombre()" (input)="leerNombre($event)" placeholder="por ejemplo, juanmeza" />
+          <button type="submit" class="fx__boton" [disabled]="sleeper.estado() === 'cargando' || !nombre().trim()">{{ sleeper.estado() === 'cargando' ? 'Buscando…' : 'Conectar' }}</button>
+        </div>
+        <p class="fx__nota">Solo lectura: Sleeper deja ver ligas y plantillas con el nombre de usuario, sin contraseña. Se guarda en este navegador.</p>
+        @if (sleeper.error(); as e) { <p class="fx__error" role="alert">{{ e }}</p> }
+      </form>
+    }
+  </section>
+
+  @if (sleeper.usuario()) {
+    @if (!sleeper.ligas().length && sleeper.estado() === 'listo') {
+      <p class="vacio">No tienes ligas de NFL en Sleeper esta temporada.</p>
+    } @else if (sleeper.ligas().length) {
+      <section class="fx__bloque" aria-labelledby="fx-liga-h">
+        <div class="fx__liga-cab">
+          <h2 id="fx-liga-h" class="fx__h">{{ sleeper.liga()?.name }}</h2>
+          @if (sleeper.ligas().length > 1) {
+            <label class="sr-only" for="fx-ligas">Liga</label>
+            <select id="fx-ligas" class="fx__select" [value]="sleeper.ligaId()" (change)="cambiarLiga($event)">
+              @for (l of sleeper.ligas(); track l.league_id) { <option [value]="l.league_id">{{ l.name }}</option> }
+            </select>
+          }
+        </div>
+
+        @if (sleeper.semanas().length > 1 && !sleeper.cargandoLiga()) {
+          <sh-paso-semana [semanas]="sleeper.semanas()" [elegida]="sleeper.semana()" [actual]="semana()" etiqueta="Semana de los matchups" (elegir)="sleeper.elegirSemana($event)" />
+        }
+
+        @if (sleeper.cargandoLiga()) {
+          <p class="vacio">Cargando la liga…</p>
+        } @else if (lados(); as l) {
+          <!-- el matchup que se está viendo: el mío primero; los demás, uno a uno -->
+          <div class="mu" [class.mu--mio]="l.mio">
+            <div class="mu__nav">
+              <button type="button" class="paso__flecha" aria-label="Matchup anterior" (click)="moverMatchup(-1)" [disabled]="sleeper.resultados().length < 2"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" /></svg></button>
+              <p class="mu__cual">{{ l.mio ? 'Tu matchup' : 'Matchup ' + (verMatchup() + 1) + ' de ' + sleeper.resultados().length }}<small>Semana {{ sleeper.semana() }}{{ sleeper.semana() === semana() ? (envivo.activo() ? ' · en directo' : ' · en curso') : ' · terminada' }}</small></p>
+              <button type="button" class="paso__flecha" aria-label="Matchup siguiente" (click)="moverMatchup(1)" [disabled]="sleeper.resultados().length < 2"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg></button>
+              @if (!l.mio) { <button type="button" class="paso__volver" (click)="verMatchup.set(0)">Ir al mío</button> }
+            </div>
+
+            <div class="mu__marcador">
+              @for (x of [l.a, l.b]; track $index) {
+                <div class="mu__lado" [class.mu__lado--b]="$index === 1">
+                  @if (x) {
+                    @if (avatar(x.eq.avatar); as a) { <img [src]="a" alt="" /> }
+                    <b class="mu__nombre">{{ x.eq.nombre }}</b>
+                    <small>{{ x.eq.balance }}@if (x.eq.dueno && x.eq.dueno !== x.eq.nombre) { · {{ x.eq.dueno }} }</small>
+                    <span class="mu__total num">{{ puntos(x.actual) }}</span>
+                    <small class="mu__proy">Proyección {{ puntos(x.proyTotal) }}</small>
+                  } @else {
+                    <b class="mu__nombre">Descansa</b>
+                  }
+                </div>
+              }
+            </div>
+
+            @if (l.prob !== null) {
+              @if (terminado()) {
+                <p class="mu__resultado">{{ (l.a?.actual ?? 0) > (l.b?.actual ?? 0) ? l.a?.eq?.nombre + ' gana' : (l.a?.actual ?? 0) < (l.b?.actual ?? 0) ? l.b?.eq?.nombre + ' gana' : 'Empate' }}</p>
+              } @else {
+                <div class="mu__prob" [attr.aria-label]="'Probabilidad de victoria: ' + pct(l.prob) + ' contra ' + pct(1 - l.prob)">
+                  <span class="num">{{ pct(l.prob) }}</span>
+                  <div class="mu__barra" aria-hidden="true"><i [style.width.%]="l.prob * 100"></i></div>
+                  <span class="num">{{ pct(1 - l.prob) }}</span>
+                </div>
+                <p class="fx__nota mu__nota">Probabilidad de victoria estimada: lo que lleva cada titular más lo que le queda de su proyección de Sleeper.</p>
+              }
+            }
+
+            <div class="fx__matchup">
+              @for (x of [l.a, l.b]; track $index) {
+                <div class="fx__equipo" [class.fx__equipo--mio]="l.mio && $index === 0">
+                  @if (x) {
+                    <ol class="fx__titulares mu__filas">
+                      @for (f of x.filas; track f.id) {
+                        <li [class.mu__fila--juega]="f.partido?.estado === 'en_juego'">
+                          <span class="fx__pos">{{ f.jugador.p }}</span>
+                          <span class="fx__nombre">{{ f.jugador.n }}
+                            <small>{{ partidoTexto(f.partido) }}@if (lesion(f.jugador.l); as les) { · <em>{{ les }}</em> }</small>
+                            @if (f.linea && f.partido?.estado !== 'programado') { <small class="mu__linea">{{ f.linea }}</small> }
+                          </span>
+                          <span class="mu__pts">
+                            <span class="fx__pts num" [class.fx__pts--sube]="destellos().has(f.id)">{{ puntos(f.puntos) }}</span>
+                            @if (destellos().get(f.id); as dlt) { <span class="mu__delta num" [class.mu__delta--baja]="dlt < 0">{{ dlt > 0 ? '+' : '' }}{{ puntos(dlt) }}</span> }
+                            @else { <small class="mu__proy-j num">{{ f.proy !== null ? 'proy. ' + puntos(f.proy) : '' }}</small> }
+                          </span>
+                        </li>
+                      }
+                    </ol>
+                  } @else {
+                    <p class="vacio">Sin rival esta semana.</p>
+                  }
+                </div>
+              }
+            </div>
+            <p class="fx__nota">Puntos con el sistema de tu liga, según Sleeper.{{ envivo.activo() && sleeper.semana() === semana() ? ' En directo: se actualizan solos cada 30 segundos.' : '' }}@if (sleeper.cargandoSemana()) { Cargando… }</p>
+          </div>
+
+          <!-- el banquillo -->
+          @if (sleeper.enfrentamiento(); as m) {
+            @if (l.mio && m.yo.banquillo.length) {
+              <h3 class="fx__h3">Tu banquillo</h3>
+              <ul class="fx__banquillo">
+                @for (id of m.yo.banquillo; track id) {
+                  <li><span class="fx__pos">{{ jugador(id).p }}</span>{{ jugador(id).n }}<small>{{ jugador(id).e ?? 'Libre' }}@if (lesion(jugador(id).l); as l) { · <em>{{ l }}</em> }</small></li>
+                }
+              </ul>
+            }
+          }
+        } @else {
+          <p class="vacio">No hay matchups de esta semana en tu liga.</p>
+        }
+
+        <!-- la tabla de la liga -->
+        @if (sleeper.tabla().length) {
+          <div class="tabla fx__tabla" tabindex="0" aria-label="Clasificación de la liga">
+            <table>
+              <caption>Clasificación de {{ sleeper.liga()?.name }}</caption>
+              <thead><tr><th scope="col"><abbr title="Posición">#</abbr></th><th scope="col">Equipo</th><th scope="col"><abbr title="Victorias, derrotas y empates">Balance</abbr></th><th scope="col"><abbr title="Puntos a favor en la temporada">PF</abbr></th></tr></thead>
+              <tbody>
+                @for (e of sleeper.tabla(); track e.rosterId; let i = $index) {
+                  <tr [class.es-fav]="e.rosterId === sleeper.enfrentamiento()?.yo?.rosterId" [class.fx__fila--abierta]="abierto() === e.rosterId">
+                    <td class="tabla__pos">{{ i + 1 }}</td>
+                    <th scope="row">
+                      <button type="button" class="fx__eq-boton" data-sonido [attr.aria-expanded]="abierto() === e.rosterId" [attr.aria-controls]="'fx-eq-' + e.rosterId" (click)="alternar(e.rosterId)">
+                        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5" /></svg>{{ e.nombre }}
+                      </button>
+                    </th>
+                    <td>{{ e.balance }}</td>
+                    <td class="tabla__clave">{{ puntos(e.fpts) }}</td>
+                  </tr>
+                  @if (abierto() === e.rosterId) {
+                    <tr class="fx__desplegado" [id]="'fx-eq-' + e.rosterId">
+                      <td colspan="4">
+                        <div class="fx__plantilla">
+                          <div>
+                            <h4>Titulares · semana {{ sleeper.semana() }}@if (e.puntos !== null) { · <span class="num">{{ puntos(e.puntos) }}</span> puntos }</h4>
+                            <ol class="fx__titulares">
+                              @for (t of e.titulares; track t.id) {
+                                <li>
+                                  <span class="fx__pos">{{ jugador(t.id).p }}</span>
+                                  <span class="fx__nombre">{{ jugador(t.id).n }}<small>{{ jugador(t.id).e ?? 'Libre' }}@if (lesion(jugador(t.id).l); as l) { · <em>{{ l }}</em> }</small></span>
+                                  <span class="fx__pts num">{{ puntos(t.puntos) }}</span>
+                                </li>
+                              } @empty { <li class="vacio">Sin alineación esta semana.</li> }
+                            </ol>
+                          </div>
+                          @if (e.banquillo.length) {
+                            <div>
+                              <h4>Banquillo (plantilla de hoy)</h4>
+                              <ul class="fx__banquillo fx__banquillo--lista">
+                                @for (id of e.banquillo; track id) {
+                                  <li><span class="fx__pos">{{ jugador(id).p }}</span>{{ jugador(id).n }}<small>{{ jugador(id).e ?? 'Libre' }}@if (lesion(jugador(id).l); as l) { · <em>{{ l }}</em> }</small></li>
+                                }
+                              </ul>
+                            </div>
+                          }
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+    }
+  }
+
+  <!-- lo que se mueve en Sleeper -->
+  @if (sleeper.usuario() && misJugadores().length) {
+    <!-- mis titulares en directo: cómo va su partido, lo que llevan y lo que han hecho -->
+    <section class="fx__bloque" id="fx-directo" aria-labelledby="fx-dir-h">
+      <h2 id="fx-dir-h" class="fx__h">Mis jugadores en directo <span>{{ envivo.activo() ? 'se actualiza solo' : 'sin partidos en juego ahora' }}{{ sleeper.ligas().length > 1 ? ' · avisos de tus ' + sleeper.ligas().length + ' ligas' : '' }}</span></h2>
+      <ul class="dir__lista">
+        @for (f of misJugadores(); track f.id) {
+          <li class="dir__j" [class.dir__j--juega]="f.partido?.estado === 'en_juego'">
+            <span class="fx__pos">{{ f.jugador.p }}</span>
+            <span class="fx__nombre">{{ f.jugador.n }}
+              <small>{{ partidoTexto(f.partido) }}</small>
+              @if (f.linea && f.partido?.estado !== 'programado') { <small class="mu__linea">{{ f.linea }}</small> }
+            </span>
+            <span class="mu__pts"><span class="fx__pts num">{{ puntos(f.puntos) }}</span><small class="mu__proy-j num">{{ f.proy !== null ? 'proy. ' + puntos(f.proy) : '' }}</small></span>
+          </li>
+        }
+      </ul>
+      <h3 class="fx__h3">Lo último de tus jugadores</h3>
+      <ol class="dir__jugadas" aria-live="polite">
+        @for (j of envivo.jugadas(); track j.clave) {
+          <li class="dir__jugada" [class.dir__jugada--grande]="j.grande && !j.mala" [class.dir__jugada--mala]="j.mala">
+            <time class="num">{{ horaDe(j.hora) }}</time>
+            <span><b>{{ j.nombre }}</b> · {{ j.texto }}
+              <small class="dir__ligas">@for (l of j.ligas; track l.nombre; let ultima = $last) { {{ l.nombre }}@if (j.puntos === null && l.puntos !== null) { ({{ l.puntos > 0 ? '+' : '' }}{{ puntos(l.puntos) }}) }@if (!ultima) { · } }</small>
+            </span>
+            @if (j.puntos !== null) { <span class="num dir__pts">{{ j.puntos > 0 ? '+' : '' }}{{ puntos(j.puntos) }}</span> }
+          </li>
+        } @empty {
+          <li class="vacio">{{ envivo.activo() ? 'Todavía nada: en cuanto uno de tus titulares sume, sale aquí (y te avisamos en cualquier página).' : 'Cuando jueguen tus titulares, aquí irá lo que hacen y te avisaremos en cualquier página de scoreHound que tengas abierta.' }}</li>
+        }
+      </ol>
+    </section>
+  }
+
+  <section class="fx__bloque" id="fx-tendencias" aria-labelledby="fx-tend-h">
+    <h2 id="fx-tend-h" class="fx__h">Tendencias</h2>
+
+    <!-- los 10 que más puntos hicieron en la semana, por posición -->
+    <div class="fx__rk">
+      <div class="fx__rk-cab">
+        <h3 class="fx__h3">Los mejores de la semana</h3>
+        <div class="fx__rk-filtros">
+          @if (semanasRanking().length) {
+            <sh-paso-semana [semanas]="semanasRanking()" [elegida]="rkSemana()" [actual]="semana()" etiqueta="Semana del ranking" (elegir)="rkSemana.set($event)" />
+          }
+          <div class="segmento segmento--peq" role="tablist" aria-label="Puntuación">
+            @for (f of formatos; track f.id) {
+              <button type="button" role="tab" [attr.aria-selected]="f.id === rkFormato()" [tabIndex]="f.id === rkFormato() ? 0 : -1" (click)="rkFormato.set(f.id)">{{ f.nombre }}</button>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="fx__posiciones" role="tablist" aria-label="Posición">
+        @for (pos of posiciones; track pos) {
+          <button type="button" role="tab" class="fx__pos-tab" [attr.aria-selected]="pos === rkPos()" [tabIndex]="pos === rkPos() ? 0 : -1" aria-controls="fx-rk-lista" data-sonido (click)="rkPos.set(pos)">{{ pos }}</button>
+        }
+      </div>
+      <ol class="fx__tend fx__rk-lista" id="fx-rk-lista" role="tabpanel" [attr.aria-busy]="ranking.cargando()">
+        @for (x of rkFilas() ?? []; track x.id; let i = $index) {
+          <li>
+            <span class="fx__tend-pos num">{{ i + 1 }}</span>
+            <span class="fx__nombre">{{ x.nombre }}<small>{{ x.equipo ?? '' }}@if (x.rival) { contra {{ x.rival }} } · {{ x.linea }}</small></span>
+            <span class="fx__veces num">{{ puntos(x.puntos) }}</span>
+          </li>
+        } @empty {
+          <li class="vacio">{{ rkFilas() === null ? 'No se han podido cargar los puntos de esa semana.' : 'Cargando los puntos…' }}</li>
+        }
+      </ol>
+      <p class="fx__nota">Puntos de Sleeper con su puntuación {{ rkFormato() === 'ppr' ? 'PPR (1 punto por recepción)' : rkFormato() === 'half_ppr' ? 'Half PPR (medio punto por recepción)' : 'estándar' }}.@if (rkSemana() === semana()) { La semana actual aún se está jugando. }</p>
+    </div>
+
+    <h3 class="fx__h3 fx__h3--sep">Lo que se mueve en Sleeper · últimas 24 horas</h3>
+    @if (tendencias(); as t) {
+      <div class="fx__tendencias">
+        @for (lista of [{ t: 'Los más fichados', d: t.altas, c: 'alta' }, { t: 'Los más soltados', d: t.bajas, c: 'baja' }]; track lista.c) {
+          <div>
+            <h3 class="fx__h3">{{ lista.t }}</h3>
+            <ol class="fx__tend" [attr.data-tipo]="lista.c">
+              @for (x of lista.d.slice(0, 10); track x.id; let i = $index) {
+                <li>
+                  <span class="fx__tend-pos num">{{ i + 1 }}</span>
+                  <span class="fx__nombre">{{ jugador(x.id).n }}<small>{{ jugador(x.id).p }} · {{ jugador(x.id).e ?? 'Libre' }}@if (lesion(jugador(x.id).l); as l) { · <em>{{ l }}</em> }</small></span>
+                  <span class="fx__veces num">{{ lista.c === 'alta' ? '+' : '−' }}{{ x.veces.toLocaleString('es-ES') }}</span>
+                </li>
+              }
+            </ol>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="vacio">Rastreando las tendencias…</p>
+    }
+  </section>
+
+  <!-- noticias de fantasy -->
+  <section class="fx__bloque" id="fx-noticias" aria-labelledby="fx-not-h">
+    <h2 id="fx-not-h" class="fx__h">Noticias de fantasy <span>de ESPN, en inglés</span></h2>
+    <ul class="fx__noticias">
+      @for (n of noticias() ?? []; track n.enlace) {
+        <li>
+          <a [href]="n.enlace" target="_blank" rel="noopener" class="fx__noticia">
+            @if (n.imagen) { <img [src]="n.imagen" alt="" loading="lazy" /> }
+            <span class="fx__noticia-txt">
+              <small>{{ hace(n.fecha) }}@if (n.premium) { · ESPN+ }</small>
+              <b>{{ n.titulo }}</b>
+              <span>{{ n.entradilla }}</span>
+            </span>
+          </a>
+        </li>
+      } @empty {
+        <li class="vacio">{{ noticias() === null ? 'Rastreando las noticias…' : 'No hay noticias de fantasy ahora mismo.' }}</li>
+      }
+    </ul>
+  </section>
+</div>
+
+<sh-pie />

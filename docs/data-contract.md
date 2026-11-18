@@ -149,3 +149,31 @@ Una por equipo de LaLiga, Premier, Championship, NBA y NFL (los de Champions que
 ```
 
 Fuentes: `site/v2/.../teams/<id>/roster` (plantilla y, en fútbol, las cifras de cada jugador en la liga), `site/v2/.../teams/<id>` (a favor y en contra), `core/v2/.../teams/<id>/leaders` (líderes de NBA y NFL) y `site/v2/sports/soccer/<copa>/teams/<id>/schedule` (copas, jugados y con `?fixture=true` los próximos).
+
+
+## `video` en los partidos de `calendario.json`
+
+Los partidos terminados llevan `video`: el resumen de ESPN (`summary?event=`, solo si su titular dice «Highlights»), o `null` si ESPN no tiene. Lo pone `scripts/sync/videos.mjs`; lo que ya había se reutiliza y los que van sin vídeo se vuelven a mirar durante dos días.
+
+```jsonc
+"video": { "titulo": "Sevilla vs. Alavés - Game Highlights", "mp4": "https://espnmedia-cdn.akamaized.net/….mp4",
+           "poster": "https://….jpg", "web": "https://www.espn.com/video/clip/_/id/…", "duracion": 74 }
+```
+
+El `.mp4` se reproduce desde el CDN de ESPN (no pasa por Vercel) y solo cuando se le da al play.
+
+NFL: ESPN no tiene vídeos, así que `videosNflYoutube` busca el partido en la lista semanal «Game Recaps (Week N)» del canal oficial de la NFL en YouTube (id de la lista sacado de la página de listas del canal; vídeos, de su RSS). Esos llevan `"mp4": null, "youtube": "<id>"` y se abren en YouTube: la NFL bloquea la reproducción de sus vídeos fuera de YouTube.
+
+
+## `fantasy/` (página Fantasy)
+
+Lo escribe `scripts/sync/fantasy.mjs` en cada sync; si algo falla, se queda el archivo anterior.
+
+- `noticias.json`: `{ actualizadoEn, idioma: "en", fuente: "ESPN", noticias: [{ titulo, entradilla, enlace, imagen, fecha, premium }] }`. Las del feed de noticias de la NFL de ESPN con categoría «fantasy» (máx. 20).
+- `tendencias.json`: `{ actualizadoEn, temporada, semana, altas: [{ id, veces }], bajas: [...] }`. Los más fichados y soltados en Sleeper en 24 h (`/players/nfl/trending/add|drop`).
+- `jugadores.json`: `{ actualizadoEn, jugadores: { "<id de Sleeper>": { n: nombre, p: posición, e: equipo|null, l: lesión|null } } }`. Solo activos de QB, RB, WR, TE, K y DEF. Se baja como mucho una vez cada 20 h (la lista completa de Sleeper pesa 14 MB).
+
+Lo de cada usuario (ligas, plantillas, matchups) no se guarda: lo pide el navegador a la API pública de Sleeper (`api.sleeper.app/v1`, sin clave), con el nombre de usuario guardado en localStorage.
+
+
+Fútbol sin vídeo de ESPN (`videosFutbolYoutube`): se busca cada partido en YouTube (región España) y solo vale un resultado del canal de su competición que nombre a los dos equipos y, si trae marcador, con el de ese partido. Premier: DAZN Fútbol / DAZN ES (`incrustable: false`, se abre en YouTube). Championship: EFL (`incrustable: true`). Champions: el canal oficial de uno de los dos clubes (`incrustable: true`). Campos extra: `youtube`, `incrustable`, `fuente` (nombre del canal). Comprobado desde España en noviembre de 2026; si un canal cambia de política, el vídeo puede dejar de verse dentro de la página.
