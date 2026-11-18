@@ -12,7 +12,8 @@ import { Logo } from '../piezas/logo';
 import { usarMarcaDeporte } from '../piezas/marca-deporte';
 import { SonidoService } from '../datos/sonido.service';
 import { titular } from './titular';
-import { agrupar } from '../datos/agrupar';
+import { DESPLAZAMIENTO, agrupar, claveDia, tituloDia } from '../datos/agrupar';
+import { Calendario, DiaConPartidos } from '../piezas/calendario';
 
 /** Fotos propias: solo cuando encajan con el partido. Si no, el escenario son los dos escudos. */
 const FOTO_EQUIPO: Record<string, { src: string; alt: string; pos: string }> = {
@@ -41,7 +42,7 @@ const plano = (t: string) => ` ${t.normalize('NFD').replace(/\p{Diacritic}/gu, '
   selector: 'main[sh-inicio]',
   host: { id: 'top', class: 'app' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, NgTemplateOutlet, Logo, BotonSonido, FichaEquipoPieza, CuadroPlayoffs],
+  imports: [RouterLink, NgTemplateOutlet, Logo, BotonSonido, FichaEquipoPieza, CuadroPlayoffs, Calendario],
   templateUrl: './inicio-page.html',
 })
 export class InicioPage {
@@ -234,39 +235,61 @@ export class InicioPage {
   // ---------------------------------------------------------------- la liga a fondo (debajo del tablero)
   private readonly fondo = viewChild<ElementRef<HTMLElement>>('fondo');
   protected readonly lados = ['local', 'visitante'] as const;
-  /** En orden de tiempo; «En juego» solo aparece cuando hay algo en juego. */
-  protected readonly vistas = computed<('vivo' | 'jornada' | 'proximos')[]>(() => (this.vivos().length ? ['vivo', 'jornada', 'proximos'] : ['jornada', 'proximos']));
-  /**
-   * Qué partidos se ven primero: los que están en juego; si no hay, lo que esté más cerca en el tiempo,
-   * la última jornada o los próximos. Se recalcula al cambiar de liga; dentro de la liga manda el usuario.
-   */
-  protected readonly vista = linkedSignal<string, 'jornada' | 'vivo' | 'proximos'>({
-    // Solo al cambiar de liga o al llegar los datos; el directo (cada 30 s) no le quita la elección al usuario.
-    source: () => `${this.liga()}|${this.store.carga()}`,
-    computation: () => untracked(() => this.vistaInicial()),
-  });
-  private vistaInicial(): 'jornada' | 'vivo' | 'proximos' {
-    if (this.vivos().length) return 'vivo';
-    const ahora = Date.now();
-    const ultimo = this.jornada().reduce((m, p) => Math.max(m, Date.parse(p.inicio)), 0);
-    const siguiente = this.siguientes()[0] ? Date.parse(this.siguientes()[0].inicio) : Infinity;
-    if (!ultimo) return 'proximos';
-    return siguiente - ahora < ahora - ultimo ? 'proximos' : 'jornada';
-  }
-  protected readonly irVista = (i: number) => this.vista.set(this.vistas()[i]);
   protected readonly jornada = computed(() => this.store.ultimos(this.liga()));
   protected readonly vivos = computed(() => this.store.enJuego(this.liga()));
   protected readonly siguientes = computed(() => this.store.proximos(this.liga(), 21));
-  protected readonly listaPartidos = computed(() => {
-    const v = this.vista() === 'vivo' && !this.vivos().length ? 'jornada' : this.vista();
-    return v === 'jornada' ? this.jornada() : v === 'vivo' ? this.vivos() : this.siguientes();
+
+  /** Todos los partidos de la liga en la ventana del sync, por día (la noche en NBA y NFL). */
+  protected readonly porDia = computed(() => {
+    const m = new Map<string, Partido[]>();
+    for (const p of [...this.store.partidosDe(this.liga())].sort((a, b) => a.inicio.localeCompare(b.inicio))) {
+      const k = claveDia(p, this.deporte());
+      m.set(k, [...(m.get(k) ?? []), p]);
+    }
+    return m;
   });
-  /** La lista en bloques: jornada (fútbol), semana (NFL) o noche (NBA). Resultados, lo último arriba. */
-  protected readonly bloques = computed(() => {
+  protected readonly diasCalendario = computed<DiaConPartidos[]>(() =>
+    [...this.porDia()].map(([clave, ps]) => ({ clave, n: ps.length, vivo: ps.some((p) => p.estado === 'en_juego') })),
+  );
+  protected readonly desplazamiento = computed(() => DESPLAZAMIENTO[this.deporte()]);
+  /**
+   * El día que se ve primero: el de los partidos en juego; si no hay, el más cercano en el tiempo, el
+   * último jugado o el próximo. Se recalcula al cambiar de liga o al llegar los datos; luego manda el usuario.
+   */
+  protected readonly diaElegido = linkedSignal<string, string | null>({
+    source: () => `${this.liga()}|${this.store.carga()}`,
+    computation: () => untracked(() => this.diaInicial()),
+  });
+  private diaInicial(): string | null {
+    const dep = this.deporte();
+    if (this.vivos().length) return claveDia(this.vivos()[0], dep);
+    const ahora = Date.now();
+    const ult = this.jornada().reduce<Partido | null>((m, p) => (!m || p.inicio > m.inicio ? p : m), null);
+    const sig = this.siguientes()[0] ?? null;
+    if (!ult && !sig) return this.diasCalendario().at(-1)?.clave ?? null;
+    if (!ult) return claveDia(sig!, dep);
+    if (!sig) return claveDia(ult, dep);
+    return Date.parse(sig.inicio) - ahora < ahora - Date.parse(ult.inicio) ? claveDia(sig, dep) : claveDia(ult, dep);
+  }
+  protected readonly partidosDelDia = computed(() => {
+    const d = this.diaElegido();
+    return (d ? this.porDia().get(d) : null) ?? [];
+  });
+  /** Jornada (fútbol, por fechas) o semana (NFL) del día elegido, para situarlo. */
+  protected readonly contextoDia = computed(() => {
+    const ps = this.partidosDelDia();
+    if (!ps.length) return null;
+    if (this.deporte() === 'nfl') return ps[0].jornada !== null ? `Semana ${ps[0].jornada}` : null;
+    if (this.deporte() !== 'futbol') return null;
     const c = this.clasificacion();
     const equipos = c ? c.grupos.reduce((n, g) => n + g.filas.length, 0) : 0;
-    return agrupar(this.listaPartidos(), this.deporte(), Math.floor(equipos / 2), this.vista() === 'jornada');
+    return agrupar(this.store.partidosDe(this.liga()), 'futbol', Math.floor(equipos / 2)).find((b) => b.partidos.some((p) => p.id === ps[0].id))?.titulo ?? null;
   });
+  protected readonly tituloDia = (k: string) => tituloDia(k, this.deporte());
+  protected irAVivo(): void {
+    const v = this.vivos()[0];
+    if (v) this.diaElegido.set(claveDia(v, this.deporte()));
+  }
   protected readonly clasificacion = computed(() => this.store.clasificaciones()[this.liga()] ?? null);
   protected readonly ranking = computed(() => this.store.ranking(this.deporte(), [this.liga()]));
   protected readonly periodos = ['temporada', 'jornada'] as const;

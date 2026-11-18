@@ -92,3 +92,21 @@ function partir(r: Partido[], max: number): Partido[][] {
   }
   return [...partir(r.slice(0, corte), max), ...partir(r.slice(corte), max)];
 }
+
+/**
+ * Horas que se restan para decidir de qué día es un partido: la NBA y la NFL se juegan de noche en
+ * Madrid, y un partido a las 2:15 es de la noche anterior.
+ */
+export const DESPLAZAMIENTO: Record<Deporte, number> = { futbol: 0, nba: 8, nfl: 8 };
+
+/** El día de un partido (AAAA-MM-DD en hora de Madrid), con la noche de la NBA y la NFL. */
+export function claveDia(p: Partido, deporte: Deporte): string {
+  return new Date(Date.parse(p.inicio) - DESPLAZAMIENTO[deporte] * HORA).toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+}
+
+const fTitulo = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+/** «Sábado 21 de noviembre» o, en NBA y NFL, «Noche del sábado 21 de noviembre». */
+export function tituloDia(clave: string, deporte: Deporte): string {
+  const t = fTitulo.format(new Date(`${clave}T12:00:00Z`)).replace(',', '');
+  return DESPLAZAMIENTO[deporte] ? `Noche del ${t}` : t.charAt(0).toUpperCase() + t.slice(1);
+}

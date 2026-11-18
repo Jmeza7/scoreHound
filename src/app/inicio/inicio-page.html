@@ -134,21 +134,18 @@
   <section class="bloque" id="liga-partidos" aria-labelledby="lp-h">
     <div class="bloque__cab">
       <h3 id="lp-h">Partidos</h3>
-      <div class="segmento" role="tablist" aria-label="Qué partidos" (keydown)="teclas($event, vistas().length, vistas().indexOf(vista()), irVista)">
-        @for (v of vistas(); track v) {
-          <button type="button" role="tab" [attr.aria-selected]="v === vista()" [tabIndex]="v === vista() ? 0 : -1" aria-controls="lp-lista" (click)="vista.set(v)">
-            {{ v === 'jornada' ? 'Última jornada' : v === 'vivo' ? 'En juego' : 'Próximos' }}
-            <span>{{ v === 'jornada' ? jornada().length : v === 'vivo' ? vivos().length : siguientes().length }}</span>
-          </button>
-        }
-      </div>
+      @if (vivos().length) {
+        <button type="button" class="bloque__boton bloque__boton--vivo" data-sonido (click)="irAVivo()"><span class="vivo">{{ vivos().length }} en juego</span></button>
+      }
     </div>
-    <div id="lp-lista" role="tabpanel">
-      @for (b of bloques(); track b.clave) {
-        <section class="jornada" [attr.aria-label]="b.titulo">
-          <h4 class="jornada__h">{{ b.titulo }} <span>{{ b.partidos.length }} {{ b.partidos.length === 1 ? 'partido' : 'partidos' }}</span></h4>
-          <ul class="tarjetas">
-            @for (p of b.partidos; track p.id; let i = $index) {
+    <div class="partidos-dia">
+      <sh-calendario class="partidos-dia__cal" [dias]="diasCalendario()" [elegido]="diaElegido()" [desplazamiento]="desplazamiento()" [etiqueta]="'Días con partidos de ' + info[liga()].nombre" (elegir)="diaElegido.set($event)" />
+      <div class="partidos-dia__lista" aria-live="polite">
+        @if (diaElegido(); as d) {
+          <h4 class="jornada__h">{{ tituloDia(d) }}@if (contextoDia(); as c) { <span>{{ c }}</span> }</h4>
+        }
+        <ul class="tarjetas">
+          @for (p of partidosDelDia(); track p.id; let i = $index) {
             <li class="tarjeta" [style.--i]="i" [class.es-fav]="fav.es(p.local.equipo) || fav.es(p.visitante.equipo)">
               <p class="tarjeta__cuando" [class.vivo]="p.estado === 'en_juego'">{{ cuando(p) }}</p>
               @for (lado of lados; track lado) {
@@ -166,12 +163,11 @@
                 <p class="tarjeta__extra">{{ p.sede }}</p>
               }
             </li>
-            }
-          </ul>
-        </section>
-      } @empty {
-        <p class="vacio">{{ vista() === 'vivo' ? 'No hay partidos en juego ahora mismo.' : vista() === 'proximos' ? 'No hay partidos en las próximas tres semanas.' : 'Sin partidos terminados en las dos últimas semanas.' }}</p>
-      }
+          } @empty {
+            <li class="vacio">{{ store.carga() === 'cargando' ? 'Rastreando los partidos…' : 'No hay partidos en estas fechas.' }}</li>
+          }
+        </ul>
+      </div>
     </div>
   </section>
 

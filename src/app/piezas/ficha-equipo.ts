@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
+import { DESPLAZAMIENTO, claveDia, tituloDia } from '../datos/agrupar';
+import { Calendario, DiaConPartidos } from './calendario';
 import { DatosStore } from '../datos/datos.store';
 import { FavoritosService } from '../datos/favoritos.service';
 import { dia, hora } from '../datos/formato';
@@ -19,6 +21,7 @@ const PESTANAS: { id: Pestana; nombre: string }[] = [
 @Component({
   selector: 'sh-ficha-equipo',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Calendario],
   templateUrl: './ficha-equipo.html',
 })
 export class FichaEquipoPieza {
@@ -45,6 +48,35 @@ export class FichaEquipoPieza {
   protected readonly suyos = computed(() => this.store.todos().filter((p) => p.local.equipo === this.id() || p.visitante.equipo === this.id()));
   protected readonly recientes = computed(() => this.suyos().filter((p) => p.estado === 'final').sort((a, b) => b.inicio.localeCompare(a.inicio)).slice(0, 6));
   protected readonly siguientes = computed(() => this.suyos().filter((p) => p.estado === 'programado').sort((a, b) => a.inicio.localeCompare(b.inicio)).slice(0, 5));
+  // ---------------------------------------------------------------- su calendario
+  protected readonly desplazamiento = computed(() => DESPLAZAMIENTO[this.equipo()?.deporte ?? 'futbol']);
+  private readonly porDia = computed(() => {
+    const dep = this.equipo()?.deporte ?? 'futbol';
+    const m = new Map<string, Partido[]>();
+    for (const p of [...this.suyos()].sort((a, b) => a.inicio.localeCompare(b.inicio))) {
+      const k = claveDia(p, dep);
+      m.set(k, [...(m.get(k) ?? []), p]);
+    }
+    return m;
+  });
+  protected readonly diasCalendario = computed<DiaConPartidos[]>(() => [...this.porDia()].map(([clave, ps]) => ({ clave, n: ps.length, vivo: ps.some((p) => p.estado === 'en_juego') })));
+  /** Primero, su próximo partido; si no tiene, el último que jugó. */
+  protected readonly diaElegido = linkedSignal<string, string | null>({
+    source: () => this.id(),
+    computation: () => {
+      const dep = this.equipo()?.deporte ?? 'futbol';
+      const p = this.siguientes()[0] ?? this.recientes()[0];
+      return p ? claveDia(p, dep) : null;
+    },
+  });
+  protected readonly partidosDelDia = computed(() => {
+    const d = this.diaElegido();
+    return (d ? this.porDia().get(d) : null) ?? [];
+  });
+  protected tituloDia(k: string): string {
+    return tituloDia(k, this.equipo()?.deporte ?? 'futbol');
+  }
+
   /** La plantilla por líneas, en el orden en que llegan (porteros, defensas… / ataque, defensa…). */
   protected readonly lineas = computed(() => {
     const m = new Map<string, FichaEquipo['plantilla']>();

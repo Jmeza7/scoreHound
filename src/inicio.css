@@ -387,7 +387,7 @@ a.capa__noticia:hover .capa__noticia-titulo { text-decoration: underline; text-d
 
 /* los partidos en bloques: jornada, semana o noche, con su cabecera pegada al hacer scroll */
 .jornada + .jornada { margin-top: 28px; }
-.jornada__h { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; font: 400 26px/1.1 var(--serif); letter-spacing: -0.01em; color: var(--marfil); }
+.jornada__h { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 4px; margin: 0 0 14px; font: 400 26px/1.1 var(--serif); letter-spacing: -0.01em; color: var(--marfil); }
 .jornada__h::first-letter { text-transform: uppercase; }
 .jornada__h span { font: 400 12px/1 var(--sans); letter-spacing: 0; color: var(--ceniza); }
 
@@ -474,3 +474,30 @@ a.capa__noticia:hover .capa__noticia-titulo { text-decoration: underline; text-d
   .cuadro { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; border: 0; }
   .cuadro__hoja { padding: 16px; }
 }
+
+/* ---------------------------------------------------------------- partidos por día: el calendario y el día elegido */
+.partidos-dia { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }
+.partidos-dia__cal { position: sticky; top: calc(var(--barra-h) + 76px); }
+@media (max-width: 899px) { .partidos-dia { grid-template-columns: minmax(0, 1fr); gap: 20px; } .partidos-dia__cal { position: static; } }
+.cal { display: grid; gap: 6px; padding: 14px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 16px; }
+.cal__mes { font: 400 18px/1 var(--serif); margin: 4px 2px 2px; }
+.cal__mes::first-letter { text-transform: uppercase; }
+.cal__rejilla { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.cal__dsem { text-align: center; font: 500 10px/1 var(--sans); color: var(--ceniza-2); padding: 4px 0; }
+.cal__dia { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-height: 36px; border-radius: 10px; font: 500 14px/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--marfil); background: var(--noche-2); transition: background-color 140ms var(--ease), color 140ms var(--ease); }
+.cal__dia i { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); font: 500 9px/1 var(--sans); color: var(--ceniza); font-style: normal; }
+.cal__dia i:empty::before { content: ""; display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--sangre); }
+button.cal__dia:hover { background: var(--noche-3); }
+button.cal__dia:active { transform: scale(.95); }
+.cal__dia[aria-pressed="true"] { background: var(--sangre); color: var(--noche); }
+.cal__dia[aria-pressed="true"] i { color: var(--noche); }
+.cal__dia[aria-pressed="true"] i:empty::before { background: var(--noche); }
+.cal__dia.es-hoy { box-shadow: inset 0 0 0 1px var(--foco); }
+.cal__dia--vivo i:empty::before, .cal__dia--vivo i { color: var(--sangre-txt); }
+.cal__dia--libre { background: none; color: var(--ceniza-2); font-weight: 400; }
+.cal__hueco { aspect-ratio: 1; }
+.bloque__boton--vivo { border-color: var(--sangre); }
+.ficha__forma { display: flex; gap: 6px; margin-top: -8px; }
+.ficha sh-calendario { display: block; max-width: 360px; }
+.ficha .cal { background: var(--noche-2); }
+.ficha button.cal__dia:not([aria-pressed="true"]) { background: var(--noche-3); }
