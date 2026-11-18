@@ -7,6 +7,7 @@ import { Reloj, dia, haceCuanto, hora } from '../datos/formato';
 import { DEPORTES, Deporte, Equipo, FilaClasificacion, INFO_LIGA, LigaSlug, Noticia, Partido } from '../datos/tipos';
 import { BotonSonido } from '../piezas/boton-sonido';
 import { FichaEquipoPieza } from '../piezas/ficha-equipo';
+import { CuadroPlayoffs } from '../piezas/cuadro-playoffs';
 import { Logo } from '../piezas/logo';
 import { usarMarcaDeporte } from '../piezas/marca-deporte';
 import { SonidoService } from '../datos/sonido.service';
@@ -40,7 +41,7 @@ const plano = (t: string) => ` ${t.normalize('NFD').replace(/\p{Diacritic}/gu, '
   selector: 'main[sh-inicio]',
   host: { id: 'top', class: 'app' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, NgTemplateOutlet, Logo, BotonSonido, FichaEquipoPieza],
+  imports: [RouterLink, NgTemplateOutlet, Logo, BotonSonido, FichaEquipoPieza, CuadroPlayoffs],
   templateUrl: './inicio-page.html',
 })
 export class InicioPage {
@@ -203,6 +204,20 @@ export class InicioPage {
   // ---------------------------------------------------------------- el panel del equipo
   private readonly panel = viewChild<ElementRef<HTMLDialogElement>>('panel');
   protected readonly equipoAbierto = signal<string | null>(null);
+
+  // ---------------------------------------------------------------- el cuadro de playoffs
+  private readonly cuadro = viewChild<ElementRef<HTMLDialogElement>>('cuadro');
+  protected readonly cuadroAbierto = signal(false);
+  protected abrirCuadro(): void {
+    this.cuadroAbierto.set(true);
+    this.cuadro()?.nativeElement.showModal();
+  }
+  protected cerrarCuadro(): void {
+    this.cuadro()?.nativeElement.close();
+  }
+  protected clicCuadro(e: MouseEvent): void {
+    if (e.target === this.cuadro()?.nativeElement) this.cerrarCuadro();
+  }
 
   protected abrirEquipo(id: string): void {
     this.equipoAbierto.set(id);

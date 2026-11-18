@@ -176,7 +176,15 @@
   </section>
 
   <section class="bloque" id="liga-clasificacion" aria-labelledby="lc-h">
-    <div class="bloque__cab"><h3 id="lc-h">Clasificación</h3></div>
+    <div class="bloque__cab">
+      <h3 id="lc-h">Clasificación</h3>
+      @if (deporte() !== 'futbol' && clasificacion()) {
+        <button type="button" class="bloque__boton" data-sonido (click)="abrirCuadro()">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h4v4H2zM2 12h4v4H2zM6 6h3v8H6M9 10h3M12 8h4v4h-4z" /></svg>
+          Cuadro de playoffs si terminara hoy
+        </button>
+      }
+    </div>
     @if (clasificacion(); as c) {
       <div class="tablas" [class.tablas--varias]="c.grupos.length > 1">
         @for (g of c.grupos; track g.nombre) {
@@ -266,6 +274,13 @@
     </div>
   </section>
 </div>
+
+<!-- el cuadro de playoffs (NBA y NFL), otro <dialog> nativo -->
+<dialog #cuadro class="cuadro" aria-labelledby="cuadro-h" (click)="clicCuadro($event)" (close)="cuadroAbierto.set(false)">
+  @if (cuadroAbierto() && clasificacion(); as c) {
+    <sh-cuadro-playoffs [deporte]="deporte() === 'nba' ? 'nba' : 'nfl'" [clasificacion]="c" (cerrar)="cerrarCuadro()" />
+  }
+</dialog>
 
 <!-- la ficha del equipo: un <dialog> nativo (foco, Escape y fondo gratis) -->
 <dialog #panel class="ficha" aria-labelledby="ficha-h" (click)="clicPanel($event)" (close)="equipoAbierto.set(null)">

@@ -58,13 +58,13 @@
   - Fútbol: goleadores, asistentes, mejor portero
   - NFL: passing yards, rushing yards, receiving yards
   - NBA: puntos por partido, tapones, asistencias
-- [ ] **Página de equipo:** plantilla, mejores jugadores, camiseta, resultados y calendario
+- [x] **Ficha de equipo** (en la portada, no página aparte): competiciones con copas, plantilla, mejores jugadores, resultados y calendario. Falta la camiseta
 - [ ] Todo accesible desde las tarjetas de partido, liga y equipo
 
 ## FASE 3 — Brackets
-- [ ] Bracket NBA «si terminara hoy», con play-in incluido
-- [ ] Bracket NFL «si terminara hoy», aplicando los desempates principales (récord, división, conferencia)
-- [ ] Aviso visible de «Proyección, no oficial»
+- [x] Bracket NBA «si terminara hoy», con play-in incluido
+- [x] Bracket NFL «si terminara hoy», con los puestos y desempates de ESPN (playoffSeed)
+- [x] Aviso visible de «Proyección, no oficial»
 
 ## FASE 4 — Fantasy (Sleeper)
 - [ ] Pestaña Fantasy: cada usuario introduce su nombre de usuario de Sleeper (API pública de solo lectura, sin login) y se guarda en localStorage
@@ -76,7 +76,6 @@
 ---
 
 ## Ideas para después
-- **Vista de partidos más ordenada cuando hay muchos** (NBA, Championship): agrupar por día, o una lista compacta con la opción de abrir cada tarjeta. Pedido por Juan el 18 nov 2026, para después.
 
 ## Decisiones tomadas
 - 2026-11-17 · **Rutina de los lunes: retirada.** Ni fuente de datos ni capa editorial. Rutina en pausa.
@@ -90,3 +89,4 @@
 
 ## Registro de cambios de alcance
 - 2026-11-17: Alcance v2 definido (4 fases).
+- 2026-11-18: Juan adelanta trabajo de las fases 2 y 3 mientras la 1 espera el deploy: partidos por jornada, semana o noche (antes en «Ideas»), ficha de equipo ampliada (fase 2) y cuadro de playoffs NBA y NFL (fase 3).
