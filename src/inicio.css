@@ -580,3 +580,23 @@ button.cal__dia:active { transform: scale(.95); }
 .reproductor__fuente { font-size: 12px; color: var(--ceniza); }
 .reproductor__fuente a { margin-left: 6px; color: var(--marfil-2); }
 @media (max-width: 639px) { .reproductor { width: 100%; border-radius: 0; border: 0; } .reproductor__hoja { padding: 12px; } }
+
+/* el enlace a Fantasy en la barra de la portada */
+.barra__fantasy { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--hilo); color: var(--marfil-2); font-weight: 500; text-decoration: none; transition: border-color 160ms var(--ease), color 160ms var(--ease); }
+.barra__fantasy:hover { color: var(--marfil); border-color: var(--hilo-2); }
+.barra__fantasy { gap: 8px; }
+.barra__fantasy svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.barra__logo { flex: none; }
+@media (max-width: 639px) {
+  .barra__fantasy { width: 36px; padding: 0; justify-content: center; }
+  .barra__fantasy span { display: none; }
+  .barra__fin { gap: 6px; }
+  .barra .sonido, .barra__buscar { width: 36px; height: 36px; }
+}
+@media (max-width: 479px) {
+  .barra { padding: 0 12px; gap: 6px; }
+  .barra__logo .logo-img { height: 32px; }
+  .pest { padding: 0 6px; }
+  .pest[aria-selected="true"]::after { left: 6px; right: 6px; }
+}
+@media (max-width: 379px) { .barra__logo .logo-img { height: 28px; } .barra { gap: 4px; } }
