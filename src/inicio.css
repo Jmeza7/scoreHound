@@ -370,3 +370,10 @@ tr.es-fav .tabla__eq { color: var(--sangre-txt); }
 .noticias__lista li { padding: 12px 0; border-bottom: 1px solid var(--hilo); }
 .noticias__lista li:first-child { padding-top: 0; }
 @media (max-width: 1023px) { .noticias { grid-template-columns: 1fr; } }
+
+/* la noticia del partido, dentro del escenario: un enlace discreto bajo los datos */
+.capa__noticia { display: grid; gap: 6px; max-width: 560px; margin-top: 16px; padding: 12px 14px; border-left: 2px solid var(--sangre); background: rgb(10 10 9 / .55); backdrop-filter: blur(6px); border-radius: 0 10px 10px 0; color: inherit; text-decoration: none; transition: background-color 160ms var(--ease); }
+a.capa__noticia:hover { background: rgb(10 10 9 / .75); }
+a.capa__noticia:hover .capa__noticia-titulo { text-decoration: underline; text-decoration-color: var(--sangre); text-underline-offset: 4px; }
+.capa__noticia-titulo { font-weight: 500; font-size: 15px; line-height: 1.35; color: var(--marfil); text-wrap: pretty; }
+@media (max-width: 639px) { .capa__noticia { margin-top: 12px; } .capa__noticia-titulo { font-size: 14px; } .capa__porque { display: none; } }

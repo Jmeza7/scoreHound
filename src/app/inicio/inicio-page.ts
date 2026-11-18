@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { DatosStore } from '../datos/datos.store';
 import { FavoritosService } from '../datos/favoritos.service';
 import { Reloj, dia, haceCuanto, hora } from '../datos/formato';
-import { DEPORTES, Deporte, Equipo, FilaClasificacion, INFO_LIGA, LigaSlug, Partido } from '../datos/tipos';
+import { DEPORTES, Deporte, Equipo, FilaClasificacion, INFO_LIGA, LigaSlug, Noticia, Partido } from '../datos/tipos';
 import { Logo } from '../piezas/logo';
 import { titular } from './titular';
 
@@ -24,7 +24,12 @@ interface Escena {
   partido: Partido;
   foto: { src: string; alt: string; pos: string } | null;
   recorte: string | null;
+  /** La noticia de ESPN o AS que habla de este partido o de sus equipos, si la hay. */
+  noticia: Noticia | null;
 }
+
+/** Texto sin tildes ni mayúsculas, para comparar nombres de equipos con titulares. */
+const plano = (t: string) => ` ${t.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `;
 
 const FRANJAS = 7;
 
@@ -73,13 +78,48 @@ export class InicioPage {
     if (!p) return null;
     const dep = INFO_LIGA[p.liga].deporte;
     const foto = dep === 'futbol' ? FOTO_EQUIPO[p.local.equipo] ?? FOTO_EQUIPO[p.visitante.equipo] ?? null : FOTO_DEPORTE[dep] ?? null;
-    return { clave: p.id, partido: p, foto, recorte: dep === 'futbol' ? null : p.estrella?.foto ?? null };
+    return { clave: p.id, partido: p, foto, recorte: dep === 'futbol' ? null : p.estrella?.foto ?? null, noticia: this.noticiaDe(p) };
   });
 
   protected readonly titular = computed(() => {
     const e = this.escena();
     return e ? titular(e.partido, (id) => this.store.equipo(id)) : '';
   });
+
+  // ---------------------------------------------------------------- la noticia del partido
+  /** Cómo se puede nombrar a un equipo en un titular: «FC Barcelona», «Barcelona», «Barça»… */
+  private nombres(id: string): string[] {
+    const e = this.store.equipo(id);
+    if (!e) return [];
+    const quita = (t: string) => t.replace(/^(fc|cf|cd|ud|sd|rcd|rc|ca|club|afc)\s+/i, '').replace(/\s+(fc|cf|afc)$/i, '');
+    return [...new Set([e.nombre, e.corto, quita(e.nombre)].map((n) => plano(n).trim()).filter((n) => n.length >= 4))];
+  }
+
+  /**
+   * La noticia que mejor cuenta algo de este partido: la que nombra a los dos equipos gana a la que
+   * nombra a uno; si es un partido jugado, mejor la publicada después de empezar; a igualdad, la más reciente.
+   */
+  private noticiaDe(p: Partido): Noticia | null {
+    const lista = this.store.noticias()[p.liga]?.noticias ?? [];
+    const nl = this.nombres(p.local.equipo);
+    const nv = this.nombres(p.visitante.equipo);
+    const inicio = Date.parse(p.inicio);
+    let mejor: { n: Noticia; puntos: number } | null = null;
+    for (const n of lista) {
+      const t = plano(`${n.titulo} ${n.entradilla}`);
+      const enTitulo = plano(n.titulo);
+      const l = nl.some((x) => t.includes(` ${x} `));
+      const v = nv.some((x) => t.includes(` ${x} `));
+      if (!l && !v) continue;
+      const enCabecera = nl.concat(nv).some((x) => enTitulo.includes(` ${x} `));
+      // Con un solo equipo, tiene que estar en el titular: si solo sale en la entradilla, la noticia va de otra cosa.
+      if (!(l && v) && !enCabecera) continue;
+      let puntos = (l && v ? 10 : 4) + (enCabecera ? 2 : 0);
+      if (p.estado === 'final' && Date.parse(n.fecha) >= inicio) puntos += 3;
+      if (!mejor || puntos > mejor.puntos || (puntos === mejor.puntos && n.fecha > mejor.n.fecha)) mejor = { n, puntos };
+    }
+    return mejor?.n ?? null;
+  }
 
   // ---------------------------------------------------------------- la persiana entre escenas
   /** La escena que se va: se pinta en franjas encima de la nueva y cada franja se retira. */

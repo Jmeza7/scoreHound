@@ -13,8 +13,8 @@ const RSS_AS = {
   nfl: `${AS}/masdeporte/subsection/nfl/`,
 };
 
-const DIAS = 7;
-const MAX = 12;
+const DIAS = 10;
+const MAX = 40;
 const DIA = 86_400_000;
 
 const sinCdata = (s) => s.replace(/^<!\[CDATA\[/, '').replace(/\]\]>$/, '');

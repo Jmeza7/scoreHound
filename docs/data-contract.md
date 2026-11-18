@@ -102,7 +102,7 @@ Los líderes de la temporada (`scripts/sync/lideres.mjs`). Es un extra: si ESPN 
 - Diez jugadores por categoría como mucho. `foto` es el retrato de ESPN (casi siempre en NBA y NFL; rara vez en fútbol) o `null`.
 
 ## `public/data/ligas/<liga>/noticias.json`
-Titulares de los últimos 7 días (`scripts/sync/noticias.mjs`), como mucho 12, del más reciente al más antiguo y sin repetidos. Fuentes: la API de noticias de **ESPN en español** (las seis competiciones) y los **RSS públicos de AS** (LaLiga, Champions, NBA y NFL; Premier y Championship no tienen uno propio). Es un extra: si falla, se conserva el archivo anterior.
+Titulares de los últimos 10 días (`scripts/sync/noticias.mjs`), como mucho 40, del más reciente al más antiguo y sin repetidos. La portada los usa para contar algo de cada partido del escenario: busca la noticia que nombra a sus equipos. Fuentes: la API de noticias de **ESPN en español** (las seis competiciones) y los **RSS públicos de AS** (LaLiga, Champions, NBA y NFL; Premier y Championship no tienen uno propio). Es un extra: si falla, se conserva el archivo anterior.
 ```json
 { "liga": "laliga", "actualizadoEn": "…",
   "noticias": [ { "titulo": "…", "entradilla": "…", "enlace": "https://as.com/…", "fuente": "AS", "fecha": "2026-11-17T21:05:00.000Z" } ] }
