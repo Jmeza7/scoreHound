@@ -16,7 +16,7 @@ import { importancia, rangos } from './importancia.mjs';
 import { lideresDeLiga } from './lideres.mjs';
 import { archivoFicha, fichaDeEquipo, ligaPrincipal } from './fichas.mjs';
 import { noticiasDeLiga } from './noticias.mjs';
-import { videosDeLiga } from './videos.mjs';
+import { videosDeLiga, videosNflYoutube } from './videos.mjs';
 import { jugadoresFantasy, noticiasFantasy, tendenciasFantasy } from './fantasy.mjs';
 import { validaCalendario, validaClasificacion, validaEquipos, validaEstado } from './valida.mjs';
 
@@ -211,6 +211,11 @@ async function main() {
       try {
         const previo = await leeJson(join(SALIDA, 'ligas', liga.slug, 'calendario.json'));
         const pedidos = await videosDeLiga(liga, calendario, previo, json, enParalelo, ESPN_SITE);
+        if (liga.deporte === 'nfl') {
+          const porId = new Map(eqs.map((e) => [e.id, e]));
+          const yt = await videosNflYoutube(calendario, (id) => [porId.get(id)?.nombre, porId.get(id)?.corto]).catch(() => 0);
+          console.log(`   nfl: ${yt} resúmenes del canal de la NFL en YouTube`);
+        }
         const con = calendario.partidos.filter((p) => p.video).length;
         console.log(`   ${liga.slug}: ${con} resúmenes en vídeo (${pedidos} consultados)`);
       } catch (e) {

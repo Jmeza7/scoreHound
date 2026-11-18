@@ -162,6 +162,8 @@ Los partidos terminados llevan `video`: el resumen de ESPN (`summary?event=`, so
 
 El `.mp4` se reproduce desde el CDN de ESPN (no pasa por Vercel) y solo cuando se le da al play.
 
+NFL: ESPN no tiene vídeos, así que `videosNflYoutube` busca el partido en la lista semanal «Game Recaps (Week N)» del canal oficial de la NFL en YouTube (id de la lista sacado de la página de listas del canal; vídeos, de su RSS). Esos llevan `"mp4": null, "youtube": "<id>"` y se abren en YouTube: la NFL bloquea la reproducción de sus vídeos fuera de YouTube.
+
 
 ## `fantasy/` (página Fantasy)
 
