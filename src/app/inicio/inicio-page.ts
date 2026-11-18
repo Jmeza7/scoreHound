@@ -31,7 +31,7 @@ const FOTO_DEPORTE: Partial<Record<Deporte, { src: string; alt: string; pos: str
 interface Escena {
   clave: string;
   partido: Partido;
-  foto: { src: string; alt: string; pos: string } | null;
+  foto: { src: string; alt: string; pos: string; srcset?: string } | null;
   /** Crédito de la foto cuando lo pide su licencia (estadios de Commons). */
   credito: string | null;
   /** Los colores de los dos equipos, para teñir el escenario (local a la izquierda). */
@@ -122,7 +122,7 @@ export class InicioPage {
     // Fútbol: la foto propia del equipo si la hay; si no, el estadio del que juega en casa (Commons).
     const est = this.store.estadios()[p.local.equipo];
     const propia = FOTO_EQUIPO[p.local.equipo] ?? FOTO_EQUIPO[p.visitante.equipo] ?? null;
-    const foto = dep !== 'futbol' ? FOTO_DEPORTE[dep] ?? null : propia ?? (est ? { src: est.archivo, alt: `${est.estadio}, el estadio del ${this.corto(p.local.equipo)}`, pos: '50% 50%' } : null);
+    const foto = dep !== 'futbol' ? FOTO_DEPORTE[dep] ?? null : propia ?? (est ? { src: est.archivo, srcset: est.hd ? `${est.archivo} 1280w, ${est.hd} 2560w` : undefined, alt: `${est.estadio}, el estadio del ${this.corto(p.local.equipo)}`, pos: '50% 50%' } : null);
     const credito = dep === 'futbol' && !propia && est ? `Foto: ${est.autor}, ${est.licencia}, Wikimedia Commons` : null;
     return {
       clave: p.id,
@@ -207,7 +207,6 @@ export class InicioPage {
       untracked(() => {
         if (this.anterior && e && this.anterior.escena.clave !== e.clave) {
           this.saliente.set(this.anterior);
-          this.sonido.desgarro();
           clearTimeout(this.temporizador);
           this.temporizador = setTimeout(() => this.saliente.set(null), 620);
         }

@@ -4,8 +4,14 @@ import { Deporte } from './tipos';
 const CLAVE = 'sh-sonido';
 const VOL_MUSICA = 0.32;
 const FUNDIDO = 0.8;
-/** Lo que suena al hacer clic: elegir un partido, un equipo o una pestaña. */
-const CON_SONIDO = '[role="tab"], .partido, .escudo, .tabla__eq, .tarjeta__nombre, .capa__accion, .fondo__indice a, [data-sonido]';
+/**
+ * Lo que suena al hacer clic: solo los controles marcados con data-sonido, que abren algo grande (las
+ * estadísticas o el resumen de un partido, el cuadro de playoffs, el directo). Lo que se hace decenas de
+ * veces por visita (pestañas, elegir partido o día, filas, escudos) va en silencio.
+ */
+const CON_SONIDO = '[data-sonido]';
+/** Entre dos efectos de clic, al menos esto: que nunca suene en ráfaga. */
+const PAUSA_CLIC = 4000;
 
 /** public/sonidos.json, que escribe scripts/sonidos.mjs con lo que haya en soundtrack/ y soundeffects/. */
 export interface Manifiesto {
@@ -38,6 +44,7 @@ export class SonidoService {
   private pista: Pista | null = null;
   private voz: AudioBufferSourceNode | null = null;
   private ocupadoHasta = 0;
+  private ultimoClic = -Infinity;
   private readonly buffers = new Map<string, Promise<AudioBuffer | null>>();
 
   constructor() {
@@ -50,13 +57,13 @@ export class SonidoService {
     this.doc.addEventListener('pointerdown', desbloquear, true);
     this.doc.addEventListener('keydown', desbloquear, true);
     this.doc.addEventListener('visibilitychange', () => this.aplicarEstado());
-    // Un clic dentro de un deporte suena a ese deporte, pero solo en lo que elige algo: un partido, un
-    // equipo, una pestaña. Cerrar, volver o abrir un menú no suena. Para sumar un control: data-sonido.
+    // Un clic en un control con data-sonido suena al deporte que se está viendo, como mucho uno cada 4 s.
     this.doc.addEventListener('click', (e) => {
       const d = this.doc.documentElement.dataset['deporte'] as Deporte | undefined;
       const el = (e.target as Element | null)?.closest(CON_SONIDO);
       if (!d || !el || el.closest('[data-sin-sonido]')) return;
-      if (el.getAttribute('aria-selected') === 'true' || (el.matches('.partido') && el.getAttribute('aria-pressed') === 'true')) return; // ya estaba elegido
+      if (performance.now() < this.ultimoClic + PAUSA_CLIC) return;
+      this.ultimoClic = performance.now();
       void this.efecto(d, 'clic');
     });
     fetch('sonidos.json')
@@ -123,30 +130,6 @@ export class SonidoService {
     if (d === 'futbol') this.silbato(a.ctx, a.t);
     else if (d === 'nba') this.bote(a.ctx, a.t);
     else this.bocina(a.ctx, a.t);
-  }
-
-  /** El desgarro del escenario: papel que se rasga, un ruido a tirones. */
-  desgarro(): void {
-    const a = this.listo();
-    if (!a) return;
-    const { ctx, t } = a;
-    const ruido = this.ruido(ctx, 0.4);
-    const filtro = ctx.createBiquadFilter();
-    filtro.type = 'bandpass';
-    filtro.Q.value = 0.7;
-    filtro.frequency.setValueAtTime(2400, t);
-    filtro.frequency.exponentialRampToValueAtTime(1200, t + 0.35);
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    // Tirones irregulares: la fibra cede a trozos.
-    let x = t;
-    for (const [dt, v] of [[0.02, 0.1], [0.05, 0.03], [0.04, 0.16], [0.03, 0.05], [0.06, 0.2], [0.05, 0.08], [0.07, 0.14], [0.08, 0.0001]] as const) {
-      x += dt;
-      g.gain.exponentialRampToValueAtTime(v, x);
-    }
-    ruido.connect(filtro).connect(g).connect(this.salida!);
-    ruido.start(t);
-    ruido.stop(t + 0.42);
   }
 
   /** Un touchdown (o una jugada grande) de uno de mis jugadores de fantasy: un arpegio que sube. */
