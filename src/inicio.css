@@ -124,12 +124,18 @@
 .capa__accion:active { transform: scale(.97); }
 .capa--vacia { display: grid; place-items: center; color: var(--ceniza); }
 
-/* la persiana: la escena que se va, cortada en franjas que se retiran por turnos, arriba y abajo */
-.persiana { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.franja { position: absolute; inset: 0; clip-path: inset(0 calc(100% - (var(--f) + 1) * 100% / var(--n)) 0 calc(var(--f) * 100% / var(--n))); animation: franja-sale 560ms var(--ease) both; animation-delay: calc(var(--f) * 40ms); }
-.franja:nth-child(even) { animation-name: franja-sale-abajo; }
-@keyframes franja-sale { to { transform: translateY(-100%); } }
-@keyframes franja-sale-abajo { to { transform: translateY(100%); } }
+/* el desgarro: la escena que se va, rota en dos trozos por un borde irregular. Cada trozo gira desde su
+   esquina de abajo, como un papel que se rasga de arriba abajo, y se va hacia su lado. El borde claro y la
+   sombra salen de un drop-shadow en el trozo, que sigue el recorte del papel. Solo transform y opacity. */
+.desgarro { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.trozo { position: absolute; inset: 0; filter: drop-shadow(0 0 1.2px rgb(255 244 228 / .85)) drop-shadow(0 14px 28px rgb(0 0 0 / .7)); animation: 560ms cubic-bezier(.55, 0, .25, 1) both; }
+.trozo__papel { position: absolute; inset: 0; }
+.trozo--izq { transform-origin: 0 100%; animation-name: trozo-izq; }
+.trozo--der { transform-origin: 100% 100%; animation-name: trozo-der; }
+.trozo--izq .trozo__papel { clip-path: polygon(0 0, 50.5% 0%, 47.8% 2.5%, 49.7% 5%, 49.3% 7.5%, 50.1% 10%, 51.3% 12.5%, 51.9% 15%, 52.4% 17.5%, 51.8% 20%, 53.7% 22.5%, 56.7% 25%, 54.1% 27.5%, 56.6% 30%, 57% 32.5%, 59.9% 35%, 57.9% 37.5%, 59.6% 40%, 57.7% 42.5%, 57.4% 45%, 60.1% 47.5%, 60.9% 50%, 57.2% 52.5%, 58.1% 55%, 57% 57.5%, 58.7% 60%, 58.7% 62.5%, 60.9% 65%, 59.2% 67.5%, 59% 70%, 58.6% 72.5%, 58.1% 75%, 57.9% 77.5%, 59.9% 80%, 60.3% 82.5%, 60% 85%, 60.5% 87.5%, 59.8% 90%, 59.4% 92.5%, 59.6% 95%, 58.9% 97.5%, 60.9% 100%, 0 100%); }
+.trozo--der .trozo__papel { clip-path: polygon(50.5% 0%, 47.8% 2.5%, 49.7% 5%, 49.3% 7.5%, 50.1% 10%, 51.3% 12.5%, 51.9% 15%, 52.4% 17.5%, 51.8% 20%, 53.7% 22.5%, 56.7% 25%, 54.1% 27.5%, 56.6% 30%, 57% 32.5%, 59.9% 35%, 57.9% 37.5%, 59.6% 40%, 57.7% 42.5%, 57.4% 45%, 60.1% 47.5%, 60.9% 50%, 57.2% 52.5%, 58.1% 55%, 57% 57.5%, 58.7% 60%, 58.7% 62.5%, 60.9% 65%, 59.2% 67.5%, 59% 70%, 58.6% 72.5%, 58.1% 75%, 57.9% 77.5%, 59.9% 80%, 60.3% 82.5%, 60% 85%, 60.5% 87.5%, 59.8% 90%, 59.4% 92.5%, 59.6% 95%, 58.9% 97.5%, 60.9% 100%, 100% 100%, 100% 0); }
+@keyframes trozo-izq { 0% { transform: none; } 18% { transform: translateX(-1%) rotate(-.6deg); } 100% { transform: translateX(-22%) rotate(-9deg); opacity: 0; } }
+@keyframes trozo-der { 0% { transform: none; } 18% { transform: translateX(1%) rotate(.6deg); } 100% { transform: translateX(22%) rotate(8deg); opacity: 0; } }
 
 /* ---------------------------------------------------------------- escudos: la tabla en fila india */
 .escudos { border-left: 1px solid var(--hilo); overflow-y: auto; scrollbar-width: none; }
@@ -196,9 +202,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .franja { animation: franja-funde 200ms linear both; clip-path: none; }
-  .franja:not(:first-child) { display: none; }
-  @keyframes franja-funde { to { opacity: 0; } }
+  .trozo { animation: trozo-funde 200ms ease-out both; filter: none; }
+  .trozo--der { display: none; }
+  .trozo--izq .trozo__papel { clip-path: none; }
+  @keyframes trozo-funde { to { opacity: 0; } }
   .ficha[open] { animation: none; }
   .partido:active, .escudo:active, .capa__accion:active { transform: none; }
 }
@@ -259,8 +266,8 @@
 .tabla .tabla__clave { color: var(--marfil); font-weight: 500; }
 .tabla__pos { position: relative; width: 36px; color: var(--ceniza) !important; }
 tr[data-zona] .tabla__pos::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 2px 2px 0; background: var(--ceniza-2); }
-tr[data-zona="top"] .tabla__pos::before { background: var(--sangre); }
-tr[data-zona="mid"] .tabla__pos::before { background: var(--foco); }
+tr[data-zona="top"] .tabla__pos::before { background: var(--zona-top); }
+tr[data-zona="mid"] .tabla__pos::before { background: var(--zona-mid); }
 tr[data-zona="conf"] .tabla__pos::before { background: var(--marfil-2); }
 .tabla__eq { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; font-weight: 500; }
 .tabla__eq img { width: 22px; height: 22px; object-fit: contain; }
@@ -270,8 +277,8 @@ tr.es-fav .tabla__eq { color: var(--sangre-txt); }
 .tabla tbody tr:hover { background: var(--noche-2); }
 .leyenda { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12px; color: var(--ceniza); }
 .leyenda li::before { content: ""; display: inline-block; width: 10px; height: 3px; margin-right: 8px; vertical-align: 3px; border-radius: 2px; background: var(--ceniza-2); }
-.leyenda li[data-zona="top"]::before { background: var(--sangre); }
-.leyenda li[data-zona="mid"]::before { background: var(--foco); }
+.leyenda li[data-zona="top"]::before { background: var(--zona-top); }
+.leyenda li[data-zona="mid"]::before { background: var(--zona-mid); }
 .leyenda li[data-zona="conf"]::before { background: var(--marfil-2); }
 
 /* jugadores: el primero, más grande; el resto en lista */
@@ -349,13 +356,6 @@ tr.es-fav .tabla__eq { color: var(--sangre-txt); }
 }
 
 /* ---------------------------------------------------------------- el zarpazo */
-.garras { position: absolute; z-index: 3; left: 50%; top: 50%; width: min(70%, 620px); height: auto; transform: translate(-42%, -52%); pointer-events: none; overflow: visible; animation: garras-fuera 720ms linear both; }
-.garras path { fill: none; stroke: #ff5a1f; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 10px rgb(255 90 31 / .75)); animation: garra 240ms cubic-bezier(.3, 0, .2, 1) forwards; }
-.garras path:nth-child(2) { animation-delay: 45ms; stroke-width: 11; }
-.garras path:nth-child(3) { animation-delay: 90ms; }
-@keyframes garra { to { stroke-dashoffset: 0; } }
-@keyframes garras-fuera { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .garras { display: none; } }
 
 /* noticias: la primera grande, en serif; el resto en lista, con la fuente como sello */
 .noticias { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px 32px; align-items: start; }
