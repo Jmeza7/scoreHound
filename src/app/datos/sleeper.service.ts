@@ -79,7 +79,14 @@ export class SleeperService {
   readonly cargandoLiga = signal(false);
   private readonly rosters = signal<RosterSleeper[]>([]);
   private readonly miembros = signal<MiembroSleeper[]>([]);
-  private readonly matchups = signal<MatchupSleeper[]>([]);
+  /** Los matchups de cada semana que ya se han pedido (la liga elegida). */
+  private readonly porSemana = signal<ReadonlyMap<number, MatchupSleeper[]>>(new Map());
+  /** La semana que se está viendo: por defecto, la actual. */
+  readonly semana = signal<number | null>(null);
+  readonly cargandoSemana = signal(false);
+  private readonly matchups = computed(() => this.porSemana().get(this.semana() ?? -1) ?? []);
+  /** Las semanas que se pueden mirar: de la 1 a la actual. */
+  readonly semanas = computed(() => Array.from({ length: Math.max(1, this.nfl()?.display_week ?? this.nfl()?.week ?? 1) }, (_, i) => i + 1));
 
   readonly liga = computed(() => this.ligas().find((l) => l.league_id === this.ligaId()) ?? null);
 
@@ -94,13 +101,27 @@ export class SleeperService {
     return { yo: this.equipo(mio, mm), rival: rRival ? this.equipo(rRival, rival) : null };
   });
 
-  /** La clasificación de la liga: victorias y puntos a favor. */
+  /** La clasificación de la liga: victorias y puntos a favor; cada equipo, con su alineación de la semana vista. */
   readonly tabla = computed(() =>
     this.rosters()
-      .map((r) => this.equipo(r, undefined))
-      .map((e, i) => ({ ...e, fpts: this.puntosTemporada(this.rosters()[i]) }))
+      .map((r) => ({ ...this.equipo(r, this.matchups().find((m) => m.roster_id === r.roster_id)), fpts: this.puntosTemporada(r) }))
       .sort((a, b) => Number(b.balance.split('-')[0]) - Number(a.balance.split('-')[0]) || b.fpts - a.fpts),
   );
+
+  /** Todos los enfrentamientos de la semana vista, por parejas (el mío, primero). */
+  readonly resultados = computed(() => {
+    const mio = this.rosters().find((r) => r.owner_id === this.usuario()?.user_id)?.roster_id;
+    const pares = new Map<number, MatchupSleeper[]>();
+    for (const m of this.matchups()) if (m.matchup_id != null) pares.set(m.matchup_id, [...(pares.get(m.matchup_id) ?? []), m]);
+    const equipo = (m: MatchupSleeper | undefined) => {
+      const r = m ? this.rosters().find((x) => x.roster_id === m.roster_id) : undefined;
+      return r ? this.equipo(r, m) : null;
+    };
+    return [...pares.values()]
+      .map(([a, b]) => ({ a: equipo(a), b: equipo(b), mio: a?.roster_id === mio || b?.roster_id === mio }))
+      .filter((x) => x.a)
+      .sort((x, y) => Number(y.mio) - Number(x.mio));
+  });
 
   constructor() {
     let guardado: string | null = null;
@@ -147,7 +168,8 @@ export class SleeperService {
     this.ligaId.set(null);
     this.rosters.set([]);
     this.miembros.set([]);
-    this.matchups.set([]);
+    this.porSemana.set(new Map());
+    this.semana.set(null);
     this.estado.set('nada');
     try {
       localStorage.removeItem(CLAVE);
@@ -169,11 +191,33 @@ export class SleeperService {
       if (this.ligaId() !== id) return;
       this.rosters.set(rosters ?? []);
       this.miembros.set(miembros ?? []);
-      this.matchups.set(matchups ?? []);
+      this.porSemana.set(new Map([[semana, matchups ?? []]]));
+      this.semana.set(semana);
     } catch {
       this.error.set('No se ha podido cargar esta liga.');
     } finally {
       this.cargandoLiga.set(false);
+    }
+  }
+
+  /** Ver otra semana: sus matchups se piden una vez y se guardan. */
+  async elegirSemana(n: number): Promise<void> {
+    const id = this.ligaId();
+    if (!id) return;
+    if (this.porSemana().has(n)) {
+      this.semana.set(n);
+      return;
+    }
+    this.cargandoSemana.set(true);
+    try {
+      const m = await pide<MatchupSleeper[]>(`/league/${id}/matchups/${n}`);
+      if (this.ligaId() !== id) return;
+      this.porSemana.update((mapa) => new Map(mapa).set(n, m ?? []));
+      this.semana.set(n);
+    } catch {
+      this.error.set(`No se ha podido cargar la semana ${n}.`);
+    } finally {
+      this.cargandoSemana.set(false);
     }
   }
 
