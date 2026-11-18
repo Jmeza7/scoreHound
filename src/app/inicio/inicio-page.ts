@@ -34,8 +34,6 @@ interface Escena {
 /** Texto sin tildes ni mayúsculas, para comparar nombres de equipos con titulares. */
 const plano = (t: string) => ` ${t.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `;
 
-const FRANJAS = 7;
-
 @Component({
   selector: 'main[sh-inicio]',
   host: { id: 'top', class: 'app' },
@@ -50,7 +48,7 @@ export class InicioPage {
   protected readonly info = INFO_LIGA;
   protected readonly dia = dia;
   protected readonly hora = hora;
-  protected readonly franjas = Array.from({ length: FRANJAS }, (_, i) => i);
+  protected readonly trozos = ['izq', 'der'] as const;
   protected readonly deportes = (['futbol', 'nba', 'nfl'] as const).map((id) => ({ id, nombre: DEPORTES[id].nombre }));
 
   // ---------------------------------------------------------------- lo elegido
@@ -64,7 +62,7 @@ export class InicioPage {
   protected readonly nombreDeporte = computed(() => DEPORTES[this.deporte()].nombre);
 
   protected elegirDeporte(d: Deporte): void {
-    if (d !== this.deporte()) this.sonido.deporte(d);
+    if (d !== this.deporte()) this.sonido.llegada(d);
     this.deporte.set(d);
     this.elegido.set(0);
   }
@@ -128,8 +126,8 @@ export class InicioPage {
     return mejor?.n ?? null;
   }
 
-  // ---------------------------------------------------------------- la persiana entre escenas
-  /** La escena que se va: se pinta en franjas encima de la nueva y cada franja se retira. */
+  // ---------------------------------------------------------------- el desgarro entre escenas
+  /** La escena que se va: se pinta en dos trozos encima de la nueva y se rompe. */
   protected readonly saliente = signal<{ escena: Escena; titular: string } | null>(null);
   private anterior: { escena: Escena; titular: string } | null = null;
   private temporizador: ReturnType<typeof setTimeout> | undefined;
@@ -142,8 +140,9 @@ export class InicioPage {
       untracked(() => {
         if (this.anterior && e && this.anterior.escena.clave !== e.clave) {
           this.saliente.set(this.anterior);
+          this.sonido.desgarro();
           clearTimeout(this.temporizador);
-          this.temporizador = setTimeout(() => this.saliente.set(null), 820);
+          this.temporizador = setTimeout(() => this.saliente.set(null), 620);
         }
         this.anterior = e ? { escena: e, titular: t } : null;
       });

@@ -72,16 +72,13 @@
       <div class="capa capa--vacia"><p>{{ store.carga() === 'error' ? 'No se han podido cargar los resultados. Prueba a recargar la página.' : 'Rastreando…' }}</p></div>
     }
     @if (saliente(); as s) {
-      <!-- el zarpazo: tres arañazos que cruzan el escenario mientras la escena se va -->
-      <svg class="garras" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <path pathLength="1" d="M120 40 C 170 110, 215 175, 250 268" />
-        <path pathLength="1" d="M170 22 C 220 98, 262 170, 296 262" />
-        <path pathLength="1" d="M220 14 C 268 86, 306 158, 338 246" />
-      </svg>
-      <div class="persiana" aria-hidden="true">
-        @for (f of franjas; track f) {
-          <div class="franja" [style.--f]="f" [style.--n]="franjas.length">
-            <ng-container *ngTemplateOutlet="capa; context: { $implicit: s.escena, titular: s.titular, copia: true }" />
+      <!-- el desgarro: la escena que se va se rompe en dos trozos que se separan y dejan ver la nueva -->
+      <div class="desgarro" aria-hidden="true">
+        @for (t of trozos; track t) {
+          <div class="trozo" [class]="'trozo trozo--' + t">
+            <div class="trozo__papel">
+              <ng-container *ngTemplateOutlet="capa; context: { $implicit: s.escena, titular: s.titular, copia: true }" />
+            </div>
           </div>
         }
       </div>
