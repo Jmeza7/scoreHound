@@ -2,8 +2,11 @@ import { DOCUMENT, DestroyRef, Injectable, computed, effect, inject, signal, unt
 import { NflSemanaService, Estadisticas } from './nfl-semana.service';
 import { SleeperService } from './sleeper.service';
 import { SonidoService } from './sonido.service';
+import { PASO_MS, demoActiva } from '../demo/demo-fantasy';
 
-const CADA_MS = 30_000;
+
+/** Cada cuánto se piden los puntos con partidos en juego (en la demostración, a su ritmo). */
+const CADA_MS = demoActiva() ? PASO_MS : 30_000;
 const REVISA_MS = 60_000;
 
 interface Jugador {
@@ -117,6 +120,8 @@ export class FantasyEnVivoService {
     effect(() => {
       const ids = this.misIds();
       const temporada = this.sleeper.nfl()?.season;
+      // También cuando empieza o acaba algún partido (llega el calendario, el directo lo marca…).
+      this.nfl.enJuego();
       if (!ids.length || !temporada) return;
       untracked(() => {
         this.nfl.cargarCalendario(temporada);

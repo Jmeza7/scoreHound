@@ -1,4 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
+import { demoActiva } from '../demo/demo-fantasy';
 
 const API = 'https://api.sleeper.app/v1';
 const CLAVE = 'sh-sleeper';
@@ -146,10 +147,12 @@ export class SleeperService {
     } catch {
       /* sin almacenamiento */
     }
-    if (guardado) void this.conectar(guardado);
+    // En la demostración se entra con su usuario inventado, sin tocar el guardado.
+    if (demoActiva()) void this.conectar('demo', false);
+    else if (guardado) void this.conectar(guardado);
   }
 
-  async conectar(nombre: string): Promise<void> {
+  async conectar(nombre: string, guardar = true): Promise<void> {
     const limpio = nombre.trim();
     if (!limpio) return;
     this.estado.set('cargando');
@@ -164,7 +167,7 @@ export class SleeperService {
       this.usuario.set(u);
       this.nfl.set(nfl);
       try {
-        localStorage.setItem(CLAVE, u.username ?? limpio);
+        if (guardar) localStorage.setItem(CLAVE, u.username ?? limpio);
       } catch {
         /* sin almacenamiento */
       }
