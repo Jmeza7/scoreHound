@@ -1,0 +1,170 @@
+<h1 class="sr-only">scoreHound: resultados de fútbol, NBA y NFL</h1>
+
+<!-- barra: el logotipo, los deportes y cuándo se actualizó -->
+<header class="barra">
+  <a class="barra__logo" routerLink="/"><sh-logo /></a>
+  <div class="barra__deportes" role="tablist" aria-label="Deporte" (keydown)="teclas($event, deportes.length, deportes.indexOf(deportes.find(x => x.id === deporte())!), irDeporte)">
+    @for (d of deportes; track d.id) {
+      <button type="button" role="tab" class="pest" [attr.aria-selected]="d.id === deporte()" [tabIndex]="d.id === deporte() ? 0 : -1" aria-controls="tablero" (click)="elegirDeporte(d.id)">{{ d.nombre }}</button>
+    }
+  </div>
+  <div class="barra__fin">
+    <span class="barra__estado" role="status">{{ store.carga() === 'error' ? 'Sin conexión con los datos' : actualizado() }}</span>
+    <a class="barra__buscar" routerLink="/equipos" aria-label="Buscar equipos y favoritos">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4 4" /></svg>
+    </a>
+  </div>
+</header>
+
+<div class="tablero" id="tablero" role="tabpanel" [attr.aria-label]="info[liga()].nombre">
+  <!-- columna izquierda: la liga y sus partidos más importantes -->
+  <aside class="izq" aria-labelledby="izq-h">
+    @if (ligasDelDeporte().length > 1) {
+      <div class="ligas" role="tablist" aria-label="Competición" (keydown)="teclas($event, ligasDelDeporte().length, ligasDelDeporte().indexOf(liga()), irLiga)">
+        @for (l of ligasDelDeporte(); track l) {
+          <button type="button" role="tab" class="liga" [attr.aria-selected]="l === liga()" [tabIndex]="l === liga() ? 0 : -1" (click)="elegirLiga(l)">
+            <img [src]="info[l].logo" alt="" />{{ info[l].corto }}
+          </button>
+        }
+      </div>
+    }
+    <h2 class="izq__h" id="izq-h">Lo más importante <span>{{ info[liga()].nombre }}</span></h2>
+    <ol class="partidos">
+      @for (p of destacados(); track p.id; let i = $index) {
+        <li>
+          <button type="button" class="partido" [attr.aria-pressed]="i === elegido()" (click)="elegido.set(i)" [style.--i]="i">
+            <span class="partido__eq">
+              @if (escudo(p.local.equipo); as e) { <img [src]="e" alt="" /> }
+              <b [class.pierde]="(p.local.marcador ?? 0) < (p.visitante.marcador ?? 0)">{{ corto(p.local.equipo) }}</b>
+              <span class="partido__m">{{ p.local.marcador }}</span>
+            </span>
+            <span class="partido__eq">
+              @if (escudo(p.visitante.equipo); as e) { <img [src]="e" alt="" /> }
+              <b [class.pierde]="(p.visitante.marcador ?? 0) < (p.local.marcador ?? 0)">{{ corto(p.visitante.equipo) }}</b>
+              <span class="partido__m">{{ p.visitante.marcador }}</span>
+            </span>
+            <small [class.vivo]="p.estado === 'en_juego'">{{ detalle(p) }}</small>
+          </button>
+        </li>
+      } @empty {
+        <li class="vacio">{{ store.carga() === 'cargando' ? 'Rastreando los partidos…' : 'Esta competición no tiene partidos terminados en las dos últimas semanas.' }}</li>
+      }
+    </ol>
+    @if (proximo(); as p) {
+      <div class="proximo">
+        <p class="proximo__h">Próximo partido</p>
+        <p class="proximo__eq">
+          @if (escudo(p.local.equipo); as e) { <img [src]="e" alt="" /> }{{ corto(p.local.equipo) }} <span>contra</span> {{ corto(p.visitante.equipo) }}@if (escudo(p.visitante.equipo); as e) { <img [src]="e" alt="" /> }
+        </p>
+        <p class="proximo__cuenta" [attr.aria-label]="'Empieza el ' + dia(p.inicio) + ' a las ' + hora(p.inicio)">
+          @for (c of cuentaAtras(); track c.u) { <span><b>{{ c.n < 10 ? '0' + c.n : c.n }}</b>{{ c.u }}</span> }
+        </p>
+      </div>
+    }
+  </aside>
+
+  <!-- el escenario: la historia elegida, y la persiana al cambiar -->
+  <section class="escenario" aria-labelledby="titular" aria-live="polite">
+    @if (escena(); as e) {
+      <ng-container *ngTemplateOutlet="capa; context: { $implicit: e, titular: titular() }" />
+    } @else {
+      <div class="capa capa--vacia"><p>{{ store.carga() === 'error' ? 'No se han podido cargar los resultados. Prueba a recargar la página.' : 'Rastreando…' }}</p></div>
+    }
+    @if (saliente(); as s) {
+      <div class="persiana" aria-hidden="true">
+        @for (f of franjas; track f) {
+          <div class="franja" [style.--f]="f" [style.--n]="franjas.length">
+            <ng-container *ngTemplateOutlet="capa; context: { $implicit: s.escena, titular: s.titular, copia: true }" />
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+  <!-- la clasificación, en escudos: del primero al último -->
+  <nav class="escudos" aria-label="Clasificación de {{ info[liga()].nombre }}">
+    @for (g of gruposTabla(); track g.nombre) {
+      @if (g.nombre) { <p class="escudos__grupo">{{ g.nombre }}</p> }
+      <ol>
+        @for (f of g.filas; track f.equipo) {
+          <li>
+            <button type="button" class="escudo" [class.es-fav]="fav.es(f.equipo)" (click)="abrirEquipo(f.equipo)" [attr.aria-label]="f.pos + '.º ' + (g.nombre ? 'en ' + g.nombre + ', ' : '') + nombreEquipo(store.equipo(f.equipo))">
+              <span class="escudo__pos">{{ f.pos }}</span>
+              @if (escudo(f.equipo); as e) { <img [src]="e" alt="" /> } @else { <span class="escudo__abr">{{ corto(f.equipo) }}</span> }
+            </button>
+          </li>
+        }
+      </ol>
+    }
+  </nav>
+</div>
+
+<!-- la ficha del equipo: un <dialog> nativo (foco, Escape y fondo gratis) -->
+<dialog #panel class="ficha" aria-labelledby="ficha-h" (click)="clicPanel($event)" (close)="equipoAbierto.set(null)">
+  @if (ficha(); as f) {
+    <div class="ficha__hoja">
+      <header class="ficha__cab">
+        @if (f.equipo.escudo) { <img [src]="f.equipo.escudo" alt="" /> }
+        <div>
+          <h2 id="ficha-h">{{ f.equipo.nombre }}</h2>
+          @if (f.fila) { <p>{{ f.fila.pos }}.º en {{ f.donde }}</p> }
+        </div>
+        <button type="button" class="ficha__fav" [attr.aria-pressed]="fav.es(f.equipo.id)" [attr.aria-label]="(fav.es(f.equipo.id) ? 'Quitar de favoritos ' : 'Añadir a favoritos ') + f.equipo.nombre" (click)="fav.alternar(f.equipo.id)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg>
+        </button>
+        <button type="button" class="ficha__cerrar" aria-label="Cerrar" (click)="cerrarPanel()">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+        </button>
+      </header>
+      @if (f.fila) {
+        <dl class="ficha__cifras">
+          @for (c of columnas(); track c.clave) { <div><dt><abbr [title]="c.titulo">{{ c.etiqueta }}</abbr></dt><dd>{{ f.fila.valores[c.clave] }}</dd></div> }
+        </dl>
+      }
+      <h3>Últimos resultados</h3>
+      <ul class="ficha__lista">
+        @for (p of f.recientes; track p.id) {
+          <li>
+            <span class="forma" [attr.data-r]="resultado(p, f.equipo.id)">{{ resultado(p, f.equipo.id) === 'v' ? 'G' : resultado(p, f.equipo.id) === 'd' ? 'P' : 'E' }}</span>
+            <span>{{ corto(p.local.equipo) }} {{ p.local.marcador }}-{{ p.visitante.marcador }} {{ corto(p.visitante.equipo) }}<small>{{ info[p.liga].nombre }}, {{ dia(p.inicio) }}</small></span>
+          </li>
+        } @empty { <li class="vacio">Sin partidos en las dos últimas semanas.</li> }
+      </ul>
+      <h3>Próximos partidos</h3>
+      <ul class="ficha__lista">
+        @for (p of f.siguientes; track p.id) {
+          <li><span>{{ corto(p.local.equipo) }} contra {{ corto(p.visitante.equipo) }}<small>{{ info[p.liga].nombre }}</small></span><time [attr.datetime]="p.inicio">{{ dia(p.inicio) }}, {{ hora(p.inicio) }}</time></li>
+        } @empty { <li class="vacio">Sin partidos en las próximas tres semanas.</li> }
+      </ul>
+    </div>
+  }
+</dialog>
+
+<!-- una escena del escenario (la actual, o cada franja de la que se va) -->
+<ng-template #capa let-e let-t="titular" let-copia="copia">
+  <div class="capa" [class.capa--foto]="e.foto">
+    @if (e.foto) {
+      <img class="capa__foto" [src]="e.foto.src" [alt]="copia ? '' : e.foto.alt" [style.object-position]="e.foto.pos" />
+    } @else {
+      <div class="capa__escudos" aria-hidden="true">
+        @if (escudo(e.partido.local.equipo); as s) { <img [src]="s" alt="" /> }
+        @if (escudo(e.partido.visitante.equipo); as s) { <img [src]="s" alt="" /> }
+      </div>
+    }
+    @if (e.recorte) { <img class="capa__recorte" [src]="e.recorte" alt="" /> }
+    <div class="capa__luz" aria-hidden="true"></div>
+    <div class="capa__texto">
+      <p class="capa__ante">{{ ligaNombre(e.partido.liga) }}, {{ dia(e.partido.inicio) }}@if (e.partido.estado === 'en_juego') { <span class="vivo"> en juego</span> }</p>
+      <h2 class="capa__titular" [id]="copia ? null : 'titular'">{{ t }}</h2>
+      <p class="capa__marcador">
+        {{ corto(e.partido.local.equipo) }} <b>{{ e.partido.local.marcador }}<i>-</i>{{ e.partido.visitante.marcador }}</b> {{ corto(e.partido.visitante.equipo) }}
+      </p>
+      @if (e.partido.importancia?.motivos?.length) {
+        <p class="capa__porque">{{ e.partido.importancia.motivos.join(', ') }}</p>
+      }
+      @if (!copia) {
+        <a class="capa__accion" [routerLink]="['/', ligaDeporte(e.partido.liga)]">Ver la jornada completa</a>
+      }
+    </div>
+  </div>
+</ng-template>

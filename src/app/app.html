@@ -1,3 +1,4 @@
+@if (!enPortada()) {
 <!-- nav-mega de taste: una barra fija y opaca sobre el .wrap de la página -->
 <header class="nav" [class.is-open]="menu()">
   <div class="wrap nav__bar">
@@ -17,10 +18,12 @@
     </button>
   </div>
 </header>
+}
 
 <!-- cada página es su propio <main id="top"> (el kit de taste busca main > section) -->
 <router-outlet />
 
+@if (!enPortada()) {
 <footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
@@ -47,3 +50,4 @@
     </div>
   </div>
 </footer>
+}

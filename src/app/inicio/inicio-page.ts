@@ -1,0 +1,203 @@
+import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { DatosStore } from '../datos/datos.store';
+import { FavoritosService } from '../datos/favoritos.service';
+import { Reloj, dia, haceCuanto, hora } from '../datos/formato';
+import { DEPORTES, Deporte, Equipo, FilaClasificacion, INFO_LIGA, LigaSlug, Partido } from '../datos/tipos';
+import { Logo } from '../piezas/logo';
+import { titular } from './titular';
+
+/** Fotos propias: solo cuando encajan con el partido. Si no, el escenario son los dos escudos. */
+const FOTO_EQUIPO: Record<string, { src: string; alt: string; pos: string }> = {
+  'futbol:83': { src: 'img/fotos/lamine-yamal.jpg', alt: 'Lamine Yamal conduce el balón con la selección española', pos: '50% 26%' },
+  'futbol:86': { src: 'img/fotos/bernabeu.jpg', alt: 'El Santiago Bernabéu iluminado de noche', pos: '50% 50%' },
+};
+const FOTO_DEPORTE: Partial<Record<Deporte, { src: string; alt: string; pos: string }>> = {
+  nba: { src: 'img/fotos/nba-raptors-phoenix.jpg', alt: 'Salto inicial de un partido de la NBA en Phoenix', pos: '50% 40%' },
+  nfl: { src: 'img/fotos/nfl-princeton-noche.jpg', alt: 'Partido nocturno de fútbol americano', pos: '50% 55%' },
+};
+
+/** Una escena del escenario: lo que hay que pintar para un partido. */
+interface Escena {
+  clave: string;
+  partido: Partido;
+  foto: { src: string; alt: string; pos: string } | null;
+  recorte: string | null;
+}
+
+const FRANJAS = 7;
+
+@Component({
+  selector: 'main[sh-inicio]',
+  host: { id: 'top', class: 'app' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink, NgTemplateOutlet, Logo],
+  templateUrl: './inicio-page.html',
+})
+export class InicioPage {
+  protected readonly store = inject(DatosStore);
+  protected readonly fav = inject(FavoritosService);
+  private readonly reloj = inject(Reloj);
+  protected readonly info = INFO_LIGA;
+  protected readonly dia = dia;
+  protected readonly hora = hora;
+  protected readonly franjas = Array.from({ length: FRANJAS }, (_, i) => i);
+  protected readonly deportes = (['futbol', 'nba', 'nfl'] as const).map((id) => ({ id, nombre: DEPORTES[id].nombre }));
+
+  // ---------------------------------------------------------------- lo elegido
+  protected readonly deporte = signal<Deporte>('futbol');
+  private readonly ligaElegida = signal<Partial<Record<Deporte, LigaSlug>>>({});
+  protected readonly liga = computed<LigaSlug>(() => this.ligaElegida()[this.deporte()] ?? DEPORTES[this.deporte()].ligas[0]);
+  protected readonly ligasDelDeporte = computed(() => DEPORTES[this.deporte()].ligas);
+  protected readonly elegido = signal(0);
+
+  protected elegirDeporte(d: Deporte): void {
+    this.deporte.set(d);
+    this.elegido.set(0);
+  }
+  protected elegirLiga(l: LigaSlug): void {
+    this.ligaElegida.update((m) => ({ ...m, [this.deporte()]: l }));
+    this.elegido.set(0);
+  }
+
+  /** Los partidos más importantes de la liga: en juego primero, luego la última jornada. */
+  protected readonly destacados = computed(() => {
+    const l = this.liga();
+    const vivos = this.store.enJuego(l);
+    return [...vivos, ...this.store.ultimos(l).filter((p) => !vivos.some((v) => v.id === p.id))].slice(0, 4);
+  });
+
+  protected readonly escena = computed<Escena | null>(() => {
+    const p = this.destacados()[Math.min(this.elegido(), this.destacados().length - 1)];
+    if (!p) return null;
+    const dep = INFO_LIGA[p.liga].deporte;
+    const foto = dep === 'futbol' ? FOTO_EQUIPO[p.local.equipo] ?? FOTO_EQUIPO[p.visitante.equipo] ?? null : FOTO_DEPORTE[dep] ?? null;
+    return { clave: p.id, partido: p, foto, recorte: dep === 'futbol' ? null : p.estrella?.foto ?? null };
+  });
+
+  protected readonly titular = computed(() => {
+    const e = this.escena();
+    return e ? titular(e.partido, (id) => this.store.equipo(id)) : '';
+  });
+
+  // ---------------------------------------------------------------- la persiana entre escenas
+  /** La escena que se va: se pinta en franjas encima de la nueva y cada franja se retira. */
+  protected readonly saliente = signal<{ escena: Escena; titular: string } | null>(null);
+  private anterior: { escena: Escena; titular: string } | null = null;
+  private temporizador: ReturnType<typeof setTimeout> | undefined;
+
+  constructor() {
+    effect(() => {
+      const e = this.escena();
+      const t = this.titular();
+      untracked(() => {
+        if (this.anterior && e && this.anterior.escena.clave !== e.clave) {
+          this.saliente.set(this.anterior);
+          clearTimeout(this.temporizador);
+          this.temporizador = setTimeout(() => this.saliente.set(null), 820);
+        }
+        this.anterior = e ? { escena: e, titular: t } : null;
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------- la cuenta atrás al próximo partido
+  protected readonly proximo = computed(() => this.store.proximos(this.liga(), 21)[0] ?? null);
+  protected readonly cuentaAtras = computed(() => {
+    const p = this.proximo();
+    if (!p) return null;
+    const ms = Math.max(0, Date.parse(p.inicio) - this.reloj.ahora());
+    const d = Math.floor(ms / 86_400_000);
+    const h = Math.floor((ms % 86_400_000) / 3_600_000);
+    const m = Math.floor((ms % 3_600_000) / 60_000);
+    return [
+      { n: d, u: 'días' },
+      { n: h, u: 'horas' },
+      { n: m, u: 'min' },
+    ];
+  });
+
+  // ---------------------------------------------------------------- la clasificación en escudos
+  protected readonly tabla = computed<FilaClasificacion[]>(() => {
+    const c = this.store.clasificaciones()[this.liga()];
+    if (!c) return [];
+    return c.grupos.length === 1 ? c.grupos[0].filas : c.grupos.flatMap((g) => g.filas).sort((a, b) => a.pos - b.pos);
+  });
+  /** Los grupos de la tabla (conferencias en la NBA, divisiones en la NFL), cada uno en su orden. */
+  protected readonly gruposTabla = computed(() => this.store.clasificaciones()[this.liga()]?.grupos ?? []);
+
+  protected readonly actualizado = computed(() => {
+    const en = this.store.actualizadoEn();
+    return en ? `Actualizado ${haceCuanto(en, this.reloj.ahora())}` : '';
+  });
+
+  // ---------------------------------------------------------------- el panel del equipo
+  private readonly panel = viewChild<ElementRef<HTMLDialogElement>>('panel');
+  protected readonly equipoAbierto = signal<string | null>(null);
+  protected readonly ficha = computed(() => {
+    const id = this.equipoAbierto();
+    const e = this.store.equipo(id);
+    if (!id || !e) return null;
+    const grupo = this.gruposTabla().find((g) => g.filas.some((f) => f.equipo === id));
+    const fila = grupo?.filas.find((f) => f.equipo === id) ?? null;
+    const donde = grupo?.nombre || INFO_LIGA[this.liga()].nombre;
+    const suyos = this.store.todos().filter((p) => p.local.equipo === id || p.visitante.equipo === id);
+    const recientes = suyos.filter((p) => p.estado === 'final').sort((a, b) => b.inicio.localeCompare(a.inicio)).slice(0, 5);
+    const siguientes = suyos.filter((p) => p.estado === 'programado').sort((a, b) => a.inicio.localeCompare(b.inicio)).slice(0, 3);
+    return { equipo: e, fila, donde, recientes, siguientes };
+  });
+  protected readonly columnas = computed(() => this.store.clasificaciones()[this.liga()]?.columnas ?? []);
+
+  protected abrirEquipo(id: string): void {
+    this.equipoAbierto.set(id);
+    this.panel()?.nativeElement.showModal();
+  }
+  protected cerrarPanel(): void {
+    this.panel()?.nativeElement.close();
+  }
+  /** Un clic en el fondo oscuro (fuera de la hoja) cierra el panel. */
+  protected clicPanel(e: MouseEvent): void {
+    if (e.target === this.panel()?.nativeElement) this.cerrarPanel();
+  }
+
+  // ---------------------------------------------------------------- ayudas de plantilla
+  protected corto(id: string): string {
+    return this.store.equipo(id)?.corto ?? '?';
+  }
+  protected escudo(id: string | null | undefined): string | null {
+    return this.store.equipo(id)?.escudo ?? null;
+  }
+  protected resultado(p: Partido, id: string): 'v' | 'd' | 'e' {
+    const mio = p.local.equipo === id ? p.local.marcador! : p.visitante.marcador!;
+    const suyo = p.local.equipo === id ? p.visitante.marcador! : p.local.marcador!;
+    return mio > suyo ? 'v' : mio < suyo ? 'd' : 'e';
+  }
+  protected detalle(p: Partido): string {
+    if (p.estado === 'en_juego') return p.detalle ?? 'En juego';
+    const g = (p.goles ?? []).filter((x) => !x.propia).map((x) => x.jugador.split(' ').slice(-1)[0] + ' ' + x.minuto);
+    if (g.length) return g.length > 3 ? `${g.slice(0, 3).join(', ')}…` : g.join(', ');
+    if (p.estrella) return `${p.estrella.nombre}, ${p.estrella.dato ?? ''}`;
+    return dia(p.inicio);
+  }
+  protected ligaNombre(l: LigaSlug): string {
+    return INFO_LIGA[l].nombre;
+  }
+  protected ligaDeporte(l: LigaSlug): Deporte {
+    return INFO_LIGA[l].deporte;
+  }
+  protected nombreEquipo(e: Equipo | undefined): string {
+    return e?.nombre ?? '?';
+  }
+  /** Flechas para moverse entre pestañas de un mismo grupo (patrón de tabs de WAI-ARIA). */
+  protected teclas(e: KeyboardEvent, n: number, actual: number, ir: (i: number) => void): void {
+    const j = e.key === 'ArrowRight' ? (actual + 1) % n : e.key === 'ArrowLeft' ? (actual - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+    if (j < 0) return;
+    e.preventDefault();
+    ir(j);
+    const lista = e.currentTarget as HTMLElement;
+    queueMicrotask(() => lista.querySelectorAll<HTMLElement>('[role=tab]')[j]?.focus());
+  }
+  protected readonly irDeporte = (i: number) => this.elegirDeporte(this.deportes[i].id);
+  protected readonly irLiga = (i: number) => this.elegirLiga(this.ligasDelDeporte()[i]);
+}
