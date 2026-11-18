@@ -2,28 +2,67 @@ import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
 import { Deporte } from './tipos';
 
 const CLAVE = 'sh-sonido';
+const VOL_MUSICA = 0.32;
+const FUNDIDO = 0.8;
+
+/** public/sonidos.json, que escribe scripts/sonidos.mjs con lo que haya en soundtrack/ y soundeffects/. */
+export interface Manifiesto {
+  musica: Partial<Record<Deporte, string[]>>;
+  efectos: Partial<Record<Deporte, { llegada: string[]; clic: string[] }>>;
+  creditos: string[];
+}
+
+interface Pista {
+  src: AudioBufferSourceNode;
+  gain: GainNode;
+  deporte: Deporte;
+}
 
 /**
- * Los sonidos de scoreHound. Se sintetizan en el navegador con Web Audio: no hay grabaciones de terceros
- * que acreditar ni archivos que descargar. Activado por defecto (CLAUDE.md); la preferencia vive en
- * localStorage. Respeta la política de autoplay: el AudioContext nace con la primera interacción,
- * así que nada suena hasta que el usuario toca algo.
+ * Los sonidos de scoreHound: música de fondo y efectos de cada deporte (archivos de public/soundtrack y
+ * public/soundeffects) y, donde no hay archivo, timbres sintetizados con Web Audio.
+ * Activado por defecto (CLAUDE.md); la preferencia vive en localStorage. Política de autoplay: el
+ * AudioContext nace con la primera interacción, así que nada suena hasta que el usuario toca algo.
+ * Silencio y pestaña oculta suspenden el contexto entero: la música se para donde estaba y sigue al volver.
  */
 @Injectable({ providedIn: 'root' })
 export class SonidoService {
   private readonly doc = inject(DOCUMENT);
   readonly activo = signal(leer());
+  readonly manifiesto = signal<Manifiesto | null>(null);
   private ctx: AudioContext | null = null;
   private salida: GainNode | null = null;
+  private actual: Deporte | null = null;
+  private pista: Pista | null = null;
+  private voz: AudioBufferSourceNode | null = null;
+  private ocupadoHasta = 0;
+  private readonly buffers = new Map<string, Promise<AudioBuffer | null>>();
 
   constructor() {
     const desbloquear = () => {
       this.contexto();
       this.doc.removeEventListener('pointerdown', desbloquear, true);
       this.doc.removeEventListener('keydown', desbloquear, true);
+      if (this.actual) void this.musica(this.actual);
     };
     this.doc.addEventListener('pointerdown', desbloquear, true);
     this.doc.addEventListener('keydown', desbloquear, true);
+    this.doc.addEventListener('visibilitychange', () => this.aplicarEstado());
+    // Un clic dentro de un deporte suena a ese deporte. Un enlace a otra página no: ya sonará la llegada.
+    this.doc.addEventListener('click', (e) => {
+      const d = this.doc.documentElement.dataset['deporte'] as Deporte | undefined;
+      const el = (e.target as Element | null)?.closest('a, button, [role="tab"], summary');
+      if (!d || !el || el.closest('.sonido')) return;
+      if (el instanceof HTMLAnchorElement && el.href && new URL(el.href).pathname !== location.pathname) return;
+      void this.efecto(d, 'clic');
+    });
+    fetch('sonidos.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m: Manifiesto | null) => {
+        this.manifiesto.set(m);
+        if (this.actual) void this.musica(this.actual);
+      })
+      .catch(() => undefined);
   }
 
   alternar(): void {
@@ -34,7 +73,27 @@ export class SonidoService {
     } catch {
       /* sin almacenamiento: la preferencia dura lo que dure la pestaña */
     }
-    if (v) this.toque();
+    this.aplicarEstado();
+    if (v) {
+      this.toque();
+      if (this.actual) void this.musica(this.actual);
+    }
+  }
+
+  /** El deporte que se está viendo: cambia la música y deja listos sus efectos. */
+  enDeporte(d: Deporte): void {
+    if (d === this.actual) return;
+    this.actual = d;
+    void this.musica(d);
+    const e = this.manifiesto()?.efectos[d];
+    if (e && this.ctx) for (const u of [...e.llegada, ...e.clic]) void this.buffer(u);
+  }
+
+  /** Al llegar a un deporte (su pestaña en la portada o su sección): su efecto o, si no hay, su timbre. */
+  llegada(d: Deporte): void {
+    void this.efecto(d, 'llegada').then((sonado) => {
+      if (!sonado) this.deporte(d);
+    });
   }
 
   /** El paso de página: un roce de papel. */
@@ -54,13 +113,37 @@ export class SonidoService {
     ruido.stop(t + 0.32);
   }
 
-  /** La firma de cada deporte al entrar en su sección o elegirlo en la portada. */
-  deporte(d: Deporte): void {
+  /** El timbre sintetizado de cada deporte, para cuando no hay archivo. */
+  private deporte(d: Deporte): void {
     const a = this.listo();
     if (!a) return;
     if (d === 'futbol') this.silbato(a.ctx, a.t);
     else if (d === 'nba') this.bote(a.ctx, a.t);
     else this.bocina(a.ctx, a.t);
+  }
+
+  /** El desgarro del escenario: papel que se rasga, un ruido a tirones. */
+  desgarro(): void {
+    const a = this.listo();
+    if (!a) return;
+    const { ctx, t } = a;
+    const ruido = this.ruido(ctx, 0.4);
+    const filtro = ctx.createBiquadFilter();
+    filtro.type = 'bandpass';
+    filtro.Q.value = 0.7;
+    filtro.frequency.setValueAtTime(2400, t);
+    filtro.frequency.exponentialRampToValueAtTime(1200, t + 0.35);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    // Tirones irregulares: la fibra cede a trozos.
+    let x = t;
+    for (const [dt, v] of [[0.02, 0.1], [0.05, 0.03], [0.04, 0.16], [0.03, 0.05], [0.06, 0.2], [0.05, 0.08], [0.07, 0.14], [0.08, 0.0001]] as const) {
+      x += dt;
+      g.gain.exponentialRampToValueAtTime(v, x);
+    }
+    ruido.connect(filtro).connect(g).connect(this.salida!);
+    ruido.start(t);
+    ruido.stop(t + 0.42);
   }
 
   /** Un marcador que cambia en directo: dos notas cortas. */
@@ -143,6 +226,92 @@ export class SonidoService {
   }
 
   // ---------------------------------------------------------------- fontanería
+
+  /** Un efecto de archivo; los de clic no pisan a otro que aún suena. Devuelve si ha sonado. */
+  private async efecto(d: Deporte, momento: 'llegada' | 'clic'): Promise<boolean> {
+    const e = this.manifiesto()?.efectos[d];
+    const lista = momento === 'llegada' && e?.llegada.length ? e.llegada : (e?.clic ?? []);
+    if (!lista.length || !this.listo()) return false;
+    if (momento === 'clic' && performance.now() < this.ocupadoHasta) return true;
+    this.ocupadoHasta = performance.now() + 400; // reserva mientras se descarga
+    const buf = await this.buffer(lista[Math.floor(Math.random() * lista.length)]);
+    const a = this.listo();
+    if (!buf || !a) return false;
+    try {
+      this.voz?.stop();
+    } catch {
+      /* ya había terminado */
+    }
+    const src = a.ctx.createBufferSource();
+    src.buffer = buf;
+    const g = a.ctx.createGain();
+    g.gain.value = 0.9;
+    src.connect(g).connect(this.salida!);
+    src.start(a.t);
+    this.voz = src;
+    this.ocupadoHasta = performance.now() + buf.duration * 1000;
+    return true;
+  }
+
+  /** La música del deporte, en bucle, con un fundido cruzado al cambiar de deporte. */
+  private async musica(d: Deporte): Promise<void> {
+    const lista = this.manifiesto()?.musica[d] ?? [];
+    if (!this.ctx || !this.activo() || this.pista?.deporte === d) return;
+    this.pararMusica();
+    if (!lista.length) return;
+    const buf = await this.buffer(lista[Math.floor(Math.random() * lista.length)]);
+    if (!buf || !this.ctx || this.actual !== d || this.pista) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = lista.length === 1;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(VOL_MUSICA, t + FUNDIDO);
+    src.connect(gain).connect(this.salida!);
+    src.start(t);
+    // Con varias pistas, al acabar una entra otra.
+    src.onended = () => {
+      if (this.pista?.src === src) {
+        this.pista = null;
+        void this.musica(d);
+      }
+    };
+    this.pista = { src, gain, deporte: d };
+  }
+
+  private pararMusica(): void {
+    const p = this.pista;
+    if (!p || !this.ctx) return;
+    this.pista = null;
+    const t = this.ctx.currentTime;
+    p.gain.gain.cancelScheduledValues(t);
+    p.gain.gain.setValueAtTime(Math.max(p.gain.gain.value, 0.0001), t);
+    p.gain.gain.exponentialRampToValueAtTime(0.0001, t + FUNDIDO);
+    p.src.onended = null;
+    p.src.stop(t + FUNDIDO + 0.05);
+  }
+
+  private buffer(url: string): Promise<AudioBuffer | null> {
+    let b = this.buffers.get(url);
+    if (!b && this.ctx) {
+      const ctx = this.ctx;
+      b = fetch(url)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(url))))
+        .then((a) => ctx.decodeAudioData(a))
+        .catch(() => null);
+      this.buffers.set(url, b);
+    }
+    return b ?? Promise.resolve(null);
+  }
+
+  /** Silencio o pestaña oculta: todo en pausa. Si no, todo sigue. */
+  private aplicarEstado(): void {
+    if (!this.ctx) return;
+    if (this.activo() && this.doc.visibilityState === 'visible') void this.ctx.resume();
+    else void this.ctx.suspend();
+  }
 
   /** Sube rápido y cae exponencial hasta el silencio. */
   private envolvente(ctx: AudioContext, t: number, ataque: number, dur: number, vol: number): GainNode {
