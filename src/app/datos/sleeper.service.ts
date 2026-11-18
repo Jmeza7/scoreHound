@@ -219,22 +219,16 @@ export class SleeperService {
     }
   }
 
-  /** Vuelve a pedir los puntos de la semana actual (el directo). Devuelve los puntos por jugador, o null si falla. */
-  async refrescarActual(): Promise<Record<string, number> | null> {
-    const id = this.ligaId();
+  /** Una petición cualquiera a la API de Sleeper (para el directo de todas las ligas). */
+  pedir<T>(ruta: string): Promise<T> {
+    return pide<T>(ruta);
+  }
+  /** El directo de todas las ligas ya ha pedido los matchups de esta: se aprovechan para la vista. */
+  ponerMatchupsActuales(ligaId: string, m: MatchupSleeper[]): void {
     const semana = this.semanaActual();
-    if (!id || !semana) return null;
-    try {
-      const m = await pide<MatchupSleeper[]>(`/league/${id}/matchups/${semana}`);
-      if (this.ligaId() !== id) return null;
-      this.porSemana.update((mapa) => new Map(mapa).set(semana, m ?? []));
-      this.refrescadoEn.set(Date.now());
-      const puntos: Record<string, number> = {};
-      for (const x of m ?? []) Object.assign(puntos, x.players_points ?? {});
-      return puntos;
-    } catch {
-      return null;
-    }
+    if (ligaId !== this.ligaId() || !semana) return;
+    this.porSemana.update((mapa) => new Map(mapa).set(semana, m));
+    this.refrescadoEn.set(Date.now());
   }
 
   /** Ver otra semana: sus matchups se piden una vez y se guardan. */
