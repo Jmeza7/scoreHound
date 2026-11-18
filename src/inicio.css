@@ -351,12 +351,12 @@ tr.es-fav .tabla__eq { color: var(--sangre-txt); }
 @media (max-width: 479px) { .barra__logo .logo-img { height: 42px; } }
 
 /* ---------------------------------------------------------------- la barra pegada de la liga */
-.fondo__testigo { height: 1px; margin-bottom: -1px; }
+/* fija y fuera del flujo: aparece cuando el banner de la liga ha subido, sin dejar un hueco mientras no se ve */
 .fondo__pegada {
-  position: sticky; top: var(--barra-h); z-index: 10;
+  position: fixed; top: var(--barra-h); left: 0; right: 0; z-index: 10;
   opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity 200ms var(--ease), transform 200ms var(--ease);
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-  margin: -44px calc(-1 * clamp(16px, 4vw, 56px)) -40px; padding: 10px clamp(16px, 4vw, 56px);
+  padding: 10px clamp(16px, 4vw, 56px);
   background: rgb(10 10 9 / .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--hilo);
 }
 .fondo__pegada--fija { opacity: 1; transform: none; pointer-events: auto; }
@@ -369,7 +369,7 @@ tr.es-fav .tabla__eq { color: var(--sangre-txt); }
 .fondo__indice { margin-left: auto; }
 .bloque { scroll-margin-top: calc(var(--barra-h) + 76px); }
 @media (max-width: 1023px) {
-  .fondo__pegada { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: -32px -16px -24px; padding: 8px 16px; }
+  .fondo__pegada { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 8px 16px; }
   .fondo__liga span { display: none; }
   .fondo__liga { padding: 0 6px; }
   .fondo__liga[aria-selected="true"] span { display: inline; }
@@ -732,3 +732,46 @@ html[data-deporte="lol"] .app img[src*="nocookie"] { filter: drop-shadow(0 0 1px
 @media (max-width: 479px) { .barra__deportes { gap: 0; } }
 /* muy estrecho (390 px): Fantasy sale de la barra; se entra desde el menú del logo, que tiene su carta */
 @media (max-width: 419px) { .barra .barra__fantasy { display: none; } }
+
+/* ---------------------------------------------------------------- LoL: los equipos de la competición y sus plantillas */
+.lol-equipos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.lol-equipos li { animation: entra-sube 240ms var(--ease) backwards; animation-delay: calc(min(var(--i, 0), 12) * 25ms); }
+.lol-equipo { width: 100%; height: 100%; display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 14px; border-radius: 16px; background: var(--noche-1); border: 1px solid var(--hilo); text-align: left; transition: border-color 160ms var(--ease), transform 160ms var(--ease); }
+.lol-equipo:hover { border-color: var(--hilo-2); }
+.lol-equipo:active { transform: scale(.98); }
+.lol-equipo img, .lol-equipo__abr { grid-row: span 2; width: 48px; height: 48px; object-fit: contain; }
+.lol-equipo__abr { display: grid; place-items: center; border-radius: 12px; background: var(--noche-3); font: 600 12px/1 var(--mono); }
+.lol-equipo b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lol-equipo small { font-size: 12px; color: var(--ceniza); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* la plantilla en la ficha: el puesto en una chapa de color */
+.plantilla.plantilla--lol li { grid-template-columns: 72px minmax(0, 1fr); }
+.plantilla.plantilla--lol small { grid-column: 2; }
+.rol { grid-row: span 2; justify-self: start; padding: 4px 8px; border-radius: 6px; font: 600 11px/1 var(--mono); letter-spacing: .02em; color: var(--noche); background: var(--marfil-2); }
+.rol[data-rol="top"] { background: #e8a33d; }
+.rol[data-rol="jungla"] { background: #3ecf7a; }
+.rol[data-rol="mid"] { background: #a98bff; }
+.rol[data-rol="adc"] { background: #ff7686; }
+.rol[data-rol="support"] { background: #5cc8f0; }
+@media (prefers-reduced-motion: reduce) { .lol-equipos li { animation: none; } }
+
+/* el mercado de la temporada que viene: quién sigue, quién llega y quién se va, puesto a puesto */
+.plantilla.plantilla--nueva li { grid-template-columns: 72px minmax(0, 1fr); align-items: start; }
+.plantilla--nueva h3 span { color: var(--foco); }
+.mercado { display: flex; flex-wrap: wrap; gap: 6px; }
+.mercado__j { display: inline-grid; gap: 2px; padding: 6px 10px; border-radius: 10px; background: var(--noche-2); border: 1px solid var(--hilo); }
+.mercado__j b { font-weight: 500; }
+.mercado__j em { font-style: normal; font-size: 11px; color: var(--ceniza); }
+.mercado__j[data-tipo="llega"] { border-color: color-mix(in oklab, #3ecf7a 60%, transparent); }
+.mercado__j[data-tipo="llega"] em { color: #3ecf7a; }
+.mercado__j[data-tipo="llega-rumor"] { border-style: dashed; border-color: color-mix(in oklab, var(--foco) 60%, transparent); }
+.mercado__j[data-tipo="llega-rumor"] em, .mercado__j[data-tipo="sale-rumor"] em { color: var(--foco); }
+.mercado__j[data-tipo="sale"] b { text-decoration: line-through; color: var(--ceniza); }
+.mercado__j[data-tipo="sale"] em { color: #ff7686; }
+.mercado__j[data-tipo="hueco"] { border-style: dashed; }
+.lol-equipo { grid-template-rows: auto auto auto; }
+.lol-equipo img, .lol-equipo__abr { grid-row: span 3; }
+.lol-equipo__mercado { display: flex; gap: 6px; margin-top: 4px; font: 500 11px/1 var(--mono); }
+.lol-equipo__mercado i { font-style: normal; padding: 3px 6px; border-radius: 5px; background: var(--noche-2); }
+.lol-equipo__mercado i[data-tipo="llega"] { color: #3ecf7a; }
+.lol-equipo__mercado i[data-tipo="sale"] { color: #ff7686; }
+.lol-equipo__mercado i[data-tipo="rumor"] { color: var(--foco); font-family: var(--sans); }

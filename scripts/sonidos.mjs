@@ -13,7 +13,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
 const PUBLIC = new URL('../public/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
-const DEPORTES = ['futbol', 'nba', 'nfl'];
+const DEPORTES = ['futbol', 'nba', 'nfl', 'lol'];
 const AUDIO = new Set(['.mp3', '.m4a', '.aac', '.ogg', '.opus', '.wav']);
 
 function archivos(carpeta, deporte) {

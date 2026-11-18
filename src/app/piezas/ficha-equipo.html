@@ -18,7 +18,7 @@
     </header>
 
     <div class="ficha__pestanas" role="tablist" aria-label="Qué ver del equipo" (keydown)="teclas($event)">
-      @for (p of pestanas; track p.id) {
+      @for (p of pestanas(); track p.id) {
         <button type="button" role="tab" [attr.aria-selected]="p.id === pestana()" [tabIndex]="p.id === pestana() ? 0 : -1" aria-controls="ficha-panel" (click)="elegir(p.id)">{{ p.nombre }}</button>
       }
     </div>
@@ -83,6 +83,52 @@
           }
         }
         @case ('plantilla') {
+          @if (e.deporte === 'lol') {
+            <!-- LoL: la temporada que viene (fichajes y rumores) y la plantilla de su último torneo -->
+            @if (provisional(); as prov) {
+              <section class="plantilla plantilla--lol plantilla--nueva" aria-label="Plantilla provisional de la temporada que viene">
+                <h3>Temporada que viene <span>provisional</span></h3>
+                <ul>
+                  @for (r of prov; track r.rol) {
+                    <li>
+                      <span class="rol" [attr.data-rol]="r.rol">{{ roles[r.rol] }}</span>
+                      <span class="mercado">
+                        @for (g of r.gente; track g.nick) {
+                          <span class="mercado__j" [attr.data-tipo]="g.tipo">
+                            <b>{{ g.nick }}</b><em>{{ etiquetaCambio[g.tipo] }}@if (g.detalle) { {{ g.detalle }} }@if (g.fuente) { · {{ g.fuente }} }</em>
+                          </span>
+                        } @empty {
+                          <span class="mercado__j" data-tipo="hueco"><b>¿?</b><em>Por fichar</em></span>
+                        }
+                      </span>
+                    </li>
+                  }
+                </ul>
+              </section>
+              <p class="bloque__nota">Fichajes y salidas oficiales y rumores abiertos, de Leaguepedia, que cita la fuente de cada rumor (Sheep Esports, X…). Puede cambiar hasta que empiece la temporada.</p>
+            }
+            <!-- LoL: los cinco puestos (top, jungla, mid, ADC, support) y los suplentes, de Leaguepedia -->
+            @for (g of [{ t: e.plantillaDe ?? 'Su último torneo', l: plantillaLol().titulares }, { t: 'Suplentes', l: plantillaLol().suplentes }]; track g.t) {
+              @if (g.l.length) {
+                <section class="plantilla plantilla--lol" [attr.aria-label]="g.t">
+                  <h3>{{ g.t }} <span>{{ g.l.length }}</span></h3>
+                  <ul>
+                    @for (j of g.l; track j.nick) {
+                      <li>
+                        <span class="rol" [attr.data-rol]="j.rol">{{ roles[j.rol] }}</span>
+                        <span class="plantilla__nombre">{{ j.nick }}</span>
+                        <small>{{ j.nombre ?? '' }}@if (j.nombre && j.pais) { · }{{ j.pais ?? '' }}</small>
+                      </li>
+                    }
+                  </ul>
+                </section>
+              }
+            } @empty {}
+            @if (!plantillaLol().titulares.length && !plantillaLol().suplentes.length) {
+              <p class="vacio">Leaguepedia no tiene la plantilla de este equipo.</p>
+            }
+            <p class="bloque__nota">Plantilla en {{ e.plantillaDe ?? 'su último torneo' }}, de Leaguepedia (CC BY-SA 3.0).</p>
+          } @else {
           @for (l of lineas(); track l.nombre) {
             <section class="plantilla" [attr.aria-label]="l.nombre">
               <h3>{{ l.nombre }} <span>{{ l.jugadores.length }}</span></h3>
@@ -99,6 +145,7 @@
             </section>
           } @empty {
             <p class="vacio">{{ datos() === 'cargando' ? 'Rastreando la plantilla…' : 'No hay plantilla de este equipo.' }}</p>
+          }
           }
         }
         @case ('partidos') {

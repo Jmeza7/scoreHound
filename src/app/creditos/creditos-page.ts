@@ -50,6 +50,7 @@ import { Pie } from '../piezas/pie';
           <li>Logotipos de LaLiga, Premier League, Championship, Champions League, NBA y NFL: de ESPN, como los escudos de los equipos.</li>
           <li>Logotipo de League of Legends: Riot Games, dominio público (texto), <a href="https://commons.wikimedia.org/wiki/File:League_of_Legends_2019_vector.svg" target="_blank" rel="noopener">Wikimedia Commons</a>.</li>
           <li>Datos de LoL Esports (resultados, calendario y clasificaciones): <a href="https://lol.fandom.com" target="_blank" rel="noopener">Leaguepedia</a>, CC BY-SA 3.0. Escudos de los equipos y logos de la LCK y la LPL: los de Leaguepedia, marcas de sus dueños, enlazados para identificar a cada uno.</li>
+          <li>Plantillas, fichajes y rumores de LoL: Leaguepedia (convocatorias de cada torneo, cambios oficiales y rumores, cada uno con la fuente que cita, como Sheep Esports o X).</li>
           <li>Logos de la LEC (dominio público) y la LCS (dominio público): Wikimedia Commons.</li>
         </ul>
       </div>
