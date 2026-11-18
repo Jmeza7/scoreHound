@@ -143,29 +143,36 @@
         }
       </div>
     </div>
-    <ul class="tarjetas" id="lp-lista" role="tabpanel">
-      @for (p of listaPartidos(); track p.id; let i = $index) {
-        <li class="tarjeta" [style.--i]="i" [class.es-fav]="fav.es(p.local.equipo) || fav.es(p.visitante.equipo)">
-          <p class="tarjeta__cuando" [class.vivo]="p.estado === 'en_juego'">{{ cuando(p) }}</p>
-          @for (lado of lados; track lado) {
-            <div class="tarjeta__eq">
-              @if (escudo(p[lado].equipo); as e) { <img [src]="e" alt="" /> } @else { <span class="tarjeta__hueco"></span> }
-              <button type="button" class="tarjeta__nombre" [class.pierde]="pierdeLado(p, lado)" (click)="abrirEquipo(p[lado].equipo)">{{ nombreEquipo(store.equipo(p[lado].equipo)) }}</button>
-              <span class="tarjeta__m">{{ p[lado].marcador }}</span>
-            </div>
-          }
-          @if (p.goles?.length) {
-            <p class="tarjeta__extra">{{ golesTexto(p) }}</p>
-          } @else if (p.estrella) {
-            <p class="tarjeta__extra">{{ p.estrella.nombre }}, {{ p.estrella.dato }}</p>
-          } @else if (p.estado === 'programado' && p.sede) {
-            <p class="tarjeta__extra">{{ p.sede }}</p>
-          }
-        </li>
+    <div id="lp-lista" role="tabpanel">
+      @for (b of bloques(); track b.clave) {
+        <section class="jornada" [attr.aria-label]="b.titulo">
+          <h4 class="jornada__h">{{ b.titulo }} <span>{{ b.partidos.length }} {{ b.partidos.length === 1 ? 'partido' : 'partidos' }}</span></h4>
+          <ul class="tarjetas">
+            @for (p of b.partidos; track p.id; let i = $index) {
+            <li class="tarjeta" [style.--i]="i" [class.es-fav]="fav.es(p.local.equipo) || fav.es(p.visitante.equipo)">
+              <p class="tarjeta__cuando" [class.vivo]="p.estado === 'en_juego'">{{ cuando(p) }}</p>
+              @for (lado of lados; track lado) {
+                <div class="tarjeta__eq">
+                  @if (escudo(p[lado].equipo); as e) { <img [src]="e" alt="" /> } @else { <span class="tarjeta__hueco"></span> }
+                  <button type="button" class="tarjeta__nombre" [class.pierde]="pierdeLado(p, lado)" (click)="abrirEquipo(p[lado].equipo)">{{ nombreEquipo(store.equipo(p[lado].equipo)) }}</button>
+                  <span class="tarjeta__m">{{ p[lado].marcador }}</span>
+                </div>
+              }
+              @if (p.goles?.length) {
+                <p class="tarjeta__extra">{{ golesTexto(p) }}</p>
+              } @else if (p.estrella) {
+                <p class="tarjeta__extra">{{ p.estrella.nombre }}, {{ p.estrella.dato }}</p>
+              } @else if (p.estado === 'programado' && p.sede) {
+                <p class="tarjeta__extra">{{ p.sede }}</p>
+              }
+            </li>
+            }
+          </ul>
+        </section>
       } @empty {
-        <li class="vacio">{{ vista() === 'vivo' ? 'No hay partidos en juego ahora mismo.' : vista() === 'proximos' ? 'No hay partidos en las próximas tres semanas.' : 'Sin partidos terminados en las dos últimas semanas.' }}</li>
+        <p class="vacio">{{ vista() === 'vivo' ? 'No hay partidos en juego ahora mismo.' : vista() === 'proximos' ? 'No hay partidos en las próximas tres semanas.' : 'Sin partidos terminados en las dos últimas semanas.' }}</p>
       }
-    </ul>
+    </div>
   </section>
 
   <section class="bloque" id="liga-clasificacion" aria-labelledby="lc-h">

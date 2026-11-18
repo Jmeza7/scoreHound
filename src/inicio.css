@@ -384,3 +384,9 @@ a.capa__noticia:hover .capa__noticia-titulo { text-decoration: underline; text-d
 .capa__cuenta { display: flex; align-items: baseline; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--ceniza); }
 .capa__cuenta b { display: block; font: 500 28px/1 var(--mono); color: var(--marfil); font-variant-numeric: tabular-nums; }
 .capa__cuenta .capa__hora { font: 500 28px/1 var(--mono); color: var(--sangre-txt); padding-right: 14px; border-right: 1px solid var(--hilo-2); align-self: center; }
+
+/* los partidos en bloques: jornada, semana o noche, con su cabecera pegada al hacer scroll */
+.jornada + .jornada { margin-top: 28px; }
+.jornada__h { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; font: 400 26px/1.1 var(--serif); letter-spacing: -0.01em; color: var(--marfil); }
+.jornada__h::first-letter { text-transform: uppercase; }
+.jornada__h span { font: 400 12px/1 var(--sans); letter-spacing: 0; color: var(--ceniza); }
