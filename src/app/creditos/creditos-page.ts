@@ -25,6 +25,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         <ul class="creditos">
           <li>Titulares de ESPN en español y de AS (RSS públicos). Solo el titular, una entradilla corta y el enlace a la noticia original: el texto y las fotos son de cada medio.</li>
         </ul>
+        <h2 class="eq-sub">Sonidos</h2>
+        <ul class="creditos">
+          <li>El paso de página, el silbato del fútbol, el bote de la NBA, la bocina de la NFL y el aviso de tanto en directo: sintetizados en tu navegador con Web Audio por scoreHound. No hay grabaciones de terceros.</li>
+        </ul>
         <h2 class="eq-sub">Diseño</h2>
         <ul class="creditos">
           <li>Tipografías Instrument Serif, Instrument Sans y JetBrains Mono, de Google Fonts (SIL Open Font License).</li>
