@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { SonidoService } from '../datos/sonido.service';
+import { DatosStore } from '../datos/datos.store';
 
 /** El registro de créditos: de dónde sale cada foto, logotipo y dato. */
 @Component({
@@ -16,6 +17,11 @@ import { SonidoService } from '../datos/sonido.service';
           <li>Santiago Bernabéu de noche: Luis García (Zaqarbal), CC BY-SA 3.0, Wikimedia Commons.</li>
           <li>Suns contra Raptors en Phoenix: Cltjames, CC0, Wikimedia Commons.</li>
           <li>Partido nocturno en Princeton: Kenneth C. Zirkel, CC BY 4.0, Wikimedia Commons.</li>
+        </ul>
+        <h2 class="eq-sub">Estadios</h2>
+        <p>Fotos de Wikimedia Commons, una por estadio, con su autor y su licencia. Las CC BY-SA se usan sin más cambios que el tamaño y el tinte del escenario, y siguen bajo la misma licencia.</p>
+        <ul class="creditos">
+          @for (e of estadios(); track e.archivo) { <li>{{ e.estadio }}: {{ e.autor }}, {{ e.licencia }}, <a [href]="e.enlace" target="_blank" rel="noopener">Wikimedia Commons</a>.</li> }
         </ul>
         <h2 class="eq-sub">Datos, escudos y retratos</h2>
         <ul class="creditos">
@@ -43,6 +49,8 @@ import { SonidoService } from '../datos/sonido.service';
 })
 export class CreditosPage {
   protected readonly sonido = inject(SonidoService);
+  private readonly store = inject(DatosStore);
+  protected readonly estadios = computed(() => Object.values(this.store.estadios()).sort((a, b) => a.estadio.localeCompare(b.estadio, 'es')));
   /** Archivos de sonido que no aparecen en ningún creditos.txt. */
   protected readonly sinCredito = computed(() => {
     const m = this.sonido.manifiesto();

@@ -53,6 +53,8 @@ export class DatosStore {
   readonly clasificaciones = signal<Partial<Record<LigaSlug, Clasificacion>>>({});
   /** Líderes de la temporada por liga (se cargan aparte: si faltan, la página funciona igual). */
   readonly lideres = signal<Partial<Record<LigaSlug, Lideres>>>({});
+  /** Fotos de estadios de Commons por equipo (scripts/estadios.mjs). Extra: si falta, escudos y colores. */
+  readonly estadios = signal<Record<string, { archivo: string; estadio: string; autor: string; licencia: string; enlace: string }>>({});
   /** Titulares de ESPN en español y AS por liga (extra: si faltan, la página funciona igual). */
   readonly noticias = signal<Partial<Record<LigaSlug, Noticias>>>({});
 
@@ -93,6 +95,9 @@ export class DatosStore {
   }
 
   private async cargarLideres(): Promise<void> {
+    void json<Record<string, { archivo: string; estadio: string; autor: string; licencia: string; enlace: string }>>('img/estadios/estadios.json')
+      .then((e) => this.estadios.set(e))
+      .catch(() => undefined);
     this.lideres.set(await this.porLiga<Lideres>('lideres'));
     this.noticias.set(await this.porLiga<Noticias>('noticias'));
   }
