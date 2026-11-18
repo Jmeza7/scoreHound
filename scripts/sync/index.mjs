@@ -6,6 +6,7 @@
 // se conserva el último dato bueno y estado.json lo marca como desactualizado.
 //
 // Uso: node scripts/sync/index.mjs [--salida public/data]
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -246,7 +247,9 @@ async function main() {
       // Las noticias, igual: un extra que si falla deja el archivo anterior.
       try {
         const noticias = await noticiasDeLiga(liga, json, ahora);
-        if (noticias.noticias.length) await escribe(join(SALIDA, 'ligas', liga.slug, 'noticias.json'), noticias);
+        // Sin noticias se conserva el archivo anterior; si no lo hay, se escribe vacío (la web lo pide igual: sin 404).
+        const ruta = join(SALIDA, 'ligas', liga.slug, 'noticias.json');
+        if (noticias.noticias.length || !existsSync(ruta)) await escribe(ruta, noticias);
       } catch (e) {
         console.error(`aviso ${liga.slug}: sin noticias (${e?.message ?? e})`);
       }

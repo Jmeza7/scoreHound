@@ -8,8 +8,8 @@ interface Trozo {
 }
 
 /** Puntos con dos decimales, como los da Sleeper: «23,08», «0,50». */
-export function puntosFantasy(v: number | null | undefined, decimales = 2): string {
-  return v === null || v === undefined ? '–' : v.toLocaleString('es-ES', { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+export function puntosFantasy(v: number | null | undefined, decimales = 2, enteros = 1): string {
+  return v === null || v === undefined ? '–' : v.toLocaleString('es-ES', { minimumFractionDigits: decimales, maximumFractionDigits: decimales, minimumIntegerDigits: enteros, useGrouping: decimales > 0 });
 }
 
 /**
@@ -26,7 +26,9 @@ export function puntosFantasy(v: number | null | undefined, decimales = 2): stri
 export class Cifra {
   readonly valor = input<number | null>(null);
   readonly decimales = input(2);
-  protected readonly texto = computed(() => puntosFantasy(this.valor(), this.decimales()));
+  /** Cifras enteras mínimas: 2 para una cuenta atrás («05»). */
+  readonly enteros = input(1);
+  protected readonly texto = computed(() => puntosFantasy(this.valor(), this.decimales(), this.enteros()));
   /** El texto anterior y el sentido del cambio, para saber qué cifras animar. */
   private readonly previo = linkedSignal<{ texto: string; valor: number | null }, { antes: string | null; dir: number; vuelta: number }>({
     source: () => ({ texto: this.texto(), valor: this.valor() }),
