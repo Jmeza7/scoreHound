@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, output, signal, viewChild } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { DatosStore } from '../datos/datos.store';
+import { InicioJuegoService } from '../datos/inicio-juego.service';
 import { FavoritosService } from '../datos/favoritos.service';
 import { Reloj, haceCuanto } from '../datos/formato';
 import { DEPORTES, Deporte, INFO_LIGA } from '../datos/tipos';
@@ -21,7 +22,7 @@ const plano = (t: string) => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').t
   imports: [RouterLink, RouterLinkActive, Logo, BotonSonido],
   template: `
     <header class="barra">
-      <a class="barra__logo" routerLink="/" [queryParams]="{}"><sh-logo /></a>
+      <a class="barra__logo" routerLink="/" [queryParams]="{}" aria-label="scoreHound: elegir deporte" (click)="$event.preventDefault(); juego.abrirMenu()"><sh-logo /></a>
       <div class="barra__deportes" role="tablist" aria-label="Deporte" (keydown)="teclas($event)">
         @for (d of deportes; track d.id) {
           <button type="button" role="tab" class="pest" [attr.aria-selected]="d.id === deporte()" [tabIndex]="d.id === (deporte() ?? 'futbol') ? 0 : -1" [attr.aria-controls]="enPortada() ? 'tablero' : null" (click)="ir(d.id)">{{ d.nombre }}</button>
@@ -66,6 +67,7 @@ const plano = (t: string) => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').t
 })
 export class Barra {
   protected readonly store = inject(DatosStore);
+  protected readonly juego = inject(InicioJuegoService);
   protected readonly fav = inject(FavoritosService);
   private readonly router = inject(Router);
   private readonly reloj = inject(Reloj);

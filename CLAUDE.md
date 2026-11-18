@@ -24,6 +24,7 @@ Contrato completo en `docs/data-contract.md`. No cambies la forma de los JSON si
 - **Reglas de coste (no negociables):** el cliente solo hace polling del directo si hay partidos en juego y lo pausa con la pestaña oculta. El directo de fantasy (`datos/fantasy-en-vivo.service.ts`) sigue la misma regla: solo con partidos de la NFL en juego y la pestaña visible, cada 30 s, del navegador a la API pública de Sleeper (nada pasa por Vercel). Las imágenes no pasan por el optimizador de Vercel. Objetivo: menos del 25 % de cualquier límite de Hobby.
 - **Rutina de los lunes: RETIRADA** (17 nov 2026). La rutina en la nube «scoreHound: datos de los lunes» está en pausa y ya no es fuente de datos ni capa editorial.
 - La interfaz (Angular) lee `public/data/` con señales (`src/app/datos/`); el formato v1 (`data/*.json`) ya está borrado.
+- Inicio tipo videojuego (`piezas/inicio-juego.ts`, `src/juego.css`): la intro sale una vez por sesión al entrar en `/` sin parámetros, y el menú de cartas al pulsar el logo de la barra.
 - Páginas: la portada (`/`, tipo app, con `?d=` para el deporte y `?equipo=` para abrir una ficha), `/fantasy` y `/creditos`. Todas son un `<main class="app">` con la barra común (`piezas/barra.ts`) y el pie (`piezas/pie.ts`); el sistema visual está en `src/inicio.css` (y `src/fantasy.css`). Las antiguas secciones `/futbol`, `/nba`, `/nfl` y `/equipos` y el kit de taste (`public/assets`) se borraron el 18 nov 2026: las rutas viejas redirigen a la portada.
 
 ## Diseño
