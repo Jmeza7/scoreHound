@@ -4,9 +4,9 @@ import { Calendario, DiaConPartidos } from './calendario';
 import { DatosStore } from '../datos/datos.store';
 import { FavoritosService } from '../datos/favoritos.service';
 import { dia, hora } from '../datos/formato';
-import { FichaEquipo, INFO_LIGA, Partido, PartidoCopa } from '../datos/tipos';
+import { FichaEquipo, INFO_LIGA, Partido, PartidoCopa, ROLES_LOL, RolLol } from '../datos/tipos';
 
-type Pestana = 'competiciones' | 'jugadores' | 'plantilla' | 'partidos';
+export type Pestana = 'competiciones' | 'jugadores' | 'plantilla' | 'partidos';
 const PESTANAS: { id: Pestana; nombre: string }[] = [
   { id: 'competiciones', nombre: 'Competiciones' },
   { id: 'jugadores', nombre: 'Jugadores' },
@@ -28,13 +28,44 @@ export class FichaEquipoPieza {
   protected readonly store = inject(DatosStore);
   protected readonly fav = inject(FavoritosService);
   readonly id = input.required<string>();
+  /** La pestaña con la que se abre (la rejilla de equipos de LoL la abre en «Plantilla»). */
+  readonly inicial = input<Pestana>('competiciones');
   readonly cerrar = output<void>();
 
   protected readonly info = INFO_LIGA;
   protected readonly dia = dia;
   protected readonly hora = hora;
-  protected readonly pestanas = PESTANAS;
-  protected readonly pestana = signal<Pestana>('competiciones');
+  protected readonly roles = ROLES_LOL;
+  /** En LoL no hay estadísticas de jugadores: esa pestaña no sale. */
+  protected readonly pestanas = computed(() => (this.equipo()?.deporte === 'lol' ? PESTANAS.filter((p) => p.id !== 'jugadores') : PESTANAS));
+  protected readonly pestana = linkedSignal<Pestana>(() => this.inicial());
+  /**
+   * LoL, la temporada que viene: puesto a puesto, quién sigue de la plantilla de su último torneo, quién se va
+   * (oficial o rumor) y quién llega (oficial o rumor, con su fuente). null si no hay ningún movimiento.
+   */
+  protected readonly provisional = computed(() => {
+    const e = this.equipo();
+    const c = e?.cambios;
+    if (!e || !c || (!c.llegan.length && !c.seVan.length)) return null;
+    return (Object.keys(ROLES_LOL) as RolLol[]).map((rol) => ({
+      rol,
+      gente: [
+        ...(e.plantilla ?? [])
+          .filter((j) => j.rol === rol)
+          .map((j) => {
+            const s = c.seVan.find((x) => x.nick === j.nick);
+            return { nick: j.nick, tipo: s ? (s.estado === 'oficial' ? 'sale' : 'sale-rumor') : 'sigue', detalle: s?.otro ? `a ${s.otro}` : null, fuente: s?.fuente ?? null };
+          }),
+        ...c.llegan.filter((x) => x.rol === rol).map((x) => ({ nick: x.nick, tipo: x.estado === 'oficial' ? 'llega' : 'llega-rumor', detalle: x.otro ? `desde ${x.otro}` : null, fuente: x.fuente })),
+      ],
+    }));
+  });
+  protected readonly etiquetaCambio: Record<string, string> = { sigue: 'Sigue', sale: 'Se va', 'sale-rumor': 'Suena para irse', llega: 'Fichado', 'llega-rumor': 'Rumor' };
+  /** LoL: titulares (los cinco puestos) y suplentes. */
+  protected readonly plantillaLol = computed(() => {
+    const p = this.equipo()?.plantilla ?? [];
+    return { titulares: p.filter((j) => !j.suplente), suplentes: p.filter((j) => j.suplente) };
+  });
 
   protected readonly equipo = computed(() => this.store.equipo(this.id()));
   /** La liga doméstica (de ella salen la plantilla y las cifras de la ficha). */
@@ -88,11 +119,12 @@ export class FichaEquipoPieza {
     this.pestana.set(p);
   }
   protected teclas(e: KeyboardEvent): void {
-    const i = PESTANAS.findIndex((p) => p.id === this.pestana());
-    const j = e.key === 'ArrowRight' ? (i + 1) % PESTANAS.length : e.key === 'ArrowLeft' ? (i - 1 + PESTANAS.length) % PESTANAS.length : -1;
+    const ps = this.pestanas();
+    const i = ps.findIndex((p) => p.id === this.pestana());
+    const j = e.key === 'ArrowRight' ? (i + 1) % ps.length : e.key === 'ArrowLeft' ? (i - 1 + ps.length) % ps.length : -1;
     if (j < 0) return;
     e.preventDefault();
-    this.pestana.set(PESTANAS[j].id);
+    this.pestana.set(ps[j].id);
     queueMicrotask(() => (e.currentTarget as HTMLElement | null)?.querySelectorAll<HTMLElement>('[role=tab]')[j]?.focus());
   }
 

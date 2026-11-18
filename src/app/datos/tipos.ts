@@ -69,7 +69,33 @@ export interface Equipo {
   color: string | null;
   color2: string | null;
   ligas: LigaSlug[];
+  /** Solo LoL: la convocatoria de su último torneo (Leaguepedia), un jugador por puesto. */
+  plantilla?: JugadorLol[];
+  /** Solo LoL: el torneo del que sale esa plantilla («Mundial 2026 · Main Event»). */
+  plantillaDe?: string | null;
+  /** Solo LoL: la temporada que viene, antes de empezar: fichajes y salidas oficiales y rumores abiertos. */
+  cambios?: { llegan: CambioLol[]; seVan: CambioLol[] };
 }
+
+export type RolLol = 'top' | 'jungla' | 'mid' | 'adc' | 'support';
+export interface JugadorLol {
+  nick: string;
+  nombre: string | null;
+  pais: string | null;
+  rol: RolLol;
+  suplente: boolean;
+}
+/** Un fichaje o una salida: oficial (Leaguepedia) o rumor (recogido por Leaguepedia, con su fuente). */
+export interface CambioLol {
+  nick: string;
+  rol: RolLol;
+  estado: 'oficial' | 'rumor';
+  /** De dónde viene (si llega) o adónde va (si se va), si se sabe. */
+  otro: string | null;
+  fuente: string | null;
+  fecha: string;
+}
+export const ROLES_LOL: Record<RolLol, string> = { top: 'Top', jungla: 'Jungla', mid: 'Mid', adc: 'ADC', support: 'Support' };
 
 export interface Columna {
   clave: string;

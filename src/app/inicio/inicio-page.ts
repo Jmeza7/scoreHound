@@ -11,6 +11,7 @@ import { Pie } from '../piezas/pie';
 import { FichaEquipoPieza } from '../piezas/ficha-equipo';
 import { CuadroPlayoffs } from '../piezas/cuadro-playoffs';
 import { FichaPartido } from '../piezas/ficha-partido';
+import type { Pestana } from '../piezas/ficha-equipo';
 import { Cifra } from '../piezas/cifra';
 import { usarMarcaDeporte } from '../piezas/marca-deporte';
 import { SonidoService } from '../datos/sonido.service';
@@ -251,19 +252,19 @@ export class InicioPage {
 
   // ---------------------------------------------------------------- el panel del equipo
   // ---------------------------------------------------------------- la barra pegada de la liga: solo cuando está fija
-  private readonly testigo = viewChild<ElementRef<HTMLElement>>('testigo');
+  private readonly cabLiga = viewChild<ElementRef<HTMLElement>>('cabLiga');
   /** La fila de ligas pegada arriba se ve solo cuando ya está fija: antes repetiría el selector de la columna. */
   protected readonly pegadaFija = signal(false);
-  // Con el scroll y no con IntersectionObserver: un salto (los enlaces del índice) pasa el testigo de debajo a
+  // Con el scroll y no con IntersectionObserver: un salto (los enlaces del índice) pasa el banner de la liga de debajo a
   // encima de la pantalla sin cruzarla, y el observador no se enteraría. Pasivo y un cálculo por fotograma.
   private readonly vigilaTestigo = effect((onCleanup) => {
-    const t = this.testigo()?.nativeElement;
+    const t = this.cabLiga()?.nativeElement;
     if (!t) return;
     const alto = parseInt(getComputedStyle(t).getPropertyValue('--barra-h')) || 64;
     let pendiente = false;
     const mira = () => {
       pendiente = false;
-      this.pegadaFija.set(t.getBoundingClientRect().top < alto);
+      this.pegadaFija.set(t.getBoundingClientRect().bottom < alto);
     };
     const alScroll = () => {
       if (!pendiente) {
@@ -282,6 +283,21 @@ export class InicioPage {
   // ---------------------------------------------------------------- el partido a fondo (estadísticas)
   private readonly dlgPartido = viewChild<ElementRef<HTMLDialogElement>>('dlgPartido');
   protected readonly partidoAbierto = signal<Partido | null>(null);
+  /** LoL: los equipos de la competición elegida, por su puesto en la clasificación (y si no están, por nombre). */
+  protected readonly equiposLiga = computed(() => {
+    const l = this.liga();
+    const orden = new Map((this.store.clasificaciones()[l]?.grupos ?? []).flatMap((g) => g.filas).map((f, i) => [f.equipo, i]));
+    return this.store
+      .listaEquipos()
+      .filter((e) => e.ligas.includes(l))
+      .sort((a, b) => (orden.get(a.id) ?? 99) - (orden.get(b.id) ?? 99) || a.nombre.localeCompare(b.nombre));
+  });
+  protected hayRumores(e: Equipo): boolean {
+    return [...(e.cambios?.llegan ?? []), ...(e.cambios?.seVan ?? [])].some((c) => c.estado === 'rumor');
+  }
+  protected titularesLol(e: Equipo): { nick: string }[] {
+    return (e.plantilla ?? []).filter((j) => !j.suplente);
+  }
   /** El panel «Estadísticas» sale de /api/partido, que es de ESPN: jugados o en juego, y nunca en LoL. */
   protected conEstadisticas(p: Partido): boolean {
     return (p.estado === 'final' || p.estado === 'en_juego') && INFO_LIGA[p.liga].deporte !== 'lol';
@@ -346,7 +362,9 @@ export class InicioPage {
     this.equipoAbierto.set(null);
     if (this.equipo()) void this.router.navigate([], { queryParams: { equipo: null }, queryParamsHandling: 'merge', replaceUrl: true });
   }
-  protected abrirEquipo(id: string): void {
+  protected readonly pestanaFicha = signal<Pestana>('competiciones');
+  protected abrirEquipo(id: string, pestana: Pestana = 'competiciones'): void {
+    this.pestanaFicha.set(pestana);
     this.equipoAbierto.set(id);
     this.panel()?.nativeElement.showModal();
   }

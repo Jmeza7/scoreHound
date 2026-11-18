@@ -91,7 +91,7 @@
 
 <!-- la liga a fondo: lo mismo que arriba, con todo el detalle -->
 <div class="fondo" id="liga" #fondo>
-  <header class="fondo__cab" [attr.data-liga]="liga()">
+  <header class="fondo__cab" #cabLiga [attr.data-liga]="liga()">
     <img class="fondo__marca" [src]="info[liga()].logo" alt="" aria-hidden="true" />
     <img [src]="info[liga()].logo" alt="" />
     <div>
@@ -107,8 +107,7 @@
 
   <!-- pegada arriba al hacer scroll: cambiar de liga sin volver al principio -->
   @if (ligasDelDeporte().length > 1) {
-  <!-- el testigo: cuando sale por arriba, la barra pegada está fija y se deja ver (antes repetiría el selector de arriba) -->
-  <div class="fondo__testigo" #testigo aria-hidden="true"></div>
+  <!-- fija arriba y fuera del flujo: se deja ver cuando el banner de la liga ya ha subido (antes repetiría el selector) -->
   <div class="fondo__pegada" [class.fondo__pegada--fija]="pegadaFija()" [attr.inert]="pegadaFija() ? null : ''">
     @if (ligasDelDeporte().length > 1) {
       <div class="fondo__ligas" role="tablist" aria-label="Competición" (keydown)="teclas($event, ligasDelDeporte().length, ligasDelDeporte().indexOf(liga()), irLiga)">
@@ -216,6 +215,31 @@
     }
   </section>
 
+  @if (deporte() === 'lol') {
+  <!-- LoL: los equipos de la competición; al pulsar uno, su plantilla (top, jungla, mid, ADC, support) -->
+  <section class="bloque" id="liga-jugadores" aria-labelledby="lj-h">
+    <div class="bloque__cab"><h3 id="lj-h">Equipos</h3></div>
+    <ul class="lol-equipos">
+      @for (e of equiposLiga(); track e.id; let i = $index) {
+        <li [style.--i]="i">
+          <button type="button" class="lol-equipo" (click)="abrirEquipo(e.id, 'plantilla')" [attr.aria-label]="'Plantilla de ' + e.nombre">
+            @if (e.escudo) { <img [src]="e.escudo" alt="" loading="lazy" /> } @else { <span class="lol-equipo__abr">{{ e.abrev }}</span> }
+            <b>{{ e.nombre }}</b>
+            <small>@for (j of titularesLol(e); track j.nick; let ultimo = $last) {{{ j.nick }}@if (!ultimo) { · }} @empty {Sin plantilla}</small>
+            @if (e.cambios; as c) {
+              @if (c.llegan.length || c.seVan.length) {
+                <span class="lol-equipo__mercado"><i data-tipo="llega">+{{ c.llegan.length }}</i><i data-tipo="sale">−{{ c.seVan.length }}</i>@if (hayRumores(e)) { <i data-tipo="rumor">rumores</i> }</span>
+              }
+            }
+          </button>
+        </li>
+      } @empty {
+        <li class="vacio">Aún no hay equipos de esta competición.</li>
+      }
+    </ul>
+    <p class="bloque__nota">La plantilla de cada equipo en su último torneo y, con +/−, lo que se mueve para la temporada que viene (fichajes oficiales y rumores), de Leaguepedia. Pulsa un equipo para verlo puesto a puesto.</p>
+  </section>
+  } @else {
   <section class="bloque" id="liga-jugadores" aria-labelledby="lj-h">
     <div class="bloque__cab">
       <h3 id="lj-h">Jugadores</h3>
@@ -276,6 +300,7 @@
       }
     </div>
   </section>
+  }
 </div>
 
 <sh-pie />
@@ -318,7 +343,7 @@
 <!-- la ficha del equipo: un <dialog> nativo (foco, Escape y fondo gratis) -->
 <dialog #panel class="ficha" aria-labelledby="ficha-h" (click)="clicPanel($event)" (close)="fichaCerrada()">
   @if (equipoAbierto(); as id) {
-    <sh-ficha-equipo [id]="id" (cerrar)="cerrarPanel()" />
+    <sh-ficha-equipo [id]="id" [inicial]="pestanaFicha()" (cerrar)="cerrarPanel()" />
   }
 </dialog>
 

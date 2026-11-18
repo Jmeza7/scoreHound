@@ -1,7 +1,7 @@
 // LoL Esports para scoreHound, con el mismo formato que las demás ligas (calendario, clasificación, equipos), para
 // que la portada lo pinte igual que el fútbol o la NBA. Fuente: Leaguepedia (lol.fandom.com, wiki pública; datos
 // CC BY-SA 3.0, citados en Créditos). Su API Cargo no pide clave. Nunca la API de lolesports.com: su clave es de su
-// web, no nuestra. Se consulta con calma: unas 20 peticiones por sync, en serie, con 2,5 s entre una y otra y un
+// web, no nuestra. Se consulta con calma: unas 25 peticiones por sync, en serie, con 2,5 s entre una y otra y un
 // User-Agent que dice quién es.
 // Escudos: los de Leaguepedia («<equipo>logo square.png»), por dirección: la web los enlaza y los carga el navegador
 // (su CDN pide una comprobación anti-bots a las descargas automáticas, y no se salta).
@@ -10,6 +10,19 @@
 const API = 'https://lol.fandom.com/api.php';
 const UA = { 'user-agent': 'scorehound-sync/1.0 (resultados para un grupo de amigos; no comercial)' };
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+/** Los países de los jugadores, en español (Leaguepedia los da en inglés). */
+const PAISES = {
+  China: 'China', 'South Korea': 'Corea del Sur', Korea: 'Corea del Sur', Taiwan: 'Taiwán', Vietnam: 'Vietnam', Japan: 'Japón', Germany: 'Alemania',
+  France: 'Francia', Denmark: 'Dinamarca', Greece: 'Grecia', Spain: 'España', 'United States': 'Estados Unidos', Canada: 'Canadá', Poland: 'Polonia',
+  Sweden: 'Suecia', Belgium: 'Bélgica', Netherlands: 'Países Bajos', 'Czech Republic': 'Chequia', Czechia: 'Chequia', Turkey: 'Turquía', Brazil: 'Brasil',
+  Australia: 'Australia', 'United Kingdom': 'Reino Unido', Italy: 'Italia', Portugal: 'Portugal', Slovenia: 'Eslovenia', Croatia: 'Croacia',
+  Lithuania: 'Lituania', Hungary: 'Hungría', Romania: 'Rumanía', Austria: 'Austria', Finland: 'Finlandia', Norway: 'Noruega', Ireland: 'Irlanda',
+  Russia: 'Rusia', Ukraine: 'Ucrania', Bulgaria: 'Bulgaria', Switzerland: 'Suiza', Mexico: 'México', Argentina: 'Argentina', Chile: 'Chile', Peru: 'Perú',
+  Philippines: 'Filipinas', Malaysia: 'Malasia', 'Hong Kong': 'Hong Kong', Singapore: 'Singapur', Indonesia: 'Indonesia', Thailand: 'Tailandia',
+  Mongolia: 'Mongolia', Israel: 'Israel', Estonia: 'Estonia', Latvia: 'Letonia', Serbia: 'Serbia', Slovakia: 'Eslovaquia', 'New Zealand': 'Nueva Zelanda',
+  Belarus: 'Bielorrusia', Kazakhstan: 'Kazajistán', Morocco: 'Marruecos', Uruguay: 'Uruguay', Colombia: 'Colombia', Venezuela: 'Venezuela',
+};
 
 /** Las ligas de LoL de scoreHound, con las competiciones de Leaguepedia que entran en cada una. */
 export const LIGAS_LOL = [
@@ -191,6 +204,63 @@ export async function datosLol(ahora) {
     for (const p of l.calendario.partidos) for (const e of [p.local.equipo, p.visitante.equipo]) ligasDe.set(e, new Set([...(ligasDe.get(e) ?? []), l.slug]));
     for (const f of l.clasificacion?.grupos.flatMap((g) => g.filas) ?? []) ligasDe.set(f.equipo, new Set([...(ligasDe.get(f.equipo) ?? []), l.slug]));
   }
+  // 6) Las plantillas: la convocatoria de cada equipo en su torneo más reciente de los nuestros (los cinco
+  // puestos; sin entrenadores). Leaguepedia la da por torneo con el puesto de cada uno, sin dudas de quién juega.
+  const ROLES = { Top: 'top', Jungle: 'jungla', Mid: 'mid', Bot: 'adc', Support: 'support' };
+  const fechaDe = new Map(torneos.map((t) => [t.OverviewPage, t.DateStart ?? '']));
+  const recientes = [...torneos].filter((t) => (t.DateStart ?? '') <= ahora.slice(0, 10)).sort((a, b) => (b.DateStart ?? '').localeCompare(a.DateStart ?? '')).slice(0, 14).map((t) => t.OverviewPage);
+  const convocados = await cargo({ tables: 'TournamentPlayers', fields: 'OverviewPage,Team,Player,Role,Flag', where: `OverviewPage IN (${lista(recientes)}) AND Team IN (${lista(todos)}) AND Role IN ('Top','Jungle','Mid','Bot','Support')`, limit: '500' });
+  const plantillas = new Map();
+  const deTorneo = new Map();
+  for (const j of convocados.sort((a, b) => (fechaDe.get(b.OverviewPage) ?? '').localeCompare(fechaDe.get(a.OverviewPage) ?? ''))) {
+    // Solo el torneo más reciente de cada equipo (el primero que aparece, por la ordenación).
+    if (deTorneo.has(j.Team) && deTorneo.get(j.Team) !== j.OverviewPage) continue;
+    deTorneo.set(j.Team, j.OverviewPage);
+    const nick = limpio(j.Player ?? '');
+    if (!nick || plantillas.get(j.Team)?.some((x) => x.nick === nick)) continue;
+    plantillas.set(j.Team, [...(plantillas.get(j.Team) ?? []), { nick, nombre: null, pais: PAISES[j.Flag] ?? (j.Flag || null), rol: ROLES[j.Role], suplente: false }]);
+  }
+  // 7) La temporada que viene, antes de que empiece: fichajes y salidas oficiales (RosterChanges) desde el último
+  // torneo de cada equipo, y rumores abiertos (RosterRumors: los que Leaguepedia recoge de Sheep Esports, X…),
+  // solo jugadores de los cinco puestos. Se pinta como plantilla provisional, con cada cambio marcado.
+  const desde = new Map([...deTorneo].map(([eq, pag]) => [eq, fechaDe.get(pag) ?? '']));
+  const minimo = [...desde.values()].filter(Boolean).sort()[0] ?? `${anio}-09-01`;
+  const cambios = new Map(todos.map((n) => [n, { llegan: [], seVan: [] }]));
+  const puesto = (r) => ROLES[(r ?? '').split(/[,;]/)[0].trim()] ?? null;
+  for (let i = 0; i < todos.length; i += 40) {
+    const oficiales = await cargo({ tables: 'RosterChanges', fields: 'Date_Sort,Player,Direction,Team,Role,Source', where: `Team IN (${lista(todos.slice(i, i + 40))}) AND Date_Sort >= '${minimo}' AND Role IN ('Top','Jungle','Mid','Bot','Support')`, order_by: 'Date_Sort ASC', limit: '500' });
+    // El último movimiento de cada jugador con cada equipo manda (un «Join» y un «Leave» el mismo día es una renovación).
+    const ultimo = new Map();
+    for (const c of oficiales) {
+      if ((c['Date Sort'] ?? '').slice(0, 10) < (desde.get(c.Team) ?? '')) continue;
+      const clave = `${c.Team}|${limpio(c.Player)}`;
+      const previo = ultimo.get(clave);
+      if (previo && previo['Date Sort'] === c['Date Sort'] && previo.Direction !== c.Direction) ultimo.delete(clave);
+      else ultimo.set(clave, c);
+    }
+    for (const c of ultimo.values()) {
+      const lado = c.Direction === 'Join' ? 'llegan' : c.Direction === 'Leave' ? 'seVan' : null;
+      if (!lado || !puesto(c.Role)) continue;
+      cambios.get(c.Team)?.[lado].push({ nick: limpio(c.Player), rol: puesto(c.Role), estado: 'oficial', otro: null, fuente: null, fecha: (c['Date Sort'] ?? '').slice(0, 10) });
+    }
+  }
+  const rumores = await cargo({
+    tables: 'RosterRumors',
+    fields: 'Date,Status,Player,TeamStart,TeamEnd,RoleEnd,RoleStart,SourceSite',
+    where: `Date >= '${minimo}' AND IsOver = '0' AND NotHappening = '0' AND (TeamEnd IN (${lista(todos)}) OR TeamStart IN (${lista(todos)}))`,
+    order_by: 'Date DESC',
+    limit: '500',
+  });
+  for (const r of rumores) {
+    const rol = puesto(r.RoleEnd) ?? puesto(r.RoleStart);
+    if (!rol || r.TeamStart === r.TeamEnd) continue;
+    const base = { nick: limpio(r.Player), rol, estado: 'rumor', fuente: r.SourceSite || null, fecha: r.Date };
+    const llega = cambios.get(r.TeamEnd);
+    if (llega && !llega.llegan.some((x) => x.nick === base.nick)) llega.llegan.push({ ...base, otro: r.TeamStart ? limpio(r.TeamStart) : null });
+    const seVa = cambios.get(r.TeamStart);
+    if (seVa && !seVa.seVan.some((x) => x.nick === base.nick)) seVa.seVan.push({ ...base, otro: r.TeamEnd ? limpio(r.TeamEnd) : null });
+  }
+  const orden = Object.values(ROLES);
   const equipos = todos.map((n) => {
     const t = datos.get(n);
     const corto = limpio(n);
@@ -204,6 +274,9 @@ export async function datosLol(ahora) {
       color: colorDe(corto),
       color2: '#ffffff',
       ligas: [...(ligasDe.get(idEquipo(n)) ?? [])],
+      plantillaDe: deTorneo.has(n) ? nombreTorneo(deTorneo.get(n)) : null,
+      cambios: cambios.get(n),
+      plantilla: (plantillas.get(n) ?? []).sort((x, y) => Number(x.suplente) - Number(y.suplente) || orden.indexOf(x.rol) - orden.indexOf(y.rol) || x.nick.localeCompare(y.nick)),
     };
   });
   return { ligas: salida, equipos };
