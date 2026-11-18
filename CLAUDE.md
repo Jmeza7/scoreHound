@@ -30,6 +30,7 @@ Contrato completo en `docs/data-contract.md`. No cambies la forma de los JSON si
 - Movimiento: con los criterios de Emil Kowalski (ease-out, menos de 300 ms en la interfaz, solo transform y opacity); WAAPI o CSS primero y GSAP solo si hace falta. Con `prefers-reduced-motion`, fundidos simples.
 - Imágenes: solo Wikimedia Commons, Unsplash, Pexels, logos y headshots de ESPN o generadas por IA, cada una con su entrada en el registro de créditos. Cutouts de futbolistas: fotos de Wikimedia Commons con el fondo quitado (CC BY-SA: crédito y misma licencia para el recorte). ESPN no tiene fotos de futbolistas; sí de NBA y NFL.
 - Sonido activado por defecto, control de silencio siempre visible, preferencia en localStorage, efectos libres de derechos con crédito.
+- Sonidos por deporte: `public/soundtrack/<deporte>/` (música de fondo en bucle) y `public/soundeffects/<deporte>/` (los que empiezan por «llegada» suenan al llegar; el resto, al hacer clic dentro del deporte). Créditos en un `creditos.txt` por subcarpeta. `scripts/sonidos.mjs` escribe `public/sonidos.json` antes de `start` y `build`. Solo audio (mp3, m4a, ogg…): un .mp4 de vídeo se convierte con `ffmpeg -i x.mp4 -vn -c:a copy x.m4a`.
 - El nombre de la app se escribe siempre **scoreHound** (s minúscula, H mayúscula).
 - Accesibilidad: contraste AA, foco visible, `prefers-reduced-motion`, tablas con `<caption>`/`<th>`. Modo claro y oscuro.
 - Cuando pida "refinar", mantén el diseño y mejóralo; "rediseñar" significa cambiarlo.

@@ -38,7 +38,7 @@ export class App {
       if (antes === null || antes === ahora || !ahora) return;
       sonido.pagina();
       const d = ahora.slice(1);
-      if (DEPORTES.includes(d)) setTimeout(() => sonido.deporte(d as Deporte), 220);
+      if (DEPORTES.includes(d)) setTimeout(() => sonido.llegada(d as Deporte), 220);
     });
   }
 

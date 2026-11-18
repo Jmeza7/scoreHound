@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { SonidoService } from '../datos/sonido.service';
 
 /** El registro de créditos: de dónde sale cada foto, logotipo y dato. */
 @Component({
@@ -25,9 +26,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         <ul class="creditos">
           <li>Titulares de ESPN en español y de AS (RSS públicos). Solo el titular, una entradilla corta y el enlace a la noticia original: el texto y las fotos son de cada medio.</li>
         </ul>
-        <h2 class="eq-sub">Sonidos</h2>
+        <h2 class="eq-sub">Música y efectos</h2>
         <ul class="creditos">
-          <li>El paso de página, el silbato del fútbol, el bote de la NBA, la bocina de la NFL y el aviso de tanto en directo: sintetizados en tu navegador con Web Audio por scoreHound. No hay grabaciones de terceros.</li>
+          @for (c of sonido.manifiesto()?.creditos ?? []; track c) { <li>{{ c }}</li> }
+          @for (a of sinCredito(); track a) { <li>{{ a }}: origen pendiente de apuntar.</li> }
+          <li>El paso de página y los timbres que suenan donde no hay archivo: sintetizados en tu navegador con Web Audio por scoreHound.</li>
         </ul>
         <h2 class="eq-sub">Diseño</h2>
         <ul class="creditos">
@@ -38,4 +41,14 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     </section>
   `,
 })
-export class CreditosPage {}
+export class CreditosPage {
+  protected readonly sonido = inject(SonidoService);
+  /** Archivos de sonido que no aparecen en ningún creditos.txt. */
+  protected readonly sinCredito = computed(() => {
+    const m = this.sonido.manifiesto();
+    if (!m) return [];
+    const todos = [...Object.values(m.musica).flat(), ...Object.values(m.efectos).flatMap((e) => [...(e?.llegada ?? []), ...(e?.clic ?? [])])];
+    const nombres = todos.filter((u): u is string => !!u).map((u) => decodeURIComponent(u.split('/').pop()!));
+    return nombres.filter((n) => !m.creditos.some((c) => c.includes(n)));
+  });
+}
