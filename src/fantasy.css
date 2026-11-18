@@ -144,11 +144,11 @@
 /* ---------------------------------------------------------------- las pestañas: la píldora se desliza a la elegida (transitions-dev, «tabs sliding») */
 .fx-tabs {
   position: sticky; top: calc(var(--barra-h) + 8px); z-index: 10;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px; border-radius: 14px;
+  display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); padding: 4px; border-radius: 14px;
   background: color-mix(in oklab, var(--noche-1) 88%, transparent); backdrop-filter: blur(12px); border: 1px solid var(--hilo-2);
 }
 .fx-tabs__pildora {
-  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: 10px;
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--cols, 4)); border-radius: 10px;
   background: var(--sangre); transform: translateX(calc(var(--n, 0) * 100%));
   transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
 }
@@ -305,3 +305,4 @@
   .fx-tabs__pildora, .dona__arco, .jug__barra i { transition: none; }
   .fx-tabs__vivo, .dir__estado i { animation: none; }
 }
+

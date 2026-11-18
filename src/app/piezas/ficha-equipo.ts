@@ -108,6 +108,8 @@ export class FichaEquipoPieza {
   /** Lo que cuenta de una fila: puntos en fútbol, victorias y derrotas en NBA y NFL. */
   protected cifras(valores: Record<string, string | number>): string {
     if (valores['pts'] !== undefined) return `${valores['pts']} puntos, ${valores['pj'] ?? '?'} jugados`;
+    // LoL: series ganadas y perdidas, y las partidas.
+    if (valores['pg'] !== undefined) return `${valores['v']}-${valores['d']} en series, ${valores['pg']}-${valores['pp']} en partidas`;
     const e = valores['e'] ? `-${valores['e']}` : '';
     return `${valores['v']}-${valores['d']}${e} (${valores['pct']})`;
   }

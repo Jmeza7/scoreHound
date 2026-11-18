@@ -719,3 +719,16 @@ button.cal__dia:active { transform: scale(.95); }
 .fp .tabla td.fp__cero { color: var(--ceniza); }
 .fp .tabla td.fp__amarilla { color: #f2d43d; font-weight: 600; }
 .fp .tabla td.fp__roja { color: #ff7686; font-weight: 600; }
+
+/* LoL: los escudos de Leaguepedia son a veces negros (Dplus Kia, Gen.G…): un contorno claro y fino los despega de la noche */
+html[data-deporte="lol"] .app img[src*="nocookie"] { filter: drop-shadow(0 0 1px rgb(236 233 226 / .5)) drop-shadow(0 0 6px rgb(236 233 226 / .08)); }
+/* con cuatro deportes en la barra, en el móvil cada pestaña y el logo ceden unos píxeles */
+@media (max-width: 479px) {
+  .barra { gap: 6px; padding: 0 12px; }
+  .pest { padding: 0 6px; }
+  .pest[aria-selected="true"]::after { left: 6px; right: 6px; }
+  .barra__logo .logo-img { height: 36px; }
+}
+@media (max-width: 479px) { .barra__deportes { gap: 0; } }
+/* muy estrecho (390 px): Fantasy sale de la barra; se entra desde el menú del logo, que tiene su carta */
+@media (max-width: 419px) { .barra .barra__fantasy { display: none; } }

@@ -5,6 +5,7 @@ Los datos salen **automáticamente de la API pública de ESPN** (no oficial, sin
 | Qué | Dónde | Quién lo genera | Frecuencia |
 |---|---|---|---|
 | Calendario, resultados, clasificaciones y equipos | `public/data/**.json` (estáticos, CDN) | `scripts/sync/index.mjs` en GitHub Actions (`.github/workflows/sync-datos.yml`) | 08:00 y 22:45 UTC; commit solo si cambia |
+| LoL Esports: series, clasificaciones y equipos | `public/data/ligas/{lolint,lcs,lec,lck,lpl}/` y `equipos.json` | `scripts/sync/lol.mjs` (Leaguepedia), en el mismo sync | 08:00 y 22:45 UTC |
 | Partidos de hoy en directo | `GET /api/directo` | Función de Vercel `api/directo.mjs` | Caché CDN 30 s (`s-maxage=30, stale-while-revalidate=30`) |
 | Un partido a fondo (eventos, stats de equipo y de jugadores) | `GET /api/partido?liga=&id=` | Función de Vercel `api/partido.mjs` (formato en `api/_lib/detalle.mjs`) | Caché CDN: 24 h si ha terminado, 30 s en juego, 10 min si no ha empezado |
 
@@ -142,6 +143,15 @@ Lo pide el panel «Estadísticas» de un partido (solo al abrirlo; si está en j
 - `tipo` de evento: fútbol `gol`, `gol_propia`, `penalti`, `penalti_fallado`, `amarilla`, `roja`, `cambio`, `var`, `descanso`; NFL `td`, `fg`, `safety`, `dos` (jugadas de anotación, con `texto`: la descripción en inglés de ESPN). La NBA no trae eventos.
 - Grupos de jugadores: fútbol Portero / Titulares / Entraron; NBA Titulares / Banquillo; NFL Pase, Carrera, Recepción, Defensa, Intercepciones, Fumbles, Pateo.
 - Errores: `400` liga o id no válidos, `502` ESPN falla, `504` ESPN tarda.
+
+## LoL Esports: `ligas/lolint|lcs|lec|lck|lpl/*.json`
+
+Las cinco ligas de LoL usan **el mismo formato** que las demás (`calendario.json`, `clasificacion.json`, `lideres.json` y `noticias.json`, estos dos vacíos) y sus equipos van en `equipos.json` con `deporte: "lol"`. Lo escribe `scripts/sync/lol.mjs` desde **Leaguepedia** (`lol.fandom.com`, API Cargo pública, sin clave; datos CC BY-SA 3.0, citados en Créditos), unas 20 consultas en serie con 2,5 s de pausa. Si falla, se queda lo anterior y `estado.json` marca las cinco. A mano: `node scripts/sync/index.mjs --solo-lol`. Nunca la API de lolesports.com (su clave es de su web, no nuestra).
+- `lolint` = Mundial + MSI; `lcs`, `lec`, `lck`, `lpl`: torneos principales del año anterior, el actual y el siguiente, sin clasificatorias ni promociones.
+- Calendario: las 30 últimas series jugadas (de cuando sean: en pretemporada, la temporada anterior) y las 30 siguientes con los dos equipos decididos. Id `lol:<MatchId>`; `estado` solo `final` o `programado` (sin directo); `marcador` = partidas ganadas en la serie; `detalle` «Final · Bo5»; `sede` = torneo y fase («Mundial 2026 · Main Event · Finals»); `jornada` = la semana si Leaguepedia la da; `importancia` sube en finales, semifinales y cuartos.
+- Clasificación: la del último torneo de la liga que la tenga, con columnas V, D (series), PG, PP (partidas) y Dif. `temporada` = nombre del torneo.
+- Equipos: id `lol:<nombre-en-slug>`, `abrev` = siglas de Leaguepedia, `escudo` = su «logo square» de Leaguepedia **enlazado** (lo carga el navegador; su CDN no deja descargas automáticas), `color` sacado del nombre.
+- Sin `/api/partido` (las «Estadísticas» no salen en LoL), sin directo ni vídeo de ESPN.
 
 ## Legado (v1)
 `data/*.json` es el formato de la v1 («Videomarcador»). Ya no se actualiza (la rutina de los lunes está retirada) y se borrará cuando la interfaz v2 lea `public/data/`.

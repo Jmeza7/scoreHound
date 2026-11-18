@@ -44,6 +44,7 @@ button.sonido:hover { color: #ece9e2; border-color: rgb(236 233 226 / .14); }
    Un acento cálido por deporte dentro de la noche de scoreHound (el naranja del logo es el del fútbol). */
 html[data-deporte="nba"] .app { --sangre: #f0a019; --sangre-txt: #f5b54a; }
 html[data-deporte="nfl"] .app { --sangre: #ee4559; --sangre-txt: #ff7686; }
+html[data-deporte="lol"] .app { --sangre: #c79b3b; --sangre-txt: #e0b85a; }
 /* al cambiar de deporte el acento se funde en vez de saltar (registrado como color para poder animarlo) */
 @property --sangre { syntax: '<color>'; inherits: true; initial-value: #fd4610; }
 @property --sangre-txt { syntax: '<color>'; inherits: true; initial-value: #ff6a3d; }

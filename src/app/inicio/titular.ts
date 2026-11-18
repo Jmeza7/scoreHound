@@ -13,7 +13,12 @@ export function titular(p: Partido, eq: (id: string) => Equipo | undefined): str
 
   // Aún sin jugar: quién recibe a quién, nada más (el porqué va aparte, en los motivos).
   if (p.estado === 'programado' || p.local.marcador === null || p.visitante.marcador === null) {
-    return deporte === 'futbol' ? `${local} recibe al ${visit}` : `${visit} en casa de ${local}`;
+    return deporte === 'futbol' ? `${local} recibe al ${visit}` : deporte === 'lol' ? `${local} contra ${visit}` : `${visit} en casa de ${local}`;
+  }
+  // LoL: una serie al mejor de 1, 3 o 5; en una final, quién la gana.
+  if (deporte === 'lol') {
+    const [gana, pierde, a, b] = l > v ? [local, visit, l, v] : [visit, local, v, l];
+    return motivos.some((m) => /· Finals?$/.test(m)) ? `${gana} gana la final ${a}–${b}` : `${gana} gana ${a}–${b} a ${pierde}`;
   }
   if (deporte !== 'futbol' && p.estrella) {
     const unidad = deporte === 'nba' ? 'puntos' : 'yardas de pase';

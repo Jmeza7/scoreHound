@@ -80,7 +80,7 @@ Crítica hecha con Design Critique. Skills: design-critique, frontend-design, im
 - [x] **B. Inicio tipo videojuego** (`piezas/inicio-juego.ts`, `src/juego.css`; la carta de LoL queda «Muy pronto» hasta la E): el logo de scoreHound animado se convierte en los accesos a Fútbol, NFL, NBA, Fantasy y LoL; cada uno entra directo a su pantalla
 - [x] **C. Rework visual de Fantasy** (pestañas con `?vista=`, caras de ESPN, iconos de jugada, donut de victoria, duelo por posición, barras en rankings, cifras que giran, avisos apilados): pestañas en vez de una página de 16 pantallas, fotos de jugadores, iconos de jugada, gráficos, avisos que no tapen nada, decimales coherentes, robot de Sleeper nítido
 - [x] **D. Movimiento y pulido de toda la web:** marcadores y cuenta atrás que cambian cifra a cifra, el directo late, listas y escudos entran escalonados, el acento se funde al cambiar de deporte, la fila de ligas pegada solo aparece cuando está fija (sin selector repetido), `championship/noticias.json` vacío en vez de 404, y auditoría de Impeccable (contraste AA y textos de 11 px como mínimo)
-- [ ] **E. Pestaña de LoL Esports:** resultados, calendario y clasificación (LEC, LCK, Worlds…). Fuente posible: la API de lolesports.com (no oficial, con clave pública en su web); comprobar antes qué da y con qué condiciones
+- [x] **E. LoL Esports como cuarto deporte de la portada** (`?d=lol`, misma estructura que fútbol, NBA y NFL): Mundial y MSI, LCS, LEC, LCK y LPL con escudos de Leaguepedia; fuera de temporada, la temporada anterior. Sin directo ni estadísticas de partido
 
 ---
 
@@ -107,3 +107,4 @@ Crítica hecha con Design Critique. Skills: design-critique, frontend-design, im
 - 2026-11-18: Juan pide el directo de fantasy (fase 4): puntos en vivo, todos los matchups uno a uno, rival y proyección de cada jugador, % de victoria, «Mis jugadores en directo» y avisos.
 - 2026-11-18: Juan pide las estadísticas de los partidos jugados (goles, asistencias, tarjetas, puntos, TD… de cada jugador) y que vayan a producción.
 - 2026-11-18: Tras probarla con amigos, Juan pide cerrar el proyecto con la fase 5: inicio tipo videojuego, menos sonidos, más movimiento, imágenes nítidas, rework visual de Fantasy y la pestaña de LoL (sale de «Ideas»). Antes, revisión de skills de diseño y animación.
+- 2026-11-18: Juan acota LoL a internacional (MSI y Mundial), LCS, LEC, LCK y LPL, pide los escudos de los equipos y que sea una pestaña más junto a fútbol, NBA y NFL con su misma estructura (se descarta la página /lol aparte y la liga española).

@@ -196,7 +196,7 @@ export class InicioPage {
     usarMarcaDeporte(this.deporte);
     effect(() => {
       const d = this.d();
-      if (d === 'futbol' || d === 'nba' || d === 'nfl') untracked(() => this.elegirDeporte(d));
+      if (d === 'futbol' || d === 'nba' || d === 'nfl' || d === 'lol') untracked(() => this.elegirDeporte(d));
     });
     effect(() => {
       const id = this.equipo();
@@ -282,6 +282,10 @@ export class InicioPage {
   // ---------------------------------------------------------------- el partido a fondo (estadísticas)
   private readonly dlgPartido = viewChild<ElementRef<HTMLDialogElement>>('dlgPartido');
   protected readonly partidoAbierto = signal<Partido | null>(null);
+  /** El panel «Estadísticas» sale de /api/partido, que es de ESPN: jugados o en juego, y nunca en LoL. */
+  protected conEstadisticas(p: Partido): boolean {
+    return (p.estado === 'final' || p.estado === 'en_juego') && INFO_LIGA[p.liga].deporte !== 'lol';
+  }
   protected abrirPartido(p: Partido): void {
     this.partidoAbierto.set(p);
     this.dlgPartido()?.nativeElement.showModal();

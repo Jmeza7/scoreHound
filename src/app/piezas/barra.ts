@@ -77,7 +77,7 @@ export class Barra {
   readonly enPortada = input(false);
   readonly elegir = output<Deporte>();
 
-  protected readonly deportes = (['futbol', 'nba', 'nfl'] as const).map((id) => ({ id, nombre: DEPORTES[id].nombre }));
+  protected readonly deportes = (['futbol', 'nba', 'nfl', 'lol'] as const).map((id) => ({ id, nombre: DEPORTES[id].nombre }));
   protected readonly actualizado = computed(() => {
     const en = this.store.actualizadoEn();
     return en ? `Actualizado ${haceCuanto(en, this.reloj.ahora())}` : '';
