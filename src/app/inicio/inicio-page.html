@@ -29,7 +29,7 @@
         }
       </div>
     }
-    <h2 class="izq__h" id="izq-h">{{ modo() === 'proximos' ? 'Lo que viene' : modo() === 'vivo' ? 'Ahora mismo' : 'Lo más importante' }} <span>{{ info[liga()].nombre }}</span></h2>
+    <h2 class="izq__h" id="izq-h">{{ modo() === 'vivo' ? 'Ahora mismo' : destacados()[0]?.estado === 'programado' ? 'Lo que viene y lo último' : 'Lo más importante' }} <span>{{ info[liga()].nombre }}</span></h2>
     <ol class="partidos">
       @for (p of destacados(); track p.id; let i = $index) {
         <li>
@@ -287,7 +287,7 @@
 
 <!-- una escena del escenario (la actual, o cada franja de la que se va) -->
 <ng-template #capa let-e let-t="titular" let-copia="copia">
-  <div class="capa" [class.capa--foto]="e.foto">
+  <div class="capa" [class.capa--foto]="e.foto" [style.--c1]="e.colores[0]" [style.--c2]="e.colores[1]">
     @if (e.foto) {
       <img class="capa__foto" [src]="e.foto.src" [alt]="copia ? '' : e.foto.alt" [style.object-position]="e.foto.pos" />
     } @else {
@@ -296,7 +296,10 @@
         @if (escudo(e.partido.visitante.equipo); as s) { <img [src]="s" alt="" /> }
       </div>
     }
-    @if (e.recorte) { <img class="capa__recorte" [src]="e.recorte" alt="" /> }
+    <div class="capa__tinte" aria-hidden="true"></div>
+    @if (e.jugadores[0]) { <img class="capa__jugador capa__jugador--local" [src]="e.jugadores[0]" alt="" /> }
+    @if (e.jugadores[1]) { <img class="capa__jugador capa__jugador--visit" [src]="e.jugadores[1]" alt="" /> }
+    @if (e.credito && !copia) { <p class="capa__credito">{{ e.credito }}</p> }
     <div class="capa__luz" aria-hidden="true"></div>
     <div class="capa__texto">
       <p class="capa__ante">{{ ligaNombre(e.partido.liga) }}, {{ dia(e.partido.inicio) }}@if (e.partido.estado === 'en_juego') { <span class="vivo"> en juego</span> }</p>

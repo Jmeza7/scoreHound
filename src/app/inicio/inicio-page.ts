@@ -30,7 +30,12 @@ interface Escena {
   clave: string;
   partido: Partido;
   foto: { src: string; alt: string; pos: string } | null;
-  recorte: string | null;
+  /** Crédito de la foto cuando lo pide su licencia (estadios de Commons). */
+  credito: string | null;
+  /** Los colores de los dos equipos, para teñir el escenario (local a la izquierda). */
+  colores: [string, string];
+  /** Un jugador de cada equipo (NBA y NFL, retratos de ESPN): la estrella del partido o su líder. */
+  jugadores: [string | null, string | null];
   /** La noticia de ESPN o AS que habla de este partido o de sus equipos, si la hay. */
   noticia: Noticia | null;
 }
@@ -90,21 +95,57 @@ export class InicioPage {
     return Date.parse(sig.inicio) - ahora < ahora - ultimo ? 'proximos' : 'resultados';
   });
 
-  /** Los partidos de la columna: en juego y la última jornada, o los próximos por orden de fecha. */
+  /**
+   * Los partidos de la columna, siempre mezclados: lo que se juega ahora, lo que se juega hoy o mañana
+   * (aunque los resultados estén más cerca) y los resultados más importantes. Si lo que viene está más
+   * cerca, va primero y con más sitio; los resultados quedan debajo.
+   */
   protected readonly destacados = computed(() => {
     const l = this.liga();
-    if (this.modo() === 'proximos') return this.store.proximos(l, 21).slice(0, 4);
     const vivos = this.store.enJuego(l);
-    return [...vivos, ...this.store.ultimos(l).filter((p) => !vivos.some((v) => v.id === p.id))].slice(0, 4);
+    const ultimos = this.store.ultimos(l).filter((p) => !vivos.some((v) => v.id === p.id));
+    if (this.modo() === 'proximos') return [...this.store.proximos(l, 21).slice(0, 3), ...ultimos.slice(0, 2)];
+    const pronto = this.store.proximos(l, 2).slice(0, 2);
+    return [...vivos, ...pronto, ...ultimos].slice(0, 5);
   });
 
   protected readonly escena = computed<Escena | null>(() => {
     const p = this.destacados()[Math.min(this.elegido(), this.destacados().length - 1)];
     if (!p) return null;
     const dep = INFO_LIGA[p.liga].deporte;
-    const foto = dep === 'futbol' ? FOTO_EQUIPO[p.local.equipo] ?? FOTO_EQUIPO[p.visitante.equipo] ?? null : FOTO_DEPORTE[dep] ?? null;
-    return { clave: p.id, partido: p, foto, recorte: dep === 'futbol' ? null : p.estrella?.foto ?? null, noticia: this.noticiaDe(p) };
+    // Fútbol: la foto propia del equipo si la hay; si no, el estadio del que juega en casa (Commons).
+    const est = this.store.estadios()[p.local.equipo];
+    const propia = FOTO_EQUIPO[p.local.equipo] ?? FOTO_EQUIPO[p.visitante.equipo] ?? null;
+    const foto = dep !== 'futbol' ? FOTO_DEPORTE[dep] ?? null : propia ?? (est ? { src: est.archivo, alt: `${est.estadio}, el estadio del ${this.corto(p.local.equipo)}`, pos: '50% 50%' } : null);
+    const credito = dep === 'futbol' && !propia && est ? `Foto: ${est.autor}, ${est.licencia}, Wikimedia Commons` : null;
+    return {
+      clave: p.id,
+      partido: p,
+      foto,
+      credito,
+      colores: [this.color(p.local.equipo), this.color(p.visitante.equipo)],
+      jugadores: dep === 'futbol' ? [null, null] : [this.jugador(p, 'local'), this.jugador(p, 'visitante')],
+      noticia: this.noticiaDe(p),
+    };
   });
+
+  /** El color de un equipo (ESPN); si es casi negro o falta, uno neutro. */
+  private color(id: string): string {
+    const c = this.store.equipo(id)?.color;
+    if (!c) return '#3a3935';
+    const hex = c.startsWith('#') ? c : `#${c}`;
+    const n = parseInt(hex.slice(1, 7), 16);
+    const luz = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+    return luz < 28 ? this.store.equipo(id)?.color2 ? `#${this.store.equipo(id)!.color2!.replace('#', '')}` : '#3a3935' : hex;
+  }
+  /** La cara de cada lado: la estrella del partido si es suya; si no, el primer líder de su ficha. */
+  private jugador(p: Partido, lado: 'local' | 'visitante'): string | null {
+    const id = p[lado].equipo;
+    if (p.estrella?.foto && p.estrella.equipo === id) return p.estrella.foto;
+    const f = this.store.ficha(id);
+    if (!f || f === 'cargando') return null;
+    return f.lideres.flatMap((c) => c.jugadores).find((j) => j.foto)?.foto ?? null;
+  }
 
   protected readonly titular = computed(() => {
     const e = this.escena();
