@@ -11,6 +11,7 @@ import {
   INFO_LIGA,
   LIGAS,
   LigaSlug,
+  Lideres,
   Partido,
 } from './tipos';
 
@@ -47,6 +48,8 @@ export class DatosStore {
   private readonly equiposPorId = signal<ReadonlyMap<string, Equipo>>(new Map());
   private readonly calendarios = signal<Partial<Record<LigaSlug, Calendario>>>({});
   readonly clasificaciones = signal<Partial<Record<LigaSlug, Clasificacion>>>({});
+  /** Líderes de la temporada por liga (se cargan aparte: si faltan, la página funciona igual). */
+  readonly lideres = signal<Partial<Record<LigaSlug, Lideres>>>({});
 
   constructor() {
     void this.cargar();
@@ -78,9 +81,19 @@ export class DatosStore {
       this.clasificaciones.set(clas);
       this.carga.set('listo');
       this.directo.vigilar(() => this.todos());
+      void this.cargarLideres();
     } catch {
       this.carga.set('error');
     }
+  }
+
+  private async cargarLideres(): Promise<void> {
+    const pares = await Promise.all(LIGAS.map((l) => json<Lideres>(`data/ligas/${l}/lideres.json`).catch(() => null)));
+    const out: Partial<Record<LigaSlug, Lideres>> = {};
+    LIGAS.forEach((l, i) => {
+      if (pares[i]) out[l] = pares[i]!;
+    });
+    this.lideres.set(out);
   }
 
   equipo(id: string | null | undefined): Equipo | undefined {

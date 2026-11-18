@@ -175,6 +175,14 @@ export class InicioPage {
   );
   protected readonly clasificacion = computed(() => this.store.clasificaciones()[this.liga()] ?? null);
   protected readonly ranking = computed(() => this.store.ranking(this.deporte(), [this.liga()]));
+  protected readonly periodos = ['temporada', 'jornada'] as const;
+  protected readonly periodo = signal<'temporada' | 'jornada'>('temporada');
+  protected readonly irPeriodo = (i: number) => this.periodo.set(this.periodos[i]);
+  protected readonly lideres = computed(() => this.store.lideres()[this.liga()] ?? null);
+  /** Cifras en español: 13,9 y 2.838. */
+  protected cifra(v: number): string {
+    return v.toLocaleString('es-ES', { maximumFractionDigits: 1 });
+  }
 
   private suave(): ScrollBehavior {
     return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
