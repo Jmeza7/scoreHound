@@ -84,6 +84,20 @@ export interface Calendario {
   partidos: Partido[];
 }
 
+export interface Lider {
+  nombre: string;
+  equipo: string | null;
+  foto: string | null;
+  valor: number;
+  partidos: number | null;
+}
+
+export interface Lideres {
+  liga: LigaSlug;
+  actualizadoEn: string;
+  categorias: { clave: string; titulo: string; unidad: string; jugadores: Lider[] }[];
+}
+
 export interface EstadoDatos {
   generadoEn: string;
   fuente: string;

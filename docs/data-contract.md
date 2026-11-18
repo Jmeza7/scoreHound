@@ -87,6 +87,20 @@ Ventana: 14 días atrás y 21 adelante desde el día del sync.
 
 `pct`, `dg` y `dif` llegan como texto tal cual los da ESPN (`".889"`, `"+35"`, `"-"`); el resto, números. Un valor ausente es `null`.
 
+## `public/data/ligas/<liga>/lideres.json`
+Los líderes de la temporada (`scripts/sync/lideres.mjs`). Es un extra: si ESPN falla, se conserva el archivo anterior y la liga no se marca como caída.
+```json
+{
+  "liga": "laliga", "actualizadoEn": "…",
+  "categorias": [
+    { "clave": "goles", "titulo": "Goleadores", "unidad": "goles",
+      "jugadores": [ { "nombre": "Raphinha", "equipo": "futbol:83", "foto": null, "valor": 15, "partidos": 11 } ] }
+  ]
+}
+```
+- Fútbol: `goles` y `asistencias` (con `partidos` jugados). NBA: `puntos`, `rebotes`, `asistencias` y `tapones` por partido. NFL: yardas de `pase`, `carrera` y `recepcion`, y `sacks`.
+- Diez jugadores por categoría como mucho. `foto` es el retrato de ESPN (casi siempre en NBA y NFL; rara vez en fútbol) o `null`.
+
 ## `GET /api/directo`
 ```json
 {

@@ -13,6 +13,7 @@ import { COLUMNAS, ESPN_SITE, ESPN_STANDINGS, LIGAS, NOMBRE_GRUPO, VENTANA } fro
 import { cortoEs, nombreEs } from './nombres.mjs';
 import { idEquipo, partidoDesdeEspn } from '../../api/_lib/partido.mjs';
 import { importancia, rangos } from './importancia.mjs';
+import { lideresDeLiga } from './lideres.mjs';
 import { validaCalendario, validaClasificacion, validaEquipos, validaEstado } from './valida.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -212,6 +213,13 @@ async function main() {
       }
       await escribe(join(SALIDA, 'ligas', liga.slug, 'clasificacion.json'), clasificacion);
       await escribe(join(SALIDA, 'ligas', liga.slug, 'calendario.json'), calendario);
+      // Los líderes de la temporada son un extra: si fallan, se queda el archivo anterior y la liga sigue bien.
+      try {
+        const lideres = await lideresDeLiga(liga, json, ahora, ESPN_SITE);
+        if (lideres.categorias.length) await escribe(join(SALIDA, 'ligas', liga.slug, 'lideres.json'), lideres);
+      } catch (e) {
+        console.error(`aviso ${liga.slug}: sin líderes (${e?.message ?? e})`);
+      }
       estado.ligas[liga.slug] = { ok: true, actualizadoEn: ahora, partidos: calendario.partidos.length };
       console.log(`ok ${liga.slug}: ${eqs.length} equipos, ${calendario.partidos.length} partidos`);
     } catch (e) {
