@@ -51,27 +51,81 @@ html[data-deporte="nfl"] .app { --sangre: #ee4559; --sangre-txt: #ff7686; }
 :root { --zona-top: #fd4610; --zona-mid: #f2b33d; }
 html[data-deporte="nba"], html[data-deporte="nfl"] { --zona-top: #3ecf7a; --zona-mid: #a98bff; }
 
-/* ---------------------------------------------------------------- los avisos del directo de fantasy */
-.avisos { position: fixed; z-index: 50; right: 16px; bottom: 16px; display: grid; gap: 8px; width: min(380px, calc(100vw - 32px)); pointer-events: none; }
-.aviso { pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; border-radius: 14px; background: #191917; border: 1px solid rgb(236 233 226 / .14); box-shadow: 0 16px 40px rgb(0 0 0 / .5); color: #ece9e2; animation: aviso-entra 220ms cubic-bezier(.23, 1, .32, 1); }
+/* ---------------------------------------------------------------- los avisos del directo de fantasy
+   Apilados (transitions-dev, «banner stacking»): el último delante; los anteriores asoman detrás, más pequeños,
+   más arriba y más apagados. Con el ratón o el foco encima se despliegan en lista. */
+.avisos {
+  --stack-open: 350ms; --stack-close: 250ms; --stack-rise: 60px; --stack-blur: 2px; --stack-scale: .97;
+  --stack-peek: 12px; --stack-gap: 8px; --stack-depth-scale: .06; --stack-depth-fade: .4;
+  --stack-ease: cubic-bezier(.22, 1, .36, 1);
+  position: fixed; z-index: 50; right: 16px; bottom: 16px; width: min(400px, calc(100vw - 32px)); height: 0; pointer-events: none;
+}
+.aviso {
+  position: absolute; right: 0; bottom: 0; width: 100%; pointer-events: auto;
+  display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 10px; border-radius: 16px;
+  background: #191917; border: 1px solid rgb(236 233 226 / .14); box-shadow: 0 16px 40px rgb(0 0 0 / .5); color: #ece9e2;
+  transform-origin: 50% 100%; filter: blur(0);
+  transition: transform var(--stack-open) var(--stack-ease), opacity var(--stack-open) var(--stack-ease), filter var(--stack-open) var(--stack-ease);
+}
+.aviso[data-depth="0"] { z-index: 4; }
+.aviso[data-depth="1"] { z-index: 3; transform: translateY(calc(var(--stack-peek) * -1)) scale(calc(1 - var(--stack-depth-scale))); opacity: calc(1 - var(--stack-depth-fade)); filter: blur(1px); }
+.aviso[data-depth="2"] { z-index: 2; transform: translateY(calc(var(--stack-peek) * -2)) scale(calc(1 - var(--stack-depth-scale) * 2)); opacity: calc(1 - var(--stack-depth-fade) * 1.6); filter: blur(2px); }
+.aviso[data-depth="3"] { z-index: 1; opacity: 0; pointer-events: none; transform: translateY(calc(var(--stack-peek) * -3)) scale(calc(1 - var(--stack-depth-scale) * 3)); }
+/* desplegados: cada uno sube su altura entera (100 % es la del propio aviso) */
+.avisos--abiertos .aviso { opacity: 1; filter: blur(0); pointer-events: auto; }
+.avisos--abiertos .aviso[data-depth="1"] { transform: translateY(calc((100% + var(--stack-gap)) * -1)); }
+.avisos--abiertos .aviso[data-depth="2"] { transform: translateY(calc((100% + var(--stack-gap)) * -2)); }
+.avisos--abiertos .aviso[data-depth="3"] { transform: translateY(calc((100% + var(--stack-gap)) * -3)); }
+.aviso--entra { animation: aviso-entra var(--stack-open) var(--stack-ease) both; }
+@keyframes aviso-entra { from { opacity: 0; transform: translateY(var(--stack-rise)) scale(var(--stack-scale)); filter: blur(var(--stack-blur)); } }
+.aviso--sale { animation: aviso-sale var(--stack-close) var(--stack-ease) both; }
+@keyframes aviso-sale { to { opacity: 0; transform: translateY(8px) scale(.96); filter: blur(var(--stack-blur)); } }
 .aviso--grande { border-color: #3ecf7a; background: color-mix(in oklab, #3ecf7a 14%, #191917); }
 .aviso--mala { border-color: #ee4559; background: color-mix(in oklab, #ee4559 12%, #191917); }
-@keyframes aviso-entra { from { opacity: 0; transform: translateY(8px) scale(.98); } }
-@media (prefers-reduced-motion: reduce) { .aviso { animation: aviso-funde 160ms ease-out; } @keyframes aviso-funde { from { opacity: 0; } } }
-.aviso__pos { flex: none; font: 500 11px/1 "JetBrains Mono", monospace; color: #9b978d; padding: 5px 6px; border-radius: 6px; background: rgb(255 255 255 / .06); }
-.aviso__txt { flex: 1; min-width: 0; text-decoration: none; display: grid; gap: 2px; }
+.aviso__cara { position: relative; flex: none; }
+.aviso__cara .cara { --cara: 44px; }
+.aviso__icono { position: absolute; right: -6px; bottom: -4px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #3ecf7a; color: #0a0a09; box-shadow: 0 0 0 2px #191917; }
+.aviso--mala .aviso__icono { background: #ee4559; color: #fff; }
+.aviso:not(.aviso--grande):not(.aviso--mala) .aviso__icono { background: #2b2b27; color: #ece9e2; }
+.aviso__icono .icono-jugada svg { width: 14px; height: 14px; }
+.aviso__pos { font: 500 10px/1 "JetBrains Mono", monospace; color: #9b978d; padding: 3px 5px; margin-left: 4px; border-radius: 5px; background: rgb(255 255 255 / .07); vertical-align: 2px; }
+.aviso__txt { flex: 1; min-width: 0; text-decoration: none; color: inherit; display: grid; gap: 2px; }
 .aviso__txt b { font-weight: 600; font-size: 14px; }
-.aviso__txt span { font-size: 13px; color: #c9c5bc; }
+.aviso__txt > span { font-size: 13px; color: #c9c5bc; }
 .aviso__pts { flex: none; font: 600 18px/1 "JetBrains Mono", monospace; color: #3ecf7a; }
 .aviso--mala .aviso__pts { color: #ff7686; }
 .aviso__cerrar { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: #9b978d; cursor: pointer; }
 .aviso__cerrar svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 @media (max-width: 639px) { .avisos { right: 12px; left: 12px; bottom: 12px; width: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .aviso { transition: none; }
+  .aviso--entra { animation: aviso-funde 160ms ease-out both; }
+  .aviso--sale { animation: aviso-funde 120ms ease-out reverse both; }
+  @keyframes aviso-funde { from { opacity: 0; } }
+}
+
+/* ---------------------------------------------------------------- piezas de fantasy (también en los avisos, fuera de .app) */
+/* la cara de un jugador: retrato de ESPN, escudo o inicial, con su posición en una chapa */
+.cara { --cara: 40px; position: relative; display: grid; place-items: center; flex: none; width: var(--cara); height: var(--cara); border-radius: 50%; background: radial-gradient(circle at 50% 30%, #2b2b27, #141412); overflow: hidden; }
+.cara img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; transform: scale(1.18) translateY(6%); }
+.cara--escudo img { object-fit: contain; transform: none; padding: 16%; }
+.cara__inicial { font: 400 calc(var(--cara) * .5)/1 "Instrument Serif", Georgia, serif; color: #c9c5bc; }
+.cara__pos { position: absolute; left: 50%; bottom: 0; translate: -50% 0; padding: 1px 4px 2px; border-radius: 4px 4px 0 0; font: 600 8px/1 "JetBrains Mono", monospace; letter-spacing: .02em; color: #ece9e2; background: rgb(10 10 9 / .82); }
+/* el icono de cada jugada */
+.icono-jugada { display: inline-grid; place-items: center; }
+.icono-jugada svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* un número que cambia en directo (transitions-dev, «number subtle change») */
+.cifra { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cifra__hueco { position: relative; display: inline-block; }
+.cifra__nueva { display: inline-block; animation: cifra-entra 455ms cubic-bezier(.22, 1, .36, 1) both; }
+.cifra__vieja { position: absolute; inset: 0; text-align: center; pointer-events: none; animation: cifra-sale 455ms cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes cifra-entra { from { transform: translateY(calc(.14em * var(--cifra-dir, 1))); opacity: 0; filter: blur(.042em); } }
+@keyframes cifra-sale { to { transform: translateY(calc(.14em * var(--cifra-dir, 1) * -1)); opacity: 0; filter: blur(.042em); } }
+@media (prefers-reduced-motion: reduce) { .cifra__nueva { animation: none; } .cifra__vieja { display: none; } }
 
 /* el modo demostración: siempre a la vista, para que nadie confunda los datos inventados con los reales */
 .demo-franja { position: relative; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 16px; background: #f2b33d; color: #0a0a09; font-size: 13px; }
 .demo-franja a { color: #0a0a09; font-weight: 600; }
-@media (max-width: 639px) { .aviso:nth-child(n + 3) { display: none; } }
 
-.aviso__ligas { display: block; margin-top: 2px; font-size: 11px; color: #f2b33d; letter-spacing: .01em; }
+.aviso__ligas { display: block; margin-top: 2px; font-size: 11px; color: #f2b33d; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .aviso__liga-pts { font: 600 11px/1 "JetBrains Mono", monospace; color: #3ecf7a; margin-left: 3px; }

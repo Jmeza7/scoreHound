@@ -13,7 +13,11 @@ interface Jugador {
   p: string;
   e: string | null;
   l: string | null;
+  x?: string | null;
 }
+
+/** De qué va una jugada, para su icono: lo más importante que ha pasado. */
+export type TipoJugada = 'td' | 'int' | 'fumble' | 'defensa' | 'fg' | 'recepcion' | 'carrera' | 'pase' | 'otro';
 
 /** Una jugada de uno de mis jugadores, sacada de lo que cambian sus estadísticas entre dos consultas. */
 export interface Jugada {
@@ -31,14 +35,30 @@ export interface Jugada {
   grande: boolean;
   /** Algo malo para mi equipo (intercepción lanzada, balón perdido). */
   mala: boolean;
+  tipo: TipoJugada;
+  /** Su id de ESPN, para el retrato (null en las defensas y si ESPN no lo tiene). */
+  espn: string | null;
+  /** Su equipo de la NFL (KC, BUF…), para el escudo. */
+  equipo: string | null;
 }
 
 const n = (v: number | undefined) => v ?? 0;
 const plural = (k: number, uno: string, varios: string) => (k === 1 ? uno : `${k} ${varios}`);
 
 /** Lo que ha hecho un jugador entre dos fotos de sus estadísticas, en español. */
-function describe(antes: Estadisticas, ahora: Estadisticas): { textos: string[]; grande: boolean; mala: boolean } {
+function describe(antes: Estadisticas, ahora: Estadisticas): { textos: string[]; grande: boolean; mala: boolean; tipo: TipoJugada } {
   const d = (k: string) => n(ahora[k]) - n(antes[k]);
+  // El tipo: lo más gordo que ha pasado manda (un TD por encima de las yardas que lo acompañan).
+  const tipo: TipoJugada =
+    d('pass_td') + d('rush_td') + d('rec_td') + d('def_td') + d('st_td') > 0 ? 'td'
+    : d('pass_int') > 0 ? 'int'
+    : d('fum_lost') > 0 ? 'fumble'
+    : d('int') + d('sack') + d('fum_rec') + d('safe') > 0 ? 'defensa'
+    : d('fgm') + d('fgmiss') + d('xpm') > 0 ? 'fg'
+    : d('rec') > 0 || d('rec_yd') >= 5 ? 'recepcion'
+    : d('rush_yd') !== 0 || d('rush_att') > 0 ? 'carrera'
+    : d('pass_yd') > 0 ? 'pase'
+    : 'otro';
   const textos: string[] = [];
   let grande = false;
   let mala = false;
@@ -76,7 +96,7 @@ function describe(antes: Estadisticas, ahora: Estadisticas): { textos: string[];
   else if (d('rec_yd') >= 5) textos.push(`+${d('rec_yd')} yardas de recepción`);
   if (d('rush_yd') >= 5 || (d('rush_att') > 0 && !d('rush_td'))) textos.push(`${d('rush_yd') >= 0 ? '+' : ''}${d('rush_yd')} yardas de carrera`);
   if (d('pass_yd') >= 10 && !d('pass_td')) textos.push(`+${d('pass_yd')} yardas de pase`);
-  return { textos, grande, mala };
+  return { textos, grande, mala, tipo };
 }
 
 /**
@@ -215,7 +235,7 @@ export class FantasyEnVivoService {
       const antes = this.statsAntes.get(id);
       const enLigas = cambios.get(id);
       if (!primera && enLigas) {
-        const { textos, grande, mala } = antes && ahora ? describe(antes, ahora) : { textos: [], grande: false, mala: false };
+        const { textos, grande, mala, tipo } = antes && ahora ? describe(antes, ahora) : { textos: [], grande: false, mala: false, tipo: 'otro' as const };
         // Si suma lo mismo en todas sus ligas, un número; si no, cada liga con el suyo.
         const iguales = enLigas.every((x) => x.puntos === enLigas[0].puntos);
         const delta = iguales ? enLigas[0].puntos : null;
@@ -231,6 +251,9 @@ export class FantasyEnVivoService {
           ligas: enLigas,
           grande,
           mala: mala || enLigas.every((x) => (x.puntos ?? 0) < 0),
+          tipo,
+          espn: j?.x ?? null,
+          equipo: j?.e ?? null,
         });
       }
       if (ahora) this.statsAntes.set(id, ahora);

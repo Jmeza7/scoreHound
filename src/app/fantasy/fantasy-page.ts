@@ -1,4 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, linkedSignal, signal, untracked } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
+import { map } from 'rxjs';
 import { FilaRanking, Formato, PosicionFantasy, RankingFantasyService, lineaDe } from '../datos/ranking-fantasy';
 import { FantasyEnVivoService } from '../datos/fantasy-en-vivo.service';
 import { NflSemanaService, PartidoJugador, probabilidadVictoria } from '../datos/nfl-semana.service';
@@ -9,12 +12,28 @@ import { SleeperService, avatarSleeper } from '../datos/sleeper.service';
 import { Barra } from '../piezas/barra';
 import { Pie } from '../piezas/pie';
 import { usarMarcaDeporte } from '../piezas/marca-deporte';
+import { Cifra, puntosFantasy } from '../piezas/cifra';
+import { CaraJugador } from '../piezas/cara-jugador';
+import { IconoJugada } from '../piezas/icono-jugada';
+import { logoNfl } from '../datos/nfl-imagenes';
+
+type Vista = 'liga' | 'directo' | 'tendencias' | 'noticias';
+const VISTAS: { id: Vista; nombre: string }[] = [
+  { id: 'liga', nombre: 'Mi liga' },
+  { id: 'directo', nombre: 'En directo' },
+  { id: 'tendencias', nombre: 'Tendencias' },
+  { id: 'noticias', nombre: 'Noticias' },
+];
+/** El orden de las posiciones en el duelo por posición. */
+const ORDEN_POS = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF'];
 
 interface Jugador {
   n: string;
   p: string;
   e: string | null;
   l: string | null;
+  /** Id de ESPN, para el retrato. */
+  x?: string | null;
 }
 interface NoticiaFantasy {
   titulo: string;
@@ -48,7 +67,7 @@ async function json<T>(url: string): Promise<T | null> {
   selector: 'main[sh-fantasy]',
   host: { id: 'top', class: 'app fantasy' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Barra, Pie, PasoSemana],
+  imports: [Barra, Pie, PasoSemana, Cifra, CaraJugador, IconoJugada],
   templateUrl: './fantasy-page.html',
 })
 export class FantasyPage {
@@ -66,6 +85,28 @@ export class FantasyPage {
   }
 
   protected readonly semana = computed(() => this.sleeper.nfl()?.display_week ?? this.tendencias()?.semana ?? null);
+
+  // ---------------------------------------------------------------- las pestañas (?vista=)
+  private readonly router = inject(Router);
+  protected readonly vistas = VISTAS;
+  private readonly vistaUrl = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((q) => q.get('vista'))), { initialValue: null });
+  /** La de la URL; si no hay, «En directo» cuando hay partidos en juego y «Mi liga» si no. */
+  protected readonly vista = computed<Vista>(() => {
+    const v = this.vistaUrl();
+    return VISTAS.some((x) => x.id === v) ? (v as Vista) : this.envivo.activo() ? 'directo' : 'liga';
+  });
+  protected readonly indiceVista = computed(() => VISTAS.findIndex((v) => v.id === this.vista()));
+  protected cambiarVista(v: Vista): void {
+    void this.router.navigate([], { queryParams: { vista: v }, queryParamsHandling: 'merge', replaceUrl: true });
+  }
+  protected teclasVista(e: KeyboardEvent): void {
+    const i = this.indiceVista();
+    const j = e.key === 'ArrowRight' ? (i + 1) % VISTAS.length : e.key === 'ArrowLeft' ? (i + VISTAS.length - 1) % VISTAS.length : -1;
+    if (j < 0) return;
+    e.preventDefault();
+    this.cambiarVista(VISTAS[j].id);
+    queueMicrotask(() => document.getElementById(`fx-tab-${VISTAS[j].id}`)?.focus());
+  }
 
   // ---------------------------------------------------------------- el matchup, uno a uno
   protected readonly nflSemana = inject(NflSemanaService);
@@ -108,6 +149,26 @@ export class FantasyPage {
     const prob = a && b ? probabilidadVictoria(a, b) : null;
     return { a, b, prob, mio: m.mio };
   });
+  /** El duelo por posición: lo que suma cada equipo en QB, RB, WR… con barras enfrentadas. */
+  protected readonly duelo = computed(() => {
+    const l = this.lados();
+    if (!l?.a || !l.b) return [];
+    const suma = (filas: { jugador: Jugador; puntos: number | null }[], pos: string) => filas.filter((f) => f.jugador.p === pos).reduce((x, f) => x + (f.puntos ?? 0), 0);
+    const filas = ORDEN_POS.map((pos) => ({ pos, a: suma(l.a!.filas, pos), b: suma(l.b!.filas, pos) })).filter((f) => l.a!.filas.some((x) => x.jugador.p === f.pos) || l.b!.filas.some((x) => x.jugador.p === f.pos));
+    const max = Math.max(1, ...filas.flatMap((f) => [f.a, f.b]));
+    return filas.map((f) => ({ ...f, pa: (Math.max(0, f.a) / max) * 100, pb: (Math.max(0, f.b) / max) * 100, gana: f.a > f.b ? 'a' : f.b > f.a ? 'b' : null }));
+  });
+  /** Lo que lleva un jugador sobre su proyección, para su barrita (con tope en 100 %). */
+  protected progreso(puntos: number | null, proy: number | null): number {
+    if (!proy || proy <= 0) return puntos ? 100 : 0;
+    return Math.max(0, Math.min(100, ((puntos ?? 0) / proy) * 100));
+  }
+  /** El donut de la probabilidad de victoria: la longitud del arco (r = 42). */
+  protected readonly circunferencia = 2 * Math.PI * 42;
+  protected logo(abrev: string | null | undefined): string | null {
+    return logoNfl(abrev, 48);
+  }
+
   /** Todo terminado: ya no hay porcentaje, hay resultado. */
   protected readonly terminado = computed(() => {
     const l = this.lados();
@@ -157,6 +218,13 @@ export class FantasyPage {
   protected readonly rkFormato = signal<Formato>('ppr');
   /** undefined mientras carga; null si falló. */
   protected readonly rkFilas = signal<FilaRanking[] | null | undefined>(undefined);
+  /** El máximo de cada lista de tendencias, para el largo de sus barras. */
+  protected readonly rkMax = computed(() => Math.max(1, ...(this.rkFilas() ?? []).map((x) => x.puntos ?? 0)));
+  protected maxVeces(lista: { veces: number }[]): number {
+    return Math.max(1, ...lista.slice(0, 10).map((x) => x.veces));
+  }
+  /** Noticias: seis y un «Ver más». */
+  protected readonly noticiasVisibles = signal(6);
 
   constructor() {
     usarMarcaDeporte(() => 'nfl');
@@ -205,10 +273,6 @@ export class FantasyPage {
     });
   }
 
-  protected irA(e: Event, id: string): void {
-    e.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }
   protected conectar(e: Event): void {
     e.preventDefault();
     void this.sleeper.conectar(this.nombre());
@@ -223,8 +287,12 @@ export class FantasyPage {
   protected jugador(id: string): Jugador {
     return this.jugadores()[id] ?? { n: id.length <= 3 ? `Defensa ${id}` : 'Jugador desconocido', p: id.length <= 3 ? 'DEF' : '?', e: id.length <= 3 ? id : null, l: null };
   }
+  /** Puntos con dos decimales, como Sleeper («23,08», «0,50»); las proyecciones, con uno. */
   protected puntos(v: number | null): string {
-    return v === null ? '–' : v.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+    return puntosFantasy(v);
+  }
+  protected proy(v: number | null): string {
+    return puntosFantasy(v, 1);
   }
   protected horaDe(t: number): string {
     return new Date(t).toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' });
