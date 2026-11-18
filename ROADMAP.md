@@ -87,6 +87,8 @@
 - 2026-11-18 · **Cambio de skills (Juan):** interface-design para la estructura (la portada es una pantalla tipo app), GSAP y Emil Kowalski para el movimiento, Impeccable para revisar. taste queda fuera de la estructura.
 - 2026-11-18 · **Sonido:** sintetizado en el navegador con Web Audio (paso de página, silbato, bote, bocina y aviso de tanto): sin grabaciones de terceros que acreditar.
 - 2026-11-18 · **Pasar página:** View Transitions del router de Angular; la página gira sobre su lomo izquierdo (420 ms) y, con movimiento reducido, un fundido.
+- 2026-11-18 · **Una sola interfaz:** fuera las secciones de deporte y la página de equipos del kit de taste (y el kit). Todo es la portada tipo app, Fantasy y Créditos, con la misma barra; el buscador de equipos abre la ficha en la portada.
+- 2026-11-18 · **Resúmenes de la NFL:** del canal oficial de la NFL en YouTube (lista semanal «Game Recaps»). La NFL no deja incrustarlos, así que se abren en YouTube.
 
 ## Registro de cambios de alcance
 - 2026-11-17: Alcance v2 definido (4 fases).

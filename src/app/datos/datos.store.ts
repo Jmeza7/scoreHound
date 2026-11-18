@@ -143,6 +143,9 @@ export class DatosStore {
     return out;
   }
 
+  /** Todos los equipos (para el buscador de la barra). */
+  readonly listaEquipos = computed(() => [...this.equiposPorId().values()]);
+
   equipo(id: string | null | undefined): Equipo | undefined {
     return id ? this.equiposPorId().get(id) : undefined;
   }

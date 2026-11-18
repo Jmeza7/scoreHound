@@ -1,14 +1,14 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, linkedSignal, signal, untracked, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Injector, afterNextRender, computed, effect, inject, input, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { DatosStore } from '../datos/datos.store';
 import { FavoritosService } from '../datos/favoritos.service';
 import { Reloj, dia, haceCuanto, hora } from '../datos/formato';
 import { DEPORTES, Deporte, Equipo, FilaClasificacion, INFO_LIGA, LigaSlug, Noticia, Partido } from '../datos/tipos';
-import { BotonSonido } from '../piezas/boton-sonido';
+import { Barra } from '../piezas/barra';
+import { Pie } from '../piezas/pie';
 import { FichaEquipoPieza } from '../piezas/ficha-equipo';
 import { CuadroPlayoffs } from '../piezas/cuadro-playoffs';
-import { Logo } from '../piezas/logo';
 import { usarMarcaDeporte } from '../piezas/marca-deporte';
 import { SonidoService } from '../datos/sonido.service';
 import { titular } from './titular';
@@ -45,7 +45,7 @@ const plano = (t: string) => ` ${t.normalize('NFD').replace(/\p{Diacritic}/gu, '
   selector: 'main[sh-inicio]',
   host: { id: 'top', class: 'app' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, NgTemplateOutlet, Logo, BotonSonido, FichaEquipoPieza, CuadroPlayoffs, Calendario],
+  imports: [NgTemplateOutlet, Barra, Pie, FichaEquipoPieza, CuadroPlayoffs, Calendario],
   templateUrl: './inicio-page.html',
 })
 export class InicioPage {
@@ -59,6 +59,12 @@ export class InicioPage {
   protected readonly deportes = (['futbol', 'nba', 'nfl'] as const).map((id) => ({ id, nombre: DEPORTES[id].nombre }));
 
   // ---------------------------------------------------------------- lo elegido
+  /** ?d=nba: desde otra página, la portada abre con ese deporte. */
+  readonly d = input<string>();
+  /** ?equipo=futbol:83: el buscador de la barra abre la ficha de ese equipo. */
+  readonly equipo = input<string>();
+  private readonly router = inject(Router);
+  private readonly inyector = inject(Injector);
   protected readonly deporte = signal<Deporte>('futbol');
   private readonly ligaElegida = signal<Partial<Record<Deporte, LigaSlug>>>({});
   protected readonly liga = computed<LigaSlug>(() => this.ligaElegida()[this.deporte()] ?? DEPORTES[this.deporte()].ligas[0]);
@@ -186,6 +192,14 @@ export class InicioPage {
   constructor() {
     usarMarcaDeporte(this.deporte);
     effect(() => {
+      const d = this.d();
+      if (d === 'futbol' || d === 'nba' || d === 'nfl') untracked(() => this.elegirDeporte(d));
+    });
+    effect(() => {
+      const id = this.equipo();
+      if (id && this.store.carga() === 'listo') untracked(() => afterNextRender(() => this.store.equipo(id) && this.abrirEquipo(id), { injector: this.inyector }));
+    });
+    effect(() => {
       const e = this.escena();
       const t = this.titular();
       untracked(() => {
@@ -270,6 +284,11 @@ export class InicioPage {
     if (e.target === this.cuadro()?.nativeElement) this.cerrarCuadro();
   }
 
+  /** Al cerrar la ficha, fuera el ?equipo= de la dirección (para poder volver a abrir el mismo). */
+  protected fichaCerrada(): void {
+    this.equipoAbierto.set(null);
+    if (this.equipo()) void this.router.navigate([], { queryParams: { equipo: null }, queryParamsHandling: 'merge', replaceUrl: true });
+  }
   protected abrirEquipo(id: string): void {
     this.equipoAbierto.set(id);
     this.panel()?.nativeElement.showModal();

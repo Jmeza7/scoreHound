@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Reloj, haceCuanto } from '../datos/formato';
 import { SleeperService, avatarSleeper } from '../datos/sleeper.service';
+import { Barra } from '../piezas/barra';
+import { Pie } from '../piezas/pie';
 import { usarMarcaDeporte } from '../piezas/marca-deporte';
 
 interface Jugador {
@@ -41,6 +43,7 @@ async function json<T>(url: string): Promise<T | null> {
   selector: 'main[sh-fantasy]',
   host: { id: 'top', class: 'app fantasy' },
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Barra, Pie],
   templateUrl: './fantasy-page.html',
 })
 export class FantasyPage {
@@ -61,6 +64,10 @@ export class FantasyPage {
     void json<Tendencias>('data/fantasy/tendencias.json').then((j) => this.tendencias.set(j));
   }
 
+  protected irA(e: Event, id: string): void {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
   protected conectar(e: Event): void {
     e.preventDefault();
     void this.sleeper.conectar(this.nombre());
