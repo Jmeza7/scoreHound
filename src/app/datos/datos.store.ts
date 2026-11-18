@@ -8,9 +8,13 @@ import {
   Deporte,
   Equipo,
   EstadoDatos,
+  FilaClasificacion,
+  FichaEquipo,
   INFO_LIGA,
   LIGAS,
   LigaSlug,
+  Lideres,
+  Noticias,
   Partido,
 } from './tipos';
 
@@ -47,6 +51,12 @@ export class DatosStore {
   private readonly equiposPorId = signal<ReadonlyMap<string, Equipo>>(new Map());
   private readonly calendarios = signal<Partial<Record<LigaSlug, Calendario>>>({});
   readonly clasificaciones = signal<Partial<Record<LigaSlug, Clasificacion>>>({});
+  /** Líderes de la temporada por liga (se cargan aparte: si faltan, la página funciona igual). */
+  readonly lideres = signal<Partial<Record<LigaSlug, Lideres>>>({});
+  /** Fotos de estadios de Commons por equipo (scripts/estadios.mjs). Extra: si falta, escudos y colores. */
+  readonly estadios = signal<Record<string, { archivo: string; estadio: string; autor: string; licencia: string; enlace: string }>>({});
+  /** Titulares de ESPN en español y AS por liga (extra: si faltan, la página funciona igual). */
+  readonly noticias = signal<Partial<Record<LigaSlug, Noticias>>>({});
 
   constructor() {
     void this.cargar();
@@ -78,9 +88,59 @@ export class DatosStore {
       this.clasificaciones.set(clas);
       this.carga.set('listo');
       this.directo.vigilar(() => this.todos());
+      void this.cargarLideres();
     } catch {
       this.carga.set('error');
     }
+  }
+
+  private async cargarLideres(): Promise<void> {
+    void json<Record<string, { archivo: string; estadio: string; autor: string; licencia: string; enlace: string }>>('img/estadios/estadios.json')
+      .then((e) => this.estadios.set(e))
+      .catch(() => undefined);
+    this.lideres.set(await this.porLiga<Lideres>('lideres'));
+    this.noticias.set(await this.porLiga<Noticias>('noticias'));
+  }
+
+  /** Un archivo extra por liga; el que falte, simplemente no está. */
+  private async porLiga<T>(archivo: string): Promise<Partial<Record<LigaSlug, T>>> {
+    const datos = await Promise.all(LIGAS.map((l) => json<T>(`data/ligas/${l}/${archivo}.json`).catch(() => null)));
+    const out: Partial<Record<LigaSlug, T>> = {};
+    LIGAS.forEach((l, i) => {
+      if (datos[i]) out[l] = datos[i]!;
+    });
+    return out;
+  }
+
+  /** Fichas de equipo ya pedidas: undefined = sin pedir, null = no hay ficha, 'cargando' mientras llega. */
+  private readonly fichas = signal<ReadonlyMap<string, FichaEquipo | null | 'cargando'>>(new Map());
+
+  /** La ficha de un equipo; la primera vez la pide a public/data/equipos (y la guarda para la próxima). */
+  ficha(id: string): FichaEquipo | null | 'cargando' {
+    const f = this.fichas().get(id);
+    if (f !== undefined) return f;
+    queueMicrotask(() => void this.cargarFicha(id));
+    return 'cargando';
+  }
+
+  private async cargarFicha(id: string): Promise<void> {
+    if (this.fichas().has(id)) return;
+    const pon = (v: FichaEquipo | null | 'cargando') => this.fichas.update((m) => new Map(m).set(id, v));
+    pon('cargando');
+    pon(await json<FichaEquipo>(`data/equipos/${id.replace(':', '-')}.json`).catch(() => null));
+  }
+
+  /** La fila del equipo en cada clasificación donde aparece, con el nombre del grupo y la etiqueta de su zona. */
+  posiciones(id: string): { liga: LigaSlug; grupo: string; fila: FilaClasificacion; clas: Clasificacion; zona: string | null }[] {
+    const out = [];
+    for (const l of LIGAS) {
+      const c = this.clasificaciones()[l];
+      for (const g of c?.grupos ?? []) {
+        const fila = g.filas.find((f) => f.equipo === id);
+        if (fila) out.push({ liga: l, grupo: g.nombre, fila, clas: c!, zona: c!.leyenda.find((z) => z.zona === fila.zona)?.etiqueta ?? null });
+      }
+    }
+    return out;
   }
 
   equipo(id: string | null | undefined): Equipo | undefined {
@@ -110,7 +170,8 @@ export class DatosStore {
 
   /** La última jornada de una liga: los terminados hasta 4 días antes del último partido jugado. */
   ultimos(liga: LigaSlug): Partido[] {
-    const finales = this.partidosDe(liga).filter((p) => p.estado === 'final');
+    // Un «final» con fecha futura es un error de la fuente: no cuenta como jornada.
+    const finales = this.partidosDe(liga).filter((p) => p.estado === 'final' && Date.parse(p.inicio) <= Date.now());
     if (!finales.length) return [];
     const ultimo = Math.max(...finales.map((p) => Date.parse(p.inicio)));
     return finales.filter((p) => Date.parse(p.inicio) >= ultimo - 4 * DIA).sort(this.orden());

@@ -13,6 +13,9 @@ import { COLUMNAS, ESPN_SITE, ESPN_STANDINGS, LIGAS, NOMBRE_GRUPO, VENTANA } fro
 import { cortoEs, nombreEs } from './nombres.mjs';
 import { idEquipo, partidoDesdeEspn } from '../../api/_lib/partido.mjs';
 import { importancia, rangos } from './importancia.mjs';
+import { lideresDeLiga } from './lideres.mjs';
+import { archivoFicha, fichaDeEquipo, ligaPrincipal } from './fichas.mjs';
+import { noticiasDeLiga } from './noticias.mjs';
 import { validaCalendario, validaClasificacion, validaEquipos, validaEstado } from './valida.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -212,6 +215,20 @@ async function main() {
       }
       await escribe(join(SALIDA, 'ligas', liga.slug, 'clasificacion.json'), clasificacion);
       await escribe(join(SALIDA, 'ligas', liga.slug, 'calendario.json'), calendario);
+      // Los líderes de la temporada son un extra: si fallan, se queda el archivo anterior y la liga sigue bien.
+      try {
+        const lideres = await lideresDeLiga(liga, json, ahora, ESPN_SITE);
+        if (lideres.categorias.length) await escribe(join(SALIDA, 'ligas', liga.slug, 'lideres.json'), lideres);
+      } catch (e) {
+        console.error(`aviso ${liga.slug}: sin líderes (${e?.message ?? e})`);
+      }
+      // Las noticias, igual: un extra que si falla deja el archivo anterior.
+      try {
+        const noticias = await noticiasDeLiga(liga, json, ahora);
+        if (noticias.noticias.length) await escribe(join(SALIDA, 'ligas', liga.slug, 'noticias.json'), noticias);
+      } catch (e) {
+        console.error(`aviso ${liga.slug}: sin noticias (${e?.message ?? e})`);
+      }
       estado.ligas[liga.slug] = { ok: true, actualizadoEn: ahora, partidos: calendario.partidos.length };
       console.log(`ok ${liga.slug}: ${eqs.length} equipos, ${calendario.partidos.length} partidos`);
     } catch (e) {
@@ -225,6 +242,22 @@ async function main() {
       console.error(`ERROR ${liga.slug}: ${e?.message ?? e}`);
     }
   }
+
+  // La ficha de cada equipo de las ligas domésticas, NBA y NFL. Un extra: si falla, se queda la anterior.
+  const conFicha = [...equipos.values()].map((e) => ({ e, liga: ligaPrincipal(e, LIGAS) })).filter((x) => x.liga && !errores.includes(x.liga.slug));
+  let fichas = 0;
+  await enParalelo(
+    conFicha.map(({ e, liga }) => async () => {
+      try {
+        await escribe(join(SALIDA, 'equipos', archivoFicha(e.id)), await fichaDeEquipo(e, liga, json, ahora, ESPN_SITE));
+        fichas++;
+      } catch (err) {
+        console.error(`aviso ${e.id}: sin ficha (${err?.message ?? err})`);
+      }
+    }),
+    4,
+  );
+  console.log(`ok fichas: ${fichas} de ${conFicha.length} equipos`);
 
   const listaEquipos = { actualizadoEn: ahora, equipos: [...equipos.values()].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')) };
   validaEquipos(listaEquipos);

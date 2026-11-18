@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', title: 'scoreHound: resultados de fútbol, NBA y NFL', loadComponent: () => import('./portada/portada-page').then((m) => m.PortadaPage) },
+  { path: '', title: 'scoreHound: resultados de fútbol, NBA y NFL', loadComponent: () => import('./inicio/inicio-page').then((m) => m.InicioPage) },
   ...(['futbol', 'nba', 'nfl'] as const).map((deporte) => ({
     path: deporte,
     data: { deporte },

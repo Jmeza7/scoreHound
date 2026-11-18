@@ -4,6 +4,7 @@ import { FavoritosService } from '../datos/favoritos.service';
 import { dia, hora } from '../datos/formato';
 import { DEPORTES, Deporte, INFO_LIGA, LigaSlug } from '../datos/tipos';
 import { AvisoDatos } from '../piezas/aviso-datos';
+import { usarMarcaDeporte } from '../piezas/marca-deporte';
 import { usarMomentos } from '../piezas/momentos';
 import { GrupoPartidos, Partidos } from '../piezas/partidos';
 import { Ranking } from '../piezas/ranking';
@@ -49,6 +50,7 @@ export class DeportePage {
 
   constructor() {
     usarMomentos(() => this.store.carga() === 'listo');
+    usarMarcaDeporte(this.deporte);
     // Al cambiar de deporte se vuelve a la primera competición.
     effect(() => {
       this.deporte();

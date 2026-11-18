@@ -87,6 +87,29 @@ Ventana: 14 días atrás y 21 adelante desde el día del sync.
 
 `pct`, `dg` y `dif` llegan como texto tal cual los da ESPN (`".889"`, `"+35"`, `"-"`); el resto, números. Un valor ausente es `null`.
 
+## `public/data/ligas/<liga>/lideres.json`
+Los líderes de la temporada (`scripts/sync/lideres.mjs`). Es un extra: si ESPN falla, se conserva el archivo anterior y la liga no se marca como caída.
+```json
+{
+  "liga": "laliga", "actualizadoEn": "…",
+  "categorias": [
+    { "clave": "goles", "titulo": "Goleadores", "unidad": "goles",
+      "jugadores": [ { "nombre": "Raphinha", "equipo": "futbol:83", "foto": null, "valor": 15, "partidos": 11 } ] }
+  ]
+}
+```
+- Fútbol: `goles` y `asistencias` (con `partidos` jugados). NBA: `puntos`, `rebotes`, `asistencias` y `tapones` por partido. NFL: yardas de `pase`, `carrera` y `recepcion`, y `sacks`.
+- Diez jugadores por categoría como mucho. `foto` es el retrato de ESPN (casi siempre en NBA y NFL; rara vez en fútbol) o `null`.
+
+## `public/data/ligas/<liga>/noticias.json`
+Titulares de los últimos 10 días (`scripts/sync/noticias.mjs`), como mucho 40, del más reciente al más antiguo y sin repetidos. La portada los usa para contar algo de cada partido del escenario: busca la noticia que nombra a sus equipos. Fuentes: la API de noticias de **ESPN en español** (las seis competiciones) y los **RSS públicos de AS** (LaLiga, Champions, NBA y NFL; Premier y Championship no tienen uno propio). Es un extra: si falla, se conserva el archivo anterior.
+```json
+{ "liga": "laliga", "actualizadoEn": "…",
+  "noticias": [ { "titulo": "…", "entradilla": "…", "enlace": "https://as.com/…", "fuente": "AS", "fecha": "2026-11-17T21:05:00.000Z" } ] }
+```
+- Solo titular, una entradilla de 180 caracteres como mucho, fuente, fecha y enlace a la noticia original. **Nunca el texto del artículo ni sus fotos.**
+- Marca no se usa: sus RSS llevan parados desde el 5–11 nov 2026.
+
 ## `GET /api/directo`
 ```json
 {
@@ -99,3 +122,30 @@ Ventana: 14 días atrás y 21 adelante desde el día del sync.
 
 ## Legado (v1)
 `data/*.json` es el formato de la v1 («Videomarcador»). Ya no se actualiza (la rutina de los lunes está retirada) y se borrará cuando la interfaz v2 lea `public/data/`.
+
+
+## `equipos/<deporte>-<id>.json` (ficha de equipo)
+
+Una por equipo de LaLiga, Premier, Championship, NBA y NFL (los de Champions que no juegan en ellas no tienen). La escribe `scripts/sync/fichas.mjs` en cada sync; si falla, se conserva la anterior. La interfaz la pide al abrir la ficha.
+
+```jsonc
+{
+  "id": "futbol:83",
+  "actualizadoEn": "2026-11-18T11:50:00.000Z",
+  "temporada": "2026-27 Spanish LALIGA",         // tal como la nombra ESPN, o null
+  "entrenador": "Nombre Apellido",                // o null
+  "resumen": { "unidad": "goles" | "puntos" | "puntos por partido", "aFavor": 48, "enContra": 13, "partidos": 12 },  // o null
+  "lideres": [                                    // fútbol: goleadores, asistencias y porteros (goles encajados) en su liga;
+    { "clave": "goles", "titulo": "Goleadores en LaLiga", "unidad": "goles",   // NBA: puntos, rebotes, asistencias, tapones por partido;
+      "jugadores": [{ "nombre": "…", "foto": null, "valor": 15, "partidos": 11, "extra": null }] }  // NFL: yardas, placajes, sacks, intercepciones
+  ],
+  "copas": [                                      // solo fútbol: Copa del Rey; FA Cup y Carabao Cup
+    { "competicion": "Carabao Cup", "estado": "sin_debutar" | "sigue" | "eliminado" | "campeon",
+      "partidos": [{ "fecha": "…Z", "ronda": "Cuarta ronda", "rival": "…", "rivalEscudo": "…", "enCasa": false,
+                     "terminado": true, "marcador": [1, 1], "penaltis": null | true | "gana" | "pierde" }] }
+  ],
+  "plantilla": [{ "id": "…", "nombre": "…", "dorsal": "10", "posicion": "F", "grupo": "Delanteros", "edad": 19, "foto": null }]
+}
+```
+
+Fuentes: `site/v2/.../teams/<id>/roster` (plantilla y, en fútbol, las cifras de cada jugador en la liga), `site/v2/.../teams/<id>` (a favor y en contra), `core/v2/.../teams/<id>/leaders` (líderes de NBA y NFL) y `site/v2/sports/soccer/<copa>/teams/<id>/schedule` (copas, jugados y con `?fixture=true` los próximos).

@@ -1,0 +1,372 @@
+<h1 class="sr-only">scoreHound: resultados de fútbol, NBA y NFL</h1>
+
+<!-- barra: el logotipo, los deportes y cuándo se actualizó -->
+<header class="barra">
+  <a class="barra__logo" routerLink="/"><sh-logo /></a>
+  <div class="barra__deportes" role="tablist" aria-label="Deporte" (keydown)="teclas($event, deportes.length, deportes.indexOf(deportes.find(x => x.id === deporte())!), irDeporte)">
+    @for (d of deportes; track d.id) {
+      <button type="button" role="tab" class="pest" [attr.aria-selected]="d.id === deporte()" [tabIndex]="d.id === deporte() ? 0 : -1" aria-controls="tablero" (click)="elegirDeporte(d.id)">{{ d.nombre }}</button>
+    }
+  </div>
+  <div class="barra__fin">
+    <span class="barra__estado" role="status">{{ store.carga() === 'error' ? 'Sin conexión con los datos' : actualizado() }}</span>
+    <sh-boton-sonido />
+    <a class="barra__buscar" routerLink="/equipos" aria-label="Buscar equipos y favoritos">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4 4" /></svg>
+    </a>
+  </div>
+</header>
+
+<div class="tablero" id="tablero" role="tabpanel" [attr.aria-label]="info[liga()].nombre">
+  <!-- columna izquierda: la liga y sus partidos más importantes -->
+  <aside class="izq" aria-labelledby="izq-h">
+    @if (ligasDelDeporte().length > 1) {
+      <div class="ligas" role="tablist" aria-label="Competición" (keydown)="teclas($event, ligasDelDeporte().length, ligasDelDeporte().indexOf(liga()), irLiga)">
+        @for (l of ligasDelDeporte(); track l) {
+          <button type="button" role="tab" class="liga" [attr.aria-selected]="l === liga()" [tabIndex]="l === liga() ? 0 : -1" (click)="elegirLiga(l)">
+            <img [src]="info[l].logo" alt="" />{{ info[l].corto }}
+          </button>
+        }
+      </div>
+    }
+    <h2 class="izq__h" id="izq-h">{{ modo() === 'vivo' ? 'Ahora mismo' : destacados()[0]?.estado === 'programado' ? 'Lo que viene y lo último' : 'Lo más importante' }} <span>{{ info[liga()].nombre }}</span></h2>
+    <ol class="partidos">
+      @for (p of destacados(); track p.id; let i = $index) {
+        <li>
+          <button type="button" class="partido" [attr.aria-pressed]="i === elegido()" (click)="elegido.set(i)" [style.--i]="i">
+            <span class="partido__eq">
+              @if (escudo(p.local.equipo); as e) { <img [src]="e" alt="" /> }
+              <b [class.pierde]="(p.local.marcador ?? 0) < (p.visitante.marcador ?? 0)">{{ corto(p.local.equipo) }}</b>
+              <span class="partido__m">{{ p.local.marcador }}</span>
+            </span>
+            <span class="partido__eq">
+              @if (escudo(p.visitante.equipo); as e) { <img [src]="e" alt="" /> }
+              <b [class.pierde]="(p.visitante.marcador ?? 0) < (p.local.marcador ?? 0)">{{ corto(p.visitante.equipo) }}</b>
+              <span class="partido__m">{{ p.visitante.marcador }}</span>
+            </span>
+            <small [class.vivo]="p.estado === 'en_juego'">{{ detalle(p) }}</small>
+          </button>
+        </li>
+      } @empty {
+        <li class="vacio">{{ store.carga() === 'cargando' ? 'Rastreando los partidos…' : 'Esta competición no tiene partidos terminados en las dos últimas semanas.' }}</li>
+      }
+    </ol>
+    @if (modo() !== 'proximos' && proximo(); as p) {
+      <div class="proximo">
+        <p class="proximo__h">Próximo partido</p>
+        <p class="proximo__eq">
+          @if (escudo(p.local.equipo); as e) { <img [src]="e" alt="" /> }{{ corto(p.local.equipo) }} <span>contra</span> {{ corto(p.visitante.equipo) }}@if (escudo(p.visitante.equipo); as e) { <img [src]="e" alt="" /> }
+        </p>
+        <p class="proximo__cuenta" [attr.aria-label]="'Empieza el ' + dia(p.inicio) + ' a las ' + hora(p.inicio)">
+          @for (c of cuentaAtras(); track c.u) { <span><b>{{ c.n < 10 ? '0' + c.n : c.n }}</b>{{ c.u }}</span> }
+        </p>
+      </div>
+    }
+  </aside>
+
+  <!-- el escenario: la historia elegida, y la persiana al cambiar -->
+  <section class="escenario" aria-labelledby="titular" aria-live="polite">
+    @if (escena(); as e) {
+      <ng-container *ngTemplateOutlet="capa; context: { $implicit: e, titular: titular() }" />
+    } @else {
+      <div class="capa capa--vacia"><p>{{ store.carga() === 'error' ? 'No se han podido cargar los resultados. Prueba a recargar la página.' : 'Rastreando…' }}</p></div>
+    }
+    @if (saliente(); as s) {
+      <!-- el desgarro: la escena que se va se rompe en dos trozos que se separan y dejan ver la nueva -->
+      <div class="desgarro" aria-hidden="true">
+        @for (t of trozos; track t) {
+          <div class="trozo" [class]="'trozo trozo--' + t">
+            <div class="trozo__papel">
+              <ng-container *ngTemplateOutlet="capa; context: { $implicit: s.escena, titular: s.titular, copia: true }" />
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+  <!-- la clasificación, en escudos: del primero al último -->
+  <nav class="escudos" aria-label="Clasificación de {{ info[liga()].nombre }}">
+    @for (g of gruposTabla(); track g.nombre) {
+      @if (g.nombre) { <p class="escudos__grupo">{{ g.nombre }}</p> }
+      <ol>
+        @for (f of g.filas; track f.equipo) {
+          <li>
+            <button type="button" class="escudo" [class.es-fav]="fav.es(f.equipo)" (click)="abrirEquipo(f.equipo)" [attr.aria-label]="f.pos + '.º ' + (g.nombre ? 'en ' + g.nombre + ', ' : '') + nombreEquipo(store.equipo(f.equipo))">
+              <span class="escudo__pos">{{ f.pos }}</span>
+              @if (escudo(f.equipo); as e) { <img [src]="e" alt="" /> } @else { <span class="escudo__abr">{{ corto(f.equipo) }}</span> }
+            </button>
+          </li>
+        }
+      </ol>
+    }
+  </nav>
+</div>
+
+<!-- la liga a fondo: lo mismo que arriba, con todo el detalle -->
+<div class="fondo" id="liga" #fondo>
+  <header class="fondo__cab" [attr.data-liga]="liga()">
+    <img class="fondo__marca" [src]="info[liga()].logo" alt="" aria-hidden="true" />
+    <img [src]="info[liga()].logo" alt="" />
+    <div>
+      <h2>{{ info[liga()].nombre }}</h2>
+      @if (clasificacion()?.temporada; as t) { <p>Temporada {{ t.split(' ')[0] }}</p> }
+    </div>
+    <nav class="fondo__indice" aria-label="Secciones de la liga">
+      <a href="#liga-partidos" (click)="irA($event, 'liga-partidos')">Partidos</a>
+      <a href="#liga-clasificacion" (click)="irA($event, 'liga-clasificacion')">Clasificación</a>
+      <a href="#liga-jugadores" (click)="irA($event, 'liga-jugadores')">Jugadores</a>
+    </nav>
+  </header>
+
+  <!-- pegada arriba al hacer scroll: cambiar de liga sin volver al principio -->
+  @if (ligasDelDeporte().length > 1) {
+  <div class="fondo__pegada">
+    @if (ligasDelDeporte().length > 1) {
+      <div class="fondo__ligas" role="tablist" aria-label="Competición" (keydown)="teclas($event, ligasDelDeporte().length, ligasDelDeporte().indexOf(liga()), irLiga)">
+        @for (l of ligasDelDeporte(); track l) {
+          <button type="button" role="tab" class="fondo__liga" [attr.aria-selected]="l === liga()" [tabIndex]="l === liga() ? 0 : -1" (click)="elegirLiga(l)">
+            <img [src]="info[l].logo" alt="" /><span>{{ info[l].corto }}</span>
+          </button>
+        }
+      </div>
+    }
+  </div>
+  }
+
+  <section class="bloque" id="liga-partidos" aria-labelledby="lp-h">
+    <div class="bloque__cab">
+      <h3 id="lp-h">Partidos</h3>
+      @if (vivos().length) {
+        <button type="button" class="bloque__boton bloque__boton--vivo" data-sonido (click)="irAVivo()"><span class="vivo">{{ vivos().length }} en juego</span></button>
+      }
+    </div>
+    <div class="partidos-dia">
+      <div class="partidos-dia__nav">
+        @if (conJornadas()) {
+          <div class="segmento" role="tablist" aria-label="Cómo ver los partidos" (keydown)="teclas($event, 2, modos.indexOf(modoLista()), irModo)">
+            <button type="button" role="tab" [attr.aria-selected]="modoLista() === 'dia'" [tabIndex]="modoLista() === 'dia' ? 0 : -1" aria-controls="lp-lista" (click)="modoLista.set('dia')">Por día</button>
+            <button type="button" role="tab" [attr.aria-selected]="modoLista() === 'jornada'" [tabIndex]="modoLista() === 'jornada' ? 0 : -1" aria-controls="lp-lista" (click)="modoLista.set('jornada')">{{ deporte() === 'nfl' ? 'Por semana' : 'Por jornada' }}</button>
+          </div>
+        }
+        @if (modoLista() === 'jornada' && conJornadas()) {
+          <ol class="jornadas" [attr.aria-label]="deporte() === 'nfl' ? 'Semanas' : 'Jornadas'">
+            @for (b of bloquesLiga(); track b.clave) {
+              <li>
+                <button type="button" class="jornada-btn" [attr.aria-pressed]="b.clave === bloqueElegido()" data-sonido (click)="bloqueElegido.set(b.clave)">
+                  <b>{{ b.titulo }}</b><small>{{ b.partidos.length }} {{ b.partidos.length === 1 ? 'partido' : 'partidos' }}</small>
+                </button>
+              </li>
+            }
+          </ol>
+        } @else {
+          <sh-calendario [dias]="diasCalendario()" [elegido]="diaElegido()" [desplazamiento]="desplazamiento()" [etiqueta]="'Días con partidos de ' + info[liga()].nombre" (elegir)="diaElegido.set($event)" />
+        }
+      </div>
+      <div class="partidos-dia__lista" id="lp-lista" role="tabpanel" aria-live="polite">
+        @if (modoLista() === 'jornada' && conJornadas()) {
+          @if (bloque(); as b) { <h4 class="jornada__h">{{ b.titulo }} <span>{{ b.partidos.length }} partidos</span></h4> }
+          @for (d of diasDelBloque(); track d.clave) {
+            <h5 class="jornada__dia">{{ tituloDia(d.clave) }}</h5>
+            <ul class="tarjetas">
+              @for (p of d.partidos; track p.id; let i = $index) { <ng-container *ngTemplateOutlet="tarjeta; context: { $implicit: p, i: i }" /> }
+            </ul>
+          } @empty {
+            <p class="vacio">No hay partidos en estas fechas.</p>
+          }
+        } @else {
+          @if (diaElegido(); as d) {
+            <h4 class="jornada__h">{{ tituloDia(d) }}@if (contextoDia(); as c) { <span>{{ c }}</span> }</h4>
+          }
+          <ul class="tarjetas">
+            @for (p of partidosDelDia(); track p.id; let i = $index) {
+              <ng-container *ngTemplateOutlet="tarjeta; context: { $implicit: p, i: i }" />
+            } @empty {
+              <li class="vacio">{{ store.carga() === 'cargando' ? 'Rastreando los partidos…' : 'No hay partidos en estas fechas.' }}</li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="liga-clasificacion" aria-labelledby="lc-h">
+    <div class="bloque__cab">
+      <h3 id="lc-h">Clasificación</h3>
+      @if (deporte() !== 'futbol' && clasificacion()) {
+        <button type="button" class="bloque__boton" data-sonido (click)="abrirCuadro()">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h4v4H2zM2 12h4v4H2zM6 6h3v8H6M9 10h3M12 8h4v4h-4z" /></svg>
+          Cuadro de playoffs si terminara hoy
+        </button>
+      }
+    </div>
+    @if (clasificacion(); as c) {
+      <div class="tablas" [class.tablas--varias]="c.grupos.length > 1">
+        @for (g of c.grupos; track g.nombre) {
+          <div class="tabla" tabindex="0" [attr.aria-label]="'Clasificación ' + (g.nombre || info[liga()].nombre)">
+            <table>
+              <caption>{{ g.nombre || info[liga()].nombre }}</caption>
+              <thead><tr><th scope="col"><abbr title="Posición">#</abbr></th><th scope="col">Equipo</th>@for (col of c.columnas; track col.clave) { <th scope="col"><abbr [title]="col.titulo">{{ col.etiqueta }}</abbr></th> }</tr></thead>
+              <tbody>
+                @for (f of g.filas; track f.equipo) {
+                  <tr [attr.data-zona]="f.zona || null" [class.es-fav]="fav.es(f.equipo)">
+                    <td class="tabla__pos">{{ f.pos }}</td>
+                    <th scope="row"><button type="button" class="tabla__eq" (click)="abrirEquipo(f.equipo)">@if (escudo(f.equipo); as e) { <img [src]="e" alt="" /> }<span class="largo">{{ nombreEquipo(store.equipo(f.equipo)) }}</span><span class="corto">{{ corto(f.equipo) }}</span></button></th>
+                    @for (col of c.columnas; track col.clave) { <td [class.tabla__clave]="col.clave === 'pts' || col.clave === 'pct'">{{ f.valores[col.clave] }}</td> }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+      @if (c.leyenda.length) {
+        <ul class="leyenda">@for (z of c.leyenda; track z.zona) { <li [attr.data-zona]="z.zona">{{ z.etiqueta }}</li> }</ul>
+      }
+    } @else {
+      <p class="vacio">No hay clasificación para esta competición.</p>
+    }
+  </section>
+
+  <section class="bloque" id="liga-jugadores" aria-labelledby="lj-h">
+    <div class="bloque__cab">
+      <h3 id="lj-h">Jugadores</h3>
+      <div class="segmento" role="tablist" aria-label="Qué estadísticas" (keydown)="teclas($event, periodos.length, periodos.indexOf(periodo()), irPeriodo)">
+        @for (v of periodos; track v) {
+          <button type="button" role="tab" [attr.aria-selected]="v === periodo()" [tabIndex]="v === periodo() ? 0 : -1" aria-controls="lj-panel" (click)="periodo.set(v)">{{ v === 'temporada' ? 'Temporada' : 'Última jornada' }}</button>
+        }
+      </div>
+    </div>
+    <div id="lj-panel" role="tabpanel">
+      @if (periodo() === 'temporada') {
+        @if (lideres()?.categorias?.length) {
+          <div class="lideres">
+            @for (c of lideres()!.categorias; track c.clave) {
+              <article class="lider" aria-labelledby="lc-{{ c.clave }}">
+                <h4 id="lc-{{ c.clave }}">{{ c.titulo }}</h4>
+                @if (c.jugadores[0]; as p) {
+                  <div class="lider__primero">
+                    @if (p.foto) { <img class="lider__cara" [src]="p.foto" alt="" loading="lazy" /> } @else if (escudo(p.equipo); as e) { <img class="lider__escudo" [src]="e" alt="" /> }
+                    <div>
+                      <b>{{ p.nombre }}</b>
+                      <small>{{ corto(p.equipo ?? '') }}@if (p.partidos) {, {{ p.partidos }} partidos}</small>
+                    </div>
+                    <span class="lider__valor">{{ cifra(p.valor) }}<small>{{ c.unidad }}</small></span>
+                  </div>
+                }
+                <ol class="lider__resto" start="2">
+                  @for (p of c.jugadores.slice(1, 6); track p.nombre; let i = $index) {
+                    <li>
+                      <span class="lider__pos">{{ i + 2 }}</span>
+                      @if (escudo(p.equipo); as e) { <img [src]="e" alt="" /> } @else { <span></span> }
+                      <span class="lider__nombre">{{ p.nombre }}</span>
+                      <span class="lider__num">{{ cifra(p.valor) }}</span>
+                    </li>
+                  }
+                </ol>
+              </article>
+            }
+          </div>
+          <p class="bloque__nota">Datos de toda la temporada, de ESPN. Se actualizan con el resto cada día.</p>
+        } @else {
+          <p class="vacio">{{ store.carga() === 'cargando' ? 'Rastreando las estadísticas…' : 'Aún no hay estadísticas de temporada para esta competición.' }}</p>
+        }
+      } @else {
+        <p class="bloque__nota bloque__nota--arriba">{{ deporte() === 'futbol' ? 'Goles en los partidos de la última jornada.' : deporte() === 'nba' ? 'El máximo anotador de cada partido.' : 'El jugador con más yardas de pase de cada partido.' }}</p>
+        <ol class="ranking">
+          @for (j of ranking().slice(0, 10); track j.nombre; let i = $index) {
+            <li class="jugador" [class.jugador--lider]="i === 0">
+              <span class="jugador__pos">{{ i + 1 }}</span>
+              @if (j.foto) { <img class="jugador__cara" [src]="j.foto" alt="" loading="lazy" /> } @else if (escudo(j.equipo); as e) { <img class="jugador__escudo" [src]="e" alt="" /> } @else { <span class="jugador__cara"></span> }
+              <span class="jugador__txt"><b>{{ j.nombre }}</b><small>{{ corto(j.partido.local.equipo) }} {{ j.partido.local.marcador }}-{{ j.partido.visitante.marcador }} {{ corto(j.partido.visitante.equipo) }}</small></span>
+              <span class="jugador__valor">{{ j.valor }}<small>{{ deporte() === 'futbol' ? (j.valor === 1 ? 'gol' : 'goles') : deporte() === 'nba' ? 'puntos' : 'yardas' }}</small></span>
+            </li>
+          } @empty {
+            <li class="vacio">Sin datos de jugadores en esta jornada.</li>
+          }
+        </ol>
+      }
+    </div>
+  </section>
+</div>
+
+<!-- el cuadro de playoffs (NBA y NFL), otro <dialog> nativo -->
+<dialog #cuadro class="cuadro" aria-labelledby="cuadro-h" (click)="clicCuadro($event)" (close)="cuadroAbierto.set(false)">
+  @if (cuadroAbierto() && clasificacion(); as c) {
+    <sh-cuadro-playoffs [deporte]="deporte() === 'nba' ? 'nba' : 'nfl'" [clasificacion]="c" (cerrar)="cerrarCuadro()" />
+  }
+</dialog>
+
+<!-- la ficha del equipo: un <dialog> nativo (foco, Escape y fondo gratis) -->
+<dialog #panel class="ficha" aria-labelledby="ficha-h" (click)="clicPanel($event)" (close)="equipoAbierto.set(null)">
+  @if (equipoAbierto(); as id) {
+    <sh-ficha-equipo [id]="id" (cerrar)="cerrarPanel()" />
+  }
+</dialog>
+
+<!-- una escena del escenario (la actual, o cada franja de la que se va) -->
+<ng-template #tarjeta let-p let-i="i">
+  <li class="tarjeta" [style.--i]="i" [class.es-fav]="fav.es(p.local.equipo) || fav.es(p.visitante.equipo)">
+    <p class="tarjeta__cuando" [class.vivo]="p.estado === 'en_juego'">{{ cuando(p) }}</p>
+    @for (lado of lados; track lado) {
+      <div class="tarjeta__eq">
+        @if (escudo(p[lado].equipo); as e) { <img [src]="e" alt="" /> } @else { <span class="tarjeta__hueco"></span> }
+        <button type="button" class="tarjeta__nombre" [class.pierde]="pierdeLado(p, lado)" (click)="abrirEquipo(p[lado].equipo)">{{ nombreEquipo(store.equipo(p[lado].equipo)) }}</button>
+        <span class="tarjeta__m">{{ p[lado].marcador }}</span>
+      </div>
+    }
+    @if (p.goles?.length) {
+      <p class="tarjeta__extra">{{ golesTexto(p) }}</p>
+    } @else if (p.estrella) {
+      <p class="tarjeta__extra">{{ p.estrella.nombre }}, {{ p.estrella.dato }}</p>
+    } @else if (p.estado === 'programado' && p.sede) {
+      <p class="tarjeta__extra">{{ p.sede }}</p>
+    }
+  </li>
+</ng-template>
+
+<ng-template #capa let-e let-t="titular" let-copia="copia">
+  <div class="capa" [class.capa--foto]="e.foto" [style.--c1]="e.colores[0]" [style.--c2]="e.colores[1]">
+    @if (e.foto) {
+      <img class="capa__foto" [src]="e.foto.src" [alt]="copia ? '' : e.foto.alt" [style.object-position]="e.foto.pos" />
+    }
+    <div class="capa__tinte" aria-hidden="true"></div>
+    <div class="capa__escudos" aria-hidden="true">
+      @if (escudo(e.partido.local.equipo); as s) { <img [src]="s" alt="" /> }
+      @if (escudo(e.partido.visitante.equipo); as s) { <img [src]="s" alt="" /> }
+    </div>
+    @if (e.credito && !copia) { <p class="capa__credito">{{ e.credito }}</p> }
+    <div class="capa__luz" aria-hidden="true"></div>
+    <div class="capa__texto">
+      <p class="capa__ante">{{ ligaNombre(e.partido.liga) }}, {{ dia(e.partido.inicio) }}@if (e.partido.estado === 'en_juego') { <span class="vivo"> en juego</span> }</p>
+      <h2 class="capa__titular" [id]="copia ? null : 'titular'">{{ t }}</h2>
+      @if (e.partido.estado === 'programado') {
+        <p class="capa__marcador">{{ corto(e.partido.local.equipo) }} <span class="capa__contra">contra</span> {{ corto(e.partido.visitante.equipo) }}</p>
+        <p class="capa__cuenta" [attr.aria-label]="'Empieza el ' + dia(e.partido.inicio) + ' a las ' + hora(e.partido.inicio)">
+          <span class="capa__hora">{{ hora(e.partido.inicio) }}</span>
+          @for (c of cuenta(e.partido); track c.u) { <span><b>{{ c.n < 10 ? '0' + c.n : c.n }}</b>{{ c.u }}</span> }
+        </p>
+      } @else {
+        <p class="capa__marcador">
+          {{ corto(e.partido.local.equipo) }} <b>{{ e.partido.local.marcador }}<i>-</i>{{ e.partido.visitante.marcador }}</b> {{ corto(e.partido.visitante.equipo) }}
+        </p>
+      }
+      @if (e.partido.importancia?.motivos?.length) {
+        <p class="capa__porque">{{ e.partido.importancia.motivos.join(', ') }}</p>
+      }
+      @if (e.noticia; as n) {
+        @if (copia) {
+          <span class="capa__noticia"><span class="noticia__meta"><b [attr.data-fuente]="n.fuente">{{ n.fuente }}</b>{{ hace(n.fecha) }}</span><span class="capa__noticia-titulo">{{ n.titulo }}</span></span>
+        } @else {
+          <a class="capa__noticia" [href]="n.enlace" target="_blank" rel="noopener" [attr.aria-label]="'Leer en ' + n.fuente + ': ' + n.titulo">
+            <span class="noticia__meta"><b [attr.data-fuente]="n.fuente">{{ n.fuente }}</b>{{ hace(n.fecha) }}</span>
+            <span class="capa__noticia-titulo">{{ n.titulo }}</span>
+          </a>
+        }
+      }
+      @if (!copia) {
+        <button type="button" class="capa__accion" (click)="bajarALiga()">Ver toda la liga</button>
+      }
+    </div>
+  </div>
+</ng-template>

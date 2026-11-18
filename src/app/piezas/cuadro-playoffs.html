@@ -1,0 +1,76 @@
+<div class="cuadro__hoja">
+  <header class="cuadro__cab">
+    <div>
+      <h2 id="cuadro-h">Cuadro de playoffs</h2>
+      <p class="cuadro__aviso"><b>Proyección, no oficial.</b> Así quedarían los cruces si la temporada terminara hoy, con los puestos y desempates que da ESPN.</p>
+    </div>
+    <button type="button" class="ficha__cerrar" aria-label="Cerrar" (click)="cerrar.emit()">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+    </button>
+  </header>
+
+  <ng-template #equipo let-s>
+    @if (s) {
+      <span class="cruce__eq">
+        <span class="cruce__seed num">{{ s.seed }}</span>
+        @if (escudo(s.equipo); as e) { <img [src]="e" alt="" /> }
+        <b>{{ nombre(s.equipo) }}</b>
+        <small class="num">{{ s.balance }}</small>
+      </span>
+    } @else {
+      <span class="cruce__eq cruce__eq--hueco">Por decidir</span>
+    }
+  </ng-template>
+
+  @for (c of conferencias(); track c.nombre) {
+    <section class="conf" [attr.aria-label]="'Conferencia ' + c.nombre">
+      <h3 class="conf__h">{{ c.nombre }}</h3>
+      <div class="conf__rondas" [class.conf__rondas--playin]="c.playIn.length">
+        @if (c.playIn.length) {
+          <div class="ronda">
+            <h4>Play-in</h4>
+            <div class="ronda__cruces">
+            @for (x of c.playIn; track $index) {
+              <div class="cruce cruce--playin">
+                @if (x.a || x.b) {
+                  <ng-container *ngTemplateOutlet="equipo; context: { $implicit: x.a }" />
+                  <ng-container *ngTemplateOutlet="equipo; context: { $implicit: x.b }" />
+                }
+                @if (x.nota) { <p class="cruce__nota">{{ x.nota }}</p> }
+              </div>
+            }
+            </div>
+          </div>
+        }
+        @for (r of c.rondas; track r.nombre; let i = $index) {
+          <div class="ronda" [style.--r]="i">
+            <h4>{{ r.nombre }}</h4>
+            <div class="ronda__cruces">
+            @if (i === 0 && c.bye; as b) {
+              <div class="cruce cruce--bye">
+                <ng-container *ngTemplateOutlet="equipo; context: { $implicit: b }" />
+                <p class="cruce__nota">Descansa en la primera ronda</p>
+              </div>
+            }
+            @for (x of r.cruces; track $index) {
+              <div class="cruce" [class.cruce--vacio]="!x.a && !x.b">
+                @if (x.a || x.b) {
+                  <ng-container *ngTemplateOutlet="equipo; context: { $implicit: x.a }" />
+                  @if (x.b) {
+                    <ng-container *ngTemplateOutlet="equipo; context: { $implicit: x.b }" />
+                  } @else {
+                    <span class="cruce__eq cruce__eq--hueco">{{ x.nota }}</span>
+                  }
+                } @else {
+                  <p class="cruce__nota">{{ x.nota }}</p>
+                }
+              </div>
+            }
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  }
+  <p class="cuadro__final">Y los campeones de las dos conferencias, en {{ final() === 'Super Bowl' ? 'la Super Bowl' : 'las Finales de la NBA' }}.</p>
+</div>
