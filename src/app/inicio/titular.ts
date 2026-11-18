@@ -13,7 +13,8 @@ export function titular(p: Partido, eq: (id: string) => Equipo | undefined): str
 
   // Aún sin jugar: quién recibe a quién, nada más (el porqué va aparte, en los motivos).
   if (p.estado === 'programado' || p.local.marcador === null || p.visitante.marcador === null) {
-    return deporte === 'futbol' ? `${local} recibe al ${visit}` : deporte === 'lol' ? `${local} contra ${visit}` : `${visit} en casa de ${local}`;
+    // El local primero, como en el resto del escenario («Texans contra Colts»): en fútbol «recibe al», en la NBA y la NFL «reciben a los».
+    return deporte === 'futbol' ? `${local} recibe al ${visit}` : deporte === 'lol' ? `${local} contra ${visit}` : `Los ${local} reciben a los ${visit}`;
   }
   // LoL: una serie al mejor de 1, 3 o 5; en una final, quién la gana.
   if (deporte === 'lol') {
