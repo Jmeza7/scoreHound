@@ -18,7 +18,7 @@ function periodo(p, deporte) {
 /** Texto corto del estado en español: «67'», «Descanso», «9:36, 1.er cuarto», «Final, prórroga». */
 export function detalle(tipo, deporte, estado) {
   const t = String(tipo?.shortDetail ?? tipo?.detail ?? '').trim();
-  if (estado === 'aplazado') return 'Aplazado';
+  if (estado === 'aplazado') return /SUSPEND/.test(String(tipo?.name ?? '')) ? 'Suspendido' : 'Aplazado';
   if (estado === 'cancelado') return 'Cancelado';
   if (estado === 'programado') return null;
   if (estado === 'final') {
@@ -37,10 +37,11 @@ export function detalle(tipo, deporte, estado) {
 
 export function estadoDesdeEspn(tipo) {
   const nombre = String(tipo?.name ?? '');
-  if (nombre === 'STATUS_POSTPONED') return 'aplazado';
+  if (nombre === 'STATUS_POSTPONED' || /SUSPEND/.test(nombre)) return 'aplazado';
   if (/CANCEL|ABANDON|FORFEIT/.test(nombre)) return 'cancelado';
   if (tipo?.state === 'in') return 'en_juego';
-  if (tipo?.state === 'post') return 'final';
+  // «post» sin completar es un partido que no terminó (suspendido, interrumpido): no es un resultado.
+  if (tipo?.state === 'post') return tipo?.completed === false ? 'aplazado' : 'final';
   return 'programado';
 }
 

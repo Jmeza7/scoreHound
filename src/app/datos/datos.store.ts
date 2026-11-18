@@ -123,7 +123,8 @@ export class DatosStore {
 
   /** La última jornada de una liga: los terminados hasta 4 días antes del último partido jugado. */
   ultimos(liga: LigaSlug): Partido[] {
-    const finales = this.partidosDe(liga).filter((p) => p.estado === 'final');
+    // Un «final» con fecha futura es un error de la fuente: no cuenta como jornada.
+    const finales = this.partidosDe(liga).filter((p) => p.estado === 'final' && Date.parse(p.inicio) <= Date.now());
     if (!finales.length) return [];
     const ultimo = Math.max(...finales.map((p) => Date.parse(p.inicio)));
     return finales.filter((p) => Date.parse(p.inicio) >= ultimo - 4 * DIA).sort(this.orden());
