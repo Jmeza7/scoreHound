@@ -88,7 +88,7 @@
 - 2026-11-18 · **Sonido:** sintetizado en el navegador con Web Audio (paso de página, silbato, bote, bocina y aviso de tanto): sin grabaciones de terceros que acreditar.
 - 2026-11-18 · **Pasar página:** View Transitions del router de Angular; la página gira sobre su lomo izquierdo (420 ms) y, con movimiento reducido, un fundido.
 - 2026-11-18 · **Una sola interfaz:** fuera las secciones de deporte y la página de equipos del kit de taste (y el kit). Todo es la portada tipo app, Fantasy y Créditos, con la misma barra; el buscador de equipos abre la ficha en la portada.
-- 2026-11-18 · **Resúmenes de la NFL:** del canal oficial de la NFL en YouTube (lista semanal «Game Recaps»). La NFL no deja incrustarlos, así que se abren en YouTube.
+- 2026-11-18 · **Resúmenes en YouTube** (comprobado desde España): NFL, de Mundo NFL en español o del canal de la NFL; Premier, de DAZN; Championship, de la EFL; Champions, del canal del club. NFL y DAZN no dejan incrustar (se abren en YouTube); EFL y clubes sí (se ven en la página). UEFA y Sky bloquean; DAZN Football está bloqueado en España.
 
 ## Registro de cambios de alcance
 - 2026-11-17: Alcance v2 definido (4 fases).

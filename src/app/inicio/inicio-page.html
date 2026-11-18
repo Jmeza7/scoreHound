@@ -287,7 +287,10 @@
           <h2 id="reproductor-h">{{ corto(p.local.equipo) }} {{ p.local.marcador }}-{{ p.visitante.marcador }} {{ corto(p.visitante.equipo) }}<small>{{ v.titulo }}</small></h2>
           <button type="button" class="ficha__cerrar" aria-label="Cerrar" (click)="cerrarResumen()"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg></button>
         </header>
-        @if (v.mp4) {
+        @if (v.youtube && v.incrustable) {
+          <iframe class="reproductor__video" [src]="youtube(v.youtube)" [title]="v.titulo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <p class="reproductor__fuente">Vídeo de {{ v.fuente ?? 'YouTube' }} en YouTube.@if (v.web) { <a [href]="v.web" target="_blank" rel="noopener">Verlo en YouTube</a> }</p>
+        } @else if (v.mp4) {
           <video class="reproductor__video" [src]="v.mp4" [poster]="v.poster ?? ''" controls autoplay playsinline preload="metadata"></video>
           <p class="reproductor__fuente">Vídeo de ESPN.@if (v.web) { <a [href]="v.web" target="_blank" rel="noopener">Verlo en ESPN</a> }</p>
         }
@@ -329,7 +332,7 @@
       <p class="tarjeta__extra">{{ p.sede }}</p>
     }
     @if (p.estado === 'final') {
-  @if (p.video?.youtube) {
+  @if (p.video?.youtube && !p.video?.incrustable) {
     <a class="tarjeta__video" [href]="p.video!.web" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" /></svg>Resumen en YouTube<span class="sr-only"> de {{ nombreEquipo(store.equipo(p.local.equipo)) }} contra {{ nombreEquipo(store.equipo(p.visitante.equipo)) }}</span></a>
   } @else if (p.video) {
         <button type="button" class="tarjeta__video" data-sonido (click)="verResumen(p)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" /></svg>Resumen<span class="sr-only"> de {{ nombreEquipo(store.equipo(p.local.equipo)) }} contra {{ nombreEquipo(store.equipo(p.visitante.equipo)) }}</span></button>
@@ -382,8 +385,8 @@
       @if (!copia) {
         <div class="capa__acciones">
           @if (e.partido.estado === 'final') {
-            @if (e.partido.video?.youtube) {
-              <a class="capa__accion" [href]="e.partido.video!.web" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" /></svg>Ver el resumen en YouTube<span class="sr-only"> (abre YouTube)</span></a>
+            @if (e.partido.video?.youtube && !e.partido.video?.incrustable) {
+              <a class="capa__accion" [href]="e.partido.video!.web" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" /></svg>Ver el resumen en YouTube<span class="sr-only"> (abre YouTube{{ e.partido.video?.fuente ? ', ' + e.partido.video?.fuente : '' }})</span></a>
             } @else if (e.partido.video) {
               <button type="button" class="capa__accion" data-sonido (click)="verResumen(e.partido)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" /></svg>Ver el resumen</button>
             } @else {

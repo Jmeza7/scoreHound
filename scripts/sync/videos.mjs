@@ -124,3 +124,83 @@ export async function videosNflYoutube(calendario, nombres) {
   }
   return puestos;
 }
+
+// ---------------------------------------------------------------- fútbol sin vídeo de ESPN: YouTube, canal por competición
+// Comprobado desde España (nov 2026), con un vídeo de cada canal:
+//   Premier       -> DAZN Fútbol / DAZN ES («Resumen y goles | Highlights Premier League»): no se deja incrustar, se abre en YouTube.
+//   Championship  -> EFL («Local v Visitante Highlights»): se puede ver dentro de la página.
+//   Champions     -> el canal oficial de uno de los dos clubes: se puede ver dentro de la página.
+// Se busca cada partido en YouTube (región España) y solo vale un resultado de ese canal que nombre a los dos equipos.
+const CANALES = {
+  premier: { consulta: (l, v) => `${l} vs ${v} resumen y goles Premier League DAZN`, canal: (c) => /^DAZN (Fútbol|ES)$/i.test(c), incrustable: false, fuente: 'DAZN' },
+  championship: { consulta: (l, v) => `${l} v ${v} highlights EFL`, canal: (c) => /^EFL$/i.test(c), incrustable: true, fuente: 'EFL' },
+  champions: { consulta: (l, v) => `${l} vs ${v} highlights Champions League`, canal: (c, l, v) => [l, v].some((n) => plano(c).includes(plano(n)) || palabras(n).some((w) => plano(c).includes(` ${w} `))), incrustable: true, fuente: 'club' },
+};
+
+/** Las palabras propias de un nombre de equipo (sin «club», «city», «united»…). */
+const COMUNES = new Set(['club', 'city', 'united', 'real', 'atletico', 'sporting', 'football', 'futbol', 'town', 'county', 'rovers', 'athletic', 'albion', 'wanderers', 'deportivo', 'olympique', 'inter', 'dynamo', 'union', 'saint']);
+const palabras = (n) => plano(n).trim().split(' ').filter((w) => w.length >= 4 && !COMUNES.has(w));
+
+export async function buscaEnYoutube(consulta) {
+  const u = `https://www.youtube.com/results?search_query=${encodeURIComponent(consulta)}&gl=ES&hl=es`;
+  const r = await fetch(u, { headers: { ...UA_YT, 'accept-language': 'es-ES' }, signal: AbortSignal.timeout(20_000) });
+  if (!r.ok) return [];
+  const html = await r.text();
+  // Cada resultado es un bloque "videoRenderer": dentro, su id, su título y su canal.
+  const out = [];
+  for (const trozo of html.split('"videoRenderer":{').slice(1, 16)) {
+    const id = trozo.match(/^"videoId":"([^"]+)"/)?.[1];
+    const titulo = trozo.match(/"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)+)"/)?.[1];
+    const canal = trozo.match(/"ownerText":\{"runs":\[\{"text":"((?:[^"\\]|\\.)+)"/)?.[1];
+    if (id && titulo && canal) out.push({ id, titulo: JSON.parse(`"${titulo}"`), canal: JSON.parse(`"${canal}"`) });
+  }
+  return out;
+}
+
+/**
+ * Pone `video` de YouTube a los partidos de fútbol terminados sin vídeo de ESPN (Premier, Championship, Champions).
+ * Solo los de la ventana del sync (15 días) que acabaron hace más de 3 horas; como mucho 30 por liga y sync.
+ * Un fallo deja el partido con su búsqueda.
+ * @param nombres  id de equipo -> [nombre completo, nombre corto]
+ */
+export async function videosFutbolYoutube(liga, calendario, nombres) {
+  const reglas = CANALES[liga.slug];
+  if (!reglas) return 0;
+  const ahora = Date.now();
+  const pendientes = calendario.partidos.filter((p) => {
+    const t = Date.parse(p.inicio);
+    return p.estado === 'final' && !p.video && ahora - t > 3 * 3_600_000 && ahora - t < 15 * 86_400_000;
+  }).slice(-30); // como mucho 30 búsquedas por liga y sync, las más recientes
+  let puestos = 0;
+  for (const p of pendientes) {
+    const [ln, lc] = nombres(p.local.equipo) ?? [];
+    const [vn, vc] = nombres(p.visitante.equipo) ?? [];
+    if (!ln || !vn) continue;
+    // Un equipo sale en el título si aparece su nombre o una palabra propia suya («Slavia», «Middlesbrough»);
+    // en Champions, el canal del club ya nombra a uno, así que basta con que el título nombre al otro.
+    const sale = (t, a, b) => [a, b].filter(Boolean).some((n) => t.includes(plano(n)) || palabras(n).some((w) => t.includes(` ${w} `)));
+    try {
+      const res = await buscaEnYoutube(reglas.consulta(lc ?? ln, vc ?? vn));
+      const hit = res.find((x) => {
+        const t = plano(x.titulo);
+        const c = plano(x.canal);
+        const deLocal = sale(c, ln, lc);
+        const deVisit = sale(c, vn, vc);
+        const nombraLocal = sale(t, ln, lc) || (liga.slug === 'champions' && deLocal);
+        const nombraVisit = sale(t, vn, vc) || (liga.slug === 'champions' && deVisit);
+        // Si el título trae un marcador, tiene que ser el de este partido (si no, es de otra temporada).
+        const marcadores = [...x.titulo.matchAll(/(\d+)\s*[-:]\s*(\d+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+        const [a, b] = [p.local.marcador, p.visitante.marcador];
+        const marcadorBueno = !marcadores.length || marcadores.some(([m1, m2]) => (m1 === a && m2 === b) || (m1 === b && m2 === a));
+        return reglas.canal(x.canal, ln, vn) && nombraLocal && nombraVisit && marcadorBueno && /highlights|resumen|goles|goals/i.test(x.titulo);
+      });
+      if (!hit) continue;
+      p.video = { titulo: hit.titulo, mp4: null, youtube: hit.id, fuente: reglas.fuente === 'club' ? hit.canal : hit.canal, incrustable: reglas.incrustable, poster: `https://i.ytimg.com/vi/${hit.id}/hqdefault.jpg`, web: `https://www.youtube.com/watch?v=${hit.id}`, duracion: null };
+      puestos++;
+    } catch (e) {
+      console.error(`aviso vídeo ${p.id}: ${e?.message ?? e}`); // YouTube no respondió: se queda con su búsqueda
+    }
+    await new Promise((ok) => setTimeout(ok, 1500)); // con calma: YouTube corta si se le pregunta muy seguido
+  }
+  return puestos;
+}

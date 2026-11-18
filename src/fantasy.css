@@ -97,14 +97,6 @@
 .fx__con { margin: 0 0 6px; }
 .fx__con img { display: block; height: 18px; width: auto; opacity: .85; }
 
-/* las semanas */
-.fx__semanas { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
-.fx__semana { flex: none; display: grid; justify-items: center; min-width: 56px; padding: 8px 10px; border-radius: 12px; background: var(--noche-1); border: 1px solid var(--hilo); font: 500 18px/1 var(--mono); color: var(--marfil-2); transition: background-color 140ms var(--ease), border-color 140ms var(--ease); }
-.fx__semana small { font: 400 10px/1.4 var(--sans); color: var(--ceniza); }
-.fx__semana:hover { border-color: var(--hilo-2); }
-.fx__semana[aria-selected="true"] { background: var(--sangre); border-color: var(--sangre); color: var(--noche); }
-.fx__semana[aria-selected="true"] small { color: var(--noche); }
-.fx__semana:active { transform: scale(.96); }
 
 /* todos los resultados de la semana */
 .fx__resultados { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px; }
@@ -131,3 +123,41 @@
 @media (max-width: 767px) { .fx__plantilla { grid-template-columns: minmax(0, 1fr); } }
 .fx__desplegado td { font: 400 14px/1.4 var(--sans) !important; color: var(--marfil) !important; }
 .fx__desplegado .fx__pts { font: 500 15px/1 var(--mono); }
+
+/* ---------------------------------------------------------------- elegir semana, en poco sitio */
+.paso { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.paso__flecha { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--hilo); color: var(--marfil-2); transition: border-color 140ms var(--ease), color 140ms var(--ease); }
+.paso__flecha:hover:not(:disabled) { color: var(--marfil); border-color: var(--hilo-2); }
+.paso__flecha:disabled { opacity: .35; cursor: default; }
+.paso__flecha:active:not(:disabled) { transform: scale(.94); }
+.paso__flecha svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.paso__centro { position: relative; display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 10px; background: var(--noche-1); border: 1px solid var(--hilo); cursor: pointer; }
+.paso__centro select { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; font: 16px var(--sans); }
+.paso__centro:focus-within { outline: 2px solid var(--foco); outline-offset: 2px; }
+.paso__texto { display: inline-flex; align-items: baseline; gap: 6px; font-weight: 500; white-space: nowrap; }
+.paso__texto small { font-size: 11px; font-weight: 400; color: var(--ceniza); }
+.paso__texto i { width: 7px; height: 7px; border-radius: 50%; background: var(--sangre); align-self: center; box-shadow: 0 0 0 3px color-mix(in oklab, var(--sangre) 25%, transparent); }
+.paso__centro--actual { border-color: color-mix(in oklab, var(--sangre) 55%, transparent); }
+.paso__centro--actual small { color: var(--sangre-txt); }
+.paso__volver { height: 36px; padding: 0 10px; font-size: 13px; color: var(--marfil-2); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------------------------------------------------------- los mejores de la semana */
+.fx__rk { display: grid; gap: 12px; padding: 16px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 16px; }
+.fx__rk-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.fx__rk-cab .fx__h3 { margin: 0; font: 400 24px/1.1 var(--serif); color: var(--marfil); }
+.fx__rk-filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.segmento--peq button { height: 30px; padding: 0 10px; font-size: 13px; }
+.fx__posiciones { display: flex; gap: 6px; flex-wrap: wrap; }
+.fx__pos-tab { height: 32px; min-width: 48px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--hilo-2); font: 500 13px/1 var(--mono); color: var(--marfil-2); transition: background-color 140ms var(--ease), color 140ms var(--ease); }
+.fx__pos-tab:hover { color: var(--marfil); }
+.fx__pos-tab[aria-selected="true"] { background: var(--sangre); border-color: var(--sangre); color: var(--noche); }
+.fx__rk-lista li { border-top-color: var(--hilo); }
+.fx__rk-lista .fx__veces { color: var(--marfil); }
+.fx__rk-lista li:first-child .fx__veces { color: var(--sangre-txt); }
+.fx__h3--sep { margin-top: 20px; }
+.fx__rk .fx__nombre small { white-space: normal; }
+@media (max-width: 639px) {
+  .fx__rk { padding: 12px; }
+  .fx__posiciones { flex-wrap: nowrap; gap: 4px; }
+  .fx__pos-tab { flex: 1; min-width: 0; padding: 0 4px; }
+}

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, Injector, afterNextRender, computed, effect, inject, input, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { DatosStore } from '../datos/datos.store';
 import { FavoritosService } from '../datos/favoritos.service';
@@ -263,6 +264,12 @@ export class InicioPage {
   }
   protected clicReproductor(e: MouseEvent): void {
     if (e.target === this.reproductor()?.nativeElement) this.cerrarResumen();
+  }
+  private readonly sanitizer = inject(DomSanitizer);
+  /** El reproductor de YouTube sin cookies (youtube-nocookie), solo con ids que vienen de nuestro sync. */
+  protected youtube(id: string): SafeResourceUrl {
+    const limpio = id.replace(/[^A-Za-z0-9_-]/g, '');
+    return this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.youtube-nocookie.com/embed/${limpio}?autoplay=1&rel=0&playsinline=1`);
   }
   /** Sin vídeo de ESPN: la búsqueda del resumen en YouTube, con los nombres de los equipos. */
   protected buscarResumen(p: Partido): string {
