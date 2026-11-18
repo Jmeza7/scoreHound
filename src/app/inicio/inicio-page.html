@@ -269,42 +269,8 @@
 
 <!-- la ficha del equipo: un <dialog> nativo (foco, Escape y fondo gratis) -->
 <dialog #panel class="ficha" aria-labelledby="ficha-h" (click)="clicPanel($event)" (close)="equipoAbierto.set(null)">
-  @if (ficha(); as f) {
-    <div class="ficha__hoja">
-      <header class="ficha__cab">
-        @if (f.equipo.escudo) { <img [src]="f.equipo.escudo" alt="" /> }
-        <div>
-          <h2 id="ficha-h">{{ f.equipo.nombre }}</h2>
-          @if (f.fila) { <p>{{ f.fila.pos }}.º en {{ f.donde }}</p> }
-        </div>
-        <button type="button" class="ficha__fav" [attr.aria-pressed]="fav.es(f.equipo.id)" [attr.aria-label]="(fav.es(f.equipo.id) ? 'Quitar de favoritos ' : 'Añadir a favoritos ') + f.equipo.nombre" (click)="fav.alternar(f.equipo.id)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg>
-        </button>
-        <button type="button" class="ficha__cerrar" aria-label="Cerrar" (click)="cerrarPanel()">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
-        </button>
-      </header>
-      @if (f.fila) {
-        <dl class="ficha__cifras">
-          @for (c of columnas(); track c.clave) { <div><dt><abbr [title]="c.titulo">{{ c.etiqueta }}</abbr></dt><dd>{{ f.fila.valores[c.clave] }}</dd></div> }
-        </dl>
-      }
-      <h3>Últimos resultados</h3>
-      <ul class="ficha__lista">
-        @for (p of f.recientes; track p.id) {
-          <li>
-            <span class="forma" [attr.data-r]="resultado(p, f.equipo.id)">{{ resultado(p, f.equipo.id) === 'v' ? 'G' : resultado(p, f.equipo.id) === 'd' ? 'P' : 'E' }}</span>
-            <span>{{ corto(p.local.equipo) }} {{ p.local.marcador }}-{{ p.visitante.marcador }} {{ corto(p.visitante.equipo) }}<small>{{ info[p.liga].nombre }}, {{ dia(p.inicio) }}</small></span>
-          </li>
-        } @empty { <li class="vacio">Sin partidos en las dos últimas semanas.</li> }
-      </ul>
-      <h3>Próximos partidos</h3>
-      <ul class="ficha__lista">
-        @for (p of f.siguientes; track p.id) {
-          <li><span>{{ corto(p.local.equipo) }} contra {{ corto(p.visitante.equipo) }}<small>{{ info[p.liga].nombre }}</small></span><time [attr.datetime]="p.inicio">{{ dia(p.inicio) }}, {{ hora(p.inicio) }}</time></li>
-        } @empty { <li class="vacio">Sin partidos en las próximas tres semanas.</li> }
-      </ul>
-    </div>
+  @if (equipoAbierto(); as id) {
+    <sh-ficha-equipo [id]="id" (cerrar)="cerrarPanel()" />
   }
 </dialog>
 

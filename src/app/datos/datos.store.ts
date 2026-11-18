@@ -8,6 +8,8 @@ import {
   Deporte,
   Equipo,
   EstadoDatos,
+  FilaClasificacion,
+  FichaEquipo,
   INFO_LIGA,
   LIGAS,
   LigaSlug,
@@ -102,6 +104,37 @@ export class DatosStore {
     LIGAS.forEach((l, i) => {
       if (datos[i]) out[l] = datos[i]!;
     });
+    return out;
+  }
+
+  /** Fichas de equipo ya pedidas: undefined = sin pedir, null = no hay ficha, 'cargando' mientras llega. */
+  private readonly fichas = signal<ReadonlyMap<string, FichaEquipo | null | 'cargando'>>(new Map());
+
+  /** La ficha de un equipo; la primera vez la pide a public/data/equipos (y la guarda para la próxima). */
+  ficha(id: string): FichaEquipo | null | 'cargando' {
+    const f = this.fichas().get(id);
+    if (f !== undefined) return f;
+    queueMicrotask(() => void this.cargarFicha(id));
+    return 'cargando';
+  }
+
+  private async cargarFicha(id: string): Promise<void> {
+    if (this.fichas().has(id)) return;
+    const pon = (v: FichaEquipo | null | 'cargando') => this.fichas.update((m) => new Map(m).set(id, v));
+    pon('cargando');
+    pon(await json<FichaEquipo>(`data/equipos/${id.replace(':', '-')}.json`).catch(() => null));
+  }
+
+  /** La fila del equipo en cada clasificación donde aparece, con el nombre del grupo y la etiqueta de su zona. */
+  posiciones(id: string): { liga: LigaSlug; grupo: string; fila: FilaClasificacion; clas: Clasificacion; zona: string | null }[] {
+    const out = [];
+    for (const l of LIGAS) {
+      const c = this.clasificaciones()[l];
+      for (const g of c?.grupos ?? []) {
+        const fila = g.filas.find((f) => f.equipo === id);
+        if (fila) out.push({ liga: l, grupo: g.nombre, fila, clas: c!, zona: c!.leyenda.find((z) => z.zona === fila.zona)?.etiqueta ?? null });
+      }
+    }
     return out;
   }
 
