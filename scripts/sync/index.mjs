@@ -19,6 +19,7 @@ import { archivoFicha, fichaDeEquipo, ligaPrincipal } from './fichas.mjs';
 import { noticiasDeLiga } from './noticias.mjs';
 import { videosDeLiga, videosFutbolYoutube, videosNflYoutube } from './videos.mjs';
 import { jugadoresFantasy, noticiasFantasy, tendenciasFantasy } from './fantasy.mjs';
+import { LIGAS_LOL, datosLol } from './lol.mjs';
 import { validaCalendario, validaClasificacion, validaEquipos, validaEstado } from './valida.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -189,6 +190,44 @@ async function escribe(ruta, datos) {
   await writeFile(ruta, JSON.stringify(datos) + '\n', 'utf8');
 }
 
+// ---------------------------------------------------------------- LoL Esports
+/** Las cinco ligas de LoL: calendario, clasificación, líderes y noticias (vacíos) y sus equipos en equipos.json. */
+async function syncLol(ahora, equipos, estado, estadoPrevio) {
+  try {
+    const { ligas, equipos: eqs } = await datosLol(ahora);
+    for (const l of ligas) {
+      validaCalendario(l.calendario);
+      if (l.clasificacion) validaClasificacion(l.clasificacion);
+      const dir = join(SALIDA, 'ligas', l.slug);
+      await escribe(join(dir, 'calendario.json'), l.calendario);
+      if (l.clasificacion) await escribe(join(dir, 'clasificacion.json'), l.clasificacion);
+      await escribe(join(dir, 'lideres.json'), l.lideres);
+      await escribe(join(dir, 'noticias.json'), l.noticias);
+      estado.ligas[l.slug] = { ok: true, actualizadoEn: ahora, partidos: l.calendario.partidos.length };
+    }
+    for (const e of eqs) equipos.set(e.id, e);
+    console.log(`ok lol: ${ligas.map((l) => `${l.slug} ${l.calendario.partidos.length}`).join(', ')}; ${eqs.length} equipos`);
+  } catch (e) {
+    for (const { slug } of LIGAS_LOL) {
+      const previo = estadoPrevio.ligas?.[slug];
+      estado.ligas[slug] = { ok: false, actualizadoEn: previo?.actualizadoEn ?? null, error: String(e?.message ?? e).slice(0, 300) };
+    }
+    console.error(`aviso lol: ${e?.message ?? e}`);
+  }
+}
+
+/** node scripts/sync/index.mjs --solo-lol: solo LoL, sobre los equipos.json y estado.json que ya hay. */
+async function soloLol() {
+  const ahora = new Date().toISOString();
+  const rutaEstado = join(SALIDA, 'estado.json');
+  const estado = (await leeJson(rutaEstado)) ?? { generadoEn: ahora, fuente: 'ESPN (API pública no oficial)', ligas: {} };
+  const previo = structuredClone(estado);
+  const equipos = new Map((await leeJson(join(SALIDA, 'equipos.json')))?.equipos?.map((e) => [e.id, e]) ?? []);
+  await syncLol(ahora, equipos, estado, previo);
+  await escribe(join(SALIDA, 'equipos.json'), { actualizadoEn: ahora, equipos: [...equipos.values()].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')) });
+  await escribe(rutaEstado, estado);
+}
+
 // ---------------------------------------------------------------- principal
 async function main() {
   const ahora = new Date().toISOString();
@@ -283,6 +322,9 @@ async function main() {
   );
   console.log(`ok fichas: ${fichas} de ${conFicha.length} equipos`);
 
+  // LoL Esports (Leaguepedia), en el formato de las demás ligas: si falla, se queda lo anterior y estado.json lo marca.
+  await syncLol(ahora, equipos, estado, estadoPrevio);
+
   // Fantasy: noticias, tendencias y la lista de jugadores de Sleeper. Extras: si fallan, se queda lo anterior.
   const dirFantasy = join(SALIDA, 'fantasy');
   for (const [nombre, tarea] of [
@@ -313,7 +355,7 @@ async function main() {
   if (errores.length) console.warn(`Desactualizadas: ${errores.join(', ')}`);
 }
 
-main().catch((e) => {
+(process.argv.includes('--solo-lol') ? soloLol() : main()).catch((e) => {
   console.error(e);
   process.exit(1);
 });

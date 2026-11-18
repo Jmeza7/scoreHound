@@ -134,11 +134,11 @@
         @if (conJornadas()) {
           <div class="segmento" role="tablist" aria-label="Cómo ver los partidos" (keydown)="teclas($event, 2, modos.indexOf(modoLista()), irModo)">
             <button type="button" role="tab" [attr.aria-selected]="modoLista() === 'dia'" [tabIndex]="modoLista() === 'dia' ? 0 : -1" aria-controls="lp-lista" (click)="modoLista.set('dia')">Por día</button>
-            <button type="button" role="tab" [attr.aria-selected]="modoLista() === 'jornada'" [tabIndex]="modoLista() === 'jornada' ? 0 : -1" aria-controls="lp-lista" (click)="modoLista.set('jornada')">{{ deporte() === 'nfl' ? 'Por semana' : 'Por jornada' }}</button>
+            <button type="button" role="tab" [attr.aria-selected]="modoLista() === 'jornada'" [tabIndex]="modoLista() === 'jornada' ? 0 : -1" aria-controls="lp-lista" (click)="modoLista.set('jornada')">{{ deporte() === 'nfl' || deporte() === 'lol' ? 'Por semana' : 'Por jornada' }}</button>
           </div>
         }
         @if (modoLista() === 'jornada' && conJornadas()) {
-          <ol class="jornadas" [attr.aria-label]="deporte() === 'nfl' ? 'Semanas' : 'Jornadas'">
+          <ol class="jornadas" [attr.aria-label]="deporte() === 'nfl' || deporte() === 'lol' ? 'Semanas' : 'Jornadas'">
             @for (b of bloquesLiga(); track b.clave) {
               <li>
                 <button type="button" class="jornada-btn" [attr.aria-pressed]="b.clave === bloqueElegido()" (click)="bloqueElegido.set(b.clave)">
@@ -181,7 +181,7 @@
   <section class="bloque" id="liga-clasificacion" aria-labelledby="lc-h">
     <div class="bloque__cab">
       <h3 id="lc-h">Clasificación</h3>
-      @if (deporte() !== 'futbol' && clasificacion()) {
+      @if ((deporte() === 'nba' || deporte() === 'nfl') && clasificacion()) {
         <button type="button" class="bloque__boton" data-sonido (click)="abrirCuadro()">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h4v4H2zM2 12h4v4H2zM6 6h3v8H6M9 10h3M12 8h4v4h-4z" /></svg>
           Cuadro de playoffs si terminara hoy
@@ -340,7 +340,7 @@
     } @else if (p.estado === 'programado' && p.sede) {
       <p class="tarjeta__extra">{{ p.sede }}</p>
     }
-      @if (p.estado === 'final' || p.estado === 'en_juego') {
+      @if (conEstadisticas(p)) {
       <div class="tarjeta__acciones">
         <button type="button" class="tarjeta__video tarjeta__stats" data-sonido (click)="abrirPartido(p)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13V8M8 13V3M13 13V6" /></svg>Estadísticas<span class="sr-only"> de {{ nombreEquipo(store.equipo(p.local.equipo)) }} contra {{ nombreEquipo(store.equipo(p.visitante.equipo)) }}</span></button>
   @if (p.estado === 'final') {
@@ -407,7 +407,7 @@
               <a class="capa__accion" [href]="buscarResumen(e.partido)" target="_blank" rel="noopener">Buscar el resumen<span class="sr-only"> (abre YouTube)</span></a>
             }
           }
-          @if (e.partido.estado === 'final' || e.partido.estado === 'en_juego') {
+          @if (conEstadisticas(e.partido)) {
             <button type="button" class="capa__accion capa__accion--sec" data-sonido (click)="abrirPartido(e.partido)">Estadísticas</button>
           } @else {
             <button type="button" class="capa__accion" (click)="bajarALiga()">Ver toda la liga</button>

@@ -126,6 +126,8 @@ export class DatosStore {
   private async cargarFicha(id: string): Promise<void> {
     if (this.fichas().has(id)) return;
     const pon = (v: FichaEquipo | null | 'cargando') => this.fichas.update((m) => new Map(m).set(id, v));
+    // Los equipos de LoL no tienen ficha ampliada (su plantilla no sale de ESPN): se queda en lo básico, sin pedir nada.
+    if (id.startsWith('lol:')) return pon(null);
     pon('cargando');
     pon(await json<FichaEquipo>(`data/equipos/${id.replace(':', '-')}.json`).catch(() => null));
   }

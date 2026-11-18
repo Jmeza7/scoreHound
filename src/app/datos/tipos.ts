@@ -1,8 +1,8 @@
 // Forma de public/data y de /api/directo. No la cambies sin actualizar docs/data-contract.md.
 
-export const LIGAS = ['laliga', 'premier', 'championship', 'champions', 'nba', 'nfl'] as const;
+export const LIGAS = ['laliga', 'premier', 'championship', 'champions', 'nba', 'nfl', 'lolint', 'lcs', 'lec', 'lck', 'lpl'] as const;
 export type LigaSlug = (typeof LIGAS)[number];
-export type Deporte = 'futbol' | 'nba' | 'nfl';
+export type Deporte = 'futbol' | 'nba' | 'nfl' | 'lol';
 export type EstadoPartido = 'programado' | 'en_juego' | 'final' | 'aplazado' | 'cancelado';
 
 export interface Gol {
@@ -189,12 +189,20 @@ export const INFO_LIGA: Record<LigaSlug, { nombre: string; corto: string; deport
   champions: { nombre: 'Champions League', corto: 'Champions', deporte: 'futbol', logo: 'img/ligas/champions.png' },
   nba: { nombre: 'NBA', corto: 'NBA', deporte: 'nba', logo: 'img/ligas/nba.png' },
   nfl: { nombre: 'NFL', corto: 'NFL', deporte: 'nfl', logo: 'img/ligas/nfl.png' },
+  // LoL Esports (Leaguepedia, scripts/sync/lol.mjs): el Mundial y el MSI juntos, y las cuatro grandes ligas.
+  lolint: { nombre: 'Mundial y MSI', corto: 'Internacional', deporte: 'lol', logo: 'img/lol/league-of-legends.svg' },
+  lcs: { nombre: 'LCS', corto: 'LCS', deporte: 'lol', logo: 'img/ligas/lcs.png' },
+  lec: { nombre: 'LEC', corto: 'LEC', deporte: 'lol', logo: 'img/ligas/lec.png' },
+  // LCK y LPL: sus logos de Leaguepedia, enlazados (Commons no los tiene).
+  lck: { nombre: 'LCK', corto: 'LCK', deporte: 'lol', logo: 'https://static.wikia.nocookie.net/lolesports_gamepedia_en/images/f/f8/LCK_2021_logo.png/revision/latest/scale-to-width-down/600?cb=20210310135638' },
+  lpl: { nombre: 'LPL', corto: 'LPL', deporte: 'lol', logo: 'https://static.wikia.nocookie.net/lolesports_gamepedia_en/images/3/34/LPLOL_2025_logo.png/revision/latest/scale-to-width-down/600?cb=20250414123138' },
 };
 
 export const DEPORTES: Record<Deporte, { nombre: string; ligas: LigaSlug[]; unidad: string; metrica: string }> = {
   futbol: { nombre: 'Fútbol', ligas: ['laliga', 'premier', 'championship', 'champions'], unidad: 'goles', metrica: 'Goles' },
   nba: { nombre: 'NBA', ligas: ['nba'], unidad: 'puntos', metrica: 'Puntos' },
   nfl: { nombre: 'NFL', ligas: ['nfl'], unidad: 'yardas', metrica: 'Yardas de pase' },
+  lol: { nombre: 'LoL', ligas: ['lolint', 'lcs', 'lec', 'lck', 'lpl'], unidad: 'partidas', metrica: 'Partidas' },
 };
 
 /** GET /api/partido: el detalle de un partido (api/_lib/detalle.mjs). */

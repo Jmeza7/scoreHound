@@ -17,7 +17,7 @@ const CARTAS: Carta[] = [
   { id: 'nba', nombre: 'NBA', sub: 'Resultados, clasificación y play-in', logos: ['img/ligas/nba.png'], tinte: '#f0a019' },
   { id: 'nfl', nombre: 'NFL', sub: 'Semana a semana y playoffs', logos: ['img/ligas/nfl.png'], tinte: '#ee4559' },
   { id: 'fantasy', nombre: 'Fantasy', sub: 'Tu liga de Sleeper en directo', logos: ['img/sleeper/robot.png'], tinte: '#3fd6c0' },
-  { id: 'lol', nombre: 'LoL Esports', sub: 'LEC, LCK y Worlds', logos: ['img/lol/league-of-legends.svg'], tinte: '#c79b3b', pronto: true },
+  { id: 'lol', nombre: 'LoL Esports', sub: 'Mundial, MSI, LCS, LEC, LCK y LPL', logos: ['img/lol/league-of-legends.svg'], tinte: '#c79b3b' },
 ];
 
 /** Los logos que pasan por la tragaperras mientras el sabueso «rastrea». */
