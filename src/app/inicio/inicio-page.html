@@ -10,6 +10,7 @@
   </div>
   <div class="barra__fin">
     <span class="barra__estado" role="status">{{ store.carga() === 'error' ? 'Sin conexión con los datos' : actualizado() }}</span>
+    <sh-boton-sonido />
     <a class="barra__buscar" routerLink="/equipos" aria-label="Buscar equipos y favoritos">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4 4" /></svg>
     </a>
@@ -113,6 +114,7 @@
       <h2>{{ info[liga()].nombre }}</h2>
       @if (clasificacion()?.temporada; as t) { <p>Temporada {{ t.split(' ')[0] }}</p> }
     </div>
+    <a class="fondo__seccion" [routerLink]="'/' + deporte()">Abrir la sección de {{ nombreDeporte() }}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5" /></svg></a>
   </header>
 
   <!-- pegada arriba al hacer scroll: cambiar de liga y saltar de sección sin volver al principio -->

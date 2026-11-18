@@ -5,7 +5,10 @@ import { DatosStore } from '../datos/datos.store';
 import { FavoritosService } from '../datos/favoritos.service';
 import { Reloj, dia, haceCuanto, hora } from '../datos/formato';
 import { DEPORTES, Deporte, Equipo, FilaClasificacion, INFO_LIGA, LigaSlug, Noticia, Partido } from '../datos/tipos';
+import { BotonSonido } from '../piezas/boton-sonido';
 import { Logo } from '../piezas/logo';
+import { usarMarcaDeporte } from '../piezas/marca-deporte';
+import { SonidoService } from '../datos/sonido.service';
 import { titular } from './titular';
 
 /** Fotos propias: solo cuando encajan con el partido. Si no, el escenario son los dos escudos. */
@@ -37,7 +40,7 @@ const FRANJAS = 7;
   selector: 'main[sh-inicio]',
   host: { id: 'top', class: 'app' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, NgTemplateOutlet, Logo],
+  imports: [RouterLink, NgTemplateOutlet, Logo, BotonSonido],
   templateUrl: './inicio-page.html',
 })
 export class InicioPage {
@@ -57,7 +60,11 @@ export class InicioPage {
   protected readonly ligasDelDeporte = computed(() => DEPORTES[this.deporte()].ligas);
   protected readonly elegido = signal(0);
 
+  private readonly sonido = inject(SonidoService);
+  protected readonly nombreDeporte = computed(() => DEPORTES[this.deporte()].nombre);
+
   protected elegirDeporte(d: Deporte): void {
+    if (d !== this.deporte()) this.sonido.deporte(d);
     this.deporte.set(d);
     this.elegido.set(0);
   }
@@ -128,6 +135,7 @@ export class InicioPage {
   private temporizador: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
+    usarMarcaDeporte(this.deporte);
     effect(() => {
       const e = this.escena();
       const t = this.titular();
