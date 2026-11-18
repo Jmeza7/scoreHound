@@ -128,6 +128,7 @@
     }
     <nav class="fondo__indice" aria-label="Secciones de la liga">
       <a href="#liga-partidos" (click)="irA($event, 'liga-partidos')">Partidos</a>
+      <a href="#liga-noticias" (click)="irA($event, 'liga-noticias')">Noticias</a>
       <a href="#liga-clasificacion" (click)="irA($event, 'liga-clasificacion')">Clasificación</a>
       <a href="#liga-jugadores" (click)="irA($event, 'liga-jugadores')">Jugadores</a>
     </nav>
@@ -168,6 +169,36 @@
         <li class="vacio">{{ vista() === 'vivo' ? 'No hay partidos en juego ahora mismo.' : vista() === 'proximos' ? 'No hay partidos en las próximas tres semanas.' : 'Sin partidos terminados en las dos últimas semanas.' }}</li>
       }
     </ul>
+  </section>
+
+  <section class="bloque" id="liga-noticias" aria-labelledby="ln-h">
+    <div class="bloque__cab">
+      <h3 id="ln-h">Noticias</h3>
+      <p class="bloque__nota">De ESPN y AS. Cada titular abre la noticia en su web.</p>
+    </div>
+    @if (noticias().length) {
+      <div class="noticias">
+        @if (noticias()[0]; as n) {
+          <a class="noticia noticia--principal" [href]="n.enlace" target="_blank" rel="noopener">
+            <span class="noticia__meta"><b [attr.data-fuente]="n.fuente">{{ n.fuente }}</b>{{ hace(n.fecha) }}</span>
+            <span class="noticia__titulo">{{ n.titulo }}</span>
+            @if (n.entradilla) { <span class="noticia__entradilla">{{ n.entradilla }}</span> }
+          </a>
+        }
+        <ul class="noticias__lista">
+          @for (n of noticias().slice(1, 9); track n.enlace) {
+            <li>
+              <a class="noticia" [href]="n.enlace" target="_blank" rel="noopener">
+                <span class="noticia__meta"><b [attr.data-fuente]="n.fuente">{{ n.fuente }}</b>{{ hace(n.fecha) }}</span>
+                <span class="noticia__titulo">{{ n.titulo }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    } @else {
+      <p class="vacio">{{ store.carga() === 'cargando' ? 'Rastreando las noticias…' : 'No hay noticias de esta competición en los últimos siete días.' }}</p>
+    }
   </section>
 
   <section class="bloque" id="liga-clasificacion" aria-labelledby="lc-h">

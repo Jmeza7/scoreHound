@@ -197,6 +197,10 @@ export class InicioPage {
   protected readonly periodo = signal<'temporada' | 'jornada'>('temporada');
   protected readonly irPeriodo = (i: number) => this.periodo.set(this.periodos[i]);
   protected readonly lideres = computed(() => this.store.lideres()[this.liga()] ?? null);
+  protected readonly noticias = computed(() => this.store.noticias()[this.liga()]?.noticias ?? []);
+  protected hace(iso: string): string {
+    return haceCuanto(iso, this.reloj.ahora());
+  }
   /** Cifras en español: 13,9 y 2.838. */
   protected cifra(v: number): string {
     return v.toLocaleString('es-ES', { maximumFractionDigits: 1 });

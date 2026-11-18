@@ -101,6 +101,15 @@ Los líderes de la temporada (`scripts/sync/lideres.mjs`). Es un extra: si ESPN 
 - Fútbol: `goles` y `asistencias` (con `partidos` jugados). NBA: `puntos`, `rebotes`, `asistencias` y `tapones` por partido. NFL: yardas de `pase`, `carrera` y `recepcion`, y `sacks`.
 - Diez jugadores por categoría como mucho. `foto` es el retrato de ESPN (casi siempre en NBA y NFL; rara vez en fútbol) o `null`.
 
+## `public/data/ligas/<liga>/noticias.json`
+Titulares de los últimos 7 días (`scripts/sync/noticias.mjs`), como mucho 12, del más reciente al más antiguo y sin repetidos. Fuentes: la API de noticias de **ESPN en español** (las seis competiciones) y los **RSS públicos de AS** (LaLiga, Champions, NBA y NFL; Premier y Championship no tienen uno propio). Es un extra: si falla, se conserva el archivo anterior.
+```json
+{ "liga": "laliga", "actualizadoEn": "…",
+  "noticias": [ { "titulo": "…", "entradilla": "…", "enlace": "https://as.com/…", "fuente": "AS", "fecha": "2026-11-17T21:05:00.000Z" } ] }
+```
+- Solo titular, una entradilla de 180 caracteres como mucho, fuente, fecha y enlace a la noticia original. **Nunca el texto del artículo ni sus fotos.**
+- Marca no se usa: sus RSS llevan parados desde el 5–11 nov 2026.
+
 ## `GET /api/directo`
 ```json
 {
