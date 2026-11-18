@@ -10,6 +10,7 @@ import { Barra } from '../piezas/barra';
 import { Pie } from '../piezas/pie';
 import { FichaEquipoPieza } from '../piezas/ficha-equipo';
 import { CuadroPlayoffs } from '../piezas/cuadro-playoffs';
+import { FichaPartido } from '../piezas/ficha-partido';
 import { usarMarcaDeporte } from '../piezas/marca-deporte';
 import { SonidoService } from '../datos/sonido.service';
 import { titular } from './titular';
@@ -46,7 +47,7 @@ const plano = (t: string) => ` ${t.normalize('NFD').replace(/\p{Diacritic}/gu, '
   selector: 'main[sh-inicio]',
   host: { id: 'top', class: 'app' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, Barra, Pie, FichaEquipoPieza, CuadroPlayoffs, Calendario],
+  imports: [NgTemplateOutlet, Barra, Pie, FichaEquipoPieza, CuadroPlayoffs, FichaPartido, Calendario],
   templateUrl: './inicio-page.html',
 })
 export class InicioPage {
@@ -251,6 +252,25 @@ export class InicioPage {
   // ---------------------------------------------------------------- el panel del equipo
   private readonly panel = viewChild<ElementRef<HTMLDialogElement>>('panel');
   protected readonly equipoAbierto = signal<string | null>(null);
+
+  // ---------------------------------------------------------------- el partido a fondo (estadísticas)
+  private readonly dlgPartido = viewChild<ElementRef<HTMLDialogElement>>('dlgPartido');
+  protected readonly partidoAbierto = signal<Partido | null>(null);
+  protected abrirPartido(p: Partido): void {
+    this.partidoAbierto.set(p);
+    this.dlgPartido()?.nativeElement.showModal();
+  }
+  protected cerrarPartido(): void {
+    this.dlgPartido()?.nativeElement.close();
+  }
+  protected clicPartido(e: MouseEvent): void {
+    if (e.target === this.dlgPartido()?.nativeElement) this.cerrarPartido();
+  }
+  /** Desde el panel del partido, al vídeo: se cierra el panel y se abre el reproductor. */
+  protected resumenDesdePartido(p: Partido): void {
+    this.cerrarPartido();
+    this.verResumen(p);
+  }
 
   // ---------------------------------------------------------------- el vídeo resumen
   private readonly reproductor = viewChild<ElementRef<HTMLDialogElement>>('reproductor');

@@ -1,0 +1,133 @@
+@let p = partido();
+@let d = detalle();
+<div class="fp">
+  <header class="fp__cab">
+    <p class="fp__ante">{{ info[p.liga].nombre }} · {{ dia(p.inicio) }}, {{ hora(p.inicio) }}@if (p.sede) { · {{ p.sede }} }</p>
+    <button type="button" class="ficha__cerrar fp__cerrar" aria-label="Cerrar" (click)="cerrar.emit()"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg></button>
+    <div class="fp__marcador">
+      <div class="fp__eq">
+        @if (escudo(p.local.equipo); as e) { <img [src]="e" alt="" /> }
+        <b>{{ nombre(p.local.equipo) }}</b>
+      </div>
+      <div class="fp__res">
+        <span class="num">{{ d?.local?.marcador ?? p.local.marcador ?? '–' }}<i>-</i>{{ d?.visitante?.marcador ?? p.visitante.marcador ?? '–' }}</span>
+        <small [class.vivo]="vivo()">{{ d?.detalle ?? p.detalle ?? (p.estado === 'final' ? 'Final' : '') }}</small>
+      </div>
+      <div class="fp__eq">
+        @if (escudo(p.visitante.equipo); as e) { <img [src]="e" alt="" /> }
+        <b>{{ nombre(p.visitante.equipo) }}</b>
+      </div>
+    </div>
+    @if (p.video) {
+      <button type="button" class="capa__accion fp__video" (click)="verResumen.emit(p)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" /></svg>Ver el resumen</button>
+    }
+  </header>
+
+  <div class="ficha__pestanas" role="tablist" aria-label="Qué ver del partido" (keydown)="teclas($event)">
+    @for (t of pestanas; track t.id) {
+      <button type="button" role="tab" [attr.aria-selected]="t.id === pestana()" [tabIndex]="t.id === pestana() ? 0 : -1" aria-controls="fp-panel" (click)="pestana.set(t.id)">{{ t.nombre }}</button>
+    }
+  </div>
+
+  <div class="fp__panel" id="fp-panel" role="tabpanel">
+    @if (d === undefined) {
+      <p class="vacio">Cargando el partido…</p>
+    } @else if (d === null) {
+      <p class="vacio">No se han podido cargar las estadísticas de este partido. Prueba otra vez en un rato.</p>
+    } @else {
+      @switch (pestana()) {
+        @case ('resumen') {
+          @if (parciales().length) {
+            <div class="tabla fp__parciales" tabindex="0" aria-label="Tanteo por partes">
+              <table>
+                <caption>{{ d.deporte === 'futbol' ? 'Goles por parte' : 'Tanteo por cuartos' }}</caption>
+                <thead><tr><th scope="col">Equipo</th>@for (c of parciales(); track $index) { <th scope="col">{{ c }}</th> }<th scope="col">Total</th></tr></thead>
+                <tbody>
+                  @for (x of [d.local, d.visitante]; track $index) {
+                    <tr><th scope="row">{{ corto(x.equipo) }}</th>@for (v of x.parciales; track $index) { <td>{{ v ?? '–' }}</td> }<td class="tabla__clave">{{ x.marcador ?? '–' }}</td></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+          @if (d.eventos.length) {
+            <h3>{{ d.deporte === 'nfl' ? 'Jugadas de anotación' : 'Cronología' }}</h3>
+            <ol class="fp__eventos">
+              @for (e of d.eventos; track $index) {
+                @if (e.tipo === 'descanso') {
+                  <li class="fp__descanso"><span>Descanso · {{ e.marcador }}</span></li>
+                } @else {
+                  <li class="fp__evento" [attr.data-lado]="lado(e)" [attr.data-tipo]="e.tipo">
+                    <span class="fp__min num">{{ e.minuto }}</span>
+                    <span class="fp__icono" aria-hidden="true"></span>
+                    <span class="fp__txt">
+                      <b>{{ e.etiqueta }}@if (e.jugador) { · {{ e.jugador }} }</b>
+                      <small>
+                        @if (e.tipo === 'gol' && e.otro) { Asistencia de {{ e.otro }} · }
+                        @if (e.tipo === 'cambio' && e.otro) { Sale {{ e.otro }} · }
+                        @if (e.texto) { {{ e.texto }} · }
+                        {{ corto(e.equipo) }}@if (e.marcador) { · <span class="num">{{ e.marcador }}</span> }
+                      </small>
+                    </span>
+                  </li>
+                }
+              }
+            </ol>
+          } @else if (d.deporte !== 'nba') {
+            <p class="vacio">Aún no hay jugadas destacadas.</p>
+          }
+          @if (d.arbitro || d.asistencia) {
+            <p class="fp__nota">@if (d.arbitro) { Árbitro: {{ d.arbitro }}. }@if (d.asistencia) { Asistencia: {{ d.asistencia.toLocaleString('es-ES') }} espectadores. }</p>
+          }
+        }
+        @case ('equipos') {
+          <div class="fp__vs"><span>{{ corto(d.local.equipo) }}</span><span>{{ corto(d.visitante.equipo) }}</span></div>
+          <ul class="fp__barras">
+            @for (b of barras(); track b.clave) {
+              <li>
+                <div class="fp__barra-cab"><span class="num">{{ b.local ?? '–' }}</span><small>{{ b.etiqueta }}</small><span class="num">{{ b.visitante ?? '–' }}</span></div>
+                <div class="fp__barra" aria-hidden="true"><i [style.width.%]="b.pctLocal"></i></div>
+              </li>
+            } @empty {
+              <li class="vacio">ESPN no tiene estadísticas de equipo de este partido.</li>
+            }
+          </ul>
+        }
+        @case ('jugadores') {
+          <div class="segmento segmento--peq fp__lados" role="tablist" aria-label="Equipo">
+            @for (l of ['local', 'visitante']; track l) {
+              <button type="button" role="tab" [attr.aria-selected]="ladoJugadores() === l" (click)="ladoJugadores.set($any(l))">{{ corto(l === 'local' ? d.local.equipo : d.visitante.equipo) }}</button>
+            }
+          </div>
+          @if (d.jugadores.formacion[ladoJugadores()]; as f) { <p class="fp__nota">Formación: {{ f }}</p> }
+          @for (g of gruposJugadores(); track g.titulo) {
+            <div class="tabla fp__jug" tabindex="0" [attr.aria-label]="g.titulo">
+              <table>
+                <caption>{{ g.titulo }}</caption>
+                <thead><tr><th scope="col">Jugador</th>@for (c of g.columnas; track c.clave) { <th scope="col"><abbr [title]="c.titulo">{{ c.etiqueta }}</abbr></th> }</tr></thead>
+                <tbody>
+                  @for (f of g.filas; track f.nombre) {
+                    <tr>
+                      <th scope="row">
+                        <span class="fp__nombre">
+                          @if (f.foto) { <img [src]="f.foto" alt="" loading="lazy" /> }
+                          <span>{{ f.nombre }}<small>@if (f.dorsal) { {{ f.dorsal }} · }{{ f.posicion ?? '' }}@if (f.entra) { · entró }@if (f.sale) { · salió }</small></span>
+                        </span>
+                      </th>
+                      @for (c of g.columnas; track c.clave) {
+                        <td [class.fp__cero]="esCero(f.valores[c.clave])" [class.fp__roja]="c.clave === 'rojas' && !esCero(f.valores[c.clave])" [class.fp__amarilla]="c.clave === 'amarillas' && !esCero(f.valores[c.clave])">{{ f.valores[c.clave] ?? '–' }}</td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @empty {
+            <p class="vacio">ESPN no tiene estadísticas de jugadores de este partido.</p>
+          }
+        }
+      }
+      <p class="fp__nota">Datos de ESPN.@if (vivo()) { Se actualizan solos cada 30 segundos. }</p>
+    }
+  </div>
+</div>

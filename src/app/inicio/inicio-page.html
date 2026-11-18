@@ -278,6 +278,13 @@
 
 <sh-pie />
 
+<!-- el partido a fondo: cronología, estadísticas de equipo y de cada jugador (/api/partido) -->
+<dialog #dlgPartido class="ficha" aria-label="Estadísticas del partido" (click)="clicPartido($event)" (close)="partidoAbierto.set(null)">
+  @if (partidoAbierto(); as p) {
+    <sh-ficha-partido [partido]="p" (cerrar)="cerrarPartido()" (verResumen)="resumenDesdePartido($event)" />
+  }
+</dialog>
+
 <!-- el resumen en vídeo: el .mp4 de ESPN, que no se descarga hasta darle al play -->
 <dialog #reproductor class="reproductor" aria-labelledby="reproductor-h" (click)="clicReproductor($event)" (close)="videoAbierto.set(null)">
   @if (videoAbierto(); as p) {
@@ -331,7 +338,10 @@
     } @else if (p.estado === 'programado' && p.sede) {
       <p class="tarjeta__extra">{{ p.sede }}</p>
     }
-    @if (p.estado === 'final') {
+      @if (p.estado === 'final' || p.estado === 'en_juego') {
+      <div class="tarjeta__acciones">
+        <button type="button" class="tarjeta__video tarjeta__stats" data-sonido (click)="abrirPartido(p)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13V8M8 13V3M13 13V6" /></svg>Estadísticas<span class="sr-only"> de {{ nombreEquipo(store.equipo(p.local.equipo)) }} contra {{ nombreEquipo(store.equipo(p.visitante.equipo)) }}</span></button>
+  @if (p.estado === 'final') {
   @if (p.video?.youtube && !p.video?.incrustable) {
     <a class="tarjeta__video" [href]="p.video!.web" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" /></svg>Resumen en YouTube<span class="sr-only"> de {{ nombreEquipo(store.equipo(p.local.equipo)) }} contra {{ nombreEquipo(store.equipo(p.visitante.equipo)) }}</span></a>
   } @else if (p.video) {
@@ -339,6 +349,8 @@
       } @else {
         <a class="tarjeta__video tarjeta__video--fuera" [href]="buscarResumen(p)" target="_blank" rel="noopener">Buscar resumen<span class="sr-only"> en YouTube</span></a>
       }
+    }
+      </div>
     }
   </li>
 </ng-template>
@@ -393,7 +405,11 @@
               <a class="capa__accion" [href]="buscarResumen(e.partido)" target="_blank" rel="noopener">Buscar el resumen<span class="sr-only"> (abre YouTube)</span></a>
             }
           }
-          <button type="button" class="capa__accion" [class.capa__accion--sec]="e.partido.estado === 'final'" (click)="bajarALiga()">Ver toda la liga</button>
+          @if (e.partido.estado === 'final' || e.partido.estado === 'en_juego') {
+            <button type="button" class="capa__accion capa__accion--sec" data-sonido (click)="abrirPartido(e.partido)">Estadísticas</button>
+          } @else {
+            <button type="button" class="capa__accion" (click)="bajarALiga()">Ver toda la liga</button>
+          }
         </div>
       }
     </div>
