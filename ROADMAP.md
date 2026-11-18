@@ -49,7 +49,7 @@
 - [x] Favoritos: marcar equipos (localStorage, sin login), que aparecen destacados en la portada y las secciones
 - [x] Búsqueda de cualquier equipo de las 6 competiciones, con sus resultados recientes y próximos partidos
 - [x] Registro de créditos de imágenes y sonidos, y página de créditos
-- [ ] Probado en móvil y escritorio; build y deploy en verde
+- [x] Probado en móvil y escritorio; build y deploy en verde (18 nov 2026)
 - [x] `CLAUDE.md` actualizado con la nueva arquitectura de datos
 
 ## FASE 2 — Profundidad
