@@ -40,6 +40,23 @@ export interface Partido {
   goles?: Gol[];
   estrella?: Estrella | null;
   importancia?: { puntos: number; motivos: string[] };
+  /** El vídeo resumen de ESPN de un partido terminado; null si ESPN no tiene (scripts/sync/videos.mjs). */
+  video?: VideoResumen | null;
+}
+
+export interface VideoResumen {
+  titulo: string;
+  /** El .mp4 de ESPN; null si el vídeo es de YouTube (NFL). */
+  mp4: string | null;
+  /** Id de YouTube (NFL, Premier, Championship, Champions). */
+  youtube?: string;
+  /** Si el canal deja verlo dentro de la página (EFL y clubes sí; NFL y DAZN no: se abren en YouTube). */
+  incrustable?: boolean;
+  /** De qué canal es el vídeo (Mundo NFL, DAZN Fútbol, EFL, el club…). */
+  fuente?: string;
+  poster: string | null;
+  web: string | null;
+  duracion: number | null;
 }
 
 export interface Equipo {

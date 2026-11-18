@@ -53,6 +53,7 @@
 - [x] `CLAUDE.md` actualizado con la nueva arquitectura de datos
 
 ## FASE 2 — Profundidad
+- [x] **Highlights:** el resumen en vídeo de ESPN dentro de la página; si no hay, su búsqueda en YouTube
 - [ ] **Página de partido:** marcador, eventos y stats del partido, también en directo
 - [ ] **Página de liga:** clasificación y 3 líderes por liga
   - Fútbol: goleadores, asistentes, mejor portero
@@ -67,15 +68,20 @@
 - [x] Aviso visible de «Proyección, no oficial»
 
 ## FASE 4 — Fantasy (Sleeper)
-- [ ] Pestaña Fantasy: cada usuario introduce su nombre de usuario de Sleeper (API pública de solo lectura, sin login) y se guarda en localStorage
-- [ ] Ver sus ligas, su roster y el matchup de la semana
-- [ ] Marcador de fantasy en vivo en día de partido: puntos de cada jugador que suben o bajan en directo, con el scoring de su liga
+- [x] Pestaña Fantasy: cada usuario introduce su nombre de usuario de Sleeper (API pública de solo lectura, sin login) y se guarda en localStorage
+- [x] Ver sus ligas, su roster y el matchup de la semana (más noticias de fantasy de ESPN y tendencias de Sleeper)
+- [x] Marcador de fantasy en vivo en día de partido: puntos de cada jugador que suben o bajan en directo, con el scoring de su liga (más rival de cada jugador, proyección, % de victoria, todos los matchups uno a uno, «Mis jugadores en directo» con sus jugadas y avisos en cualquier página)
 - [ ] Puntos de fantasy visibles también dentro de las stats NFL de partidos y jugadores
-- [ ] Las mismas reglas de coste que el directo
+- [x] Las mismas reglas de coste que el directo (solo con partidos de la NFL en juego y la pestaña visible; todo va del navegador a Sleeper, nada pasa por Vercel)
 
 ---
 
 ## Ideas para después
+- **Revisión de diseño con una skill** (Impeccable): auditoría de toda la interfaz (portada, Fantasy, Créditos) con lo que se puede mejorar, antes de seguir puliendo. Pedido por Juan el 18 nov 2026.
+- **Fantasy mucho más visual**: rediseñar la página de Fantasy (matchup, directo, tendencias) para que esté a la altura de la portada. Pedido por Juan el 18 nov 2026.
+- **Pestaña de LoL Esports**: resultados, calendario y clasificación de League of Legends (LEC, LCK, Worlds…). Fuente posible: la API pública de lolesports.com (no oficial, con clave pública en su web); comprobar antes qué da y con qué condiciones. Pedido por Juan el 18 nov 2026.
+- **Apuestas (Winamax u otra casa)**: avisos cuando cambia, se gana o se pierde una apuesta. Ojo: Winamax no tiene API pública; conectarse a la cuenta de cada usuario exigiría sus credenciales (no se pueden pedir ni guardar) y probablemente choca con sus condiciones. Habría que mirar alternativas (que cada uno apunte sus apuestas a mano y scoreHound las siga con los marcadores, o alguna integración oficial si existe). Además, scoreHound es no comercial y sin publicidad: nada de enlaces de afiliación. Pedido por Juan el 18 nov 2026.
+- **Avisos de fantasy con la web cerrada** (notificaciones push en el móvil): hace falta un service worker y un servidor que mande las notificaciones; hoy los avisos solo salen con scoreHound abierto y visible.
 
 ## Decisiones tomadas
 - 2026-11-17 · **Rutina de los lunes: retirada.** Ni fuente de datos ni capa editorial. Rutina en pausa.
@@ -86,7 +92,11 @@
 - 2026-11-18 · **Cambio de skills (Juan):** interface-design para la estructura (la portada es una pantalla tipo app), GSAP y Emil Kowalski para el movimiento, Impeccable para revisar. taste queda fuera de la estructura.
 - 2026-11-18 · **Sonido:** sintetizado en el navegador con Web Audio (paso de página, silbato, bote, bocina y aviso de tanto): sin grabaciones de terceros que acreditar.
 - 2026-11-18 · **Pasar página:** View Transitions del router de Angular; la página gira sobre su lomo izquierdo (420 ms) y, con movimiento reducido, un fundido.
+- 2026-11-18 · **Una sola interfaz:** fuera las secciones de deporte y la página de equipos del kit de taste (y el kit). Todo es la portada tipo app, Fantasy y Créditos, con la misma barra; el buscador de equipos abre la ficha en la portada.
+- 2026-11-18 · **Resúmenes en YouTube** (comprobado desde España): NFL, de Mundo NFL en español o del canal de la NFL; Premier, de DAZN; Championship, de la EFL; Champions, del canal del club. NFL y DAZN no dejan incrustar (se abren en YouTube); EFL y clubes sí (se ven en la página). UEFA y Sky bloquean; DAZN Football está bloqueado en España.
 
 ## Registro de cambios de alcance
 - 2026-11-17: Alcance v2 definido (4 fases).
 - 2026-11-18: Juan adelanta trabajo de las fases 2 y 3 mientras la 1 espera el deploy: partidos por jornada, semana o noche (antes en «Ideas»), ficha de equipo ampliada (fase 2) y cuadro de playoffs NBA y NFL (fase 3).
+- 2026-11-18: Juan pide para la fase 2 highlights de los partidos y la pestaña Fantasy con Sleeper (adelanta parte de la fase 4; el marcador de fantasy en directo sigue pendiente).
+- 2026-11-18: Juan pide el directo de fantasy (fase 4): puntos en vivo, todos los matchups uno a uno, rival y proyección de cada jugador, % de victoria, «Mis jugadores en directo» y avisos.

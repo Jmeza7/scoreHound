@@ -16,6 +16,8 @@ import { importancia, rangos } from './importancia.mjs';
 import { lideresDeLiga } from './lideres.mjs';
 import { archivoFicha, fichaDeEquipo, ligaPrincipal } from './fichas.mjs';
 import { noticiasDeLiga } from './noticias.mjs';
+import { videosDeLiga, videosFutbolYoutube, videosNflYoutube } from './videos.mjs';
+import { jugadoresFantasy, noticiasFantasy, tendenciasFantasy } from './fantasy.mjs';
 import { validaCalendario, validaClasificacion, validaEquipos, validaEstado } from './valida.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -205,6 +207,25 @@ async function main() {
       // Cada partido terminado lleva su importancia y sus motivos (scripts/sync/importancia.mjs).
       const rango = rangos(clasificacion, liga.deporte);
       for (const p of calendario.partidos) if (p.estado === 'final') p.importancia = importancia(p, liga.deporte, rango);
+      // El vídeo resumen de los terminados (un extra: si ESPN falla, van sin vídeo).
+      try {
+        const previo = await leeJson(join(SALIDA, 'ligas', liga.slug, 'calendario.json'));
+        const pedidos = await videosDeLiga(liga, calendario, previo, json, enParalelo, ESPN_SITE);
+        if (['premier', 'championship', 'champions'].includes(liga.slug)) {
+          const porId = new Map(eqs.map((e) => [e.id, e]));
+          const yt = await videosFutbolYoutube(liga, calendario, (id) => [porId.get(id)?.nombre, porId.get(id)?.corto]).catch(() => 0);
+          console.log(`   ${liga.slug}: ${yt} resúmenes de YouTube`);
+        }
+        if (liga.deporte === 'nfl') {
+          const porId = new Map(eqs.map((e) => [e.id, e]));
+          const yt = await videosNflYoutube(calendario, (id) => [porId.get(id)?.nombre, porId.get(id)?.corto]).catch(() => 0);
+          console.log(`   nfl: ${yt} resúmenes del canal de la NFL en YouTube`);
+        }
+        const con = calendario.partidos.filter((p) => p.video).length;
+        console.log(`   ${liga.slug}: ${con} resúmenes en vídeo (${pedidos} consultados)`);
+      } catch (e) {
+        console.error(`aviso ${liga.slug}: sin vídeos (${e?.message ?? e})`);
+      }
       validaClasificacion(clasificacion);
       validaCalendario(calendario);
 
@@ -258,6 +279,22 @@ async function main() {
     4,
   );
   console.log(`ok fichas: ${fichas} de ${conFicha.length} equipos`);
+
+  // Fantasy: noticias, tendencias y la lista de jugadores de Sleeper. Extras: si fallan, se queda lo anterior.
+  const dirFantasy = join(SALIDA, 'fantasy');
+  for (const [nombre, tarea] of [
+    ['noticias', () => noticiasFantasy(json, ESPN_SITE, ahora)],
+    ['tendencias', () => tendenciasFantasy(json, ahora)],
+    ['jugadores', () => jugadoresFantasy(join(dirFantasy, 'jugadores.json'), ahora)],
+  ]) {
+    try {
+      const datos = await tarea();
+      if (datos) await escribe(join(dirFantasy, `${nombre}.json`), datos);
+      console.log(`ok fantasy ${nombre}${datos ? '' : ' (sin cambios)'}`);
+    } catch (e) {
+      console.error(`aviso fantasy ${nombre}: ${e?.message ?? e}`);
+    }
+  }
 
   const listaEquipos = { actualizadoEn: ahora, equipos: [...equipos.values()].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')) };
   validaEquipos(listaEquipos);

@@ -1,14 +1,15 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, linkedSignal, signal, untracked, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Injector, afterNextRender, computed, effect, inject, input, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { Router } from '@angular/router';
 import { DatosStore } from '../datos/datos.store';
 import { FavoritosService } from '../datos/favoritos.service';
 import { Reloj, dia, haceCuanto, hora } from '../datos/formato';
 import { DEPORTES, Deporte, Equipo, FilaClasificacion, INFO_LIGA, LigaSlug, Noticia, Partido } from '../datos/tipos';
-import { BotonSonido } from '../piezas/boton-sonido';
+import { Barra } from '../piezas/barra';
+import { Pie } from '../piezas/pie';
 import { FichaEquipoPieza } from '../piezas/ficha-equipo';
 import { CuadroPlayoffs } from '../piezas/cuadro-playoffs';
-import { Logo } from '../piezas/logo';
 import { usarMarcaDeporte } from '../piezas/marca-deporte';
 import { SonidoService } from '../datos/sonido.service';
 import { titular } from './titular';
@@ -45,7 +46,7 @@ const plano = (t: string) => ` ${t.normalize('NFD').replace(/\p{Diacritic}/gu, '
   selector: 'main[sh-inicio]',
   host: { id: 'top', class: 'app' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, NgTemplateOutlet, Logo, BotonSonido, FichaEquipoPieza, CuadroPlayoffs, Calendario],
+  imports: [NgTemplateOutlet, Barra, Pie, FichaEquipoPieza, CuadroPlayoffs, Calendario],
   templateUrl: './inicio-page.html',
 })
 export class InicioPage {
@@ -59,6 +60,12 @@ export class InicioPage {
   protected readonly deportes = (['futbol', 'nba', 'nfl'] as const).map((id) => ({ id, nombre: DEPORTES[id].nombre }));
 
   // ---------------------------------------------------------------- lo elegido
+  /** ?d=nba: desde otra página, la portada abre con ese deporte. */
+  readonly d = input<string>();
+  /** ?equipo=futbol:83: el buscador de la barra abre la ficha de ese equipo. */
+  readonly equipo = input<string>();
+  private readonly router = inject(Router);
+  private readonly inyector = inject(Injector);
   protected readonly deporte = signal<Deporte>('futbol');
   private readonly ligaElegida = signal<Partial<Record<Deporte, LigaSlug>>>({});
   protected readonly liga = computed<LigaSlug>(() => this.ligaElegida()[this.deporte()] ?? DEPORTES[this.deporte()].ligas[0]);
@@ -186,6 +193,14 @@ export class InicioPage {
   constructor() {
     usarMarcaDeporte(this.deporte);
     effect(() => {
+      const d = this.d();
+      if (d === 'futbol' || d === 'nba' || d === 'nfl') untracked(() => this.elegirDeporte(d));
+    });
+    effect(() => {
+      const id = this.equipo();
+      if (id && this.store.carga() === 'listo') untracked(() => afterNextRender(() => this.store.equipo(id) && this.abrirEquipo(id), { injector: this.inyector }));
+    });
+    effect(() => {
       const e = this.escena();
       const t = this.titular();
       untracked(() => {
@@ -237,6 +252,31 @@ export class InicioPage {
   private readonly panel = viewChild<ElementRef<HTMLDialogElement>>('panel');
   protected readonly equipoAbierto = signal<string | null>(null);
 
+  // ---------------------------------------------------------------- el vídeo resumen
+  private readonly reproductor = viewChild<ElementRef<HTMLDialogElement>>('reproductor');
+  protected readonly videoAbierto = signal<Partido | null>(null);
+  protected verResumen(p: Partido): void {
+    this.videoAbierto.set(p);
+    this.reproductor()?.nativeElement.showModal();
+  }
+  protected cerrarResumen(): void {
+    this.reproductor()?.nativeElement.close();
+  }
+  protected clicReproductor(e: MouseEvent): void {
+    if (e.target === this.reproductor()?.nativeElement) this.cerrarResumen();
+  }
+  private readonly sanitizer = inject(DomSanitizer);
+  /** El reproductor de YouTube sin cookies (youtube-nocookie), solo con ids que vienen de nuestro sync. */
+  protected youtube(id: string): SafeResourceUrl {
+    const limpio = id.replace(/[^A-Za-z0-9_-]/g, '');
+    return this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.youtube-nocookie.com/embed/${limpio}?autoplay=1&rel=0&playsinline=1`);
+  }
+  /** Sin vídeo de ESPN: la búsqueda del resumen en YouTube, con los nombres de los equipos. */
+  protected buscarResumen(p: Partido): string {
+    const q = `${this.nombreEquipo(this.store.equipo(p.local.equipo))} ${this.nombreEquipo(this.store.equipo(p.visitante.equipo))} ${INFO_LIGA[p.liga].deporte === 'futbol' ? 'resumen' : 'highlights'} ${dia(p.inicio)}`;
+    return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+  }
+
   // ---------------------------------------------------------------- el cuadro de playoffs
   private readonly cuadro = viewChild<ElementRef<HTMLDialogElement>>('cuadro');
   protected readonly cuadroAbierto = signal(false);
@@ -251,6 +291,11 @@ export class InicioPage {
     if (e.target === this.cuadro()?.nativeElement) this.cerrarCuadro();
   }
 
+  /** Al cerrar la ficha, fuera el ?equipo= de la dirección (para poder volver a abrir el mismo). */
+  protected fichaCerrada(): void {
+    this.equipoAbierto.set(null);
+    if (this.equipo()) void this.router.navigate([], { queryParams: { equipo: null }, queryParamsHandling: 'merge', replaceUrl: true });
+  }
   protected abrirEquipo(id: string): void {
     this.equipoAbierto.set(id);
     this.panel()?.nativeElement.showModal();

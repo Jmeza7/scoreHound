@@ -149,6 +149,13 @@ export class SonidoService {
     ruido.stop(t + 0.42);
   }
 
+  /** Un touchdown (o una jugada grande) de uno de mis jugadores de fantasy: un arpegio que sube. */
+  touchdown(): void {
+    const a = this.listo();
+    if (!a) return;
+    [523, 659, 784, 1047].forEach((f, i) => this.nota(a.ctx, a.t + i * 0.09, f, i === 3 ? 0.35 : 0.14, 0.15));
+  }
+
   /** Un marcador que cambia en directo: dos notas cortas. */
   tanto(): void {
     const a = this.listo();
