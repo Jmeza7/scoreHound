@@ -88,7 +88,7 @@
 
 
 /* la clasificación, con cada equipo desplegable */
-.fx__eq-boton { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; text-align: left; }
+.fx__eq-boton { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 500; text-align: left; }
 .fx__eq-boton svg { width: 12px; height: 12px; flex: none; fill: none; stroke: var(--ceniza); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms var(--ease); }
 .fx__eq-boton[aria-expanded="true"] svg { transform: rotate(90deg); stroke: var(--sangre-txt); }
 .fx__eq-boton:hover { color: var(--marfil); }
@@ -171,7 +171,7 @@
 .mu { display: grid; gap: 14px; }
 .mu__nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .mu__cual { min-width: 150px; text-align: center; font-weight: 500; display: grid; }
-.mu__cual small { font-size: 11px; color: var(--ceniza); font-weight: 400; }
+.mu__cual small { font-size: 12px; color: var(--ceniza); font-weight: 400; }
 .mu--mio .mu__cual { color: var(--sangre-txt); }
 .mu__marcador { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: stretch; }
 .mu__lado {

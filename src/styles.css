@@ -44,6 +44,11 @@ button.sonido:hover { color: #ece9e2; border-color: rgb(236 233 226 / .14); }
    Un acento cálido por deporte dentro de la noche de scoreHound (el naranja del logo es el del fútbol). */
 html[data-deporte="nba"] .app { --sangre: #f0a019; --sangre-txt: #f5b54a; }
 html[data-deporte="nfl"] .app { --sangre: #ee4559; --sangre-txt: #ff7686; }
+/* al cambiar de deporte el acento se funde en vez de saltar (registrado como color para poder animarlo) */
+@property --sangre { syntax: '<color>'; inherits: true; initial-value: #fd4610; }
+@property --sangre-txt { syntax: '<color>'; inherits: true; initial-value: #ff6a3d; }
+.app { transition: --sangre 360ms cubic-bezier(.23, 1, .32, 1), --sangre-txt 360ms cubic-bezier(.23, 1, .32, 1); }
+@media (prefers-reduced-motion: reduce) { .app { transition: none; } }
 
 /* ---------------------------------------------------------------- zonas de la clasificación
    Sus propios colores, no el acento del deporte: en NBA el ámbar del acento se comía la diferencia entre
@@ -110,7 +115,7 @@ html[data-deporte="nba"], html[data-deporte="nfl"] { --zona-top: #3ecf7a; --zona
 .cara img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; transform: scale(1.18) translateY(6%); }
 .cara--escudo img { object-fit: contain; transform: none; padding: 16%; }
 .cara__inicial { font: 400 calc(var(--cara) * .5)/1 "Instrument Serif", Georgia, serif; color: #c9c5bc; }
-.cara__pos { position: absolute; left: 50%; bottom: 0; translate: -50% 0; padding: 1px 4px 2px; border-radius: 4px 4px 0 0; font: 600 8px/1 "JetBrains Mono", monospace; letter-spacing: .02em; color: #ece9e2; background: rgb(10 10 9 / .82); }
+.cara__pos { position: absolute; left: 50%; bottom: 0; translate: -50% 0; padding: 1px 4px 2px; border-radius: 4px 4px 0 0; font: 600 10px/1 "JetBrains Mono", monospace; letter-spacing: .02em; color: #ece9e2; background: rgb(10 10 9 / .82); }
 /* el icono de cada jugada */
 .icono-jugada { display: inline-grid; place-items: center; }
 .icono-jugada svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }

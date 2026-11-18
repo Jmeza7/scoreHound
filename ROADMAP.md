@@ -79,7 +79,7 @@ Crítica hecha con Design Critique. Skills: design-critique, frontend-design, im
 - [x] **A. Arreglos rápidos:** imágenes nítidas (logos de liga a 500 px, estadios a 2560 px con srcset) y sonidos solo en momentos puntuales
 - [x] **B. Inicio tipo videojuego** (`piezas/inicio-juego.ts`, `src/juego.css`; la carta de LoL queda «Muy pronto» hasta la E): el logo de scoreHound animado se convierte en los accesos a Fútbol, NFL, NBA, Fantasy y LoL; cada uno entra directo a su pantalla
 - [x] **C. Rework visual de Fantasy** (pestañas con `?vista=`, caras de ESPN, iconos de jugada, donut de victoria, duelo por posición, barras en rankings, cifras que giran, avisos apilados): pestañas en vez de una página de 16 pantallas, fotos de jugadores, iconos de jugada, gráficos, avisos que no tapen nada, decimales coherentes, robot de Sleeper nítido
-- [ ] **D. Movimiento y pulido de toda la web:** entradas escalonadas, marcadores que cuentan, transición entre deportes, pulso en directo; un solo selector de liga en móvil; falta `championship/noticias.json` (404); revisión final con Impeccable
+- [x] **D. Movimiento y pulido de toda la web:** marcadores y cuenta atrás que cambian cifra a cifra, el directo late, listas y escudos entran escalonados, el acento se funde al cambiar de deporte, la fila de ligas pegada solo aparece cuando está fija (sin selector repetido), `championship/noticias.json` vacío en vez de 404, y auditoría de Impeccable (contraste AA y textos de 11 px como mínimo)
 - [ ] **E. Pestaña de LoL Esports:** resultados, calendario y clasificación (LEC, LCK, Worlds…). Fuente posible: la API de lolesports.com (no oficial, con clave pública en su web); comprobar antes qué da y con qué condiciones
 
 ---

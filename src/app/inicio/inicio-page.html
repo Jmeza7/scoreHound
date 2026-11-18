@@ -23,12 +23,12 @@
             <span class="partido__eq">
               @if (escudo(p.local.equipo); as e) { <img [src]="e" alt="" /> }
               <b [class.pierde]="(p.local.marcador ?? 0) < (p.visitante.marcador ?? 0)">{{ corto(p.local.equipo) }}</b>
-              <span class="partido__m">{{ p.local.marcador }}</span>
+              @if (p.local.marcador !== null) { <sh-cifra class="partido__m" [valor]="p.local.marcador" [decimales]="0" /> }
             </span>
             <span class="partido__eq">
               @if (escudo(p.visitante.equipo); as e) { <img [src]="e" alt="" /> }
               <b [class.pierde]="(p.visitante.marcador ?? 0) < (p.local.marcador ?? 0)">{{ corto(p.visitante.equipo) }}</b>
-              <span class="partido__m">{{ p.visitante.marcador }}</span>
+              @if (p.visitante.marcador !== null) { <sh-cifra class="partido__m" [valor]="p.visitante.marcador" [decimales]="0" /> }
             </span>
             <small [class.vivo]="p.estado === 'en_juego'">{{ detalle(p) }}</small>
           </button>
@@ -44,7 +44,7 @@
           @if (escudo(p.local.equipo); as e) { <img [src]="e" alt="" /> }{{ corto(p.local.equipo) }} <span>contra</span> {{ corto(p.visitante.equipo) }}@if (escudo(p.visitante.equipo); as e) { <img [src]="e" alt="" /> }
         </p>
         <p class="proximo__cuenta" [attr.aria-label]="'Empieza el ' + dia(p.inicio) + ' a las ' + hora(p.inicio)">
-          @for (c of cuentaAtras(); track c.u) { <span><b>{{ c.n < 10 ? '0' + c.n : c.n }}</b>{{ c.u }}</span> }
+          @for (c of cuentaAtras(); track c.u) { <span><sh-cifra class="cuenta__n" [valor]="c.n" [decimales]="0" [enteros]="2" />{{ c.u }}</span> }
         </p>
       </div>
     }
@@ -107,7 +107,9 @@
 
   <!-- pegada arriba al hacer scroll: cambiar de liga sin volver al principio -->
   @if (ligasDelDeporte().length > 1) {
-  <div class="fondo__pegada">
+  <!-- el testigo: cuando sale por arriba, la barra pegada está fija y se deja ver (antes repetiría el selector de arriba) -->
+  <div class="fondo__testigo" #testigo aria-hidden="true"></div>
+  <div class="fondo__pegada" [class.fondo__pegada--fija]="pegadaFija()" [attr.inert]="pegadaFija() ? null : ''">
     @if (ligasDelDeporte().length > 1) {
       <div class="fondo__ligas" role="tablist" aria-label="Competición" (keydown)="teclas($event, ligasDelDeporte().length, ligasDelDeporte().indexOf(liga()), irLiga)">
         @for (l of ligasDelDeporte(); track l) {
@@ -328,7 +330,7 @@
       <div class="tarjeta__eq">
         @if (escudo(p[lado].equipo); as e) { <img [src]="e" alt="" /> } @else { <span class="tarjeta__hueco"></span> }
         <button type="button" class="tarjeta__nombre" [class.pierde]="pierdeLado(p, lado)" (click)="abrirEquipo(p[lado].equipo)">{{ nombreEquipo(store.equipo(p[lado].equipo)) }}</button>
-        <span class="tarjeta__m">{{ p[lado].marcador }}</span>
+        @if (p[lado].marcador !== null) { <sh-cifra class="tarjeta__m" [valor]="p[lado].marcador" [decimales]="0" /> } @else { <span class="tarjeta__m"></span> }
       </div>
     }
     @if (p.goles?.length) {
@@ -374,11 +376,11 @@
         <p class="capa__marcador">{{ corto(e.partido.local.equipo) }} <span class="capa__contra">contra</span> {{ corto(e.partido.visitante.equipo) }}</p>
         <p class="capa__cuenta" [attr.aria-label]="'Empieza el ' + dia(e.partido.inicio) + ' a las ' + hora(e.partido.inicio)">
           <span class="capa__hora">{{ hora(e.partido.inicio) }}</span>
-          @for (c of cuenta(e.partido); track c.u) { <span><b>{{ c.n < 10 ? '0' + c.n : c.n }}</b>{{ c.u }}</span> }
+          @for (c of cuenta(e.partido); track c.u) { <span><sh-cifra class="cuenta__n" [valor]="c.n" [decimales]="0" [enteros]="2" />{{ c.u }}</span> }
         </p>
       } @else {
         <p class="capa__marcador">
-          {{ corto(e.partido.local.equipo) }} <b>{{ e.partido.local.marcador }}<i>-</i>{{ e.partido.visitante.marcador }}</b> {{ corto(e.partido.visitante.equipo) }}
+          {{ corto(e.partido.local.equipo) }} <b><sh-cifra [valor]="e.partido.local.marcador" [decimales]="0" /><i>-</i><sh-cifra [valor]="e.partido.visitante.marcador" [decimales]="0" /></b> {{ corto(e.partido.visitante.equipo) }}
         </p>
       }
       @if (e.partido.importancia?.motivos?.length) {

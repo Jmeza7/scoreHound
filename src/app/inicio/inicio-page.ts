@@ -11,6 +11,7 @@ import { Pie } from '../piezas/pie';
 import { FichaEquipoPieza } from '../piezas/ficha-equipo';
 import { CuadroPlayoffs } from '../piezas/cuadro-playoffs';
 import { FichaPartido } from '../piezas/ficha-partido';
+import { Cifra } from '../piezas/cifra';
 import { usarMarcaDeporte } from '../piezas/marca-deporte';
 import { SonidoService } from '../datos/sonido.service';
 import { titular } from './titular';
@@ -47,7 +48,7 @@ const plano = (t: string) => ` ${t.normalize('NFD').replace(/\p{Diacritic}/gu, '
   selector: 'main[sh-inicio]',
   host: { id: 'top', class: 'app' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, Barra, Pie, FichaEquipoPieza, CuadroPlayoffs, FichaPartido, Calendario],
+  imports: [NgTemplateOutlet, Barra, Pie, FichaEquipoPieza, CuadroPlayoffs, FichaPartido, Calendario, Cifra],
   templateUrl: './inicio-page.html',
 })
 export class InicioPage {
@@ -249,6 +250,32 @@ export class InicioPage {
   });
 
   // ---------------------------------------------------------------- el panel del equipo
+  // ---------------------------------------------------------------- la barra pegada de la liga: solo cuando está fija
+  private readonly testigo = viewChild<ElementRef<HTMLElement>>('testigo');
+  /** La fila de ligas pegada arriba se ve solo cuando ya está fija: antes repetiría el selector de la columna. */
+  protected readonly pegadaFija = signal(false);
+  // Con el scroll y no con IntersectionObserver: un salto (los enlaces del índice) pasa el testigo de debajo a
+  // encima de la pantalla sin cruzarla, y el observador no se enteraría. Pasivo y un cálculo por fotograma.
+  private readonly vigilaTestigo = effect((onCleanup) => {
+    const t = this.testigo()?.nativeElement;
+    if (!t) return;
+    const alto = parseInt(getComputedStyle(t).getPropertyValue('--barra-h')) || 64;
+    let pendiente = false;
+    const mira = () => {
+      pendiente = false;
+      this.pegadaFija.set(t.getBoundingClientRect().top < alto);
+    };
+    const alScroll = () => {
+      if (!pendiente) {
+        pendiente = true;
+        requestAnimationFrame(mira);
+      }
+    };
+    addEventListener('scroll', alScroll, { passive: true });
+    mira();
+    onCleanup(() => removeEventListener('scroll', alScroll));
+  });
+
   private readonly panel = viewChild<ElementRef<HTMLDialogElement>>('panel');
   protected readonly equipoAbierto = signal<string | null>(null);
 
