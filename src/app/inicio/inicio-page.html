@@ -112,9 +112,15 @@
       <h2>{{ info[liga()].nombre }}</h2>
       @if (clasificacion()?.temporada; as t) { <p>Temporada {{ t.split(' ')[0] }}</p> }
     </div>
+    <nav class="fondo__indice" aria-label="Secciones de la liga">
+      <a href="#liga-partidos" (click)="irA($event, 'liga-partidos')">Partidos</a>
+      <a href="#liga-clasificacion" (click)="irA($event, 'liga-clasificacion')">Clasificación</a>
+      <a href="#liga-jugadores" (click)="irA($event, 'liga-jugadores')">Jugadores</a>
+    </nav>
   </header>
 
-  <!-- pegada arriba al hacer scroll: cambiar de liga y saltar de sección sin volver al principio -->
+  <!-- pegada arriba al hacer scroll: cambiar de liga sin volver al principio -->
+  @if (ligasDelDeporte().length > 1) {
   <div class="fondo__pegada">
     @if (ligasDelDeporte().length > 1) {
       <div class="fondo__ligas" role="tablist" aria-label="Competición" (keydown)="teclas($event, ligasDelDeporte().length, ligasDelDeporte().indexOf(liga()), irLiga)">
@@ -125,12 +131,8 @@
         }
       </div>
     }
-    <nav class="fondo__indice" aria-label="Secciones de la liga">
-      <a href="#liga-partidos" (click)="irA($event, 'liga-partidos')">Partidos</a>
-      <a href="#liga-clasificacion" (click)="irA($event, 'liga-clasificacion')">Clasificación</a>
-      <a href="#liga-jugadores" (click)="irA($event, 'liga-jugadores')">Jugadores</a>
-    </nav>
   </div>
+  }
 
   <section class="bloque" id="liga-partidos" aria-labelledby="lp-h">
     <div class="bloque__cab">
