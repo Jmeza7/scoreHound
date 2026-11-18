@@ -84,6 +84,75 @@ export interface Calendario {
   partidos: Partido[];
 }
 
+export interface Lider {
+  nombre: string;
+  equipo: string | null;
+  foto: string | null;
+  valor: number;
+  partidos: number | null;
+}
+
+export interface Lideres {
+  liga: LigaSlug;
+  actualizadoEn: string;
+  categorias: { clave: string; titulo: string; unidad: string; jugadores: Lider[] }[];
+}
+
+export interface Noticia {
+  titulo: string;
+  entradilla: string;
+  enlace: string;
+  fuente: 'ESPN' | 'AS';
+  fecha: string;
+}
+
+export interface Noticias {
+  liga: LigaSlug;
+  actualizadoEn: string;
+  noticias: Noticia[];
+}
+
+/** public/data/equipos/<deporte>-<id>.json: la ficha de un equipo (scripts/sync/fichas.mjs). */
+export interface JugadorPlantilla {
+  id: string;
+  nombre: string;
+  dorsal: string | null;
+  posicion: string | null;
+  grupo: string;
+  edad: number | null;
+  foto: string | null;
+}
+
+export interface LiderEquipo {
+  nombre: string;
+  foto: string | null;
+  valor: number;
+  partidos: number | null;
+  extra: string | null;
+}
+
+export interface PartidoCopa {
+  fecha: string;
+  ronda: string | null;
+  rival: string;
+  rivalEscudo: string | null;
+  enCasa: boolean;
+  terminado: boolean;
+  marcador: [number | null, number | null] | null;
+  penaltis: true | 'gana' | 'pierde' | null;
+}
+
+export interface FichaEquipo {
+  id: string;
+  actualizadoEn: string;
+  temporada: string | null;
+  entrenador: string | null;
+  resumen: { unidad: string; aFavor: number | null; enContra: number | null; partidos: number | null } | null;
+  lideres: { clave: string; titulo: string; unidad: string; jugadores: LiderEquipo[] }[];
+  copas: { competicion: string; estado: 'sin_debutar' | 'sigue' | 'eliminado' | 'campeon'; partidos: PartidoCopa[] }[];
+  plantilla: JugadorPlantilla[];
+}
+
 export interface EstadoDatos {
   generadoEn: string;
   fuente: string;

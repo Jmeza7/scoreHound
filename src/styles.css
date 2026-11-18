@@ -2,9 +2,9 @@
    lo que va dentro de un visual o lo que la app necesita y el kit no trae. */
 :root {
   --p-bg: #0a0a09; --p-surface: #131311; --p-ink: #ece9e2; --p-muted: #9b978d;
-  --p-accent: #d8232b; --p-accent-ink: #ffffff; --p-action: #d8232b; --p-action-ink: #ffffff;
+  --p-accent: #fd4610; --p-accent-ink: #0a0a09; --p-action: #fd4610; --p-action-ink: #0a0a09;
   --p-inv-bg: #ece9e2; --p-inv-surface: #dad7d0; --p-inv-ink: #0a0a09; --p-inv-muted: #555451;
-  --p-inv-accent: #d8232b; --p-inv-accent-ink: #ffffff; --p-inv-action: #d8232b; --p-inv-action-ink: #ffffff;
+  --p-inv-accent: #fd4610; --p-inv-accent-ink: #0a0a09; --p-inv-action: #fd4610; --p-inv-action-ink: #0a0a09;
   --font-display: "Instrument Serif", Georgia, serif;
   --font-text: "Instrument Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -101,9 +101,9 @@ a.d-row:hover { background: rgb(255 255 255 / .04); }
 .r-vacio { color: var(--muted); padding: var(--s-4) 0; }
 .d-win .r-vacio { color: #9aa0a6; padding: var(--s-4); }
 .r-hora { font-size: 15px; }
-.r-vivo { color: #ff5c61; font-weight: 500; }
+.r-vivo { color: #ff6a3d; font-weight: 500; }
 .r-vivo::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; }
-@keyframes r-destello { from { background: rgb(216 35 43 / .28); } }
+@keyframes r-destello { from { background: rgb(253 70 16 / .28); } }
 .r-cambio { animation: r-destello 1.2s ease-out; }
 @media (prefers-reduced-motion: reduce) { .r-cambio { animation: none; } }
 /* las competiciones de fútbol bajo el titular de su página */
@@ -112,7 +112,7 @@ a.d-row:hover { background: rgb(255 255 255 / .04); }
 .fav { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: var(--muted); cursor: pointer; border-radius: var(--r-sm); }
 .fav:hover { color: var(--ink); }
 .fav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
-.fav[aria-pressed="true"] { color: #ff5c61; }
+.fav[aria-pressed="true"] { color: #ff6a3d; }
 .fav[aria-pressed="true"] svg { fill: var(--accent); stroke: var(--accent); }
 /* clasificación */
 .clas-grupos { display: grid; gap: var(--s-6); }
@@ -128,16 +128,16 @@ a.d-row:hover { background: rgb(255 255 255 / .04); }
 .clas tbody th { text-align: left; }
 .clas-eq { display: inline-flex; align-items: center; gap: 10px; }
 .clas-eq img { width: 24px; height: 24px; object-fit: contain; }
-.clas tr.z-top td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
-.clas tr.z-mid td:first-child { box-shadow: inset 3px 0 0 #f2b33d; }
+.clas tr.z-top td:first-child { box-shadow: inset 3px 0 0 var(--zona-top); }
+.clas tr.z-mid td:first-child { box-shadow: inset 3px 0 0 var(--zona-mid); }
 .clas tr.z-conf td:first-child { box-shadow: inset 3px 0 0 #9b978d; }
 .clas tr.z-rel td:first-child { box-shadow: inset 3px 0 0 #5d6268; }
-.clas tr.es-fav th { color: #ff5c61; }
+.clas tr.es-fav th { color: #ff6a3d; }
 .clas td:last-child { width: 44px; padding: 0; }
 .leyenda { list-style: none; padding: 0; margin: var(--s-4) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-4); font-size: var(--t-small); color: var(--muted); }
 .leyenda li::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; vertical-align: -1px; background: #5d6268; }
-.leyenda li.z-top::before { background: var(--accent); }
-.leyenda li.z-mid::before { background: #f2b33d; }
+.leyenda li.z-top::before { background: var(--zona-top); }
+.leyenda li.z-mid::before { background: var(--zona-mid); }
 .leyenda li.z-conf::before { background: #9b978d; }
 /* páginas sencillas: equipos y créditos */
 .sec-simple { height: auto !important; min-height: 100svh; }
@@ -164,3 +164,61 @@ a.d-row:hover { background: rgb(255 255 255 / .04); }
 /* un móvil estrecho: el botón principal vive en el menú y en el héroe, no en la barra */
 @media (max-width: 639px) { .nav:not(.is-open) .nav__actions { display: none; } }
 @media (max-width: 1023px) { .nav.is-open .nav__actions .btn { width: 100%; justify-content: center; } }
+/* el logotipo es una imagen sobre negro: «lighten» funde su fondo con la noche de la página */
+.logo-img { display: block; height: 48px; width: auto; mix-blend-mode: lighten; }
+
+/* ---------------------------------------------------------------- pasar página (View Transitions del router)
+   Hacia una sección: la página de antes gira sobre su lomo izquierdo y deja ver la nueva debajo.
+   De vuelta a la portada: la portada vuelve girando desde la izquierda y tapa la sección.
+   Solo transform y opacity, curva de cajón (ease-out fuerte); con movimiento reducido, un fundido. */
+@keyframes pagina-se-va { to { transform: rotateY(-96deg); opacity: .2; } }
+@keyframes pagina-vuelve { from { transform: rotateY(-96deg); opacity: .2; } }
+@keyframes pagina-debajo { from { opacity: .35; } }
+::view-transition-image-pair(root) { perspective: 1800px; }
+::view-transition-old(root), ::view-transition-new(root) { transform-origin: 0 50%; backface-visibility: hidden; }
+html[data-paso]::view-transition-old(root), html[data-paso]::view-transition-new(root) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.32, .72, 0, 1); animation-fill-mode: both; mix-blend-mode: normal; }
+html[data-paso="adelante"]::view-transition-old(root) { z-index: 2; animation-name: pagina-se-va; }
+html[data-paso="adelante"]::view-transition-new(root) { z-index: 1; animation-name: pagina-debajo; }
+html[data-paso="atras"]::view-transition-new(root) { z-index: 2; animation-name: pagina-vuelve; }
+html[data-paso="atras"]::view-transition-old(root) { z-index: 1; animation: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-paso]::view-transition-old(root), html[data-paso]::view-transition-new(root) { animation: 180ms ease-out both pagina-fundido; transform: none; }
+  html[data-paso]::view-transition-old(root) { animation-direction: reverse; }
+}
+@keyframes pagina-fundido { from { opacity: 0; } }
+::view-transition { background: #050504; }
+
+/* ---------------------------------------------------------------- el control de silencio */
+button.sonido { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; color: #c9c5bc; background: none; border: 1px solid rgb(236 233 226 / .08); cursor: pointer; transition: color 160ms ease-out, border-color 160ms ease-out; }
+button.sonido:hover { color: #ece9e2; border-color: rgb(236 233 226 / .14); }
+.sonido:active { transform: scale(.96); }
+.sonido[aria-pressed="true"] { color: #9b978d; }
+.sonido:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
+.sonido svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sonido .sonido__altavoz { fill: currentColor; fill-opacity: .18; }
+.nav__sonido { flex: none; margin-left: auto; }
+@media (min-width: 1024px) { .nav__sonido { margin-left: calc(-1 * var(--s-4)); } }
+@media (max-width: 1023px) { .nav__sonido + .nav__toggle { margin-left: var(--s-3); } .nav.is-open .nav__sonido { position: relative; z-index: 2; } }
+
+/* ---------------------------------------------------------------- cada deporte, su estilo
+   Un acento cálido por deporte dentro de la noche de scoreHound (el naranja del logo es el del fútbol),
+   la luz de su estadio en el héroe y una textura de su terreno: césped segado, parqué y yardas. */
+html[data-deporte="nba"] { --p-accent: #f0a019; --p-action: #f0a019; --p-inv-accent: #f0a019; --p-inv-action: #f0a019; }
+html[data-deporte="nfl"] { --p-accent: #ee4559; --p-action: #ee4559; --p-inv-accent: #ee4559; --p-inv-action: #ee4559; }
+html[data-deporte="nba"] .app { --sangre: #f0a019; --sangre-txt: #f5b54a; }
+html[data-deporte="nfl"] .app { --sangre: #ee4559; --sangre-txt: #ff7686; }
+html[data-deporte="nba"] .r-vivo, html[data-deporte="nba"] .fav[aria-pressed="true"], html[data-deporte="nba"] .clas tr.es-fav th { color: #f5b54a; }
+html[data-deporte="nfl"] .r-vivo, html[data-deporte="nfl"] .fav[aria-pressed="true"], html[data-deporte="nfl"] .clas tr.es-fav th { color: #ff7686; }
+html[data-deporte="futbol"] .hero--product .hero__stage.mo-cs { --mo-light: rgb(225 255 230 / .4); }
+html[data-deporte="nba"] .hero--product .hero__stage.mo-cs { --mo-light: rgb(255 205 140 / .44); }
+html[data-deporte="nfl"] .hero--product .hero__stage.mo-cs { --mo-light: rgb(205 218 255 / .4); }
+.hero--product .hero__stage::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .5; mix-blend-mode: soft-light; }
+html[data-deporte="futbol"] .hero--product .hero__stage::after { background: repeating-linear-gradient(90deg, rgb(120 200 120 / .22) 0 9%, transparent 9% 18%); }
+html[data-deporte="nba"] .hero--product .hero__stage::after { background: repeating-linear-gradient(0deg, rgb(255 190 120 / .2) 0 2px, transparent 2px 22px), repeating-linear-gradient(90deg, rgb(120 70 30 / .25) 0 1px, transparent 1px 96px); }
+html[data-deporte="nfl"] .hero--product .hero__stage::after { background: repeating-linear-gradient(90deg, rgb(255 255 255 / .28) 0 2px, transparent 2px 10%); }
+
+/* ---------------------------------------------------------------- zonas de la clasificación
+   Sus propios colores, no el acento del deporte: en NBA el ámbar del acento se comía la diferencia entre
+   playoffs y play-in. Fútbol se queda como estaba (naranja del logo y ámbar); NBA y NFL, verde y violeta. */
+:root { --zona-top: #fd4610; --zona-mid: #f2b33d; }
+html[data-deporte="nba"], html[data-deporte="nfl"] { --zona-top: #3ecf7a; --zona-mid: #a98bff; }

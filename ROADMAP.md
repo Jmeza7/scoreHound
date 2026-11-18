@@ -40,12 +40,12 @@
 
 ### Checklist de terminado
 - [x] Datos de las 6 competiciones (resultados, calendario y clasificaciones) se actualizan automáticamente cada día sin intervención
-- [ ] Directo funcionando con las reglas de coste (caché CDN, solo con partidos en juego, pausa con la pestaña oculta)
+- [x] Directo funcionando con las reglas de coste (caché CDN, solo con partidos en juego, pausa con la pestaña oculta)
 - [x] Indicador visible de «actualizado hace X» y estados de carga, vacío y error
 - [x] Decidido y documentado el futuro de la rutina de los lunes
 - [x] Portada revista con resultados relevantes y favoritos primero (diseño v3 con taste)
-- [ ] Transición de pasar página entre la portada y las secciones Fútbol, NBA y NFL
-- [ ] Cada sección de deporte con estilo y sonido propios; sonido activado por defecto con control de silencio visible
+- [x] Transición de pasar página entre la portada y las secciones Fútbol, NBA y NFL
+- [x] Cada sección de deporte con estilo y sonido propios; sonido activado por defecto con control de silencio visible
 - [x] Favoritos: marcar equipos (localStorage, sin login), que aparecen destacados en la portada y las secciones
 - [x] Búsqueda de cualquier equipo de las 6 competiciones, con sus resultados recientes y próximos partidos
 - [x] Registro de créditos de imágenes y sonidos, y página de créditos
@@ -58,13 +58,13 @@
   - Fútbol: goleadores, asistentes, mejor portero
   - NFL: passing yards, rushing yards, receiving yards
   - NBA: puntos por partido, tapones, asistencias
-- [ ] **Página de equipo:** plantilla, mejores jugadores, camiseta, resultados y calendario
+- [x] **Ficha de equipo** (en la portada, no página aparte): competiciones con copas, plantilla, mejores jugadores, resultados y calendario. Falta la camiseta
 - [ ] Todo accesible desde las tarjetas de partido, liga y equipo
 
 ## FASE 3 — Brackets
-- [ ] Bracket NBA «si terminara hoy», con play-in incluido
-- [ ] Bracket NFL «si terminara hoy», aplicando los desempates principales (récord, división, conferencia)
-- [ ] Aviso visible de «Proyección, no oficial»
+- [x] Bracket NBA «si terminara hoy», con play-in incluido
+- [x] Bracket NFL «si terminara hoy», con los puestos y desempates de ESPN (playoffSeed)
+- [x] Aviso visible de «Proyección, no oficial»
 
 ## FASE 4 — Fantasy (Sleeper)
 - [ ] Pestaña Fantasy: cada usuario introduce su nombre de usuario de Sleeper (API pública de solo lectura, sin login) y se guarda en localStorage
@@ -76,7 +76,6 @@
 ---
 
 ## Ideas para después
-- (vacío)
 
 ## Decisiones tomadas
 - 2026-11-17 · **Rutina de los lunes: retirada.** Ni fuente de datos ni capa editorial. Rutina en pausa.
@@ -84,6 +83,10 @@
 - 2026-11-17 · **Cutouts de fútbol:** fotos de Wikimedia Commons con el fondo quitado (CC BY-SA, con crédito). ESPN no tiene fotos de futbolistas.
 - 2026-11-17 · **Skill de diseño:** huashu-design para todo (portada, secciones e interiores), con las skills oficiales de GSAP para el movimiento. Hallmark retirada.
 - 2026-11-17 · **Cambio de skills (Juan):** taste (`design-taste-frontend`) para la página, Emil Kowalski (`emil-design-eng`) para el movimiento e Impeccable para revisar; huashu-design retirada. Estructura que se mantiene: inicio con lo más importante de cada liga, resultados con pestañas por deporte y jugadores de la jornada. Prototipo: `explorations/v3`.
+- 2026-11-18 · **Cambio de skills (Juan):** interface-design para la estructura (la portada es una pantalla tipo app), GSAP y Emil Kowalski para el movimiento, Impeccable para revisar. taste queda fuera de la estructura.
+- 2026-11-18 · **Sonido:** sintetizado en el navegador con Web Audio (paso de página, silbato, bote, bocina y aviso de tanto): sin grabaciones de terceros que acreditar.
+- 2026-11-18 · **Pasar página:** View Transitions del router de Angular; la página gira sobre su lomo izquierdo (420 ms) y, con movimiento reducido, un fundido.
 
 ## Registro de cambios de alcance
 - 2026-11-17: Alcance v2 definido (4 fases).
+- 2026-11-18: Juan adelanta trabajo de las fases 2 y 3 mientras la 1 espera el deploy: partidos por jornada, semana o noche (antes en «Ideas»), ficha de equipo ampliada (fase 2) y cuadro de playoffs NBA y NFL (fase 3).
