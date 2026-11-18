@@ -67,3 +67,8 @@ html[data-deporte="nba"], html[data-deporte="nfl"] { --zona-top: #3ecf7a; --zona
 .aviso__cerrar { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: #9b978d; cursor: pointer; }
 .aviso__cerrar svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 @media (max-width: 639px) { .avisos { right: 12px; left: 12px; bottom: 12px; width: auto; } }
+
+/* el modo demostración: siempre a la vista, para que nadie confunda los datos inventados con los reales */
+.demo-franja { position: relative; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 16px; background: #f2b33d; color: #0a0a09; font-size: 13px; }
+.demo-franja a { color: #0a0a09; font-weight: 600; }
+@media (max-width: 639px) { .aviso:nth-child(n + 3) { display: none; } }

@@ -5,6 +5,7 @@ import { RouterOutlet } from '@angular/router';
 import { SonidoService } from './datos/sonido.service';
 import { FantasyEnVivoService } from './datos/fantasy-en-vivo.service';
 import { Avisos } from './piezas/avisos';
+import { demoActiva } from './demo/demo-fantasy';
 
 
 @Component({
@@ -14,6 +15,8 @@ import { Avisos } from './piezas/avisos';
   templateUrl: './app.html',
 })
 export class App {
+  /** /fantasy?demo=fantasy: la franja que avisa de que los datos son inventados. */
+  protected readonly demo = demoActiva();
   private readonly rutas = inject(Router).events.pipe(
     filter((e): e is NavigationEnd => e instanceof NavigationEnd),
     map((e) => e.urlAfterRedirects.split(/[?#]/)[0]),

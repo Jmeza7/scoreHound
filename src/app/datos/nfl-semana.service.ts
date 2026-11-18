@@ -1,4 +1,5 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { Reloj } from './formato';
 import { DatosStore } from './datos.store';
 import { Partido } from './tipos';
 
@@ -94,14 +95,21 @@ export class NflSemanaService {
     });
   }
 
-  /** ¿Hay algún partido de la NFL que se esté jugando (o que debería, por su hora)? */
-  hayEnJuego(): boolean {
-    const ahora = Date.now();
-    return this.store.partidosDe('nfl').some((p) => {
+  private readonly reloj = inject(Reloj);
+  /**
+   * ¿Hay algún partido de la NFL que se esté jugando (o que debería, por su hora)? Es una señal: cambia
+   * cuando llega el calendario, cuando el directo marca un partido y con el reloj (cada 30 s).
+   */
+  readonly enJuego = computed(() => {
+    const ahora = this.reloj.ahora();
+    return this.store.todos().filter((p) => p.liga === 'nfl').some((p) => {
       if (p.estado === 'en_juego') return true;
       const t = Date.parse(p.inicio);
       return p.estado === 'programado' && t <= ahora && ahora - t < 4.5 * 3_600_000;
     });
+  });
+  hayEnJuego(): boolean {
+    return this.enJuego();
   }
 
   /** Pide (una vez) las proyecciones y estadísticas por semana de estos jugadores. */

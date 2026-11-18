@@ -1,3 +1,10 @@
+@if (demo) {
+  <div class="demo-franja" role="note">
+    <b>Modo demostración:</b> jornada de la NFL inventada (jugadores reales, puntos simulados) para probar el directo de fantasy.
+    <a href="/fantasy?demo=fantasy">Empezar de nuevo</a>
+    <a href="/fantasy?demo=off">Salir</a>
+  </div>
+}
 <!-- cada página es su propio <main class="app"> con la barra común (piezas/barra.ts) -->
 <router-outlet />
 
