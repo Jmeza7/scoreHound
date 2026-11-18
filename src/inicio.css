@@ -149,7 +149,7 @@
 .escudo.es-fav::after { content: ""; position: absolute; right: 5px; top: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--sangre); }
 
 /* ---------------------------------------------------------------- panel del equipo */
-.ficha { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(560px, 100vw); padding: 0; border: 0; border-left: 1px solid var(--hilo-2); background: var(--noche-3); color: var(--marfil); }
+.ficha { margin: 0 0 0 auto; height: 100dvh; max-height: none; max-width: 100%; width: min(560px, 100%); padding: 0; border: 0; border-left: 1px solid var(--hilo-2); background: var(--noche-3); color: var(--marfil); }
 .ficha::backdrop { background: rgb(0 0 0 / .55); }
 .ficha[open] { animation: panel-entra 240ms var(--ease); }
 @keyframes panel-entra { from { transform: translateX(24px); opacity: 0; } }
@@ -192,7 +192,7 @@
   .izq { order: 3; border: 0; padding: 16px; overflow: visible; }
   .proximo { margin-top: 8px; }
   .capa__recorte { right: -8%; height: 52%; bottom: 30%; }
-  .ficha { width: 100vw; border-left: 0; }
+  .ficha { width: 100%; border-left: 0; }
 }
 @media (max-width: 479px) {
   .barra { gap: 8px; }
@@ -434,3 +434,43 @@ a.capa__noticia:hover .capa__noticia-titulo { text-decoration: underline; text-d
 .plantilla__nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .plantilla small { font-size: 12px; color: var(--ceniza); white-space: nowrap; }
 .ficha__panel .ficha__cifras { grid-template-columns: repeat(3, 1fr); }
+
+/* ---------------------------------------------------------------- el cuadro de playoffs */
+.bloque__boton { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid var(--hilo-2); border-radius: 999px; font-weight: 500; font-size: 13px; color: var(--marfil); transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
+.bloque__boton:hover { border-color: var(--sangre); background: rgb(236 233 226 / .04); }
+.bloque__boton:active { transform: scale(.97); }
+.bloque__boton svg { width: 16px; height: 16px; fill: none; stroke: var(--sangre-txt); stroke-width: 1.4; stroke-linejoin: round; }
+.cuadro { width: min(1180px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--hilo-2); border-radius: 18px; background: var(--noche-3); color: var(--marfil); }
+.cuadro::backdrop { background: rgb(0 0 0 / .6); }
+.cuadro[open] { animation: cuadro-entra 220ms var(--ease); }
+@keyframes cuadro-entra { from { opacity: 0; transform: scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .cuadro[open] { animation: none; } }
+.cuadro__hoja { padding: 24px; display: grid; gap: 24px; }
+.cuadro__cab { display: flex; align-items: flex-start; gap: 16px; }
+.cuadro__cab > div { flex: 1; }
+.cuadro__cab h2 { font: 400 32px/1.05 var(--serif); }
+.cuadro__aviso { margin-top: 6px; font-size: 13px; color: var(--ceniza); max-width: 70ch; }
+.cuadro__aviso b { color: var(--foco); font-weight: 500; }
+.conf__h { font: 400 24px/1 var(--serif); margin-bottom: 12px; }
+.conf__rondas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.conf__rondas--playin { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ronda { display: flex; flex-direction: column; gap: 10px; }
+.ronda__cruces { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 10px; }
+.ronda h4 { font: 500 12px/1 var(--sans); color: var(--ceniza); margin: 0 0 2px; }
+.cruce { position: relative; display: grid; gap: 2px; padding: 8px 10px; background: var(--noche-2); border: 1px solid var(--hilo); border-radius: 12px; }
+.cruce--vacio { border-style: dashed; background: transparent; }
+.cruce--bye { border-color: color-mix(in oklab, var(--zona-top) 45%, transparent); }
+.cruce--playin { border-color: color-mix(in oklab, var(--zona-mid) 40%, transparent); }
+.cruce__eq { display: grid; grid-template-columns: 18px 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 30px; }
+.cruce__eq img { width: 22px; height: 22px; object-fit: contain; }
+.cruce__eq b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cruce__eq small { font-size: 12px; color: var(--ceniza); }
+.cruce__seed { font: 500 12px/1 var(--mono); color: var(--ceniza); text-align: right; }
+.cruce__eq--hueco { display: block; padding-left: 26px; font-size: 12px; color: var(--ceniza); }
+.cruce__nota { font-size: 12px; color: var(--ceniza); }
+.cuadro__final { font-size: 13px; color: var(--marfil-2); }
+@media (max-width: 899px) {
+  .conf__rondas, .conf__rondas--playin { grid-template-columns: minmax(0, 1fr); }
+  .cuadro { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; border: 0; }
+  .cuadro__hoja { padding: 16px; }
+}
