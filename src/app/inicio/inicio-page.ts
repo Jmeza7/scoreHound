@@ -71,9 +71,25 @@ export class InicioPage {
     this.elegido.set(0);
   }
 
-  /** Los partidos más importantes de la liga: en juego primero, luego la última jornada. */
+  /**
+   * Qué manda en la portada, como en Partidos: lo que se juega ahora; si no, lo que esté más cerca en el
+   * tiempo, la última jornada jugada o los próximos partidos.
+   */
+  protected readonly modo = computed<'vivo' | 'resultados' | 'proximos'>(() => {
+    const l = this.liga();
+    if (this.store.enJuego(l).length) return 'vivo';
+    const ahora = this.reloj.ahora();
+    const ultimo = this.store.ultimos(l).reduce((m, p) => Math.max(m, Date.parse(p.inicio)), 0);
+    const sig = this.store.proximos(l, 21)[0];
+    if (!sig) return 'resultados';
+    if (!ultimo) return 'proximos';
+    return Date.parse(sig.inicio) - ahora < ahora - ultimo ? 'proximos' : 'resultados';
+  });
+
+  /** Los partidos de la columna: en juego y la última jornada, o los próximos por orden de fecha. */
   protected readonly destacados = computed(() => {
     const l = this.liga();
+    if (this.modo() === 'proximos') return this.store.proximos(l, 21).slice(0, 4);
     const vivos = this.store.enJuego(l);
     return [...vivos, ...this.store.ultimos(l).filter((p) => !vivos.some((v) => v.id === p.id))].slice(0, 4);
   });
@@ -153,7 +169,10 @@ export class InicioPage {
   protected readonly proximo = computed(() => this.store.proximos(this.liga(), 21)[0] ?? null);
   protected readonly cuentaAtras = computed(() => {
     const p = this.proximo();
-    if (!p) return null;
+    return p ? this.cuenta(p) : null;
+  });
+  /** Días, horas y minutos que faltan para un partido (se recalcula con el reloj). */
+  protected cuenta(p: Partido): { n: number; u: string }[] {
     const ms = Math.max(0, Date.parse(p.inicio) - this.reloj.ahora());
     const d = Math.floor(ms / 86_400_000);
     const h = Math.floor((ms % 86_400_000) / 3_600_000);
@@ -163,7 +182,7 @@ export class InicioPage {
       { n: h, u: 'horas' },
       { n: m, u: 'min' },
     ];
-  });
+  }
 
   // ---------------------------------------------------------------- la clasificación en escudos
   protected readonly tabla = computed<FilaClasificacion[]>(() => {
@@ -291,6 +310,7 @@ export class InicioPage {
   }
   protected detalle(p: Partido): string {
     if (p.estado === 'en_juego') return p.detalle ?? 'En juego';
+    if (p.estado === 'programado') return `${dia(p.inicio)}, ${hora(p.inicio)}`;
     const g = (p.goles ?? []).filter((x) => !x.propia).map((x) => x.jugador.split(' ').slice(-1)[0] + ' ' + x.minuto);
     if (g.length) return g.length > 3 ? `${g.slice(0, 3).join(', ')}…` : g.join(', ');
     if (p.estrella) return `${p.estrella.nombre}, ${p.estrella.dato ?? ''}`;

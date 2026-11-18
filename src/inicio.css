@@ -379,10 +379,8 @@ a.capa__noticia:hover .capa__noticia-titulo { text-decoration: underline; text-d
 .capa__noticia-titulo { font-weight: 500; font-size: 15px; line-height: 1.35; color: var(--marfil); text-wrap: pretty; }
 @media (max-width: 639px) { .capa__noticia { margin-top: 12px; } .capa__noticia-titulo { font-size: 14px; } .capa__porque { display: none; } }
 
-/* el salto a la sección completa del deporte (con su paso de página) */
-.fondo__seccion { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--hilo-2); color: var(--marfil); text-decoration: none; font-weight: 500; transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
-.fondo__seccion:hover { border-color: var(--sangre); background: rgb(236 233 226 / .04); }
-.fondo__seccion:active { transform: scale(.97); }
-.fondo__seccion svg { width: 12px; height: 12px; fill: none; stroke: var(--sangre-txt); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms var(--ease); }
-.fondo__seccion:hover svg { transform: translateX(2px); }
-@media (max-width: 639px) { .fondo__seccion { margin-left: 0; width: 100%; justify-content: center; } }
+/* el escenario con un partido por jugar: la hora y lo que falta, en el sitio del marcador */
+.capa__contra { font-size: .7em; color: var(--ceniza); padding: 0 .3em; }
+.capa__cuenta { display: flex; align-items: baseline; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--ceniza); }
+.capa__cuenta b { display: block; font: 500 28px/1 var(--mono); color: var(--marfil); font-variant-numeric: tabular-nums; }
+.capa__cuenta .capa__hora { font: 500 28px/1 var(--mono); color: var(--sangre-txt); padding-right: 14px; border-right: 1px solid var(--hilo-2); align-self: center; }

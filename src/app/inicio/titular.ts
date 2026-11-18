@@ -1,5 +1,5 @@
 // El titular de una historia, sacado SOLO de los datos del partido (nada inventado):
-// el doblete, la remontada, la estrella o, si no hay nada especial, el marcador.
+// el doblete, la remontada, la estrella o, si no hay nada especial, el marcador. Sin jugar, quién recibe a quién.
 import { Equipo, INFO_LIGA, Partido } from '../datos/tipos';
 
 export function titular(p: Partido, eq: (id: string) => Equipo | undefined): string {
@@ -11,6 +11,10 @@ export function titular(p: Partido, eq: (id: string) => Equipo | undefined): str
   const motivos = p.importancia?.motivos ?? [];
   const deporte = INFO_LIGA[p.liga].deporte;
 
+  // Aún sin jugar: quién recibe a quién, nada más (el porqué va aparte, en los motivos).
+  if (p.estado === 'programado' || p.local.marcador === null || p.visitante.marcador === null) {
+    return deporte === 'futbol' ? `${local} recibe al ${visit}` : `${visit} en casa de ${local}`;
+  }
   if (deporte !== 'futbol' && p.estrella) {
     const unidad = deporte === 'nba' ? 'puntos' : 'yardas de pase';
     return `${p.estrella.valor} ${unidad} de ${p.estrella.nombre}`;
