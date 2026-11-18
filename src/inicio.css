@@ -556,3 +556,27 @@ button.cal__dia:active { transform: scale(.95); }
   .fondo__cab .fondo__indice { margin-left: 0; width: 100%; margin-top: 4px; }
   .fondo__cab .fondo__indice a { flex: 1; justify-content: center; height: 34px; padding: 0 8px; font-size: 13px; }
 }
+
+/* ---------------------------------------------------------------- el resumen en vídeo */
+.capa__acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.capa__acciones .capa__accion { margin-top: 0; gap: 8px; }
+.capa__accion svg { width: 14px; height: 14px; fill: currentColor; }
+.capa__accion--sec { background: rgb(255 255 255 / .1); color: var(--marfil); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); }
+.capa__accion--sec:hover { background: rgb(255 255 255 / .18); }
+.tarjeta__video { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; font: 500 12px/1 var(--sans); color: var(--marfil); background: var(--noche-2); border: 1px solid var(--hilo-2); text-decoration: none; transition: border-color 140ms var(--ease), background-color 140ms var(--ease); }
+.tarjeta__video:hover { border-color: var(--sangre); }
+.tarjeta__video:active { transform: scale(.97); }
+.tarjeta__video svg { width: 11px; height: 11px; fill: var(--sangre-txt); }
+.tarjeta__video--fuera { color: var(--marfil-2); background: none; }
+.reproductor { width: min(960px, calc(100% - 32px)); max-width: none; padding: 0; border: 1px solid var(--hilo-2); border-radius: 18px; background: var(--noche-3); color: var(--marfil); }
+.reproductor::backdrop { background: rgb(0 0 0 / .78); }
+.reproductor[open] { animation: cuadro-entra 220ms var(--ease); }
+@media (prefers-reduced-motion: reduce) { .reproductor[open] { animation: none; } }
+.reproductor__hoja { display: grid; gap: 12px; padding: 16px; }
+.reproductor__cab { display: flex; align-items: flex-start; gap: 12px; }
+.reproductor__cab h2 { flex: 1; font: 400 26px/1.1 var(--serif); }
+.reproductor__cab h2 small { display: block; margin-top: 4px; font: 400 13px/1.3 var(--sans); color: var(--ceniza); }
+.reproductor__video { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
+.reproductor__fuente { font-size: 12px; color: var(--ceniza); }
+.reproductor__fuente a { margin-left: 6px; color: var(--marfil-2); }
+@media (max-width: 639px) { .reproductor { width: 100%; border-radius: 0; border: 0; } .reproductor__hoja { padding: 12px; } }

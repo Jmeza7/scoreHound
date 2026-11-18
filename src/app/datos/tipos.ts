@@ -40,6 +40,16 @@ export interface Partido {
   goles?: Gol[];
   estrella?: Estrella | null;
   importancia?: { puntos: number; motivos: string[] };
+  /** El vídeo resumen de ESPN de un partido terminado; null si ESPN no tiene (scripts/sync/videos.mjs). */
+  video?: VideoResumen | null;
+}
+
+export interface VideoResumen {
+  titulo: string;
+  mp4: string;
+  poster: string | null;
+  web: string | null;
+  duracion: number | null;
 }
 
 export interface Equipo {

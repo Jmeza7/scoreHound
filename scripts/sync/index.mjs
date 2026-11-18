@@ -16,6 +16,7 @@ import { importancia, rangos } from './importancia.mjs';
 import { lideresDeLiga } from './lideres.mjs';
 import { archivoFicha, fichaDeEquipo, ligaPrincipal } from './fichas.mjs';
 import { noticiasDeLiga } from './noticias.mjs';
+import { videosDeLiga } from './videos.mjs';
 import { validaCalendario, validaClasificacion, validaEquipos, validaEstado } from './valida.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -205,6 +206,15 @@ async function main() {
       // Cada partido terminado lleva su importancia y sus motivos (scripts/sync/importancia.mjs).
       const rango = rangos(clasificacion, liga.deporte);
       for (const p of calendario.partidos) if (p.estado === 'final') p.importancia = importancia(p, liga.deporte, rango);
+      // El vídeo resumen de los terminados (un extra: si ESPN falla, van sin vídeo).
+      try {
+        const previo = await leeJson(join(SALIDA, 'ligas', liga.slug, 'calendario.json'));
+        const pedidos = await videosDeLiga(liga, calendario, previo, json, enParalelo, ESPN_SITE);
+        const con = calendario.partidos.filter((p) => p.video).length;
+        console.log(`   ${liga.slug}: ${con} resúmenes en vídeo (${pedidos} consultados)`);
+      } catch (e) {
+        console.error(`aviso ${liga.slug}: sin vídeos (${e?.message ?? e})`);
+      }
       validaClasificacion(clasificacion);
       validaCalendario(calendario);
 
