@@ -10,6 +10,7 @@ import { Logo } from '../piezas/logo';
 import { usarMarcaDeporte } from '../piezas/marca-deporte';
 import { SonidoService } from '../datos/sonido.service';
 import { titular } from './titular';
+import { agrupar } from '../datos/agrupar';
 
 /** Fotos propias: solo cuando encajan con el partido. Si no, el escenario son los dos escudos. */
 const FOTO_EQUIPO: Record<string, { src: string; alt: string; pos: string }> = {
@@ -256,6 +257,12 @@ export class InicioPage {
   protected readonly listaPartidos = computed(() => {
     const v = this.vista() === 'vivo' && !this.vivos().length ? 'jornada' : this.vista();
     return v === 'jornada' ? this.jornada() : v === 'vivo' ? this.vivos() : this.siguientes();
+  });
+  /** La lista en bloques: jornada (fútbol), semana (NFL) o noche (NBA). Resultados, lo último arriba. */
+  protected readonly bloques = computed(() => {
+    const c = this.clasificacion();
+    const equipos = c ? c.grupos.reduce((n, g) => n + g.filas.length, 0) : 0;
+    return agrupar(this.listaPartidos(), this.deporte(), Math.floor(equipos / 2), this.vista() === 'jornada');
   });
   protected readonly clasificacion = computed(() => this.store.clasificaciones()[this.liga()] ?? null);
   protected readonly ranking = computed(() => this.store.ranking(this.deporte(), [this.liga()]));
