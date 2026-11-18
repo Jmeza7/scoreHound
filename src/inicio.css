@@ -545,3 +545,14 @@ button.cal__dia:active { transform: scale(.95); }
 @media (max-width: 639px) { .fondo__cab { min-height: 136px; padding: 22px 18px; } .fondo__cab .fondo__marca { width: 62%; right: -14%; } }
 .capa__texto { z-index: 2; }
 @media (max-width: 639px) { .capa__credito { top: auto; bottom: 6px; right: 10px; max-width: 70%; } }
+
+/* el índice de la liga, dentro de su cabecera: abajo a la derecha, en pastillas de cristal */
+.fondo__cab { flex-wrap: wrap; }
+.fondo__cab .fondo__indice { margin-left: auto; align-self: flex-end; width: auto; overflow: visible; flex: none; gap: 6px; }
+.fondo__cab .fondo__indice a { height: 36px; padding: 0 14px; font-size: 14px; color: var(--marfil); background: rgb(255 255 255 / .08); border-color: rgb(255 255 255 / .16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.fondo__cab .fondo__indice a:hover { background: rgb(255 255 255 / .16); border-color: rgb(255 255 255 / .3); }
+.fondo__cab .fondo__indice a:active { transform: scale(.97); }
+@media (max-width: 639px) {
+  .fondo__cab .fondo__indice { margin-left: 0; width: 100%; margin-top: 4px; }
+  .fondo__cab .fondo__indice a { flex: 1; justify-content: center; height: 34px; padding: 0 8px; font-size: 13px; }
+}
