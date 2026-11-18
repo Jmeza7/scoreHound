@@ -1,22 +1,7 @@
 <h1 class="sr-only">scoreHound: resultados de fútbol, NBA y NFL</h1>
 
-<!-- barra: el logotipo, los deportes y cuándo se actualizó -->
-<header class="barra">
-  <a class="barra__logo" routerLink="/"><sh-logo /></a>
-  <div class="barra__deportes" role="tablist" aria-label="Deporte" (keydown)="teclas($event, deportes.length, deportes.indexOf(deportes.find(x => x.id === deporte())!), irDeporte)">
-    @for (d of deportes; track d.id) {
-      <button type="button" role="tab" class="pest" [attr.aria-selected]="d.id === deporte()" [tabIndex]="d.id === deporte() ? 0 : -1" aria-controls="tablero" (click)="elegirDeporte(d.id)">{{ d.nombre }}</button>
-    }
-  </div>
-  <div class="barra__fin">
-    <span class="barra__estado" role="status">{{ store.carga() === 'error' ? 'Sin conexión con los datos' : actualizado() }}</span>
-    <a class="barra__fantasy" routerLink="/fantasy" aria-label="Fantasy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3h8v4a4 4 0 0 1-8 0zM6 5H3.5a2.5 2.5 0 0 0 3 3M14 5h2.5a2.5 2.5 0 0 1-3 3M10 11v3M7 17h6" /></svg><span>Fantasy</span></a>
-    <sh-boton-sonido />
-    <a class="barra__buscar" routerLink="/equipos" aria-label="Buscar equipos y favoritos">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4 4" /></svg>
-    </a>
-  </div>
-</header>
+<!-- la barra común (piezas/barra.ts): en la portada, los deportes cambian el tablero -->
+<sh-barra [deporte]="deporte()" [enPortada]="true" (elegir)="elegirDeporte($event)" />
 
 <div class="tablero" id="tablero" role="tabpanel" [attr.aria-label]="info[liga()].nombre">
   <!-- columna izquierda: la liga y sus partidos más importantes -->
@@ -291,6 +276,8 @@
   </section>
 </div>
 
+<sh-pie />
+
 <!-- el resumen en vídeo: el .mp4 de ESPN, que no se descarga hasta darle al play -->
 <dialog #reproductor class="reproductor" aria-labelledby="reproductor-h" (click)="clicReproductor($event)" (close)="videoAbierto.set(null)">
   @if (videoAbierto(); as p) {
@@ -317,7 +304,7 @@
 </dialog>
 
 <!-- la ficha del equipo: un <dialog> nativo (foco, Escape y fondo gratis) -->
-<dialog #panel class="ficha" aria-labelledby="ficha-h" (click)="clicPanel($event)" (close)="equipoAbierto.set(null)">
+<dialog #panel class="ficha" aria-labelledby="ficha-h" (click)="clicPanel($event)" (close)="fichaCerrada()">
   @if (equipoAbierto(); as id) {
     <sh-ficha-equipo [id]="id" (cerrar)="cerrarPanel()" />
   }

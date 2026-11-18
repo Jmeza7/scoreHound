@@ -1,175 +1,18 @@
-/* scoreHound: estilos de página sobre el kit de taste (public/assets). El kit no se toca: aquí va solo
-   lo que va dentro de un visual o lo que la app necesita y el kit no trae. */
-:root {
-  --p-bg: #0a0a09; --p-surface: #131311; --p-ink: #ece9e2; --p-muted: #9b978d;
-  --p-accent: #fd4610; --p-accent-ink: #0a0a09; --p-action: #fd4610; --p-action-ink: #0a0a09;
-  --p-inv-bg: #ece9e2; --p-inv-surface: #dad7d0; --p-inv-ink: #0a0a09; --p-inv-muted: #555451;
-  --p-inv-accent: #fd4610; --p-inv-accent-ink: #0a0a09; --p-inv-action: #fd4610; --p-inv-action-ink: #0a0a09;
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-text: "Instrument Sans", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.012em;
-  --display-tracking-xl: -0.016em;
-}
-  /* el logotipo de scoreHound: las dos o son los ojos del sabueso */
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .logo-ojos { white-space: nowrap; }
-  .ojo { display: inline-block; width: .44em; height: .44em; vertical-align: 0; margin: 0 .03em; }
-  .nav__logo { font-family: var(--font-display); font-size: 26px; letter-spacing: .01em; }
-  /* el héroe: la foto a oscuras y una luz que sigue al puntero (cursor-spotlight), encima de la foto */
-  .hero--product .hero__stage { background: #000; }
-  .hero--product .hero__stage img { filter: brightness(.3) saturate(.8) contrast(1.1); }
-  .hero--product .hero__stage.mo-cs { --mo-light: rgb(255 226 180 / .42); }
-  .hero--product .hero__stage.mo-cs > .mo-cs__light { z-index: 2; mix-blend-mode: screen; }
-  @media (max-width: 639px) { .hero--product .hero__stage { aspect-ratio: 4 / 3; } }
-  /* la ventana de la app: el partido de cada liga y, al lado, sus goles uno a uno */
-  .hero__art { background:
-      radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
-      radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
-      var(--ground-bg); }
-  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
-  .d-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
-  .d-note__line:first-of-type { border-top: 0; }
-  .d-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #fbe6e3; color: #a3271b; font-style: normal; font-size: 13px; font-weight: 600; }
-  .d-note__line b { font-weight: 500; color: #16181a; }
-  .hero__proof { font-size: var(--t-small); color: var(--muted); }
-  #portada .frame { background:
-      radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
-      radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
-      var(--ground-bg); padding: var(--s-7); border-radius: var(--r-lg); }
-  .app .d-win__body { grid-template-columns: 170px minmax(0, 1fr) 300px; min-height: 0; }
-  .app .d-row { grid-template-columns: 36px minmax(0, 1fr) 56px 150px; }
-  .app .d-row.is-open { background: rgb(255 255 255 / .05); box-shadow: inset 2px 0 0 var(--accent); }
-  .app .d-det { border-left: 1px solid rgb(255 255 255 / .07); padding: 16px 18px; display: grid; align-content: start; gap: 4px; font-size: 13px; color: #aeb3b8; }
-  .app .d-det h5 { margin: 0 0 6px; font: 600 15px/1.3 var(--font-text); color: #eceef0; }
-  .app .d-det .d-note__line { color: #c9cdd1; border-color: rgb(255 255 255 / .07); }
-  .app .d-det .d-note__line b { color: #eceef0; }
-  .app .d-det .porque { margin-top: 10px; color: #aeb3b8; }
-  @media (max-width: 1023px) { .app .d-win__body { grid-template-columns: minmax(0, 1fr); } .app .d-side, .app .d-det { display: none; } }
-  @media (max-width: 639px) { #portada .frame { padding: var(--s-3); } .app .d-row { grid-template-columns: 36px minmax(0, 1fr) 48px; } .app .d-chip { display: none; } }
-  .d-row img { object-fit: contain; background: transparent; }
-  /* resultados: cada fila llega escalonada cuando se abre su deporte (Emil Kowalski: ease-out, menos de 300 ms) */
-  #resultados .frame { --ratio: 100%; background:
-      radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
-      radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
-      var(--ground-bg); }
-  .r-row { grid-template-columns: 64px minmax(0, 1fr) 72px 112px; padding: 11px 4px; }
-  .r-escudos { display: flex; }
-  .r-escudos img { width: 30px; height: 30px; }
-  .r-escudos img + img { margin-left: -6px; }
-  .d-win--dark .d-row b { color: #eceef0; white-space: normal; }
-  .d-win--dark .d-row small { color: #9aa0a6; display: block; margin-top: 2px; white-space: normal; }
-  #resultados .r-slot { --w: calc(100% - 48px); }
-  .app .d-row small { white-space: nowrap; }
-  .d-win--dark .d-row { border-color: rgb(255 255 255 / .07); }
-  .r-pierde { color: #8d9298; font-weight: 400; }
-  .r-res { font: 500 18px/1 var(--font-mono); color: #eceef0; }
-  .r-res i { font-style: normal; padding: 0 .12em; }
-  .r-liga { font-size: 13px; color: #9aa0a6; text-align: right; }
-  @keyframes r-llega { from { opacity: 0; transform: translateY(8px); } }
-  html:not([data-motion="off"]) .r-slot:not([hidden]) .r-row { animation: r-llega 260ms cubic-bezier(.23, 1, .32, 1) both; animation-delay: calc(var(--i) * 40ms); }
-  @media (prefers-reduced-motion: reduce) { .r-slot .r-row { animation: none !important; } }
-  @media (max-width: 639px) { .r-row { grid-template-columns: 52px minmax(0, 1fr) 56px; } .r-liga { display: none; } }
-  .tabs .tab { border-color: transparent; border-radius: 0; background: none; padding-inline: 2px; margin-right: var(--s-4); }
-  .tabs .tab[aria-selected="true"] { color: var(--ink); background: none; border-color: transparent; }
-  .tabs .m-tab-ind { background: none; border-radius: 0; border-bottom: 2px solid var(--accent); }
-  .tab-panel { margin-top: var(--s-5); }
-  @media (max-width: 639px) { #resultados .frame { margin-top: var(--s-7); } .r-slot .r-row:nth-of-type(n+5) { display: none; } }
-  /* jugadores: tres listas sobre el fondo claro */
-  #jugadores .panel { --p-h: 330px; background: var(--g-alt, #dad7d0); padding: var(--s-4); }
-  .j-win { box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
-  .j-row { grid-template-columns: 18px 40px minmax(0, 1fr) auto; padding: 8px 2px; }
-  .j-win .d-row small { color: #5d6268; }
-  .j-pos { color: #5d6268; text-align: right; font-variant-numeric: tabular-nums; }
-  .j-row .j-cara { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 10%; background: #eef0ee; }
-  .j-row .j-escudo { width: 34px; height: 34px; object-fit: contain; background: transparent; }
-  .j-row .num { font-weight: 500; color: #16181a; white-space: nowrap; }
-  @media (max-width: 639px) { #jugadores .panel { --p-h: 286px; } #jugadores .card > p { display: none; } }
-
-/* ---------------------------------------------------------------- la app (lo que el prototipo no tenía) */
-:root { --g-alt: #dad7d0; }
-.hero-notice { display: block; font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s-3); }
-/* la ventana de la portada: enlaces en la barra lateral y en las filas */
-.d-side > a { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 7px; color: #aeb3b8; text-decoration: none; }
-.d-side > a:hover { background: rgb(255 255 255 / .07); color: #fff; }
-.d-side > a i { width: 14px; height: 14px; border-radius: 4px; background: currentColor; opacity: .3; flex: none; }
-a.d-row { color: inherit; text-decoration: none; }
-a.d-row:hover { background: rgb(255 255 255 / .04); }
-.d-h { font: 600 16px/1.2 var(--font-text); letter-spacing: -0.01em; margin: 0; color: #eceef0; }
-.d-det .d-h { font-size: 15px; margin-bottom: 6px; }
-.r-vacio { color: var(--muted); padding: var(--s-4) 0; }
-.d-win .r-vacio { color: #9aa0a6; padding: var(--s-4); }
-.r-hora { font-size: 15px; }
-.r-vivo { color: #ff6a3d; font-weight: 500; }
-.r-vivo::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; }
-@keyframes r-destello { from { background: rgb(253 70 16 / .28); } }
-.r-cambio { animation: r-destello 1.2s ease-out; }
-@media (prefers-reduced-motion: reduce) { .r-cambio { animation: none; } }
-/* las competiciones de fútbol bajo el titular de su página */
-.dep-ligas { flex-direction: row; flex-wrap: wrap; gap: 0; }
-/* favoritos */
-.fav { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: var(--muted); cursor: pointer; border-radius: var(--r-sm); }
-.fav:hover { color: var(--ink); }
-.fav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
-.fav[aria-pressed="true"] { color: #ff6a3d; }
-.fav[aria-pressed="true"] svg { fill: var(--accent); stroke: var(--accent); }
-/* clasificación */
-.clas-grupos { display: grid; gap: var(--s-6); }
-.clas-grupos.clas-varios { grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
-.tabla-scroll { overflow-x: auto; min-width: 0; max-width: 100%; }
-.clas-grupos > * { min-width: 0; }
-.clas { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.clas caption { text-align: left; font-size: var(--t-small); color: var(--muted); padding-bottom: var(--s-3); }
-.clas th, .clas td { padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--line); font-weight: 400; white-space: nowrap; }
-.clas thead th { font-size: 13px; color: var(--muted); border-bottom-color: var(--ink); }
-.clas abbr { text-decoration: none; }
-.clas td:first-child { color: var(--muted); width: 2.5em; }
-.clas tbody th { text-align: left; }
-.clas-eq { display: inline-flex; align-items: center; gap: 10px; }
-.clas-eq img { width: 24px; height: 24px; object-fit: contain; }
-.clas tr.z-top td:first-child { box-shadow: inset 3px 0 0 var(--zona-top); }
-.clas tr.z-mid td:first-child { box-shadow: inset 3px 0 0 var(--zona-mid); }
-.clas tr.z-conf td:first-child { box-shadow: inset 3px 0 0 #9b978d; }
-.clas tr.z-rel td:first-child { box-shadow: inset 3px 0 0 #5d6268; }
-.clas tr.es-fav th { color: #ff6a3d; }
-.clas td:last-child { width: 44px; padding: 0; }
-.leyenda { list-style: none; padding: 0; margin: var(--s-4) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-4); font-size: var(--t-small); color: var(--muted); }
-.leyenda li::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; vertical-align: -1px; background: #5d6268; }
-.leyenda li.z-top::before { background: var(--zona-top); }
-.leyenda li.z-mid::before { background: var(--zona-mid); }
-.leyenda li.z-conf::before { background: #9b978d; }
-/* páginas sencillas: equipos y créditos */
-.sec-simple { height: auto !important; min-height: 100svh; }
-.h-pagina { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h2); line-height: 1.05; margin: 0; }
-.eq-sub { font-family: var(--font-display); font-weight: 400; font-size: var(--t-h3); margin: var(--s-8) 0 var(--s-4); }
-.buscador { display: grid; gap: var(--s-2); max-width: 520px; margin-top: var(--s-6); }
-.buscador label { font-size: 14px; }
-.buscador input { height: 48px; padding: 0 var(--s-4); font: 16px var(--font-text); color: var(--ink); background: var(--p-surface); border: 1px solid var(--line-strong, #3a3935); border-radius: var(--r-sm); }
-.buscador input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
-.eq-lista { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--s-3); }
-.eq-fila { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 56px; padding: var(--s-2) var(--s-3); background: var(--p-surface); border: 1px solid var(--line); border-radius: var(--r-md); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
-.eq-fila:hover { border-color: var(--accent); }
-.eq-fila img { width: 32px; height: 32px; object-fit: contain; }
-.eq-fila small, .eq-partidos small { display: block; color: var(--muted); font-size: 13px; }
-.eq-ficha { margin-top: var(--s-7); padding: var(--s-6); background: var(--p-surface); border-radius: var(--r-lg); }
-.eq-cab { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-5); }
-.eq-cab img { width: 56px; height: 56px; object-fit: contain; }
-.eq-cab h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--t-h3); margin: 0; flex: 1; }
-.eq-ficha h3 { font-size: var(--t-body); font-weight: 500; margin: 0 0 var(--s-3); }
-.eq-partidos { list-style: none; padding: 0; margin: 0; }
-.eq-partidos li { display: flex; justify-content: space-between; gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
-.eq-partidos time { color: var(--muted); white-space: nowrap; }
-.creditos { padding-left: 1.2em; line-height: 1.7; }
-/* un móvil estrecho: el botón principal vive en el menú y en el héroe, no en la barra */
-@media (max-width: 639px) { .nav:not(.is-open) .nav__actions { display: none; } }
-@media (max-width: 1023px) { .nav.is-open .nav__actions .btn { width: 100%; justify-content: center; } }
+/* scoreHound: lo común a todas las páginas. Cada página es una pantalla .app (src/inicio.css tiene el
+   sistema: la noche, el marfil, un acento) con la misma barra (piezas/barra.ts). */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #0a0a09; color-scheme: dark; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #0a0a09; color: #ece9e2; font-family: "Instrument Sans", system-ui, sans-serif; }
+img, svg, video { max-width: 100%; }
+a { color: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
 /* el logotipo es una imagen sobre negro: «lighten» funde su fondo con la noche de la página */
 .logo-img { display: block; height: 48px; width: auto; mix-blend-mode: lighten; }
 
 /* ---------------------------------------------------------------- pasar página (View Transitions del router)
-   Hacia una sección: la página de antes gira sobre su lomo izquierdo y deja ver la nueva debajo.
-   De vuelta a la portada: la portada vuelve girando desde la izquierda y tapa la sección.
+   Hacia otra página (Fantasy, Créditos): la de antes gira sobre su lomo izquierdo y deja ver la nueva.
+   De vuelta a la portada: la portada vuelve girando desde la izquierda y la tapa.
    Solo transform y opacity, curva de cajón (ease-out fuerte); con movimiento reducido, un fundido. */
 @keyframes pagina-se-va { to { transform: rotateY(-96deg); opacity: .2; } }
 @keyframes pagina-vuelve { from { transform: rotateY(-96deg); opacity: .2; } }
@@ -196,26 +39,11 @@ button.sonido:hover { color: #ece9e2; border-color: rgb(236 233 226 / .14); }
 .sonido:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
 .sonido svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .sonido .sonido__altavoz { fill: currentColor; fill-opacity: .18; }
-.nav__sonido { flex: none; margin-left: auto; }
-@media (min-width: 1024px) { .nav__sonido { margin-left: calc(-1 * var(--s-4)); } }
-@media (max-width: 1023px) { .nav__sonido + .nav__toggle { margin-left: var(--s-3); } .nav.is-open .nav__sonido { position: relative; z-index: 2; } }
 
 /* ---------------------------------------------------------------- cada deporte, su estilo
-   Un acento cálido por deporte dentro de la noche de scoreHound (el naranja del logo es el del fútbol),
-   la luz de su estadio en el héroe y una textura de su terreno: césped segado, parqué y yardas. */
-html[data-deporte="nba"] { --p-accent: #f0a019; --p-action: #f0a019; --p-inv-accent: #f0a019; --p-inv-action: #f0a019; }
-html[data-deporte="nfl"] { --p-accent: #ee4559; --p-action: #ee4559; --p-inv-accent: #ee4559; --p-inv-action: #ee4559; }
+   Un acento cálido por deporte dentro de la noche de scoreHound (el naranja del logo es el del fútbol). */
 html[data-deporte="nba"] .app { --sangre: #f0a019; --sangre-txt: #f5b54a; }
 html[data-deporte="nfl"] .app { --sangre: #ee4559; --sangre-txt: #ff7686; }
-html[data-deporte="nba"] .r-vivo, html[data-deporte="nba"] .fav[aria-pressed="true"], html[data-deporte="nba"] .clas tr.es-fav th { color: #f5b54a; }
-html[data-deporte="nfl"] .r-vivo, html[data-deporte="nfl"] .fav[aria-pressed="true"], html[data-deporte="nfl"] .clas tr.es-fav th { color: #ff7686; }
-html[data-deporte="futbol"] .hero--product .hero__stage.mo-cs { --mo-light: rgb(225 255 230 / .4); }
-html[data-deporte="nba"] .hero--product .hero__stage.mo-cs { --mo-light: rgb(255 205 140 / .44); }
-html[data-deporte="nfl"] .hero--product .hero__stage.mo-cs { --mo-light: rgb(205 218 255 / .4); }
-.hero--product .hero__stage::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .5; mix-blend-mode: soft-light; }
-html[data-deporte="futbol"] .hero--product .hero__stage::after { background: repeating-linear-gradient(90deg, rgb(120 200 120 / .22) 0 9%, transparent 9% 18%); }
-html[data-deporte="nba"] .hero--product .hero__stage::after { background: repeating-linear-gradient(0deg, rgb(255 190 120 / .2) 0 2px, transparent 2px 22px), repeating-linear-gradient(90deg, rgb(120 70 30 / .25) 0 1px, transparent 1px 96px); }
-html[data-deporte="nfl"] .hero--product .hero__stage::after { background: repeating-linear-gradient(90deg, rgb(255 255 255 / .28) 0 2px, transparent 2px 10%); }
 
 /* ---------------------------------------------------------------- zonas de la clasificación
    Sus propios colores, no el acento del deporte: en NBA el ámbar del acento se comía la diferencia entre

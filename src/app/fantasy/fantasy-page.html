@@ -1,12 +1,22 @@
+<sh-barra />
+
 <div class="fx">
-  <header class="fx__cab">
-    <p class="fx__ante">Fantasy football · NFL @if (semana(); as s) { · Semana {{ s }} }</p>
-    <h1>Fantasy</h1>
-    <p class="fx__lead">Tu liga de Sleeper, los jugadores que todo el mundo está fichando y las noticias que mueven el waiver.</p>
+  <header class="fondo__cab fx__banner" data-liga="nfl">
+    <img class="fondo__marca" src="img/ligas/nfl.png" alt="" aria-hidden="true" />
+    <span class="fx__icono" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 3h8v4a4 4 0 0 1-8 0zM6 5H3.5a2.5 2.5 0 0 0 3 3M14 5h2.5a2.5 2.5 0 0 1-3 3M10 11v3M7 17h6" /></svg></span>
+    <div>
+      <h1>Fantasy</h1>
+      <p>{{ semana() ? 'Fantasy football de la NFL, semana ' + semana() : 'Fantasy football de la NFL' }}. Tu liga de Sleeper, lo que todo el mundo ficha y las noticias que mueven el waiver.</p>
+    </div>
+    <nav class="fondo__indice" aria-label="Secciones de Fantasy">
+      <a href="#fx-cuenta" (click)="irA($event, 'fx-cuenta')">Mi liga</a>
+      <a href="#fx-tendencias" (click)="irA($event, 'fx-tendencias')">Tendencias</a>
+      <a href="#fx-noticias" (click)="irA($event, 'fx-noticias')">Noticias</a>
+    </nav>
   </header>
 
   <!-- la cuenta de Sleeper -->
-  <section class="fx__bloque" aria-labelledby="fx-cuenta-h">
+  <section class="fx__bloque" id="fx-cuenta" aria-labelledby="fx-cuenta-h">
     <h2 id="fx-cuenta-h" class="fx__h">Tu cuenta de Sleeper</h2>
     @if (sleeper.usuario(); as u) {
       <div class="fx__usuario">
@@ -109,7 +119,7 @@
   }
 
   <!-- lo que se mueve en Sleeper -->
-  <section class="fx__bloque" aria-labelledby="fx-tend-h">
+  <section class="fx__bloque" id="fx-tendencias" aria-labelledby="fx-tend-h">
     <h2 id="fx-tend-h" class="fx__h">Lo que se mueve en Sleeper <span>últimas 24 horas</span></h2>
     @if (tendencias(); as t) {
       <div class="fx__tendencias">
@@ -134,7 +144,7 @@
   </section>
 
   <!-- noticias de fantasy -->
-  <section class="fx__bloque" aria-labelledby="fx-not-h">
+  <section class="fx__bloque" id="fx-noticias" aria-labelledby="fx-not-h">
     <h2 id="fx-not-h" class="fx__h">Noticias de fantasy <span>de ESPN, en inglés</span></h2>
     <ul class="fx__noticias">
       @for (n of noticias() ?? []; track n.enlace) {
@@ -154,3 +164,5 @@
     </ul>
   </section>
 </div>
+
+<sh-pie />
