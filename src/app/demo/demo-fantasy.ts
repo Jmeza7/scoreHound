@@ -75,7 +75,7 @@ function statsDe(id: string, pos: string, paso: number): Stats {
   }
   return s;
 }
-const puntos = (s: Stats) => Math.round(Object.entries(PUNTUACION).reduce((x, [k, v]) => x + (s[k] ?? 0) * v, 0) * 100) / 100;
+const puntos = (s: Stats, p: Stats = PUNTUACION) => Math.round(Object.entries(p).reduce((x, [k, v]) => x + (s[k] ?? 0) * v, 0) * 100) / 100;
 const PROYECCION: Record<string, Stats> = {
   QB: { pass_yd: 255, pass_td: 1.8, pass_int: 0.7, rush_yd: 16 },
   RB: { rush_yd: 62, rush_td: 0.45, rec: 2.6, rec_yd: 20 },
@@ -133,8 +133,17 @@ export function instalarDemo(): void {
     if (url.includes('api.sleeper.app/v1/')) {
       if (url.includes('/state/nfl')) return json({ season: '2026', week: SEMANA, display_week: SEMANA, season_type: 'regular' });
       if (/\/user\/[^/]+$/.test(url)) return json({ user_id: 'demo1', username: 'demo', display_name: 'Tú (demo)', avatar: null });
-      if (url.includes('/leagues/nfl/')) return json([{ league_id: 'DEMO', name: 'Liga de demostración', avatar: null, total_rosters: 4, status: 'in_season', season: '2026', scoring_settings: PUNTUACION }]);
-      const eqs = await plantillas;
+      if (url.includes('/leagues/nfl/'))
+        return json([
+          { league_id: 'DEMO', name: 'Liga de demostración', avatar: null, total_rosters: 4, status: 'in_season', season: '2026', scoring_settings: PUNTUACION },
+          { league_id: 'DEMO2', name: 'Liga del curro (demo)', avatar: null, total_rosters: 4, status: 'in_season', season: '2026', scoring_settings: { ...PUNTUACION, rec: 0.5 } },
+        ]);
+      // En la segunda liga mi equipo comparte jugadores con el de la primera (Mahomes, DeVonta Smith…), pero
+      // puntúa medio punto por recepción: el mismo jugador suma distinto en cada una.
+      const segunda = url.includes('/league/DEMO2/');
+      const base = await plantillas;
+      const eqs = segunda ? [[...base[0].slice(0, 1), ...base[2].slice(1, 3), ...base[0].slice(3, 5), ...base[3].slice(5)], base[1], base[2], base[3]] : base;
+      const puntua = segunda ? { ...PUNTUACION, rec: 0.5 } : PUNTUACION;
       const rosters = eqs.map((p, i) => ({ roster_id: i + 1, owner_id: `demo${i + 1}`, players: p, starters: p, reserve: [], settings: { wins: [7, 6, 5, 3][i], losses: [3, 4, 5, 7][i], fpts: [1180, 1120, 1065, 990][i], fpts_decimal: 40 } }));
       if (url.includes('/rosters')) return json(rosters);
       if (url.includes('/users')) return json(['Los Sabuesos', 'Rayo Azul', 'Los Toros', 'Halcones'].map((t, i) => ({ user_id: `demo${i + 1}`, display_name: i === 0 ? 'Tú (demo)' : t, avatar: null, metadata: { team_name: t } })));
@@ -144,7 +153,7 @@ export function instalarDemo(): void {
         const out = await Promise.all(
           rosters.map(async (r) => {
             const pp: Record<string, number> = {};
-            for (const id of r.starters) pp[id] = puntos(statsDe(id, await posDe(id), Number(m[1]) === SEMANA ? p : PASOS - (Number(m[1]) % 7)));
+            for (const id of r.starters) pp[id] = puntos(statsDe(id, await posDe(id), Number(m[1]) === SEMANA ? p : PASOS - (Number(m[1]) % 7)), puntua);
             return { roster_id: r.roster_id, matchup_id: r.roster_id <= 2 ? 1 : 2, points: Math.round(Object.values(pp).reduce((a, b) => a + b, 0) * 100) / 100, starters: r.starters, starters_points: r.starters.map((id) => pp[id]), players_points: pp };
           }),
         );

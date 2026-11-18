@@ -204,7 +204,7 @@
   @if (sleeper.usuario() && misJugadores().length) {
     <!-- mis titulares en directo: cómo va su partido, lo que llevan y lo que han hecho -->
     <section class="fx__bloque" id="fx-directo" aria-labelledby="fx-dir-h">
-      <h2 id="fx-dir-h" class="fx__h">Mis jugadores en directo <span>{{ envivo.activo() ? 'se actualiza solo' : 'sin partidos en juego ahora' }}</span></h2>
+      <h2 id="fx-dir-h" class="fx__h">Mis jugadores en directo <span>{{ envivo.activo() ? 'se actualiza solo' : 'sin partidos en juego ahora' }}{{ sleeper.ligas().length > 1 ? ' · avisos de tus ' + sleeper.ligas().length + ' ligas' : '' }}</span></h2>
       <ul class="dir__lista">
         @for (f of misJugadores(); track f.id) {
           <li class="dir__j" [class.dir__j--juega]="f.partido?.estado === 'en_juego'">
@@ -222,7 +222,9 @@
         @for (j of envivo.jugadas(); track j.clave) {
           <li class="dir__jugada" [class.dir__jugada--grande]="j.grande && !j.mala" [class.dir__jugada--mala]="j.mala">
             <time class="num">{{ horaDe(j.hora) }}</time>
-            <span><b>{{ j.nombre }}</b> · {{ j.texto }}</span>
+            <span><b>{{ j.nombre }}</b> · {{ j.texto }}
+              <small class="dir__ligas">@for (l of j.ligas; track l.nombre; let ultima = $last) { {{ l.nombre }}@if (j.puntos === null && l.puntos !== null) { ({{ l.puntos > 0 ? '+' : '' }}{{ puntos(l.puntos) }}) }@if (!ultima) { · } }</small>
+            </span>
             @if (j.puntos !== null) { <span class="num dir__pts">{{ j.puntos > 0 ? '+' : '' }}{{ puntos(j.puntos) }}</span> }
           </li>
         } @empty {

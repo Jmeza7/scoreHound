@@ -18,6 +18,11 @@ import { FantasyEnVivoService } from '../datos/fantasy-en-vivo.service';
           <a class="aviso__txt" routerLink="/fantasy" fragment="fx-directo">
             <b>{{ a.nombre }}</b>
             <span>{{ a.texto }}</span>
+            <small class="aviso__ligas">
+              @for (l of a.ligas; track l.nombre; let ultima = $last) {
+                {{ l.nombre }}@if (a.puntos === null && l.puntos !== null) { <b class="aviso__liga-pts">{{ l.puntos > 0 ? '+' : '' }}{{ cifra(l.puntos) }}</b> }@if (!ultima) { · }
+              }
+            </small>
           </a>
           @if (a.puntos !== null) { <span class="aviso__pts">{{ a.puntos > 0 ? '+' : '' }}{{ cifra(a.puntos) }}</span> }
           <button type="button" class="aviso__cerrar" aria-label="Cerrar el aviso" (click)="envivo.quitarAviso(a.clave)">

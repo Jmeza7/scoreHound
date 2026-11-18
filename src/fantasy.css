@@ -211,3 +211,5 @@
 .dir__jugada--grande { border-color: #3ecf7a; background: color-mix(in oklab, #3ecf7a 10%, var(--noche-1)); }
 .dir__jugada--mala { border-color: #ee4559; }
 .dir__jugada--mala .dir__pts { color: #ff7686; }
+.dir__ligas { display: block; margin-top: 2px; font-size: 11px; color: var(--foco); }
+@media (max-width: 639px) { .fx__banner .fondo__indice { flex-wrap: wrap; } .fx__banner .fondo__indice a { flex: 1 1 auto; white-space: nowrap; } }

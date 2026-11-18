@@ -72,3 +72,6 @@ html[data-deporte="nba"], html[data-deporte="nfl"] { --zona-top: #3ecf7a; --zona
 .demo-franja { position: relative; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 16px; background: #f2b33d; color: #0a0a09; font-size: 13px; }
 .demo-franja a { color: #0a0a09; font-weight: 600; }
 @media (max-width: 639px) { .aviso:nth-child(n + 3) { display: none; } }
+
+.aviso__ligas { display: block; margin-top: 2px; font-size: 11px; color: #f2b33d; letter-spacing: .01em; }
+.aviso__liga-pts { font: 600 11px/1 "JetBrains Mono", monospace; color: #3ecf7a; margin-left: 3px; }

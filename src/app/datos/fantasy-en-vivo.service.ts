@@ -1,9 +1,8 @@
 import { DOCUMENT, DestroyRef, Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { NflSemanaService, Estadisticas } from './nfl-semana.service';
-import { SleeperService } from './sleeper.service';
+import { MatchupSleeper, RosterSleeper, SleeperService } from './sleeper.service';
 import { SonidoService } from './sonido.service';
 import { PASO_MS, demoActiva } from '../demo/demo-fantasy';
-
 
 /** Cada cuánto se piden los puntos con partidos en juego (en la demostración, a su ritmo). */
 const CADA_MS = demoActiva() ? PASO_MS : 30_000;
@@ -24,7 +23,10 @@ export interface Jugada {
   nombre: string;
   posicion: string;
   texto: string;
+  /** Lo que ha sumado; null si está en varias ligas y en cada una suma distinto (se ve en `ligas`). */
   puntos: number | null;
+  /** En qué ligas lo tengo de titular, con lo que ha sumado en cada una (cada liga puntúa a su manera). */
+  ligas: { nombre: string; puntos: number | null }[];
   /** Touchdowns, intercepciones, balones perdidos: aviso más llamativo. */
   grande: boolean;
   /** Algo malo para mi equipo (intercepción lanzada, balón perdido). */
@@ -78,10 +80,11 @@ function describe(antes: Estadisticas, ahora: Estadisticas): { textos: string[];
 }
 
 /**
- * El directo de fantasy, en todas las páginas: mientras haya partidos de la NFL en juego y la pestaña esté
- * visible, cada 30 s vuelve a pedir a Sleeper los puntos de la semana; si uno de mis titulares suma (o resta),
- * mira qué ha cambiado en sus estadísticas, lo apunta en el historial y avisa. Sin partidos en juego no pide
- * nada; con la pestaña oculta, se para (como el directo de la portada).
+ * El directo de fantasy, en todas las páginas y para todas mis ligas: mientras haya partidos de la NFL en juego
+ * y la pestaña esté visible, cada 30 s pide a Sleeper los matchups de la semana de cada liga; si uno de mis
+ * titulares suma (o resta) en alguna, mira qué ha cambiado en sus estadísticas, lo apunta en el historial y
+ * avisa diciendo en qué liga (o ligas, si lo tengo en varias). Sin partidos en juego no pide nada; con la
+ * pestaña oculta, se para (como el directo de la portada).
  */
 @Injectable({ providedIn: 'root' })
 export class FantasyEnVivoService {
@@ -96,18 +99,19 @@ export class FantasyEnVivoService {
   readonly avisos = signal<Jugada[]>([]);
   readonly activo = signal(false);
   private jugadores: Record<string, Jugador> = {};
+  /** Puntos de cada jugador en cada liga en la vuelta anterior (clave «liga|jugador»). */
   private puntosAntes = new Map<string, number>();
   private statsAntes = new Map<string, Estadisticas>();
+  /** Mi roster en cada liga (se pide una vez). */
+  private miRoster = new Map<string, number | null>();
   private temporizador: ReturnType<typeof setTimeout> | null = null;
-
-  /** Mis titulares de la semana actual (ids). */
-  // Solo cambia si cambian los titulares (no con cada actualización de puntos): si no, cada vuelta del
-  // directo reiniciaría el temporizador y pediría otra vez al momento, en bucle.
-  private readonly misIds = computed(() => this.sleeper.misTitularesActuales().map((t) => t.id).filter((id) => id && id !== '0'), {
-    equal: (a, b) => a.length === b.length && a.every((x, i) => x === b[i]),
-  });
   /** Una vuelta en curso: no se lanza otra encima. */
   private enCurso = false;
+
+  // Solo cambia si cambian las ligas (no con cada actualización): si no, cada vuelta reiniciaría el temporizador.
+  private readonly ligas = computed(() => this.sleeper.ligas().map((l) => ({ id: l.league_id, nombre: l.name })), {
+    equal: (a, b) => a.length === b.length && a.every((x, i) => x.id === b[i].id),
+  });
 
   constructor() {
     const alCambiar = () => (this.doc.visibilityState === 'visible' ? this.programa(0) : this.parar());
@@ -116,16 +120,14 @@ export class FantasyEnVivoService {
       this.parar();
       this.doc.removeEventListener('visibilitychange', alCambiar);
     });
-    // Arranca (o se recoloca) cuando hay liga y titulares.
+    // Arranca (o se recoloca) cuando hay ligas, y cuando empieza o acaba algún partido.
     effect(() => {
-      const ids = this.misIds();
+      const ligas = this.ligas();
       const temporada = this.sleeper.nfl()?.season;
-      // También cuando empieza o acaba algún partido (llega el calendario, el directo lo marca…).
       this.nfl.enJuego();
-      if (!ids.length || !temporada) return;
+      if (!ligas.length || !temporada) return;
       untracked(() => {
         this.nfl.cargarCalendario(temporada);
-        this.nfl.cargarJugadores(ids, temporada);
         this.programa(0);
       });
     });
@@ -161,44 +163,78 @@ export class FantasyEnVivoService {
     }, ms);
   }
 
-  /** Una vuelta del directo: puntos nuevos y, de quien cambie, qué ha hecho. */
+  /** Mis titulares de esta semana en una liga, con sus puntos (null si Sleeper no responde). */
+  private async misTitulares(ligaId: string, semana: number): Promise<Map<string, number> | null> {
+    if (!this.miRoster.has(ligaId)) {
+      const rosters = await this.sleeper.pedir<RosterSleeper[]>(`/league/${ligaId}/rosters`).catch(() => null);
+      if (!rosters) return null;
+      this.miRoster.set(ligaId, rosters.find((r) => r.owner_id === this.sleeper.usuario()?.user_id)?.roster_id ?? null);
+    }
+    const mio = this.miRoster.get(ligaId);
+    if (mio == null) return new Map();
+    const m = await this.sleeper.pedir<MatchupSleeper[]>(`/league/${ligaId}/matchups/${semana}`).catch(() => null);
+    if (!m) return null;
+    // La liga que se está viendo en Fantasy aprovecha estos mismos puntos (sin pedirlos dos veces).
+    this.sleeper.ponerMatchupsActuales(ligaId, m);
+    const yo = m.find((x) => x.roster_id === mio);
+    const out = new Map<string, number>();
+    (yo?.starters ?? []).forEach((id, i) => {
+      if (id && id !== '0') out.set(id, yo?.starters_points?.[i] ?? yo?.players_points?.[id] ?? 0);
+    });
+    return out;
+  }
+
+  /** Una vuelta del directo: puntos nuevos en cada liga y, de quien cambie, qué ha hecho. */
   private async vuelta(): Promise<void> {
     const temporada = this.sleeper.nfl()?.season;
     const semana = this.sleeper.semanaActual();
     if (!temporada || !semana) return;
-    const puntos = await this.sleeper.refrescarActual();
-    if (!puntos) return;
-    const ids = this.misIds();
+    const porLiga = await Promise.all(this.ligas().map(async (l) => ({ ...l, puntos: await this.misTitulares(l.id, semana) })));
     const primera = this.puntosAntes.size === 0;
-    const cambian = ids.filter((id) => (puntos[id] ?? 0) !== (this.puntosAntes.get(id) ?? 0));
-    // La primera vez solo se toma la foto (sin avisos); luego, solo se piden las estadísticas de quien cambió.
-    const pedir = primera ? ids : cambian;
+    // Para cada jugador mío: en qué ligas ha cambiado y cuánto.
+    const cambios = new Map<string, { nombre: string; puntos: number | null }[]>();
+    const todos = new Set<string>();
+    for (const l of porLiga) {
+      for (const [id, pts] of l.puntos ?? []) {
+        todos.add(id);
+        const clave = `${l.id}|${id}`;
+        const antes = this.puntosAntes.get(clave);
+        if (!primera && antes !== undefined && antes !== pts) {
+          cambios.set(id, [...(cambios.get(id) ?? []), { nombre: l.nombre, puntos: Math.round((pts - antes) * 100) / 100 }]);
+        }
+        this.puntosAntes.set(clave, pts);
+      }
+    }
+    this.nfl.cargarJugadores([...todos], temporada);
+    // La primera vez solo se toma la foto de las estadísticas; luego, solo de quien cambió.
+    const pedir = primera ? [...todos] : [...cambios.keys()];
     const stats = pedir.length ? await this.nfl.refrescarEstadisticas(pedir, temporada, semana) : new Map<string, Estadisticas>();
     const nuevas: Jugada[] = [];
     for (const id of pedir) {
       const ahora = stats.get(id);
       const antes = this.statsAntes.get(id);
-      const delta = Math.round(((puntos[id] ?? 0) - (this.puntosAntes.get(id) ?? 0)) * 100) / 100;
-      if (!primera) {
+      const enLigas = cambios.get(id);
+      if (!primera && enLigas) {
         const { textos, grande, mala } = antes && ahora ? describe(antes, ahora) : { textos: [], grande: false, mala: false };
-        if (textos.length || delta !== 0) {
-          const j = this.jugadores[id];
-          nuevas.push({
-            clave: `${id}-${Date.now()}`,
-            hora: Date.now(),
-            jugador: id,
-            nombre: j?.n ?? id,
-            posicion: j?.p ?? '',
-            texto: textos.length ? textos.join(' · ') : delta > 0 ? 'Suma puntos' : 'Le restan puntos',
-            puntos: delta || null,
-            grande,
-            mala: mala || delta < 0,
-          });
-        }
+        // Si suma lo mismo en todas sus ligas, un número; si no, cada liga con el suyo.
+        const iguales = enLigas.every((x) => x.puntos === enLigas[0].puntos);
+        const delta = iguales ? enLigas[0].puntos : null;
+        const j = this.jugadores[id];
+        nuevas.push({
+          clave: `${id}-${Date.now()}`,
+          hora: Date.now(),
+          jugador: id,
+          nombre: j?.n ?? id,
+          posicion: j?.p ?? '',
+          texto: textos.length ? textos.join(' · ') : (delta ?? 0) >= 0 ? 'Suma puntos' : 'Le restan puntos',
+          puntos: delta,
+          ligas: enLigas,
+          grande,
+          mala: mala || enLigas.every((x) => (x.puntos ?? 0) < 0),
+        });
       }
       if (ahora) this.statsAntes.set(id, ahora);
     }
-    for (const id of ids) this.puntosAntes.set(id, puntos[id] ?? 0);
     if (!nuevas.length) return;
     this.jugadas.update((j) => [...nuevas, ...j].slice(0, 50));
     this.avisos.update((a) => [...nuevas, ...a].slice(0, 4));
