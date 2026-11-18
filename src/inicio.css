@@ -168,8 +168,8 @@
 /* ---------------------------------------------------------------- panel del equipo */
 .ficha { margin: 0 0 0 auto; height: 100dvh; max-height: none; max-width: 100%; width: min(560px, 100%); padding: 0; border: 0; border-left: 1px solid var(--hilo-2); background: var(--noche-3); color: var(--marfil); }
 .ficha::backdrop { background: rgb(0 0 0 / .55); }
-.ficha[open] { animation: panel-entra 240ms var(--ease); }
-@keyframes panel-entra { from { transform: translateX(24px); opacity: 0; } }
+.ficha[open] { animation: panel-entra 300ms cubic-bezier(.33, 1, .68, 1); }
+@keyframes panel-entra { from { transform: translateX(48px); opacity: 0; } }
 .ficha__hoja { padding: 24px; display: grid; gap: 20px; }
 .ficha__cab { display: flex; align-items: center; gap: 14px; }
 .ficha__cab img { width: 48px; height: 48px; object-fit: contain; }
@@ -467,8 +467,8 @@ a.capa__noticia:hover .capa__noticia-titulo { text-decoration: underline; text-d
 .bloque__boton svg { width: 16px; height: 16px; fill: none; stroke: var(--sangre-txt); stroke-width: 1.4; stroke-linejoin: round; }
 .cuadro { width: min(1180px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--hilo-2); border-radius: 18px; background: var(--noche-3); color: var(--marfil); }
 .cuadro::backdrop { background: rgb(0 0 0 / .6); }
-.cuadro[open] { animation: cuadro-entra 220ms var(--ease); }
-@keyframes cuadro-entra { from { opacity: 0; transform: scale(.98); } }
+.cuadro[open] { animation: cuadro-entra 280ms cubic-bezier(.33, 1, .68, 1); }
+@keyframes cuadro-entra { from { opacity: 0; transform: translateY(12px) scale(.94); } }
 @media (prefers-reduced-motion: reduce) { .cuadro[open] { animation: none; } }
 .cuadro__hoja { padding: 24px; display: grid; gap: 24px; }
 .cuadro__cab { display: flex; align-items: flex-start; gap: 16px; }
@@ -592,7 +592,7 @@ button.cal__dia:active { transform: scale(.95); }
 .tarjeta__video--fuera { color: var(--marfil-2); background: none; }
 .reproductor { width: min(960px, calc(100% - 32px)); max-width: none; padding: 0; border: 1px solid var(--hilo-2); border-radius: 18px; background: var(--noche-3); color: var(--marfil); }
 .reproductor::backdrop { background: rgb(0 0 0 / .78); }
-.reproductor[open] { animation: cuadro-entra 220ms var(--ease); }
+.reproductor[open] { animation: cuadro-entra 280ms cubic-bezier(.33, 1, .68, 1); }
 @media (prefers-reduced-motion: reduce) { .reproductor[open] { animation: none; } }
 .reproductor__hoja { display: grid; gap: 12px; padding: 16px; }
 .reproductor__cab { display: flex; align-items: flex-start; gap: 12px; }
@@ -627,7 +627,7 @@ button.cal__dia:active { transform: scale(.95); }
 .barra__fantasy.es-activa { color: var(--marfil); border-color: var(--sangre); }
 .buscador { width: min(560px, calc(100% - 32px)); max-width: none; max-height: min(640px, calc(100dvh - 64px)); margin-top: 72px; padding: 0; border: 1px solid var(--hilo-2); border-radius: 18px; background: var(--noche-3); color: var(--marfil); overflow: hidden; }
 .buscador::backdrop { background: rgb(0 0 0 / .6); }
-.buscador[open] { display: flex; animation: cuadro-entra 200ms var(--ease); }
+.buscador[open] { display: flex; animation: cuadro-entra 260ms cubic-bezier(.33, 1, .68, 1); }
 @media (prefers-reduced-motion: reduce) { .buscador[open] { animation: none; } }
 .buscador__hoja { display: flex; flex-direction: column; gap: 12px; width: 100%; padding: 16px; min-height: 0; }
 .buscador__cab { display: flex; align-items: center; justify-content: space-between; }
@@ -785,34 +785,64 @@ html[data-deporte="lol"] .app img[src*="nocookie"] { filter: drop-shadow(0 0 1px
   .tarjeta:not(:has(.tarjeta__m:not(:empty))) .tarjeta__extra { padding-top: 0; border-top: 0; }
 }
 
-/* ================================================================ pasada de movimiento (ui-animation, 19 nov 2026) */
-/* 1. Los diálogos salen por donde entraron, más rápido que al entrar (160 ms frente a 220-240 ms) */
+/* ================================================================ pasada de movimiento (ui-animation, 19 nov 2026)
+   Primera versión demasiado sutil (Juan no la notaba): recorridos que se ven y una ease-out cúbica, porque la
+   --ease del sistema (quint) hace el 90 % del recorrido en 60 ms y el ojo no llega a ver el movimiento. */
+/* 1. Los diálogos salen por donde entraron: la ficha se va a la derecha y los demás encogen y bajan */
 .ficha, .cuadro, .reproductor, .buscador {
-  transition: opacity 160ms ease-in, transform 160ms ease-in, overlay 160ms allow-discrete, display 160ms allow-discrete;
+  transition: opacity 220ms cubic-bezier(.4, 0, 1, 1), transform 220ms cubic-bezier(.4, 0, 1, 1), overlay 220ms allow-discrete, display 220ms allow-discrete;
 }
-.ficha:not([open]) { opacity: 0; transform: translateX(16px); }
-.cuadro:not([open]), .reproductor:not([open]), .buscador:not([open]) { opacity: 0; transform: scale(.98); }
-.ficha::backdrop, .cuadro::backdrop, .reproductor::backdrop, .buscador::backdrop { transition: opacity 160ms ease-in, overlay 160ms allow-discrete, display 160ms allow-discrete; }
+.ficha:not([open]) { opacity: 0; transform: translateX(48px); }
+.cuadro:not([open]), .reproductor:not([open]), .buscador:not([open]) { opacity: 0; transform: translateY(12px) scale(.94); }
+.ficha::backdrop, .cuadro::backdrop, .reproductor::backdrop, .buscador::backdrop { transition: opacity 220ms ease-in, overlay 220ms allow-discrete, display 220ms allow-discrete; }
 .ficha:not([open])::backdrop, .cuadro:not([open])::backdrop, .reproductor:not([open])::backdrop, .buscador:not([open])::backdrop { opacity: 0; }
-/* 2. El contenido de cada pestaña de la ficha y del panel del partido entra en vez de saltar */
-.ficha__panel > *, .fp__panel > * { animation: entra-sube 200ms var(--ease) backwards; }
-.ficha__panel > :nth-child(2), .fp__panel > :nth-child(2) { animation-delay: 30ms; }
-.ficha__panel > :nth-child(n + 3), .fp__panel > :nth-child(n + 3) { animation-delay: 60ms; }
-/* 3. Marcar un favorito: un pequeño «pop» de la estrella (raro y con emoción: aquí sí cabe el rebote) */
-.ficha__fav[aria-pressed="true"] svg { animation: fav-pop 320ms cubic-bezier(.34, 1.56, .64, 1); }
-@keyframes fav-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.18); } 100% { transform: none; } }
+/* 2. El contenido de cada pestaña de la ficha y del panel del partido sube y entra escalonado */
+@keyframes entra-panel { from { opacity: 0; transform: translateY(14px); } }
+.ficha__panel > *, .fp__panel > * { animation: entra-panel 300ms cubic-bezier(.33, 1, .68, 1) backwards; }
+.ficha__panel > :nth-child(2), .fp__panel > :nth-child(2) { animation-delay: 50ms; }
+.ficha__panel > :nth-child(3), .fp__panel > :nth-child(3) { animation-delay: 100ms; }
+.ficha__panel > :nth-child(n + 4), .fp__panel > :nth-child(n + 4) { animation-delay: 140ms; }
+.ficha__panel li, .fp__panel li { animation: entra-panel 280ms cubic-bezier(.33, 1, .68, 1) backwards; }
+.ficha__panel li:nth-child(n + 2), .fp__panel li:nth-child(n + 2) { animation-delay: 60ms; }
+.ficha__panel li:nth-child(n + 4), .fp__panel li:nth-child(n + 4) { animation-delay: 100ms; }
+.ficha__panel li:nth-child(n + 6), .fp__panel li:nth-child(n + 6) { animation-delay: 140ms; }
+.ficha__panel li:nth-child(n + 8), .fp__panel li:nth-child(n + 8) { animation-delay: 180ms; }
+/* 3. Marcar un favorito: la estrella salta y suelta un aro (raro y con emoción: aquí sí cabe el rebote) */
+.ficha__fav { position: relative; }
+.ficha__fav[aria-pressed="true"] svg { animation: fav-pop 380ms cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes fav-pop { 0% { transform: scale(.6); } 55% { transform: scale(1.35); } 100% { transform: none; } }
+.ficha__fav[aria-pressed="true"]::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 2px solid var(--sangre); opacity: 0; animation: fav-aro 480ms var(--ease); pointer-events: none; }
+@keyframes fav-aro { from { opacity: .9; transform: scale(.5); } to { opacity: 0; transform: scale(1.5); } }
 /* 4. Pulsar se nota en todo lo que se pulsa */
-.liga:active, .fondo__liga:active, .pest:active, .segmento button:active, .ficha__pestanas button:active, .ficha__fav:active, .ficha__cerrar:active { transform: scale(.97); }
-/* 5. Al cambiar de liga, las filas de la clasificación entran escalonadas (la tabla se ve de vez en cuando) */
-#liga-clasificacion .tabla tbody tr { animation: entra-sube 220ms var(--ease) backwards; }
-#liga-clasificacion .tabla tbody tr:nth-child(n + 4) { animation-delay: 30ms; }
-#liga-clasificacion .tabla tbody tr:nth-child(n + 8) { animation-delay: 60ms; }
-#liga-clasificacion .tabla tbody tr:nth-child(n + 12) { animation-delay: 90ms; }
-#liga-clasificacion .tabla tbody tr:nth-child(n + 16) { animation-delay: 120ms; }
+.liga, .fondo__liga, .pest, .segmento button, .ficha__pestanas button, .ficha__fav, .ficha__cerrar { transition-property: color, background-color, box-shadow, transform; transition-duration: 160ms; transition-timing-function: var(--ease); }
+.liga:active, .fondo__liga:active, .pest:active, .segmento button:active, .ficha__pestanas button:active, .ficha__fav:active, .ficha__cerrar:active { transform: scale(.94); transition-duration: 80ms; }
+/* 5. Al cambiar de liga, las filas de la clasificación suben una a una */
+@keyframes entra-fila { from { opacity: 0; transform: translateY(12px); } }
+#liga-clasificacion .tabla tbody tr { animation: entra-fila 300ms cubic-bezier(.33, 1, .68, 1) backwards; }
+#liga-clasificacion .tabla tbody tr:nth-child(2) { animation-delay: 25ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(3) { animation-delay: 50ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(4) { animation-delay: 75ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(5) { animation-delay: 100ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(6) { animation-delay: 125ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(7) { animation-delay: 150ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(8) { animation-delay: 175ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(9) { animation-delay: 200ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(10) { animation-delay: 225ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(11) { animation-delay: 250ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(12) { animation-delay: 275ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(13) { animation-delay: 300ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(14) { animation-delay: 325ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(15) { animation-delay: 350ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(16) { animation-delay: 375ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(17) { animation-delay: 400ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(18) { animation-delay: 425ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(19) { animation-delay: 450ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(20) { animation-delay: 475ms; }
+#liga-clasificacion .tabla tbody tr:nth-child(n + 21) { animation-delay: 500ms; }
 @media (prefers-reduced-motion: reduce) {
   .ficha, .cuadro, .reproductor, .buscador, .ficha::backdrop, .cuadro::backdrop, .reproductor::backdrop, .buscador::backdrop { transition-duration: 1ms; }
   .ficha:not([open]), .cuadro:not([open]), .reproductor:not([open]), .buscador:not([open]) { transform: none; }
-  .ficha__panel > *, .fp__panel > *, #liga-clasificacion .tabla tbody tr { animation: entra-funde 160ms ease-out backwards; animation-delay: 0ms !important; }
-  .ficha__fav[aria-pressed="true"] svg { animation: none; }
+  .ficha__panel > *, .fp__panel > *, .ficha__panel li, .fp__panel li, #liga-clasificacion .tabla tbody tr { animation: entra-funde 160ms ease-out backwards; animation-delay: 0ms !important; }
+  .ficha__fav[aria-pressed="true"] svg, .ficha__fav[aria-pressed="true"]::after { animation: none; }
   .liga:active, .fondo__liga:active, .pest:active, .segmento button:active, .ficha__pestanas button:active, .ficha__fav:active, .ficha__cerrar:active { transform: none; }
 }
