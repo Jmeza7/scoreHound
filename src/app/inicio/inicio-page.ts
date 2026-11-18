@@ -6,6 +6,7 @@ import { FavoritosService } from '../datos/favoritos.service';
 import { Reloj, dia, haceCuanto, hora } from '../datos/formato';
 import { DEPORTES, Deporte, Equipo, FilaClasificacion, INFO_LIGA, LigaSlug, Noticia, Partido } from '../datos/tipos';
 import { BotonSonido } from '../piezas/boton-sonido';
+import { FichaEquipoPieza } from '../piezas/ficha-equipo';
 import { Logo } from '../piezas/logo';
 import { usarMarcaDeporte } from '../piezas/marca-deporte';
 import { SonidoService } from '../datos/sonido.service';
@@ -39,7 +40,7 @@ const plano = (t: string) => ` ${t.normalize('NFD').replace(/\p{Diacritic}/gu, '
   selector: 'main[sh-inicio]',
   host: { id: 'top', class: 'app' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, NgTemplateOutlet, Logo, BotonSonido],
+  imports: [RouterLink, NgTemplateOutlet, Logo, BotonSonido, FichaEquipoPieza],
   templateUrl: './inicio-page.html',
 })
 export class InicioPage {
@@ -202,19 +203,6 @@ export class InicioPage {
   // ---------------------------------------------------------------- el panel del equipo
   private readonly panel = viewChild<ElementRef<HTMLDialogElement>>('panel');
   protected readonly equipoAbierto = signal<string | null>(null);
-  protected readonly ficha = computed(() => {
-    const id = this.equipoAbierto();
-    const e = this.store.equipo(id);
-    if (!id || !e) return null;
-    const grupo = this.gruposTabla().find((g) => g.filas.some((f) => f.equipo === id));
-    const fila = grupo?.filas.find((f) => f.equipo === id) ?? null;
-    const donde = grupo?.nombre || INFO_LIGA[this.liga()].nombre;
-    const suyos = this.store.todos().filter((p) => p.local.equipo === id || p.visitante.equipo === id);
-    const recientes = suyos.filter((p) => p.estado === 'final').sort((a, b) => b.inicio.localeCompare(a.inicio)).slice(0, 5);
-    const siguientes = suyos.filter((p) => p.estado === 'programado').sort((a, b) => a.inicio.localeCompare(b.inicio)).slice(0, 3);
-    return { equipo: e, fila, donde, recientes, siguientes };
-  });
-  protected readonly columnas = computed(() => this.store.clasificaciones()[this.liga()]?.columnas ?? []);
 
   protected abrirEquipo(id: string): void {
     this.equipoAbierto.set(id);
@@ -310,11 +298,7 @@ export class InicioPage {
   protected escudo(id: string | null | undefined): string | null {
     return this.store.equipo(id)?.escudo ?? null;
   }
-  protected resultado(p: Partido, id: string): 'v' | 'd' | 'e' {
-    const mio = p.local.equipo === id ? p.local.marcador! : p.visitante.marcador!;
-    const suyo = p.local.equipo === id ? p.visitante.marcador! : p.local.marcador!;
-    return mio > suyo ? 'v' : mio < suyo ? 'd' : 'e';
-  }
+
   protected detalle(p: Partido): string {
     if (p.estado === 'en_juego') return p.detalle ?? 'En juego';
     if (p.estado === 'programado') return `${dia(p.inicio)}, ${hora(p.inicio)}`;

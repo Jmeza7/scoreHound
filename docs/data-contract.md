@@ -122,3 +122,30 @@ Titulares de los últimos 10 días (`scripts/sync/noticias.mjs`), como mucho 40,
 
 ## Legado (v1)
 `data/*.json` es el formato de la v1 («Videomarcador»). Ya no se actualiza (la rutina de los lunes está retirada) y se borrará cuando la interfaz v2 lea `public/data/`.
+
+
+## `equipos/<deporte>-<id>.json` (ficha de equipo)
+
+Una por equipo de LaLiga, Premier, Championship, NBA y NFL (los de Champions que no juegan en ellas no tienen). La escribe `scripts/sync/fichas.mjs` en cada sync; si falla, se conserva la anterior. La interfaz la pide al abrir la ficha.
+
+```jsonc
+{
+  "id": "futbol:83",
+  "actualizadoEn": "2026-11-18T11:50:00.000Z",
+  "temporada": "2026-27 Spanish LALIGA",         // tal como la nombra ESPN, o null
+  "entrenador": "Nombre Apellido",                // o null
+  "resumen": { "unidad": "goles" | "puntos" | "puntos por partido", "aFavor": 48, "enContra": 13, "partidos": 12 },  // o null
+  "lideres": [                                    // fútbol: goleadores, asistencias y porteros (goles encajados) en su liga;
+    { "clave": "goles", "titulo": "Goleadores en LaLiga", "unidad": "goles",   // NBA: puntos, rebotes, asistencias, tapones por partido;
+      "jugadores": [{ "nombre": "…", "foto": null, "valor": 15, "partidos": 11, "extra": null }] }  // NFL: yardas, placajes, sacks, intercepciones
+  ],
+  "copas": [                                      // solo fútbol: Copa del Rey; FA Cup y Carabao Cup
+    { "competicion": "Carabao Cup", "estado": "sin_debutar" | "sigue" | "eliminado" | "campeon",
+      "partidos": [{ "fecha": "…Z", "ronda": "Cuarta ronda", "rival": "…", "rivalEscudo": "…", "enCasa": false,
+                     "terminado": true, "marcador": [1, 1], "penaltis": null | true | "gana" | "pierde" }] }
+  ],
+  "plantilla": [{ "id": "…", "nombre": "…", "dorsal": "10", "posicion": "F", "grupo": "Delanteros", "edad": 19, "foto": null }]
+}
+```
+
+Fuentes: `site/v2/.../teams/<id>/roster` (plantilla y, en fútbol, las cifras de cada jugador en la liga), `site/v2/.../teams/<id>` (a favor y en contra), `core/v2/.../teams/<id>/leaders` (líderes de NBA y NFL) y `site/v2/sports/soccer/<copa>/teams/<id>/schedule` (copas, jugados y con `?fixture=true` los próximos).

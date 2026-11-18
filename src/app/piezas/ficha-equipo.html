@@ -1,0 +1,124 @@
+@if (equipo(); as e) {
+  <div class="ficha__hoja">
+    <header class="ficha__cab">
+      @if (e.escudo) { <img [src]="e.escudo" alt="" /> }
+      <div>
+        <h2 id="ficha-h">{{ e.nombre }}</h2>
+        <p>
+          @if (posiciones()[0]; as p) { {{ p.fila.pos }}.º en {{ p.grupo || info[p.liga].nombre }} }
+          @if (ficha()?.entrenador; as en) { · Entrenador: {{ en }} }
+        </p>
+      </div>
+      <button type="button" class="ficha__fav" [attr.aria-pressed]="fav.es(e.id)" [attr.aria-label]="(fav.es(e.id) ? 'Quitar de favoritos ' : 'Añadir a favoritos ') + e.nombre" (click)="fav.alternar(e.id)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" /></svg>
+      </button>
+      <button type="button" class="ficha__cerrar" aria-label="Cerrar" (click)="cerrar.emit()">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+    </header>
+
+    <div class="ficha__pestanas" role="tablist" aria-label="Qué ver del equipo" (keydown)="teclas($event)">
+      @for (p of pestanas; track p.id) {
+        <button type="button" role="tab" [attr.aria-selected]="p.id === pestana()" [tabIndex]="p.id === pestana() ? 0 : -1" aria-controls="ficha-panel" (click)="elegir(p.id)">{{ p.nombre }}</button>
+      }
+    </div>
+
+    <div class="ficha__panel" id="ficha-panel" role="tabpanel">
+      @switch (pestana()) {
+        @case ('competiciones') {
+          <ul class="comps">
+            @for (p of posiciones(); track p.liga + p.grupo) {
+              <li class="comp">
+                <img [src]="info[p.liga].logo" alt="" />
+                <div class="comp__txt">
+                  <b>{{ info[p.liga].nombre }}@if (p.grupo && p.grupo !== info[p.liga].nombre) { <small>, {{ p.grupo }}</small> }</b>
+                  <small>{{ cifras(p.fila.valores) }}@if (p.zona) { · <span class="comp__zona" [attr.data-zona]="p.fila.zona">{{ p.zona }}</span> }</small>
+                </div>
+                <span class="comp__pos">{{ p.fila.pos }}<small>.º</small></span>
+              </li>
+            }
+            @for (c of ficha()?.copas ?? []; track c.competicion) {
+              <li class="comp comp--copa">
+                <span class="comp__copa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8" /></svg></span>
+                <div class="comp__txt">
+                  <b>{{ c.competicion }}</b>
+                  <small>{{ estadoCopa(c) }}</small>
+                  @if (c.partidos.length) {
+                    <ul class="comp__partidos">
+                      @for (pc of c.partidos; track pc.fecha) {
+                        <li>{{ pc.ronda ?? 'Partido' }}: {{ pc.enCasa ? 'contra' : 'en casa del' }} {{ pc.rival }}, <span class="num">{{ marcadorCopa(pc) }}</span></li>
+                      }
+                    </ul>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+          @if (ficha()?.resumen; as r) {
+            <dl class="ficha__cifras">
+              <div><dt>A favor</dt><dd>{{ r.aFavor ?? '?' }}</dd></div>
+              <div><dt>En contra</dt><dd>{{ r.enContra ?? '?' }}</dd></div>
+              <div><dt>Partidos</dt><dd>{{ r.partidos ?? '?' }}</dd></div>
+            </dl>
+            <p class="ficha__nota">{{ r.unidad === 'goles' ? 'Goles' : r.unidad === 'puntos' ? 'Puntos' : 'Puntos por partido' }} en {{ ligaDom() ? info[ligaDom()!].nombre : 'la liga' }}, temporada {{ ficha()?.temporada?.split(' ')?.[0] }}.</p>
+          }
+          @if (datos() === 'cargando') { <p class="vacio">Rastreando la ficha…</p> }
+        }
+        @case ('jugadores') {
+          @for (c of ficha()?.lideres ?? []; track c.clave) {
+            <section class="lideres-eq" [attr.aria-label]="c.titulo">
+              <h3>{{ c.titulo }}</h3>
+              <ol>
+                @for (j of c.jugadores; track j.nombre; let i = $index) {
+                  <li>
+                    @if (j.foto) { <img [src]="j.foto" alt="" loading="lazy" /> } @else { <span class="lideres-eq__pos">{{ i + 1 }}</span> }
+                    <span class="lideres-eq__txt"><b>{{ j.nombre }}</b>@if (j.partidos || j.extra) { <small>@if (j.partidos) { {{ j.partidos }} partidos }@if (j.partidos && j.extra) { · }@if (j.extra) { {{ j.extra }} }</small> }</span>
+                    <span class="lideres-eq__valor num">{{ j.valor }}<small>{{ c.unidad }}</small></span>
+                  </li>
+                }
+              </ol>
+            </section>
+          } @empty {
+            <p class="vacio">{{ datos() === 'cargando' ? 'Rastreando los jugadores…' : 'ESPN aún no tiene estadísticas de jugadores de este equipo.' }}</p>
+          }
+        }
+        @case ('plantilla') {
+          @for (l of lineas(); track l.nombre) {
+            <section class="plantilla" [attr.aria-label]="l.nombre">
+              <h3>{{ l.nombre }} <span>{{ l.jugadores.length }}</span></h3>
+              <ul>
+                @for (j of l.jugadores; track j.id) {
+                  <li>
+                    @if (j.foto) { <img [src]="j.foto" alt="" loading="lazy" /> }
+                    <span class="plantilla__dorsal num">{{ j.dorsal ?? '–' }}</span>
+                    <span class="plantilla__nombre">{{ j.nombre }}</span>
+                    <small>@if (e.deporte !== 'futbol' && j.posicion) { {{ j.posicion }} · }@if (j.edad) { {{ j.edad }} años }</small>
+                  </li>
+                }
+              </ul>
+            </section>
+          } @empty {
+            <p class="vacio">{{ datos() === 'cargando' ? 'Rastreando la plantilla…' : 'No hay plantilla de este equipo.' }}</p>
+          }
+        }
+        @case ('partidos') {
+          <h3>Últimos resultados</h3>
+          <ul class="ficha__lista">
+            @for (p of recientes(); track p.id) {
+              <li>
+                <span class="forma" [attr.data-r]="resultado(p)">{{ resultado(p) === 'v' ? 'G' : resultado(p) === 'd' ? 'P' : 'E' }}</span>
+                <span>{{ corto(p.local.equipo) }} {{ p.local.marcador }}-{{ p.visitante.marcador }} {{ corto(p.visitante.equipo) }}<small>{{ info[p.liga].nombre }}, {{ dia(p.inicio) }}</small></span>
+              </li>
+            } @empty { <li class="vacio">Sin partidos en las dos últimas semanas.</li> }
+          </ul>
+          <h3>Próximos partidos</h3>
+          <ul class="ficha__lista">
+            @for (p of siguientes(); track p.id) {
+              <li><span>{{ corto(p.local.equipo) }} contra {{ corto(p.visitante.equipo) }}<small>{{ info[p.liga].nombre }}</small></span><time [attr.datetime]="p.inicio">{{ dia(p.inicio) }}, {{ hora(p.inicio) }}</time></li>
+            } @empty { <li class="vacio">Sin partidos en las próximas tres semanas.</li> }
+          </ul>
+        }
+      }
+    </div>
+  </div>
+}
