@@ -16,6 +16,8 @@ export interface LigaSleeper {
   total_rosters: number;
   status: string;
   season: string;
+  /** Lo que vale cada estadística en esta liga (pass_yd: 0.04, rec: 1…). */
+  scoring_settings?: Record<string, number>;
 }
 export interface RosterSleeper {
   roster_id: number;
@@ -90,6 +92,18 @@ export class SleeperService {
 
   readonly liga = computed(() => this.ligas().find((l) => l.league_id === this.ligaId()) ?? null);
 
+  /** La semana que se está jugando (la de Sleeper). */
+  readonly semanaActual = computed(() => this.nfl()?.display_week ?? this.nfl()?.week ?? null);
+  /** Mis titulares de la semana actual, con sus puntos (para el directo y los avisos). */
+  readonly misTitularesActuales = computed(() => {
+    const yo = this.rosters().find((r) => r.owner_id === this.usuario()?.user_id);
+    const m = this.porSemana().get(this.semanaActual() ?? -1)?.find((x) => x.roster_id === yo?.roster_id);
+    if (!yo) return [];
+    return this.equipo(yo, m).titulares;
+  });
+  /** Cuándo se pidieron por última vez los puntos de la semana actual. */
+  readonly refrescadoEn = signal<number | null>(null);
+
   /** Mi equipo y el rival de la semana, ya con nombres de dueño y puntos. */
   readonly enfrentamiento = computed(() => {
     const u = this.usuario();
@@ -118,6 +132,8 @@ export class SleeperService {
       return r ? this.equipo(r, m) : null;
     };
     return [...pares.values()]
+      // En el mío, mi equipo siempre a la izquierda.
+      .map(([a, b]) => (b?.roster_id === mio ? [b, a] : [a, b]))
       .map(([a, b]) => ({ a: equipo(a), b: equipo(b), mio: a?.roster_id === mio || b?.roster_id === mio }))
       .filter((x) => x.a)
       .sort((x, y) => Number(y.mio) - Number(x.mio));
@@ -197,6 +213,24 @@ export class SleeperService {
       this.error.set('No se ha podido cargar esta liga.');
     } finally {
       this.cargandoLiga.set(false);
+    }
+  }
+
+  /** Vuelve a pedir los puntos de la semana actual (el directo). Devuelve los puntos por jugador, o null si falla. */
+  async refrescarActual(): Promise<Record<string, number> | null> {
+    const id = this.ligaId();
+    const semana = this.semanaActual();
+    if (!id || !semana) return null;
+    try {
+      const m = await pide<MatchupSleeper[]>(`/league/${id}/matchups/${semana}`);
+      if (this.ligaId() !== id) return null;
+      this.porSemana.update((mapa) => new Map(mapa).set(semana, m ?? []));
+      this.refrescadoEn.set(Date.now());
+      const puntos: Record<string, number> = {};
+      for (const x of m ?? []) Object.assign(puntos, x.players_points ?? {});
+      return puntos;
+    } catch {
+      return null;
     }
   }
 

@@ -161,3 +161,53 @@
   .fx__posiciones { flex-wrap: nowrap; gap: 4px; }
   .fx__pos-tab { flex: 1; min-width: 0; padding: 0 4px; }
 }
+
+/* ---------------------------------------------------------------- el matchup, uno a uno */
+.mu { display: grid; gap: 12px; }
+.mu__nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mu__cual { min-width: 150px; text-align: center; font-weight: 500; display: grid; }
+.mu__cual small { font-size: 11px; color: var(--ceniza); font-weight: 400; }
+.mu--mio .mu__cual { color: var(--sangre-txt); }
+.mu__marcador { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mu__lado { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "av nombre" "av meta" "total total" "proy proy"; column-gap: 10px; align-items: center; padding: 14px 16px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 16px; }
+.mu--mio .mu__lado:first-child { border-color: color-mix(in oklab, var(--sangre) 50%, transparent); }
+.mu__lado img { grid-area: av; width: 40px; height: 40px; border-radius: 50%; }
+.mu__nombre { grid-area: nombre; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu__lado > small { grid-area: meta; font-size: 12px; color: var(--ceniza); }
+.mu__total { grid-area: total; margin-top: 10px; font: 500 40px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.mu--mio .mu__lado:first-child .mu__total { color: var(--sangre-txt); }
+.mu__lado .mu__proy { grid-area: proy; margin-top: 4px; font-size: 12px; color: var(--ceniza); }
+.mu__lado--b { text-align: right; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nombre av" "meta av" "total total" "proy proy"; }
+.mu__prob { display: flex; align-items: center; gap: 10px; font: 500 14px/1 var(--mono); }
+.mu__barra { flex: 1; height: 8px; border-radius: 999px; background: color-mix(in oklab, var(--marfil) 18%, transparent); overflow: hidden; }
+.mu__barra i { display: block; height: 100%; background: var(--sangre); border-radius: inherit; transition: width 600ms var(--ease); }
+.mu__nota { margin-top: -6px; }
+.mu__resultado { font: 400 22px/1.2 var(--serif); }
+.mu__filas li { grid-template-columns: 40px minmax(0, 1fr) auto; }
+.mu__fila--juega .fx__pos, .dir__j--juega .fx__pos { background: color-mix(in oklab, var(--sangre) 22%, transparent); color: var(--marfil); }
+.fx__nombre .mu__linea { color: var(--marfil-2); }
+.mu__pts { display: grid; justify-items: end; gap: 3px; }
+.mu__proy-j { font-size: 11px; color: var(--ceniza); }
+.mu__delta { font: 600 12px/1 var(--mono); color: #3ecf7a; animation: aviso-entra 220ms var(--ease); }
+.mu__delta--baja { color: #ff7686; }
+@keyframes fx-destello { 0% { color: #3ecf7a; transform: scale(1.12); } 100% { color: inherit; transform: none; } }
+.fx__pts--sube { animation: fx-destello 900ms var(--ease); display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .fx__pts--sube, .mu__delta { animation: none; } }
+@media (max-width: 639px) {
+  .mu__total { font-size: 30px; }
+  .mu__lado { padding: 12px; }
+  .mu__lado img { width: 32px; height: 32px; }
+}
+
+/* ---------------------------------------------------------------- mis jugadores en directo */
+.dir__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 8px; }
+.dir__j { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 14px; }
+.dir__j--juega { border-color: color-mix(in oklab, var(--sangre) 45%, transparent); }
+.dir__jugadas { display: grid; gap: 6px; max-height: 420px; overflow-y: auto; }
+.dir__jugada { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--noche-1); border: 1px solid var(--hilo); font-size: 14px; }
+.dir__jugada time { font-size: 12px; color: var(--ceniza); }
+.dir__jugada b { font-weight: 600; }
+.dir__pts { font: 600 15px/1 var(--mono); color: #3ecf7a; }
+.dir__jugada--grande { border-color: #3ecf7a; background: color-mix(in oklab, #3ecf7a 10%, var(--noche-1)); }
+.dir__jugada--mala { border-color: #ee4559; }
+.dir__jugada--mala .dir__pts { color: #ff7686; }

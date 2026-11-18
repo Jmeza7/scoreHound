@@ -50,3 +50,20 @@ html[data-deporte="nfl"] .app { --sangre: #ee4559; --sangre-txt: #ff7686; }
    playoffs y play-in. Fútbol se queda como estaba (naranja del logo y ámbar); NBA y NFL, verde y violeta. */
 :root { --zona-top: #fd4610; --zona-mid: #f2b33d; }
 html[data-deporte="nba"], html[data-deporte="nfl"] { --zona-top: #3ecf7a; --zona-mid: #a98bff; }
+
+/* ---------------------------------------------------------------- los avisos del directo de fantasy */
+.avisos { position: fixed; z-index: 50; right: 16px; bottom: 16px; display: grid; gap: 8px; width: min(380px, calc(100vw - 32px)); pointer-events: none; }
+.aviso { pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; border-radius: 14px; background: #191917; border: 1px solid rgb(236 233 226 / .14); box-shadow: 0 16px 40px rgb(0 0 0 / .5); color: #ece9e2; animation: aviso-entra 220ms cubic-bezier(.23, 1, .32, 1); }
+.aviso--grande { border-color: #3ecf7a; background: color-mix(in oklab, #3ecf7a 14%, #191917); }
+.aviso--mala { border-color: #ee4559; background: color-mix(in oklab, #ee4559 12%, #191917); }
+@keyframes aviso-entra { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .aviso { animation: aviso-funde 160ms ease-out; } @keyframes aviso-funde { from { opacity: 0; } } }
+.aviso__pos { flex: none; font: 500 11px/1 "JetBrains Mono", monospace; color: #9b978d; padding: 5px 6px; border-radius: 6px; background: rgb(255 255 255 / .06); }
+.aviso__txt { flex: 1; min-width: 0; text-decoration: none; display: grid; gap: 2px; }
+.aviso__txt b { font-weight: 600; font-size: 14px; }
+.aviso__txt span { font-size: 13px; color: #c9c5bc; }
+.aviso__pts { flex: none; font: 600 18px/1 "JetBrains Mono", monospace; color: #3ecf7a; }
+.aviso--mala .aviso__pts { color: #ff7686; }
+.aviso__cerrar { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: #9b978d; cursor: pointer; }
+.aviso__cerrar svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+@media (max-width: 639px) { .avisos { right: 12px; left: 12px; bottom: 12px; width: auto; } }

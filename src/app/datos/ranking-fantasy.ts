@@ -23,7 +23,7 @@ interface StatSleeper {
 const n = (v: number | undefined) => Math.round(v ?? 0);
 
 /** La línea de cada posición: lo que explica sus puntos. */
-function lineaDe(pos: PosicionFantasy, s: StatSleeper['stats']): string {
+export function lineaDe(pos: PosicionFantasy, s: Record<string, number | undefined>): string {
   switch (pos) {
     case 'QB':
       return `${n(s['pass_yd'])} yd de pase, ${n(s['pass_td'])} TD${s['pass_int'] ? `, ${n(s['pass_int'])} INT` : ''}${s['rush_yd'] ? ` · ${n(s['rush_yd'])} yd de carrera` : ''}`;
