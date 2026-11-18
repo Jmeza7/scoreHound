@@ -96,7 +96,7 @@
     <img [src]="info[liga()].logo" alt="" />
     <div>
       <h2>{{ info[liga()].nombre }}</h2>
-      @if (clasificacion()?.temporada; as t) { <p>Temporada {{ t.split(' ')[0] }}</p> }
+      @if (clasificacion()?.temporada; as t) { <p>{{ deporte() === 'lol' ? t : 'Temporada ' + t.split(' ')[0] }}</p> }
     </div>
     <nav class="fondo__indice" aria-label="Secciones de la liga">
       <a href="#liga-partidos" (click)="irA($event, 'liga-partidos')">Partidos</a>
