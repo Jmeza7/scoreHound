@@ -161,6 +161,45 @@ export class InicioPage {
     if (e.target === this.panel()?.nativeElement) this.cerrarPanel();
   }
 
+  // ---------------------------------------------------------------- la liga a fondo (debajo del tablero)
+  private readonly fondo = viewChild<ElementRef<HTMLElement>>('fondo');
+  protected readonly lados = ['local', 'visitante'] as const;
+  protected readonly vistas = ['jornada', 'vivo', 'proximos'] as const;
+  protected readonly vista = signal<'jornada' | 'vivo' | 'proximos'>('jornada');
+  protected readonly irVista = (i: number) => this.vista.set(this.vistas[i]);
+  protected readonly jornada = computed(() => this.store.ultimos(this.liga()));
+  protected readonly vivos = computed(() => this.store.enJuego(this.liga()));
+  protected readonly siguientes = computed(() => this.store.proximos(this.liga(), 21));
+  protected readonly listaPartidos = computed(() =>
+    this.vista() === 'jornada' ? this.jornada() : this.vista() === 'vivo' ? this.vivos() : this.siguientes(),
+  );
+  protected readonly clasificacion = computed(() => this.store.clasificaciones()[this.liga()] ?? null);
+  protected readonly ranking = computed(() => this.store.ranking(this.deporte(), [this.liga()]));
+
+  private suave(): ScrollBehavior {
+    return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  }
+  protected bajarALiga(): void {
+    this.fondo()?.nativeElement.scrollIntoView({ behavior: this.suave() });
+  }
+  protected irA(e: Event, id: string): void {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: this.suave() });
+  }
+  protected pierdeLado(p: Partido, lado: 'local' | 'visitante'): boolean {
+    if (p.local.marcador === null || p.visitante.marcador === null) return false;
+    return lado === 'local' ? p.local.marcador < p.visitante.marcador : p.visitante.marcador < p.local.marcador;
+  }
+  protected golesTexto(p: Partido): string {
+    return (p.goles ?? []).map((g) => `${g.jugador} ${g.minuto}${g.penalti ? ' (p)' : ''}${g.propia ? ' (pp)' : ''}`).join(', ');
+  }
+  protected cuando(p: Partido): string {
+    if (p.estado === 'en_juego') return p.detalle ?? 'En juego';
+    if (p.estado === 'final') return p.detalle && p.detalle !== 'Final' ? `${dia(p.inicio)}, ${p.detalle.replace('Final, ', '')}` : dia(p.inicio);
+    if (p.estado === 'programado') return `${dia(p.inicio)}, ${hora(p.inicio)}`;
+    return p.detalle ?? dia(p.inicio);
+  }
+
   // ---------------------------------------------------------------- ayudas de plantilla
   protected corto(id: string): string {
     return this.store.equipo(id)?.corto ?? '?';

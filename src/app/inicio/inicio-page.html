@@ -99,6 +99,108 @@
   </nav>
 </div>
 
+<!-- la liga a fondo: lo mismo que arriba, con todo el detalle -->
+<div class="fondo" id="liga" #fondo>
+  <header class="fondo__cab">
+    <img [src]="info[liga()].logo" alt="" />
+    <div>
+      <h2>{{ info[liga()].nombre }}</h2>
+      @if (clasificacion()?.temporada; as t) { <p>Temporada {{ t.split(' ')[0] }}</p> }
+    </div>
+    <nav class="fondo__indice" aria-label="Secciones de la liga">
+      <a href="#liga-partidos" (click)="irA($event, 'liga-partidos')">Partidos</a>
+      <a href="#liga-clasificacion" (click)="irA($event, 'liga-clasificacion')">Clasificación</a>
+      <a href="#liga-jugadores" (click)="irA($event, 'liga-jugadores')">Jugadores</a>
+    </nav>
+  </header>
+
+  <section class="bloque" id="liga-partidos" aria-labelledby="lp-h">
+    <div class="bloque__cab">
+      <h3 id="lp-h">Partidos</h3>
+      <div class="segmento" role="tablist" aria-label="Qué partidos" (keydown)="teclas($event, vistas.length, vistas.indexOf(vista()), irVista)">
+        @for (v of vistas; track v) {
+          <button type="button" role="tab" [attr.aria-selected]="v === vista()" [tabIndex]="v === vista() ? 0 : -1" aria-controls="lp-lista" (click)="vista.set(v)">
+            {{ v === 'jornada' ? 'Última jornada' : v === 'vivo' ? 'En juego' : 'Próximos' }}
+            <span>{{ v === 'jornada' ? jornada().length : v === 'vivo' ? vivos().length : siguientes().length }}</span>
+          </button>
+        }
+      </div>
+    </div>
+    <ul class="tarjetas" id="lp-lista" role="tabpanel">
+      @for (p of listaPartidos(); track p.id; let i = $index) {
+        <li class="tarjeta" [style.--i]="i" [class.es-fav]="fav.es(p.local.equipo) || fav.es(p.visitante.equipo)">
+          <p class="tarjeta__cuando" [class.vivo]="p.estado === 'en_juego'">{{ cuando(p) }}</p>
+          @for (lado of lados; track lado) {
+            <div class="tarjeta__eq">
+              @if (escudo(p[lado].equipo); as e) { <img [src]="e" alt="" /> } @else { <span class="tarjeta__hueco"></span> }
+              <button type="button" class="tarjeta__nombre" [class.pierde]="pierdeLado(p, lado)" (click)="abrirEquipo(p[lado].equipo)">{{ nombreEquipo(store.equipo(p[lado].equipo)) }}</button>
+              <span class="tarjeta__m">{{ p[lado].marcador }}</span>
+            </div>
+          }
+          @if (p.goles?.length) {
+            <p class="tarjeta__extra">{{ golesTexto(p) }}</p>
+          } @else if (p.estrella) {
+            <p class="tarjeta__extra">{{ p.estrella.nombre }}, {{ p.estrella.dato }}</p>
+          } @else if (p.estado === 'programado' && p.sede) {
+            <p class="tarjeta__extra">{{ p.sede }}</p>
+          }
+        </li>
+      } @empty {
+        <li class="vacio">{{ vista() === 'vivo' ? 'No hay partidos en juego ahora mismo.' : vista() === 'proximos' ? 'No hay partidos en las próximas tres semanas.' : 'Sin partidos terminados en las dos últimas semanas.' }}</li>
+      }
+    </ul>
+  </section>
+
+  <section class="bloque" id="liga-clasificacion" aria-labelledby="lc-h">
+    <div class="bloque__cab"><h3 id="lc-h">Clasificación</h3></div>
+    @if (clasificacion(); as c) {
+      <div class="tablas" [class.tablas--varias]="c.grupos.length > 1">
+        @for (g of c.grupos; track g.nombre) {
+          <div class="tabla" tabindex="0" [attr.aria-label]="'Clasificación ' + (g.nombre || info[liga()].nombre)">
+            <table>
+              <caption>{{ g.nombre || info[liga()].nombre }}</caption>
+              <thead><tr><th scope="col"><abbr title="Posición">#</abbr></th><th scope="col">Equipo</th>@for (col of c.columnas; track col.clave) { <th scope="col"><abbr [title]="col.titulo">{{ col.etiqueta }}</abbr></th> }</tr></thead>
+              <tbody>
+                @for (f of g.filas; track f.equipo) {
+                  <tr [attr.data-zona]="f.zona || null" [class.es-fav]="fav.es(f.equipo)">
+                    <td class="tabla__pos">{{ f.pos }}</td>
+                    <th scope="row"><button type="button" class="tabla__eq" (click)="abrirEquipo(f.equipo)">@if (escudo(f.equipo); as e) { <img [src]="e" alt="" /> }<span class="largo">{{ nombreEquipo(store.equipo(f.equipo)) }}</span><span class="corto">{{ corto(f.equipo) }}</span></button></th>
+                    @for (col of c.columnas; track col.clave) { <td [class.tabla__clave]="col.clave === 'pts' || col.clave === 'pct'">{{ f.valores[col.clave] }}</td> }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+      @if (c.leyenda.length) {
+        <ul class="leyenda">@for (z of c.leyenda; track z.zona) { <li [attr.data-zona]="z.zona">{{ z.etiqueta }}</li> }</ul>
+      }
+    } @else {
+      <p class="vacio">No hay clasificación para esta competición.</p>
+    }
+  </section>
+
+  <section class="bloque" id="liga-jugadores" aria-labelledby="lj-h">
+    <div class="bloque__cab">
+      <h3 id="lj-h">{{ deporte() === 'futbol' ? 'Goleadores' : deporte() === 'nba' ? 'Anotadores' : 'Pasadores' }} de la jornada</h3>
+      <p class="bloque__nota">{{ deporte() === 'futbol' ? 'Goles en los partidos de la última jornada.' : deporte() === 'nba' ? 'El máximo anotador de cada partido.' : 'El jugador con más yardas de pase de cada partido.' }}</p>
+    </div>
+    <ol class="ranking">
+      @for (j of ranking().slice(0, 10); track j.nombre; let i = $index) {
+        <li class="jugador" [class.jugador--lider]="i === 0">
+          <span class="jugador__pos">{{ i + 1 }}</span>
+          @if (j.foto) { <img class="jugador__cara" [src]="j.foto" alt="" loading="lazy" /> } @else if (escudo(j.equipo); as e) { <img class="jugador__escudo" [src]="e" alt="" /> } @else { <span class="jugador__cara"></span> }
+          <span class="jugador__txt"><b>{{ j.nombre }}</b><small>{{ corto(j.partido.local.equipo) }} {{ j.partido.local.marcador }}-{{ j.partido.visitante.marcador }} {{ corto(j.partido.visitante.equipo) }}</small></span>
+          <span class="jugador__valor">{{ j.valor }}<small>{{ deporte() === 'futbol' ? (j.valor === 1 ? 'gol' : 'goles') : deporte() === 'nba' ? 'puntos' : 'yardas' }}</small></span>
+        </li>
+      } @empty {
+        <li class="vacio">Sin datos de jugadores en esta jornada.</li>
+      }
+    </ol>
+  </section>
+</div>
+
 <!-- la ficha del equipo: un <dialog> nativo (foco, Escape y fondo gratis) -->
 <dialog #panel class="ficha" aria-labelledby="ficha-h" (click)="clicPanel($event)" (close)="equipoAbierto.set(null)">
   @if (ficha(); as f) {
@@ -163,7 +265,7 @@
         <p class="capa__porque">{{ e.partido.importancia.motivos.join(', ') }}</p>
       }
       @if (!copia) {
-        <a class="capa__accion" [routerLink]="['/', ligaDeporte(e.partido.liga)]">Ver la jornada completa</a>
+        <button type="button" class="capa__accion" (click)="bajarALiga()">Ver toda la liga</button>
       }
     </div>
   </div>
