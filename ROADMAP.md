@@ -76,7 +76,7 @@
 ---
 
 ## Ideas para después
-- (vacío)
+- **Vista de partidos más ordenada cuando hay muchos** (NBA, Championship): agrupar por día, o una lista compacta con la opción de abrir cada tarjeta. Pedido por Juan el 18 nov 2026, para después.
 
 ## Decisiones tomadas
 - 2026-11-17 · **Rutina de los lunes: retirada.** Ni fuente de datos ni capa editorial. Rutina en pausa.

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { DatosStore } from '../datos/datos.store';
@@ -164,15 +164,33 @@ export class InicioPage {
   // ---------------------------------------------------------------- la liga a fondo (debajo del tablero)
   private readonly fondo = viewChild<ElementRef<HTMLElement>>('fondo');
   protected readonly lados = ['local', 'visitante'] as const;
-  protected readonly vistas = ['jornada', 'vivo', 'proximos'] as const;
-  protected readonly vista = signal<'jornada' | 'vivo' | 'proximos'>('jornada');
-  protected readonly irVista = (i: number) => this.vista.set(this.vistas[i]);
+  /** En orden de tiempo; «En juego» solo aparece cuando hay algo en juego. */
+  protected readonly vistas = computed<('vivo' | 'jornada' | 'proximos')[]>(() => (this.vivos().length ? ['vivo', 'jornada', 'proximos'] : ['jornada', 'proximos']));
+  /**
+   * Qué partidos se ven primero: los que están en juego; si no hay, lo que esté más cerca en el tiempo,
+   * la última jornada o los próximos. Se recalcula al cambiar de liga; dentro de la liga manda el usuario.
+   */
+  protected readonly vista = linkedSignal<string, 'jornada' | 'vivo' | 'proximos'>({
+    // Solo al cambiar de liga o al llegar los datos; el directo (cada 30 s) no le quita la elección al usuario.
+    source: () => `${this.liga()}|${this.store.carga()}`,
+    computation: () => untracked(() => this.vistaInicial()),
+  });
+  private vistaInicial(): 'jornada' | 'vivo' | 'proximos' {
+    if (this.vivos().length) return 'vivo';
+    const ahora = Date.now();
+    const ultimo = this.jornada().reduce((m, p) => Math.max(m, Date.parse(p.inicio)), 0);
+    const siguiente = this.siguientes()[0] ? Date.parse(this.siguientes()[0].inicio) : Infinity;
+    if (!ultimo) return 'proximos';
+    return siguiente - ahora < ahora - ultimo ? 'proximos' : 'jornada';
+  }
+  protected readonly irVista = (i: number) => this.vista.set(this.vistas()[i]);
   protected readonly jornada = computed(() => this.store.ultimos(this.liga()));
   protected readonly vivos = computed(() => this.store.enJuego(this.liga()));
   protected readonly siguientes = computed(() => this.store.proximos(this.liga(), 21));
-  protected readonly listaPartidos = computed(() =>
-    this.vista() === 'jornada' ? this.jornada() : this.vista() === 'vivo' ? this.vivos() : this.siguientes(),
-  );
+  protected readonly listaPartidos = computed(() => {
+    const v = this.vista() === 'vivo' && !this.vivos().length ? 'jornada' : this.vista();
+    return v === 'jornada' ? this.jornada() : v === 'vivo' ? this.vivos() : this.siguientes();
+  });
   protected readonly clasificacion = computed(() => this.store.clasificaciones()[this.liga()] ?? null);
   protected readonly ranking = computed(() => this.store.ranking(this.deporte(), [this.liga()]));
   protected readonly periodos = ['temporada', 'jornada'] as const;

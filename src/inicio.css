@@ -319,3 +319,39 @@ tr.es-fav .tabla__eq { color: var(--sangre-txt); }
 .lider__num { font: 500 14px/1 var(--mono); font-variant-numeric: tabular-nums; }
 .bloque__nota--arriba { margin-bottom: 4px; }
 #lj-panel { display: grid; gap: 16px; }
+.barra__logo { display: block; margin-left: -6px; }
+.barra__logo .logo-img { height: 52px; }
+@media (max-width: 479px) { .barra__logo .logo-img { height: 42px; } }
+
+/* ---------------------------------------------------------------- la barra pegada de la liga */
+.fondo__pegada {
+  position: sticky; top: var(--barra-h); z-index: 10;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: -44px calc(-1 * clamp(16px, 4vw, 56px)) -40px; padding: 10px clamp(16px, 4vw, 56px);
+  background: rgb(10 10 9 / .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--hilo);
+}
+.fondo__ligas { display: flex; gap: 4px; padding: 3px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 999px; }
+.fondo__liga { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 6px; border-radius: 999px; font-weight: 500; font-size: 13px; color: var(--ceniza); white-space: nowrap; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.fondo__liga img { width: 22px; height: 22px; padding: 2px; object-fit: contain; background: var(--marfil); border-radius: 50%; }
+.fondo__liga:hover { color: var(--marfil); }
+.fondo__liga[aria-selected="true"] { background: var(--noche-3); color: var(--marfil); box-shadow: 0 0 0 1px var(--hilo-2); }
+.fondo__indice { margin-left: auto; }
+.bloque { scroll-margin-top: calc(var(--barra-h) + 76px); }
+@media (max-width: 1023px) {
+  .fondo__pegada { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: -32px -16px -24px; padding: 8px 16px; }
+  .fondo__liga span { display: none; }
+  .fondo__liga { padding: 0 6px; }
+  .fondo__liga[aria-selected="true"] span { display: inline; }
+  .fondo__liga[aria-selected="true"] { padding-right: 12px; }
+  .fondo__indice { margin-left: auto; width: auto; overflow: visible; flex: none; }
+  .fondo__indice a { height: 32px; padding: 0 10px; font-size: 13px; }
+}
+
+/* ---------------------------------------------------------------- el zarpazo */
+.garras { position: absolute; z-index: 3; left: 50%; top: 50%; width: min(70%, 620px); height: auto; transform: translate(-42%, -52%); pointer-events: none; overflow: visible; animation: garras-fuera 720ms linear both; }
+.garras path { fill: none; stroke: #ff5a1f; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 10px rgb(255 90 31 / .75)); animation: garra 240ms cubic-bezier(.3, 0, .2, 1) forwards; }
+.garras path:nth-child(2) { animation-delay: 45ms; stroke-width: 11; }
+.garras path:nth-child(3) { animation-delay: 90ms; }
+@keyframes garra { to { stroke-dashoffset: 0; } }
+@keyframes garras-fuera { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .garras { display: none; } }

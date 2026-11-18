@@ -71,6 +71,12 @@
       <div class="capa capa--vacia"><p>{{ store.carga() === 'error' ? 'No se han podido cargar los resultados. Prueba a recargar la página.' : 'Rastreando…' }}</p></div>
     }
     @if (saliente(); as s) {
+      <!-- el zarpazo: tres arañazos que cruzan el escenario mientras la escena se va -->
+      <svg class="garras" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path pathLength="1" d="M120 40 C 170 110, 215 175, 250 268" />
+        <path pathLength="1" d="M170 22 C 220 98, 262 170, 296 262" />
+        <path pathLength="1" d="M220 14 C 268 86, 306 158, 338 246" />
+      </svg>
       <div class="persiana" aria-hidden="true">
         @for (f of franjas; track f) {
           <div class="franja" [style.--f]="f" [style.--n]="franjas.length">
@@ -107,18 +113,31 @@
       <h2>{{ info[liga()].nombre }}</h2>
       @if (clasificacion()?.temporada; as t) { <p>Temporada {{ t.split(' ')[0] }}</p> }
     </div>
+  </header>
+
+  <!-- pegada arriba al hacer scroll: cambiar de liga y saltar de sección sin volver al principio -->
+  <div class="fondo__pegada">
+    @if (ligasDelDeporte().length > 1) {
+      <div class="fondo__ligas" role="tablist" aria-label="Competición" (keydown)="teclas($event, ligasDelDeporte().length, ligasDelDeporte().indexOf(liga()), irLiga)">
+        @for (l of ligasDelDeporte(); track l) {
+          <button type="button" role="tab" class="fondo__liga" [attr.aria-selected]="l === liga()" [tabIndex]="l === liga() ? 0 : -1" (click)="elegirLiga(l)">
+            <img [src]="info[l].logo" alt="" /><span>{{ info[l].corto }}</span>
+          </button>
+        }
+      </div>
+    }
     <nav class="fondo__indice" aria-label="Secciones de la liga">
       <a href="#liga-partidos" (click)="irA($event, 'liga-partidos')">Partidos</a>
       <a href="#liga-clasificacion" (click)="irA($event, 'liga-clasificacion')">Clasificación</a>
       <a href="#liga-jugadores" (click)="irA($event, 'liga-jugadores')">Jugadores</a>
     </nav>
-  </header>
+  </div>
 
   <section class="bloque" id="liga-partidos" aria-labelledby="lp-h">
     <div class="bloque__cab">
       <h3 id="lp-h">Partidos</h3>
-      <div class="segmento" role="tablist" aria-label="Qué partidos" (keydown)="teclas($event, vistas.length, vistas.indexOf(vista()), irVista)">
-        @for (v of vistas; track v) {
+      <div class="segmento" role="tablist" aria-label="Qué partidos" (keydown)="teclas($event, vistas().length, vistas().indexOf(vista()), irVista)">
+        @for (v of vistas(); track v) {
           <button type="button" role="tab" [attr.aria-selected]="v === vista()" [tabIndex]="v === vista() ? 0 : -1" aria-controls="lp-lista" (click)="vista.set(v)">
             {{ v === 'jornada' ? 'Última jornada' : v === 'vivo' ? 'En juego' : 'Próximos' }}
             <span>{{ v === 'jornada' ? jornada().length : v === 'vivo' ? vivos().length : siguientes().length }}</span>
