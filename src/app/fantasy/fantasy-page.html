@@ -54,13 +54,7 @@
         </div>
 
         @if (sleeper.semanas().length > 1 && !sleeper.cargandoLiga()) {
-          <div class="fx__semanas" role="tablist" aria-label="Semana">
-            @for (n of sleeper.semanas(); track n) {
-              <button type="button" role="tab" class="fx__semana" [attr.aria-selected]="n === sleeper.semana()" [tabIndex]="n === sleeper.semana() ? 0 : -1" data-sonido (click)="sleeper.elegirSemana(n)">
-                <small>Semana</small>{{ n }}
-              </button>
-            }
-          </div>
+          <sh-paso-semana [semanas]="sleeper.semanas()" [elegida]="sleeper.semana()" [actual]="semana()" etiqueta="Semana de los matchups" (elegir)="sleeper.elegirSemana($event)" />
         }
 
         @if (sleeper.cargandoLiga()) {
@@ -183,7 +177,43 @@
 
   <!-- lo que se mueve en Sleeper -->
   <section class="fx__bloque" id="fx-tendencias" aria-labelledby="fx-tend-h">
-    <h2 id="fx-tend-h" class="fx__h">Lo que se mueve en Sleeper <span>últimas 24 horas</span></h2>
+    <h2 id="fx-tend-h" class="fx__h">Tendencias</h2>
+
+    <!-- los 10 que más puntos hicieron en la semana, por posición -->
+    <div class="fx__rk">
+      <div class="fx__rk-cab">
+        <h3 class="fx__h3">Los mejores de la semana</h3>
+        <div class="fx__rk-filtros">
+          @if (semanasRanking().length) {
+            <sh-paso-semana [semanas]="semanasRanking()" [elegida]="rkSemana()" [actual]="semana()" etiqueta="Semana del ranking" (elegir)="rkSemana.set($event)" />
+          }
+          <div class="segmento segmento--peq" role="tablist" aria-label="Puntuación">
+            @for (f of formatos; track f.id) {
+              <button type="button" role="tab" [attr.aria-selected]="f.id === rkFormato()" [tabIndex]="f.id === rkFormato() ? 0 : -1" (click)="rkFormato.set(f.id)">{{ f.nombre }}</button>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="fx__posiciones" role="tablist" aria-label="Posición">
+        @for (pos of posiciones; track pos) {
+          <button type="button" role="tab" class="fx__pos-tab" [attr.aria-selected]="pos === rkPos()" [tabIndex]="pos === rkPos() ? 0 : -1" aria-controls="fx-rk-lista" data-sonido (click)="rkPos.set(pos)">{{ pos }}</button>
+        }
+      </div>
+      <ol class="fx__tend fx__rk-lista" id="fx-rk-lista" role="tabpanel" [attr.aria-busy]="ranking.cargando()">
+        @for (x of rkFilas() ?? []; track x.id; let i = $index) {
+          <li>
+            <span class="fx__tend-pos num">{{ i + 1 }}</span>
+            <span class="fx__nombre">{{ x.nombre }}<small>{{ x.equipo ?? '' }}@if (x.rival) { contra {{ x.rival }} } · {{ x.linea }}</small></span>
+            <span class="fx__veces num">{{ puntos(x.puntos) }}</span>
+          </li>
+        } @empty {
+          <li class="vacio">{{ rkFilas() === null ? 'No se han podido cargar los puntos de esa semana.' : 'Cargando los puntos…' }}</li>
+        }
+      </ol>
+      <p class="fx__nota">Puntos de Sleeper con su puntuación {{ rkFormato() === 'ppr' ? 'PPR (1 punto por recepción)' : rkFormato() === 'half_ppr' ? 'Half PPR (medio punto por recepción)' : 'estándar' }}.@if (rkSemana() === semana()) { La semana actual aún se está jugando. }</p>
+    </div>
+
+    <h3 class="fx__h3 fx__h3--sep">Lo que se mueve en Sleeper · últimas 24 horas</h3>
     @if (tendencias(); as t) {
       <div class="fx__tendencias">
         @for (lista of [{ t: 'Los más fichados', d: t.altas, c: 'alta' }, { t: 'Los más soltados', d: t.bajas, c: 'baja' }]; track lista.c) {

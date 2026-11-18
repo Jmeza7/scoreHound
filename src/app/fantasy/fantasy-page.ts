@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, linkedSignal, signal } from '@angular/core';
+import { FilaRanking, Formato, PosicionFantasy, RankingFantasyService } from '../datos/ranking-fantasy';
+import { PasoSemana } from '../piezas/paso-semana';
 import { Reloj, haceCuanto } from '../datos/formato';
 import { SleeperService, avatarSleeper } from '../datos/sleeper.service';
 import { Barra } from '../piezas/barra';
@@ -43,7 +45,7 @@ async function json<T>(url: string): Promise<T | null> {
   selector: 'main[sh-fantasy]',
   host: { id: 'top', class: 'app fantasy' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Barra, Pie],
+  imports: [Barra, Pie, PasoSemana],
   templateUrl: './fantasy-page.html',
 })
 export class FantasyPage {
@@ -62,11 +64,41 @@ export class FantasyPage {
 
   protected readonly semana = computed(() => this.sleeper.nfl()?.display_week ?? this.tendencias()?.semana ?? null);
 
+  // ---------------------------------------------------------------- los mejores de la semana
+  protected readonly ranking = inject(RankingFantasyService);
+  protected readonly posiciones: PosicionFantasy[] = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF'];
+  protected readonly formatos: { id: Formato; nombre: string }[] = [
+    { id: 'ppr', nombre: 'PPR' },
+    { id: 'half_ppr', nombre: 'Half' },
+    { id: 'std', nombre: 'Estándar' },
+  ];
+  protected readonly semanasRanking = computed(() => Array.from({ length: this.semana() ?? 0 }, (_, i) => i + 1));
+  /** Por defecto, la última semana terminada (la actual aún se juega). */
+  protected readonly rkSemana = linkedSignal<number | null, number | null>({
+    source: () => this.semana(),
+    computation: (s) => (s ? Math.max(1, s - 1) : null),
+  });
+  protected readonly rkPos = signal<PosicionFantasy>('QB');
+  protected readonly rkFormato = signal<Formato>('ppr');
+  /** undefined mientras carga; null si falló. */
+  protected readonly rkFilas = signal<FilaRanking[] | null | undefined>(undefined);
+
   constructor() {
     usarMarcaDeporte(() => 'nfl');
     void json<{ jugadores: Record<string, Jugador> }>('data/fantasy/jugadores.json').then((j) => this.jugadores.set(j?.jugadores ?? {}));
     void json<{ noticias: NoticiaFantasy[] }>('data/fantasy/noticias.json').then((j) => this.noticias.set(j?.noticias ?? []));
     void json<Tendencias>('data/fantasy/tendencias.json').then((j) => this.tendencias.set(j));
+    effect(() => {
+      const temporada = this.tendencias()?.temporada ?? this.sleeper.nfl()?.season;
+      const semana = this.rkSemana();
+      const pos = this.rkPos();
+      const formato = this.rkFormato();
+      if (!temporada || !semana) return;
+      this.rkFilas.set(undefined);
+      void this.ranking.top(temporada, semana, pos, formato).then((f) => {
+        if (semana === this.rkSemana() && pos === this.rkPos() && formato === this.rkFormato()) this.rkFilas.set(f);
+      });
+    });
   }
 
   protected irA(e: Event, id: string): void {

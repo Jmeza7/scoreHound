@@ -174,3 +174,6 @@ Lo escribe `scripts/sync/fantasy.mjs` en cada sync; si algo falla, se queda el a
 - `jugadores.json`: `{ actualizadoEn, jugadores: { "<id de Sleeper>": { n: nombre, p: posición, e: equipo|null, l: lesión|null } } }`. Solo activos de QB, RB, WR, TE, K y DEF. Se baja como mucho una vez cada 20 h (la lista completa de Sleeper pesa 14 MB).
 
 Lo de cada usuario (ligas, plantillas, matchups) no se guarda: lo pide el navegador a la API pública de Sleeper (`api.sleeper.app/v1`, sin clave), con el nombre de usuario guardado en localStorage.
+
+
+Fútbol sin vídeo de ESPN (`videosFutbolYoutube`): se busca cada partido en YouTube (región España) y solo vale un resultado del canal de su competición que nombre a los dos equipos y, si trae marcador, con el de ese partido. Premier: DAZN Fútbol / DAZN ES (`incrustable: false`, se abre en YouTube). Championship: EFL (`incrustable: true`). Champions: el canal oficial de uno de los dos clubes (`incrustable: true`). Campos extra: `youtube`, `incrustable`, `fuente` (nombre del canal). Comprobado desde España en noviembre de 2026; si un canal cambia de política, el vídeo puede dejar de verse dentro de la página.
