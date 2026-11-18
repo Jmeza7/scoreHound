@@ -216,7 +216,7 @@ export const INFO_LIGA: Record<LigaSlug, { nombre: string; corto: string; deport
   nba: { nombre: 'NBA', corto: 'NBA', deporte: 'nba', logo: 'img/ligas/nba.png' },
   nfl: { nombre: 'NFL', corto: 'NFL', deporte: 'nfl', logo: 'img/ligas/nfl.png' },
   // LoL Esports (Leaguepedia, scripts/sync/lol.mjs): el Mundial y el MSI juntos, y las cuatro grandes ligas.
-  lolint: { nombre: 'Mundial y MSI', corto: 'Internacional', deporte: 'lol', logo: 'img/lol/league-of-legends.svg' },
+  lolint: { nombre: 'Mundial y MSI', corto: 'Internacional', deporte: 'lol', logo: 'img/lol/internacional.svg' },
   lcs: { nombre: 'LCS', corto: 'LCS', deporte: 'lol', logo: 'img/ligas/lcs.png' },
   lec: { nombre: 'LEC', corto: 'LEC', deporte: 'lol', logo: 'img/ligas/lec.png' },
   // LCK y LPL: sus logos de Leaguepedia, enlazados (Commons no los tiene).

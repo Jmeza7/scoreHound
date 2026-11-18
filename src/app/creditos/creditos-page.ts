@@ -21,6 +21,10 @@ import { Pie } from '../piezas/pie';
           <li>Santiago Bernabéu de noche: Luis García (Zaqarbal), CC BY-SA 3.0, Wikimedia Commons.</li>
           <li>Suns contra Raptors en Phoenix: Cltjames, CC0, Wikimedia Commons.</li>
           <li>Partido nocturno en Princeton: Kenneth C. Zirkel, CC BY 4.0, Wikimedia Commons.</li>
+          <li>LoL, Mundial y MSI: el Pacific Coliseum durante el MSI 2025, y su escenario (LCS), de Yuet Man Lee, CC BY-SA 4.0, Wikimedia Commons.</li>
+          <li>LoL, LEC: Fnatic en las semifinales del Mundial 2015, de Bruce Liu, CC BY-SA 3.0, Wikimedia Commons.</li>
+          <li>LoL, LCK: el estadio del LoL Park de Seúl, de Altostratus, CC BY-SA 4.0, Wikimedia Commons.</li>
+          <li>LoL, LPL: la final del Mundial 2017 en Pekín, de Richard Ye, CC BY-SA 2.0, Wikimedia Commons.</li>
         </ul>
         <h2 class="fx__h">Estadios</h2>
         <p>Fotos de Wikimedia Commons, una por estadio, con su autor y su licencia. Las CC BY-SA se usan sin más cambios que el tamaño y el tinte del escenario, y siguen bajo la misma licencia.</p>

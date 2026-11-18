@@ -24,6 +24,14 @@ const FOTO_EQUIPO: Record<string, { src: string; alt: string; pos: string }> = {
   'futbol:83': { src: 'img/fotos/lamine-yamal.jpg', alt: 'Lamine Yamal conduce el balón con la selección española', pos: '50% 26%' },
   'futbol:86': { src: 'img/fotos/bernabeu.jpg', alt: 'El Santiago Bernabéu iluminado de noche', pos: '50% 50%' },
 };
+/** LoL: una foto por competición, de Wikimedia Commons (con su crédito en el escenario y en Créditos). */
+const FOTO_LOL: Partial<Record<LigaSlug, { src: string; srcset: string; alt: string; pos: string; credito: string }>> = {
+  lolint: { src: 'img/fotos/lol-lolint.jpg', srcset: 'img/fotos/lol-lolint.jpg 1280w, img/fotos/lol-lolint@2x.jpg 2400w', alt: 'El Pacific Coliseum de Vancouver durante el MSI 2025', pos: '50% 45%', credito: 'Foto: Yuet Man Lee, CC BY-SA 4.0, Wikimedia Commons' },
+  lcs: { src: 'img/fotos/lol-lcs.jpg', srcset: 'img/fotos/lol-lcs.jpg 1280w, img/fotos/lol-lcs@2x.jpg 2400w', alt: 'El escenario del MSI 2025 en Vancouver', pos: '50% 50%', credito: 'Foto: Yuet Man Lee, CC BY-SA 4.0, Wikimedia Commons' },
+  lec: { src: 'img/fotos/lol-lec.jpg', srcset: 'img/fotos/lol-lec.jpg 1280w, img/fotos/lol-lec@2x.jpg 1920w', alt: 'Fnatic en el escenario de las semifinales del Mundial 2015', pos: '50% 35%', credito: 'Foto: Bruce Liu, CC BY-SA 3.0, Wikimedia Commons' },
+  lck: { src: 'img/fotos/lol-lck.jpg', srcset: 'img/fotos/lol-lck.jpg 1280w, img/fotos/lol-lck@2x.jpg 2400w', alt: 'El estadio del LoL Park, en Seúl, sede de la LCK', pos: '50% 40%', credito: 'Foto: Altostratus, CC BY-SA 4.0, Wikimedia Commons' },
+  lpl: { src: 'img/fotos/lol-lpl.jpg', srcset: 'img/fotos/lol-lpl.jpg 1280w, img/fotos/lol-lpl@2x.jpg 2400w', alt: 'La final del Mundial 2017 en el Estadio Nacional de Pekín', pos: '50% 45%', credito: 'Foto: Richard Ye, CC BY-SA 2.0, Wikimedia Commons' },
+};
 const FOTO_DEPORTE: Partial<Record<Deporte, { src: string; alt: string; pos: string }>> = {
   nba: { src: 'img/fotos/nba-raptors-phoenix.jpg', alt: 'Salto inicial de un partido de la NBA en Phoenix', pos: '50% 40%' },
   nfl: { src: 'img/fotos/nfl-princeton-noche.jpg', alt: 'Partido nocturno de fútbol americano', pos: '50% 55%' },
@@ -124,8 +132,9 @@ export class InicioPage {
     // Fútbol: la foto propia del equipo si la hay; si no, el estadio del que juega en casa (Commons).
     const est = this.store.estadios()[p.local.equipo];
     const propia = FOTO_EQUIPO[p.local.equipo] ?? FOTO_EQUIPO[p.visitante.equipo] ?? null;
-    const foto = dep !== 'futbol' ? FOTO_DEPORTE[dep] ?? null : propia ?? (est ? { src: est.archivo, srcset: est.hd ? `${est.archivo} 1280w, ${est.hd} 2560w` : undefined, alt: `${est.estadio}, el estadio del ${this.corto(p.local.equipo)}`, pos: '50% 50%' } : null);
-    const credito = dep === 'futbol' && !propia && est ? `Foto: ${est.autor}, ${est.licencia}, Wikimedia Commons` : null;
+    const lol = dep === 'lol' ? FOTO_LOL[p.liga] ?? null : null;
+    const foto = lol ?? (dep !== 'futbol' ? FOTO_DEPORTE[dep] ?? null : propia ?? (est ? { src: est.archivo, srcset: est.hd ? `${est.archivo} 1280w, ${est.hd} 2560w` : undefined, alt: `${est.estadio}, el estadio del ${this.corto(p.local.equipo)}`, pos: '50% 50%' } : null));
+    const credito = lol?.credito ?? (dep === 'futbol' && !propia && est ? `Foto: ${est.autor}, ${est.licencia}, Wikimedia Commons` : null);
     return {
       clave: p.id,
       partido: p,
