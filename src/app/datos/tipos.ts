@@ -98,6 +98,20 @@ export interface Lideres {
   categorias: { clave: string; titulo: string; unidad: string; jugadores: Lider[] }[];
 }
 
+export interface Noticia {
+  titulo: string;
+  entradilla: string;
+  enlace: string;
+  fuente: 'ESPN' | 'AS';
+  fecha: string;
+}
+
+export interface Noticias {
+  liga: LigaSlug;
+  actualizadoEn: string;
+  noticias: Noticia[];
+}
+
 export interface EstadoDatos {
   generadoEn: string;
   fuente: string;

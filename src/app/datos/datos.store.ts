@@ -12,6 +12,7 @@ import {
   LIGAS,
   LigaSlug,
   Lideres,
+  Noticias,
   Partido,
 } from './tipos';
 
@@ -50,6 +51,8 @@ export class DatosStore {
   readonly clasificaciones = signal<Partial<Record<LigaSlug, Clasificacion>>>({});
   /** Líderes de la temporada por liga (se cargan aparte: si faltan, la página funciona igual). */
   readonly lideres = signal<Partial<Record<LigaSlug, Lideres>>>({});
+  /** Titulares de ESPN en español y AS por liga (extra: si faltan, la página funciona igual). */
+  readonly noticias = signal<Partial<Record<LigaSlug, Noticias>>>({});
 
   constructor() {
     void this.cargar();
@@ -88,12 +91,18 @@ export class DatosStore {
   }
 
   private async cargarLideres(): Promise<void> {
-    const pares = await Promise.all(LIGAS.map((l) => json<Lideres>(`data/ligas/${l}/lideres.json`).catch(() => null)));
-    const out: Partial<Record<LigaSlug, Lideres>> = {};
+    this.lideres.set(await this.porLiga<Lideres>('lideres'));
+    this.noticias.set(await this.porLiga<Noticias>('noticias'));
+  }
+
+  /** Un archivo extra por liga; el que falte, simplemente no está. */
+  private async porLiga<T>(archivo: string): Promise<Partial<Record<LigaSlug, T>>> {
+    const datos = await Promise.all(LIGAS.map((l) => json<T>(`data/ligas/${l}/${archivo}.json`).catch(() => null)));
+    const out: Partial<Record<LigaSlug, T>> = {};
     LIGAS.forEach((l, i) => {
-      if (pares[i]) out[l] = pares[i]!;
+      if (datos[i]) out[l] = datos[i]!;
     });
-    this.lideres.set(out);
+    return out;
   }
 
   equipo(id: string | null | undefined): Equipo | undefined {

@@ -14,6 +14,7 @@ import { cortoEs, nombreEs } from './nombres.mjs';
 import { idEquipo, partidoDesdeEspn } from '../../api/_lib/partido.mjs';
 import { importancia, rangos } from './importancia.mjs';
 import { lideresDeLiga } from './lideres.mjs';
+import { noticiasDeLiga } from './noticias.mjs';
 import { validaCalendario, validaClasificacion, validaEquipos, validaEstado } from './valida.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -219,6 +220,13 @@ async function main() {
         if (lideres.categorias.length) await escribe(join(SALIDA, 'ligas', liga.slug, 'lideres.json'), lideres);
       } catch (e) {
         console.error(`aviso ${liga.slug}: sin líderes (${e?.message ?? e})`);
+      }
+      // Las noticias, igual: un extra que si falla deja el archivo anterior.
+      try {
+        const noticias = await noticiasDeLiga(liga, json, ahora);
+        if (noticias.noticias.length) await escribe(join(SALIDA, 'ligas', liga.slug, 'noticias.json'), noticias);
+      } catch (e) {
+        console.error(`aviso ${liga.slug}: sin noticias (${e?.message ?? e})`);
       }
       estado.ligas[liga.slug] = { ok: true, actualizadoEn: ahora, partidos: calendario.partidos.length };
       console.log(`ok ${liga.slug}: ${eqs.length} equipos, ${calendario.partidos.length} partidos`);

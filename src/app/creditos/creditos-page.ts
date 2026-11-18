@@ -21,10 +21,14 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
           <li>Resultados, calendarios, clasificaciones, escudos, logotipos de las ligas y retratos de jugadores de NBA y NFL: API pública de ESPN. Los nombres y logotipos son marcas de sus dueños.</li>
           <li>Se actualizan cada día a las 9:00 y a las 23:45 (hora de Madrid), y en directo mientras se juega.</li>
         </ul>
+        <h2 class="eq-sub">Noticias</h2>
+        <ul class="creditos">
+          <li>Titulares de ESPN en español y de AS (RSS públicos). Solo el titular, una entradilla corta y el enlace a la noticia original: el texto y las fotos son de cada medio.</li>
+        </ul>
         <h2 class="eq-sub">Diseño</h2>
         <ul class="creditos">
           <li>Tipografías Instrument Serif, Instrument Sans y JetBrains Mono, de Google Fonts (SIL Open Font License).</li>
-          <li>Sistema visual y momentos: skill taste (MIT).</li>
+          <li>Logotipo de scoreHound: propio.</li>
         </ul>
       </div>
     </section>
