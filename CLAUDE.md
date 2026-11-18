@@ -26,8 +26,8 @@ Contrato completo en `docs/data-contract.md`. No cambies la forma de los JSON si
 
 ## Diseño
 - Dirección: **la revista** (ver `ROADMAP.md`). El diseño v1 «Videomarcador» está **descartado**.
-- Skills de diseño (desde el 17 nov 2026): **taste** (`design-taste-frontend`, en `.claude/skills`) manda en la página: su proceso, su reparto (deal) y su revisión final (`gate.mjs`). **Emil Kowalski** (`emil-design-eng`) para el movimiento y el pulido de interacciones, e **Impeccable** para revisar. huashu-design queda retirada. El kit de taste no se sube al repo: se reinstala con `npx skills install` (lee `skills-lock.json`).
-- Movimiento: el del kit de taste (entrada del héroe, capa de hover, momentos) con los criterios de Emil Kowalski; GSAP solo si hace falta algo que el kit no da. Con `prefers-reduced-motion`, todo quieto.
+- Skills de diseño (desde el 18 nov 2026): **interface-design** (`.claude/skills/interface-design`) para la estructura y el sistema de la interfaz (la portada es una pantalla tipo app, inspirada en `inspiration/webinspiration.mp4`); **GSAP** y **Emil Kowalski** (`emil-design-eng`) para el movimiento, e **Impeccable** para revisar. **taste** queda fuera de la estructura (sus reglas prohíben carruseles y piden una sección por pantalla). Las skills se reinstalan con `npx skills install` (lee `skills-lock.json`).
+- Movimiento: con los criterios de Emil Kowalski (ease-out, menos de 300 ms en la interfaz, solo transform y opacity); WAAPI o CSS primero y GSAP solo si hace falta. Con `prefers-reduced-motion`, fundidos simples.
 - Imágenes: solo Wikimedia Commons, Unsplash, Pexels, logos y headshots de ESPN o generadas por IA, cada una con su entrada en el registro de créditos. Cutouts de futbolistas: fotos de Wikimedia Commons con el fondo quitado (CC BY-SA: crédito y misma licencia para el recorte). ESPN no tiene fotos de futbolistas; sí de NBA y NFL.
 - Sonido activado por defecto, control de silencio siempre visible, preferencia en localStorage, efectos libres de derechos con crédito.
 - El nombre de la app se escribe siempre **scoreHound** (s minúscula, H mayúscula).

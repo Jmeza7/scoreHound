@@ -1,0 +1,211 @@
+/* scoreHound, la portada tipo app (skill interface-design).
+   Mundo: un estadio de noche y un sabueso que rastrea. Profundidad: solo bordes en rgba muy bajos
+   sobre una noche que sube en escalones de pocos puntos. Un acento (sangre) y el foco ámbar de los ojos.
+   Escala de tipo 1,25 desde 14 px; base de espaciado 4 px; columna izquierda densa, escenario con aire. */
+.app {
+  --noche: #0a0a09;          /* el fondo: la grada a oscuras */
+  --noche-1: #121210;        /* un escalón: tarjetas y barra */
+  --noche-2: #191917;        /* dos: lo elegido, lo que flota */
+  --noche-3: #22221f;        /* tres: el panel */
+  --marfil: #ece9e2;         /* el texto principal */
+  --marfil-2: #c9c5bc;       /* el de apoyo */
+  --ceniza: #9b978d;         /* metadatos */
+  --ceniza-2: #6f6c65;       /* lo apagado */
+  --sangre: #d8232b;         /* el único acento: lo elegido, lo vivo */
+  --sangre-txt: #ff5c61;     /* el rojo legible para texto */
+  --foco: #f2b33d;           /* la luz de los ojos */
+  --hilo: rgb(236 233 226 / .08);   /* bordes que casi no se ven */
+  --hilo-2: rgb(236 233 226 / .14);
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+  --barra-h: 64px;
+
+  display: block;
+  min-height: 100dvh;
+  background: var(--noche);
+  color: var(--marfil);
+  font: 400 14px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.app :where(h1, h2, h3, p, ol, ul) { margin: 0; }
+.app :where(ol, ul) { list-style: none; padding: 0; }
+.app :where(button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+.app :focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; border-radius: 6px; }
+.app :where(img) { display: block; }
+
+/* ---------------------------------------------------------------- barra */
+.barra {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 32px;
+  height: var(--barra-h); padding: 0 24px;
+  background: var(--noche); border-bottom: 1px solid var(--hilo);
+}
+.barra__logo { font-family: var(--serif); font-size: 26px; color: var(--marfil); text-decoration: none; line-height: 1; }
+.barra__deportes { display: flex; gap: 4px; height: 100%; }
+.pest { position: relative; padding: 0 12px; font-weight: 500; color: var(--ceniza); transition: color 160ms var(--ease); }
+.pest:hover { color: var(--marfil); }
+.pest[aria-selected="true"] { color: var(--marfil); }
+.pest[aria-selected="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: var(--sangre); }
+.barra__fin { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.barra__estado { font-size: 12px; color: var(--ceniza); }
+.barra__buscar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; color: var(--marfil-2); border: 1px solid var(--hilo); }
+.barra__buscar:hover { color: var(--marfil); border-color: var(--hilo-2); }
+.barra__buscar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+/* ---------------------------------------------------------------- tablero: columna · escenario · escudos */
+.tablero {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr) 72px;
+  height: calc(100dvh - var(--barra-h));
+  min-height: 600px;
+}
+
+/* columna izquierda: densa, como la libreta del que rastrea */
+.izq { display: flex; flex-direction: column; gap: 16px; padding: 20px 20px 24px; border-right: 1px solid var(--hilo); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--hilo-2) transparent; }
+.ligas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 12px; }
+.liga { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--ceniza); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.liga img { width: 20px; height: 20px; object-fit: contain; padding: 2px; background: var(--marfil); border-radius: 5px; }
+.liga:hover { color: var(--marfil); }
+.liga[aria-selected="true"] { background: var(--noche-3); color: var(--marfil); box-shadow: 0 0 0 1px var(--hilo-2); }
+.izq__h { display: flex; justify-content: space-between; align-items: baseline; font: 500 12px/1 var(--sans); color: var(--ceniza); padding-top: 4px; }
+.izq__h span { color: var(--ceniza-2); }
+.partidos { display: grid; gap: 6px; }
+.partido {
+  position: relative; display: grid; gap: 6px; width: 100%; padding: 12px 14px 12px 16px;
+  border-radius: 12px; border: 1px solid transparent;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.partido:hover { background: var(--noche-1); }
+.partido[aria-pressed="true"] { background: var(--noche-2); border-color: var(--hilo-2); }
+.partido[aria-pressed="true"]::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 2px; border-radius: 2px; background: var(--sangre); }
+.partido:active { transform: scale(.985); }
+.partido__eq { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.partido__eq img { width: 22px; height: 22px; object-fit: contain; }
+.partido__eq b { font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.partido__eq b.pierde { color: var(--ceniza); font-weight: 400; }
+.partido__m { font: 500 16px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.partido small { padding-left: 32px; font-size: 12px; color: var(--ceniza); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vivo { color: var(--sangre-txt) !important; font-weight: 500; }
+.vivo::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+.vacio { padding: 16px 0; color: var(--ceniza); font-size: 13px; }
+
+.proximo { margin-top: auto; padding: 16px; border: 1px solid var(--hilo); border-radius: 14px; background: var(--noche-1); }
+.proximo__h { font: 500 12px/1 var(--sans); color: var(--ceniza); }
+.proximo__eq { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-weight: 500; }
+.proximo__eq span { color: var(--ceniza); font-weight: 400; }
+.proximo__eq img { width: 20px; height: 20px; object-fit: contain; }
+.proximo__cuenta { display: flex; gap: 16px; margin-top: 14px; }
+.proximo__cuenta span { display: grid; font-size: 11px; color: var(--ceniza); }
+.proximo__cuenta b { font: 500 28px/1 var(--mono); color: var(--marfil); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+
+/* ---------------------------------------------------------------- escenario */
+.escenario { position: relative; overflow: hidden; isolation: isolate; background: #000; }
+.capa { position: absolute; inset: 0; }
+.capa__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.42) saturate(.85) contrast(1.06); }
+.capa__escudos { position: absolute; inset: 0 0 30% 0; display: flex; align-items: center; justify-content: center; gap: clamp(32px, 8vw, 120px); background: radial-gradient(60% 60% at 50% 45%, #1b1a17, #000 75%); }
+.capa__escudos img { width: clamp(110px, 16vw, 230px); height: auto; filter: drop-shadow(0 20px 40px rgb(0 0 0 / .8)); }
+.capa__recorte { position: absolute; right: 6%; bottom: 0; height: min(68%, 560px); width: auto; filter: brightness(.95); -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+/* la luz del sabueso: un foco cálido que se queda sobre lo importante */
+.capa__luz { position: absolute; inset: 0; pointer-events: none; background:
+  radial-gradient(40% 50% at 62% 34%, rgb(255 226 180 / .16), transparent 70%),
+  linear-gradient(0deg, rgb(10 10 9 / .95) 0%, rgb(10 10 9 / .55) 32%, transparent 60%); }
+.capa__texto { position: absolute; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: clamp(24px, 6vh, 56px); max-width: 760px; }
+.capa__ante { font-size: 13px; color: var(--marfil-2); }
+.capa__titular { margin-top: 10px; font: 400 clamp(40px, 5.2vw, 84px)/1 var(--serif); letter-spacing: -0.012em; text-wrap: balance; }
+.capa__marcador { margin-top: 18px; font-size: 16px; color: var(--marfil-2); }
+.capa__marcador b { font: 500 18px/1 var(--mono); color: var(--marfil); padding: 0 6px; font-variant-numeric: tabular-nums; }
+.capa__marcador i { font-style: normal; color: var(--sangre-txt); padding: 0 2px; }
+.capa__porque { margin-top: 10px; font-size: 13px; color: var(--ceniza); max-width: 58ch; }
+.capa__porque::first-letter { text-transform: uppercase; }
+.capa__accion { display: inline-flex; align-items: center; height: 40px; margin-top: 20px; padding: 0 16px; border-radius: 999px; background: var(--sangre); color: #fff; font-weight: 500; text-decoration: none; transition: transform 140ms var(--ease), background-color 160ms var(--ease); }
+.capa__accion:hover { background: #e83a41; }
+.capa__accion:active { transform: scale(.97); }
+.capa--vacia { display: grid; place-items: center; color: var(--ceniza); }
+
+/* la persiana: la escena que se va, cortada en franjas que se retiran por turnos, arriba y abajo */
+.persiana { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.franja { position: absolute; inset: 0; clip-path: inset(0 calc(100% - (var(--f) + 1) * 100% / var(--n)) 0 calc(var(--f) * 100% / var(--n))); animation: franja-sale 560ms var(--ease) both; animation-delay: calc(var(--f) * 40ms); }
+.franja:nth-child(even) { animation-name: franja-sale-abajo; }
+@keyframes franja-sale { to { transform: translateY(-100%); } }
+@keyframes franja-sale-abajo { to { transform: translateY(100%); } }
+
+/* ---------------------------------------------------------------- escudos: la tabla en fila india */
+.escudos { border-left: 1px solid var(--hilo); overflow-y: auto; scrollbar-width: none; }
+.escudos ol { display: grid; gap: 2px; padding: 12px 8px; }
+.escudo { position: relative; display: grid; place-items: center; width: 100%; height: 48px; border-radius: 10px; transition: background-color 160ms var(--ease); }
+.escudo:hover { background: var(--noche-2); }
+.escudo:active { transform: scale(.95); }
+.escudo img { width: 28px; height: 28px; object-fit: contain; }
+.escudo__pos { position: absolute; left: 3px; top: 3px; font: 500 10px/1 var(--mono); color: var(--ceniza-2); }
+.escudo__abr { font-size: 10px; color: var(--ceniza); }
+.escudo.es-fav::after { content: ""; position: absolute; right: 5px; top: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--sangre); }
+
+/* ---------------------------------------------------------------- panel del equipo */
+.ficha { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(420px, 100vw); padding: 0; border: 0; border-left: 1px solid var(--hilo-2); background: var(--noche-3); color: var(--marfil); }
+.ficha::backdrop { background: rgb(0 0 0 / .55); }
+.ficha[open] { animation: panel-entra 240ms var(--ease); }
+@keyframes panel-entra { from { transform: translateX(24px); opacity: 0; } }
+.ficha__hoja { padding: 24px; display: grid; gap: 20px; }
+.ficha__cab { display: flex; align-items: center; gap: 14px; }
+.ficha__cab img { width: 48px; height: 48px; object-fit: contain; }
+.ficha__cab div { flex: 1; }
+.ficha__cab h2 { font: 400 28px/1.05 var(--serif); }
+.ficha__cab p { margin-top: 4px; font-size: 13px; color: var(--ceniza); }
+.ficha__fav, .ficha__cerrar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: var(--ceniza); }
+.ficha__fav:hover, .ficha__cerrar:hover { color: var(--marfil); background: var(--noche-2); }
+.ficha__fav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.ficha__fav[aria-pressed="true"] { color: var(--sangre-txt); }
+.ficha__fav[aria-pressed="true"] svg { fill: var(--sangre); stroke: var(--sangre); }
+.ficha__cerrar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.ficha__cifras { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 1px; margin: 0; background: var(--hilo); border: 1px solid var(--hilo); border-radius: 12px; overflow: hidden; }
+.ficha__cifras div { padding: 10px 12px; background: var(--noche-3); }
+.ficha__cifras dt { font-size: 11px; color: var(--ceniza); }
+.ficha__cifras abbr { text-decoration: none; }
+.ficha__cifras dd { margin: 4px 0 0; font: 500 18px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.ficha h3 { font: 500 12px/1 var(--sans); color: var(--ceniza); }
+.ficha__lista { display: grid; margin-top: -8px; }
+.ficha__lista li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hilo); }
+.ficha__lista li > span:last-child, .ficha__lista li > span:only-child { flex: 1; }
+.ficha__lista small { display: block; font-size: 12px; color: var(--ceniza); }
+.ficha__lista time { font-size: 12px; color: var(--ceniza); white-space: nowrap; }
+.forma { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font: 500 11px/1 var(--mono); background: var(--noche-1); color: var(--ceniza); }
+.forma[data-r="v"] { background: rgb(242 179 61 / .14); color: var(--foco); }
+.forma[data-r="d"] { background: rgb(216 35 43 / .16); color: var(--sangre-txt); }
+
+/* ---------------------------------------------------------------- móvil: escenario arriba, columna debajo, escudos en fila */
+@media (max-width: 1023px) {
+  .barra { gap: 16px; padding: 0 16px; }
+  .barra__estado { display: none; }
+  .tablero { display: flex; flex-direction: column; height: auto; min-height: 0; }
+  .escenario { order: 1; height: min(62svh, 560px); min-height: 380px; }
+  .escudos { order: 2; border: 0; border-bottom: 1px solid var(--hilo); overflow-x: auto; overflow-y: hidden; }
+  .escudos ol { display: flex; gap: 4px; padding: 8px 16px; }
+  .escudo { width: 48px; flex: none; }
+  .izq { order: 3; border: 0; padding: 16px; overflow: visible; }
+  .proximo { margin-top: 8px; }
+  .capa__recorte { right: -8%; height: 52%; bottom: 30%; }
+  .ficha { width: 100vw; border-left: 0; }
+}
+@media (max-width: 479px) {
+  .barra { gap: 8px; }
+  .barra__logo { font-size: 22px; }
+  .pest { padding: 0 8px; }
+  .pest[aria-selected="true"]::after { left: 8px; right: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .franja { animation: franja-funde 200ms linear both; clip-path: none; }
+  .franja:not(:first-child) { display: none; }
+  @keyframes franja-funde { to { opacity: 0; } }
+  .ficha[open] { animation: none; }
+  .partido:active, .escudo:active, .capa__accion:active { transform: none; }
+}
+.escudos__grupo { padding: 12px 8px 4px; font: 500 10px/1.2 var(--sans); color: var(--ceniza-2); text-align: center; }
+.barra__deportes { gap: 8px; }
+@media (max-width: 1023px) {
+  .escudos { display: flex; align-items: center; }
+  .escudos__grupo { padding: 0 4px 0 16px; white-space: nowrap; }
+  .escudos ol { padding-left: 4px; }
+}
