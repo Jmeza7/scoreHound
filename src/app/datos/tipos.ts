@@ -46,7 +46,10 @@ export interface Partido {
 
 export interface VideoResumen {
   titulo: string;
-  mp4: string;
+  /** El .mp4 de ESPN; null si el vídeo es de YouTube (NFL). */
+  mp4: string | null;
+  /** Id de YouTube (resúmenes del canal de la NFL). */
+  youtube?: string;
   poster: string | null;
   web: string | null;
   duracion: number | null;
