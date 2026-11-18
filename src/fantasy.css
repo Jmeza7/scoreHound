@@ -306,3 +306,15 @@
   .fx-tabs__vivo, .dir__estado i { animation: none; }
 }
 
+
+/* ---------------------------------------------------------------- cómo va el matchup (lo visto desde que se abrió la página) */
+.evo { margin: 0; display: grid; gap: 8px; padding: 14px 16px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 18px; }
+.evo__cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 13px; font-weight: 500; }
+.evo__cab small { flex-basis: 100%; font-size: 12px; font-weight: 400; color: var(--ceniza); }
+.evo__a::before, .evo__b::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; border-radius: 2px; vertical-align: middle; }
+.evo__a::before { background: var(--sangre); }
+.evo__b::before { background: color-mix(in oklab, var(--marfil) 55%, transparent); }
+.evo svg { width: 100%; height: 80px; overflow: visible; }
+.evo__linea { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.evo__linea--a { stroke: var(--sangre); }
+.evo__linea--b { stroke: color-mix(in oklab, var(--marfil) 55%, transparent); }

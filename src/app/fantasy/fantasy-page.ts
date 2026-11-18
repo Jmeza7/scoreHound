@@ -182,6 +182,21 @@ export class FantasyPage {
   }
   /** Puntos que acaban de cambiar (destellan un momento con su «+2,4»). */
   protected readonly destellos = signal<ReadonlyMap<string, number>>(new Map());
+  /**
+   * Cómo va el matchup: los totales de los dos equipos cada vez que el directo los cambia, desde que se abrió la
+   * página (Sleeper no da el historial: se dibuja lo que se ha visto, nada inventado). Se vacía al cambiar de matchup.
+   */
+  protected readonly evolucion = signal<{ clave: string; puntos: { a: number; b: number }[] }>({ clave: '', puntos: [] });
+  /** La gráfica de la evolución: dos líneas en un lienzo de 300 × 80, con el máximo arriba. */
+  protected readonly grafica = computed(() => {
+    const ps = this.evolucion().puntos;
+    if (ps.length < 2) return null;
+    const max = Math.max(1, ...ps.flatMap((p) => [p.a, p.b]));
+    const x = (i: number) => (i / (ps.length - 1)) * 300;
+    const y = (v: number) => 76 - (v / max) * 70;
+    const linea = (k: 'a' | 'b') => ps.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(p[k]).toFixed(1)}`).join(' ');
+    return { a: linea('a'), b: linea('b'), n: ps.length };
+  });
   private puntosVistos = new Map<string, number>();
   protected partidoTexto(p: PartidoJugador | null): string {
     if (!p) return 'Sin partido';
@@ -240,6 +255,21 @@ export class FantasyPage {
       untracked(() => {
         this.nflSemana.cargarCalendario(temporada);
         this.nflSemana.cargarJugadores(ids, temporada);
+      });
+    });
+    // La evolución del matchup: un punto nuevo cada vez que cambia alguno de los dos totales.
+    effect(() => {
+      const l = this.lados();
+      const m = this.matchup();
+      if (!l?.a || !l.b || !m) return;
+      const clave = `${this.sleeper.ligaId()}|${this.sleeper.semana()}|${this.verMatchup()}`;
+      const nuevo = { a: l.a.actual, b: l.b.actual };
+      untracked(() => {
+        const ev = this.evolucion();
+        if (ev.clave !== clave) return this.evolucion.set({ clave, puntos: [nuevo] });
+        const ult = ev.puntos.at(-1);
+        if (ult && ult.a === nuevo.a && ult.b === nuevo.b) return;
+        this.evolucion.set({ clave, puntos: [...ev.puntos, nuevo].slice(-120) });
       });
     });
     // Destello de los puntos que cambian con el directo.
