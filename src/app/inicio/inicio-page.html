@@ -19,7 +19,7 @@
     <ol class="partidos">
       @for (p of destacados(); track p.id; let i = $index) {
         <li>
-          <button type="button" class="partido" [class.partido--tanto]="tantoDe(p.id)" [attr.aria-pressed]="i === elegido()" (click)="elegirPartido(i, $event)" [style.--i]="i">
+          <button type="button" class="partido" [class.partido--tanto]="tantoDe(p.id)" [attr.data-tanto]="tantoDe(p.id)?.lado" [attr.aria-pressed]="i === elegido()" (click)="elegirPartido(i, $event)" [style.--i]="i">
             <span class="partido__eq">
               @if (escudo(p.local.equipo); as e) { <img [src]="e" alt="" /> }
               <b [class.pierde]="(p.local.marcador ?? 0) < (p.visitante.marcador ?? 0)">{{ corto(p.local.equipo) }}</b>
@@ -390,13 +390,20 @@
 </ng-template>
 
 <ng-template #capa let-e let-t="titular" let-copia="copia">
-  <div class="capa" [class.capa--foto]="e.foto" [class.capa--tanto]="!copia && tantoDe(e.partido.id)" [attr.data-tanto]="copia ? null : tantoDe(e.partido.id)" [style.--c1]="e.colores[0]" [style.--c2]="e.colores[1]">
-    @if (!copia && tantoDe(e.partido.id); as lado) {
-      <!-- el momento del tanto: un destello con el color del que marca y, en fútbol y NFL, su grito -->
+  <div class="capa" [class.capa--foto]="e.foto" [class.capa--tanto]="!copia && tantoDe(e.partido.id)" [attr.data-tanto]="copia ? null : tantoDe(e.partido.id)?.lado" [style.--c1]="e.colores[0]" [style.--c2]="e.colores[1]">
+    @if (!copia && tantoDe(e.partido.id); as t) {
+      <!-- el momento del tanto: un destello con el color del que marca y, en fútbol y NFL, su grito con el autor -->
       <div class="capa__destello" aria-hidden="true"></div>
-      @if (gritoTanto(e.partido); as grito) {
-        <p class="capa__grito" role="status"><b>{{ grito }}</b><span>{{ corto(lado === 'local' ? e.partido.local.equipo : e.partido.visitante.equipo) }}@if (demoTanto) { (demo) }</span></p>
+      @if (t.grito) {
+        <p class="capa__grito" role="status">
+          <b>{{ t.grito }}</b>
+          <span class="capa__grito-eq">{{ corto(t.lado === 'local' ? e.partido.local.equipo : e.partido.visitante.equipo) }}@if (demoDirecto) { · demo }</span>
+          @if (t.quien) { <span class="capa__grito-quien">{{ t.quien }}</span> }
+        </p>
       }
+    }
+    @if (!copia && e.partido.estado === 'en_juego') {
+      <p class="capa__directo"><i aria-hidden="true"></i>En directo@if (e.partido.detalle) { <span>· {{ e.partido.detalle }}</span> }</p>
     }
     @if (e.foto) {
       <img class="capa__foto" [src]="e.foto.src" [attr.srcset]="e.foto.srcset ?? null" sizes="(min-width: 900px) 80vw, 100vw" [alt]="copia ? '' : e.foto.alt" [style.object-position]="e.foto.pos" />
@@ -409,7 +416,7 @@
     @if (e.credito && !copia) { <p class="capa__credito">{{ e.credito }}</p> }
     <div class="capa__luz" aria-hidden="true"></div>
     <div class="capa__texto">
-      <p class="capa__ante">{{ ligaNombre(e.partido.liga) }}, {{ dia(e.partido.inicio) }}@if (e.partido.estado === 'en_juego') { <span class="vivo"> en juego</span> }</p>
+      <p class="capa__ante">{{ ligaNombre(e.partido.liga) }}, {{ dia(e.partido.inicio) }}</p>
       <h2 class="capa__titular" [id]="copia ? null : 'titular'">{{ t }}</h2>
       @if (e.partido.estado === 'programado') {
         <p class="capa__marcador">{{ corto(e.partido.local.equipo) }} <span class="capa__contra">contra</span> {{ corto(e.partido.visitante.equipo) }}</p>

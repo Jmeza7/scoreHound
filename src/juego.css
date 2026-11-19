@@ -165,7 +165,7 @@ html:has(.juego[open]) { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) { .noche__p:hover { transform: translateY(-3px); border-color: var(--tinte); } }
 .noche__p:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; }
 .noche__p:active { transform: scale(.96); }
-.noche__liga { display: flex; justify-content: space-between; font: 600 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tinte); }
+.noche__liga { display: flex; justify-content: space-between; gap: 6px; white-space: nowrap; overflow: hidden; font: 600 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tinte); }
 .noche__liga i { font-style: normal; color: var(--ceniza); }
 .noche__eq { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; color: var(--ceniza); }
 .noche__eq img, .noche__abr { width: 22px; height: 22px; object-fit: contain; }
