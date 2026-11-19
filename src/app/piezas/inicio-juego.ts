@@ -57,19 +57,11 @@ const DURACION_SALIDA = 340;
         <!-- «Mientras dormías»: los resultados de la noche de todos los deportes, como el marcador final de un juego -->
         <section class="noche" aria-labelledby="noche-h">
           <div class="noche__cab">
-            @if (n.titulo === 'Mientras dormías') {
-              <!-- el sabueso de la intro, dormido, que se despierta de golpe al ver los resultados -->
-              <span class="noche__hound" aria-hidden="true">
-                <img src="img/logo/scorehound-480.webp" alt="" width="480" height="270" />
-                <i class="noche__parpado noche__parpado--i"></i><i class="noche__parpado noche__parpado--d"></i>
-                <i class="noche__brillo noche__brillo--i"></i><i class="noche__brillo noche__brillo--d"></i>
-                <b class="noche__z">z</b><b class="noche__z noche__z--2">z</b><b class="noche__z noche__z--3">Z</b>
-                <b class="noche__susto">!</b>
-              </span>
-              <h2 class="noche__h" id="noche-h">{{ n.titulo }}</h2>
+            @if (n.titulo === 'Lo último') {
+              <!-- «Lo último», con las dos oes convertidas en los ojos del logo (rasgados, naranjas, con la pupila en rendija) -->
+              <h2 class="noche__h" id="noche-h"><span class="sr-only">Lo último</span><span aria-hidden="true">L<svg class="noche__o noche__o--i" viewBox="0 0 40 24"><path class="noche__o-iris" d="M2 3 L38 19 Q31 23.5 20 22 Q7 20 2 3 Z" /><path class="noche__o-pupila" d="M21 10 Q17.5 14.5 21.5 19" /></svg> últim<svg class="noche__o noche__o--d" viewBox="0 0 40 24"><path class="noche__o-iris" d="M38 3 L2 19 Q9 23.5 20 22 Q33 20 38 3 Z" /><path class="noche__o-pupila" d="M19 10 Q22.5 14.5 18.5 19" /></svg></span></h2>
             } @else {
-              <!-- «Lo último», con las dos oes convertidas en los ojos del sabueso, que miran a un lado y a otro -->
-              <h2 class="noche__h noche__h--ojos" id="noche-h"><span class="sr-only">Lo último</span><span aria-hidden="true">L<i class="noche__o"><i></i></i> últim<i class="noche__o"><i></i></i></span></h2>
+              <h2 class="noche__h" id="noche-h">{{ n.titulo }}</h2>
             }
             <small class="noche__n">{{ n.partidos.length }} {{ n.partidos.length === 1 ? 'resultado' : 'resultados' }} · {{ n.horas }}</small>
           </div>
