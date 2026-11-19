@@ -16,6 +16,12 @@ export function titular(p: Partido, eq: (id: string) => Equipo | undefined): str
     // El local primero, como en el resto del escenario («Texans contra Colts»): en fútbol «recibe al», en la NBA y la NFL «reciben a los».
     return deporte === 'futbol' ? `${local} recibe al ${visit}` : deporte === 'lol' ? `${local} contra ${visit}` : `Los ${local} reciben a los ${visit}`;
   }
+  // En juego: cómo va, nada de lo que solo se sabe al final.
+  if (p.estado === 'en_juego') {
+    if (l === v) return `Empate a ${l} entre ${local} y ${visit}`;
+    const [gana, a, b] = l > v ? [local, l, v] : [visit, v, l];
+    return deporte === 'futbol' ? `Gana el ${gana} ${a}–${b}` : deporte === 'lol' ? `${gana} va ${a}–${b}` : `Ganan los ${gana} ${a}–${b}`;
+  }
   // LoL: una serie al mejor de 1, 3 o 5; en una final, quién la gana.
   if (deporte === 'lol') {
     const [gana, pierde, a, b] = l > v ? [local, visit, l, v] : [visit, local, v, l];

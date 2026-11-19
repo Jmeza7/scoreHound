@@ -1,6 +1,32 @@
 import { DOCUMENT, DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { SonidoService } from './sonido.service';
-import { Partido, RespuestaDirecto } from './tipos';
+import { EventoPartido, INFO_LIGA, Partido, RespuestaDirecto } from './tipos';
+import { PartidoDetalleService } from './partido-detalle.service';
+
+/** Un tanto en directo: quién marca (el lado, para su color) y, si se sabe, el grito y el autor («Simeone · 10'»). */
+export interface Tanto {
+  lado: 'local' | 'visitante';
+  grito: string | null;
+  quien: string | null;
+}
+
+const ANOTA_FUTBOL = new Set(['gol', 'gol_propia', 'penalti']);
+const ANOTA_NFL = new Set(['td', 'fg', 'safety', 'dos']);
+
+/** El grito y el autor de una jugada de anotación (de /api/partido). */
+export function gritoDe(e: EventoPartido): { grito: string; quien: string | null } {
+  const grito = { gol: '¡Gol!', penalti: '¡Gol de penalti!', gol_propia: '¡Gol en propia!', td: '¡Touchdown!', fg: '¡Field goal!', safety: '¡Safety!', dos: '¡Conversión de dos!' }[e.tipo as string] ?? '¡Anotan!';
+  // En la NFL ESPN no da el jugador suelto: va al principio de la jugada («Cam Skattebo 1 Yd Rush…»).
+  const jugador = e.jugador ?? e.texto?.match(/^([A-Z][\w.'-]+(?: [A-Z][\w.'-]+)+?) \d/)?.[1] ?? null;
+  const quien = [jugador, e.minuto].filter(Boolean).join(' · ');
+  return { grito, quien: quien || null };
+}
+
+/** La última jugada de anotación de un partido, si su deporte las tiene (fútbol y NFL). */
+export function ultimaAnotacion(eventos: EventoPartido[], deporte: string): EventoPartido | null {
+  const vale = deporte === 'futbol' ? ANOTA_FUTBOL : deporte === 'nfl' ? ANOTA_NFL : null;
+  return vale ? [...eventos].reverse().find((e) => vale.has(e.tipo)) ?? null : null;
+}
 
 const CADA_MS = 30_000;
 const REVISA_MS = 60_000;
@@ -15,19 +41,23 @@ const HORA = 3_600_000;
 export class DirectoService {
   private readonly doc = inject(DOCUMENT);
   private readonly sonido = inject(SonidoService);
+  private readonly detalles = inject(PartidoDetalleService);
   private readonly ultima = signal<RespuestaDirecto | null>(null);
+  /** ?demo=directo: un partido ya jugado repetido como si fuera en directo (encima de lo real). */
+  private readonly simulados = signal<ReadonlyMap<string, Partido>>(new Map());
 
-  /** Partidos de hoy tal como llegan del directo, por id. */
+  /** Partidos de hoy tal como llegan del directo, por id (y los de la demostración, si la hay). */
   readonly porId = computed(() => {
     const m = new Map<string, Partido>();
     for (const lista of Object.values(this.ultima()?.ligas ?? {})) for (const p of lista ?? []) m.set(p.id, p);
+    for (const [id, p] of this.simulados()) m.set(id, p);
     return m;
   });
   readonly actualizadoEn = computed(() => this.ultima()?.actualizadoEn ?? null);
   /** Ids de partidos cuyo marcador acaba de cambiar (para destacarlos un momento). */
   readonly cambiados = signal<ReadonlySet<string>>(new Set());
-  /** Quién acaba de marcar en cada partido que ha cambiado (4 s): para el destello con su color. */
-  readonly tantos = signal<ReadonlyMap<string, 'local' | 'visitante'>>(new Map());
+  /** Quién acaba de marcar en cada partido que ha cambiado (4 s): el destello con su color, el grito y el autor. */
+  readonly tantos = signal<ReadonlyMap<string, Tanto>>(new Map());
 
   private partidos: () => Partido[] = () => [];
   private temporizador: ReturnType<typeof setTimeout> | null = null;
@@ -92,12 +122,14 @@ export class DirectoService {
   private marcarCambios(nuevo: RespuestaDirecto): void {
     const cambiados = new Set<string>();
     const lados = new Map<string, 'local' | 'visitante'>();
+    const porId = new Map<string, Partido>();
     for (const lista of Object.values(nuevo.ligas)) {
       for (const p of lista ?? []) {
         const m = `${p.local.marcador}-${p.visitante.marcador}`;
         const antes = this.previos.get(p.id);
         if (antes !== undefined && antes !== m) {
           cambiados.add(p.id);
+          porId.set(p.id, p);
           const [l, v] = antes.split('-').map(Number);
           lados.set(p.id, (p.local.marcador ?? 0) - (l || 0) >= (p.visitante.marcador ?? 0) - (v || 0) ? 'local' : 'visitante');
         }
@@ -105,23 +137,46 @@ export class DirectoService {
       }
     }
     if (!cambiados.size) return;
-    this.sonido.tanto();
-    this.cambiados.set(cambiados);
-    this.tantos.set(lados);
-    setTimeout(() => {
-      this.cambiados.set(new Set());
-      this.tantos.set(new Map());
-    }, 4_000);
+    const tantos = new Map<string, Tanto>();
+    for (const [id, lado] of lados) {
+      const dep = INFO_LIGA[porId.get(id)!.liga].deporte;
+      tantos.set(id, { lado, grito: dep === 'futbol' ? '¡Gol!' : dep === 'nfl' ? '¡Anotan!' : null, quien: null });
+    }
+    this.anunciar(cambiados, tantos, [...porId.values()].map((p) => INFO_LIGA[p.liga].deporte));
+    // Quién ha marcado: la última jugada de anotación del partido (/api/partido, con caché de 30 s en el CDN).
+    for (const p of porId.values()) {
+      const dep = INFO_LIGA[p.liga].deporte;
+      if (dep !== 'futbol' && dep !== 'nfl') continue;
+      void this.detalles.cargar(p, true).then((d) => {
+        const e = d ? ultimaAnotacion(d.eventos, dep) : null;
+        const t = this.tantos().get(p.id);
+        if (e && t) this.tantos.update((m) => new Map(m).set(p.id, { ...t, ...gritoDe(e) }));
+      });
+    }
   }
 
-  /** ?demo=tanto: el destello de un tanto sobre un partido, sin tocar su marcador (solo para verlo). */
-  simularTanto(id: string, lado: 'local' | 'visitante'): void {
-    this.cambiados.set(new Set([id]));
-    this.tantos.set(new Map([[id, lado]]));
-    this.sonido.tanto();
-    setTimeout(() => {
+  /** El destello y el sonido de uno o varios tantos (4 s). El gol y el TD suenan con el efecto de su deporte. */
+  private anunciar(cambiados: Set<string>, tantos: Map<string, Tanto>, deportes: string[]): void {
+    const gol = deportes.find((d) => d === 'futbol' || d === 'nfl');
+    if (gol) this.sonido.gol(gol as 'futbol' | 'nfl');
+    else this.sonido.tanto();
+    this.cambiados.set(cambiados);
+    this.tantos.set(tantos);
+    clearTimeout(this.apagar);
+    this.apagar = setTimeout(() => {
       this.cambiados.set(new Set());
       this.tantos.set(new Map());
     }, 4_000);
   }
+  private apagar: ReturnType<typeof setTimeout> | undefined;
+
+  /** ?demo=directo: pone un partido «en directo» (sus datos simulados) y, si trae tanto, lo anuncia. */
+  simular(p: Partido, tanto: Tanto | null): void {
+    this.simulados.update((m) => new Map(m).set(p.id, p));
+    if (tanto) this.anunciar(new Set([p.id]), new Map([[p.id, tanto]]), [INFO_LIGA[p.liga].deporte]);
+  }
+  finSimulacion(): void {
+    this.simulados.set(new Map());
+  }
+
 }

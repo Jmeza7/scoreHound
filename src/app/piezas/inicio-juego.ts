@@ -107,7 +107,7 @@ export class InicioJuego {
   /**
    * «Mientras dormías»: lo terminado en las últimas 14 horas en todas las competiciones, de lo más importante a lo
    * menos (como la portada), como mucho 10. Por la mañana se titula «Mientras dormías»; el resto del día, «Lo último».
-   * Si en 14 horas no hay nada, mira 48; si tampoco, no sale.
+   * Si en 14 horas no hay nada, mira 48; si tampoco, no sale. Los deportes se reparten por turnos (ver abajo).
    */
   protected readonly noche = computed(() => {
     if (this.store.carga() !== 'listo') return null;
@@ -116,15 +116,25 @@ export class InicioJuego {
     let lista = finales(14);
     if (!lista.length) lista = finales(48);
     if (!lista.length) return null;
-    lista = [...lista].sort((a, b) => (b.importancia?.puntos ?? 0) - (a.importancia?.puntos ?? 0) || b.inicio.localeCompare(a.inicio)).slice(0, 10);
+    // Reparto por deportes: lo más importante de cada uno primero y luego el resto, por turnos, hasta 10. Así una
+    // noche cargada de NBA no deja fuera la jornada de LaLiga ni el domingo de la NFL.
+    const orden = (a: Partido, b: Partido) => (b.importancia?.puntos ?? 0) - (a.importancia?.puntos ?? 0) || b.inicio.localeCompare(a.inicio);
+    const grupos = new Map<string, Partido[]>();
+    for (const p of [...lista].sort(orden)) grupos.set(INFO_LIGA[p.liga].deporte, [...(grupos.get(INFO_LIGA[p.liga].deporte) ?? []), p]);
+    const colas = [...grupos.values()].sort((x, y) => orden(x[0], y[0]));
+    const repartido: Partido[] = [];
+    while (repartido.length < 10 && colas.some((c) => c.length)) for (const c of colas) if (c.length && repartido.length < 10) repartido.push(c.shift()!);
+    lista = repartido;
     const h = Number(new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: 'numeric', hourCycle: 'h23' }).format(ahora));
     return { titulo: h >= 5 && h < 14 && finales(14).length ? 'Mientras dormías' : 'Lo último', partidos: lista };
   });
   protected deporteDe(p: Partido): string {
     return INFO_LIGA[p.liga].deporte;
   }
+  /** La etiqueta de la ficha: la competición; en LoL, «LoL» y la liga (Internacional no cabe junto a «Final»). */
   protected ligaCorta(p: Partido): string {
-    return INFO_LIGA[p.liga].corto;
+    const i = INFO_LIGA[p.liga];
+    return i.deporte === 'lol' ? (p.liga === 'lolint' ? 'LoL' : `LoL ${i.corto}`) : i.corto;
   }
   protected escudo(id: string): string | null {
     return this.store.equipo(id)?.escudo ?? null;

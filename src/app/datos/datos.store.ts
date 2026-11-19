@@ -157,7 +157,8 @@ export class DatosStore {
     const vivos = this.directo.porId();
     return Object.values(this.calendarios()).flatMap((c) => c!.partidos.map((p) => {
       const v = vivos.get(p.id);
-      return v ? { ...p, ...v, importancia: p.importancia } : p;
+      // La importancia (y sus motivos) es de partidos terminados: mientras se juega no se arrastra la del calendario.
+      return v ? { ...p, ...v, importancia: v.estado === 'final' ? p.importancia : undefined } : p;
     }));
   });
 

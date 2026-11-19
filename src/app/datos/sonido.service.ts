@@ -139,6 +139,14 @@ export class SonidoService {
     [523, 659, 784, 1047].forEach((f, i) => this.nota(a.ctx, a.t + i * 0.09, f, i === 3 ? 0.35 : 0.14, 0.15));
   }
 
+  /** Un gol o un TD en directo: el efecto de ese deporte (el de sus botones); si no hay archivo, las dos notas. */
+  gol(d: Deporte): void {
+    this.ultimoClic = performance.now();
+    void this.efecto(d, 'clic').then((sonado) => {
+      if (!sonado) this.tanto();
+    });
+  }
+
   /** Un marcador que cambia en directo: dos notas cortas. */
   tanto(): void {
     const a = this.listo();
