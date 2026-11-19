@@ -846,3 +846,37 @@ html[data-deporte="lol"] .app img[src*="nocookie"] { filter: drop-shadow(0 0 1px
   .ficha__fav[aria-pressed="true"] svg, .ficha__fav[aria-pressed="true"]::after { animation: none; }
   .liga:active, .fondo__liga:active, .pest:active, .segmento button:active, .ficha__pestanas button:active, .ficha__fav:active, .ficha__cerrar:active { transform: none; }
 }
+
+/* ---------------------------------------------------------------- el momento del tanto en directo */
+.capa__destello { position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(60% 70% at 50% 40%, color-mix(in oklab, var(--tc, var(--sangre)) 70%, transparent), transparent 70%); animation: tanto-destello 1.6s cubic-bezier(.33, 1, .68, 1) both; }
+.capa[data-tanto="local"] { --tc: var(--c1); }
+.capa[data-tanto="visitante"] { --tc: var(--c2); }
+@keyframes tanto-destello { 0% { opacity: 0; transform: scale(.9); } 12% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.15); } }
+.capa--tanto .capa__escudos img:nth-child(1) { animation: tanto-escudo 700ms cubic-bezier(.34, 1.56, .64, 1); }
+.capa[data-tanto="visitante"] .capa__escudos img:nth-child(1) { animation: none; }
+.capa[data-tanto="visitante"] .capa__escudos img:nth-child(2) { animation: tanto-escudo 700ms cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes tanto-escudo { 0% { transform: scale(1); } 35% { transform: scale(1.22); } 100% { transform: scale(1); } }
+.capa--tanto .capa__marcador b { animation: tanto-marcador 900ms ease-out; }
+@keyframes tanto-marcador { 0%, 100% { text-shadow: none; } 25% { text-shadow: 0 0 18px var(--tc, var(--sangre)); } }
+/* el grito ocupa el hueco de los escudos, que se apagan mientras dura (como el «GOAL» de un videojuego) */
+.capa__grito { position: absolute; z-index: 4; inset: 0 0 30% 0; display: grid; place-content: center; justify-items: center; gap: 6px; pointer-events: none; animation: tanto-grito 2.4s cubic-bezier(.33, 1, .68, 1) both; }
+.capa--foto .capa__grito { inset: 0 0 48% 0; }
+.capa--tanto .capa__escudos { animation: tanto-escudos 2.4s ease-out both; }
+@keyframes tanto-escudos { 0% { opacity: 1; } 10%, 78% { opacity: .14; } 100% { opacity: 1; } }
+@media (max-width: 639px) { .capa__grito, .capa--foto .capa__grito { inset: 3% 0 auto 0; height: 17%; } }
+.capa__grito b { font: 400 clamp(52px, 9vw, 112px)/.9 var(--serif); color: var(--marfil); text-shadow: 0 6px 30px rgb(0 0 0 / .6), 0 0 40px var(--tc, var(--sangre)); letter-spacing: -.02em; }
+.capa__grito span { font: 600 13px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--marfil-2); }
+@keyframes tanto-grito { 0% { opacity: 0; transform: scale(.6); } 14% { opacity: 1; transform: scale(1.06); } 22% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-12px); } }
+.partido--tanto { animation: tanto-fila 1.4s ease-out; }
+@keyframes tanto-fila { 0%, 100% { box-shadow: none; } 20% { box-shadow: inset 0 0 0 1px var(--sangre), 0 0 24px color-mix(in oklab, var(--sangre) 45%, transparent); } }
+
+/* ---------------------------------------------------------------- el partido de la lista se convierte en escenario (View Transition) */
+html.vt-partido::view-transition-group(vt-local), html.vt-partido::view-transition-group(vt-visitante) { animation-duration: 460ms; animation-timing-function: cubic-bezier(.33, 1, .68, 1); }
+html.vt-partido::view-transition-group(vt-visitante) { animation-delay: 30ms; }
+html.vt-partido::view-transition-old(root), html.vt-partido::view-transition-new(root) { animation-duration: 260ms; }
+.capa--vacia .sabueso { max-width: 32ch; }
+@media (prefers-reduced-motion: reduce) {
+  .capa__destello, .capa__grito { animation-duration: 1ms; }
+  .capa--tanto .capa__escudos img, .capa--tanto .capa__marcador b, .partido--tanto { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .capa__grito { animation: tanto-grito-fijo 2.4s linear both; } @keyframes tanto-grito-fijo { 0%, 85% { opacity: 1; } 100% { opacity: 0; } } }

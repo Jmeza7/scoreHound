@@ -15,6 +15,7 @@ import { usarMarcaDeporte } from '../piezas/marca-deporte';
 import { Cifra, puntosFantasy } from '../piezas/cifra';
 import { CaraJugador } from '../piezas/cara-jugador';
 import { IconoJugada } from '../piezas/icono-jugada';
+import { Sabueso } from '../piezas/sabueso';
 import { logoNfl } from '../datos/nfl-imagenes';
 
 type Vista = 'liga' | 'directo' | 'tendencias' | 'noticias';
@@ -67,7 +68,7 @@ async function json<T>(url: string): Promise<T | null> {
   selector: 'main[sh-fantasy]',
   host: { id: 'top', class: 'app fantasy' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Barra, Pie, PasoSemana, Cifra, CaraJugador, IconoJugada],
+  imports: [Barra, Pie, PasoSemana, Cifra, CaraJugador, IconoJugada, Sabueso],
   templateUrl: './fantasy-page.html',
 })
 export class FantasyPage {

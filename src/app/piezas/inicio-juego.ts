@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { InicioJuegoService } from '../datos/inicio-juego.service';
+import { DatosStore } from '../datos/datos.store';
+import { INFO_LIGA, Partido } from '../datos/tipos';
 
 interface Carta {
   id: 'futbol' | 'nba' | 'nfl' | 'fantasy' | 'lol';
@@ -51,6 +53,28 @@ const DURACION_SALIDA = 340;
         </div>
       </div>
       <h1 class="sr-only">scoreHound</h1>
+      @if (noche(); as n) {
+        <!-- «Mientras dormías»: los resultados de la noche de todos los deportes, como el marcador final de un juego -->
+        <section class="noche" aria-labelledby="noche-h">
+          <h2 class="noche__h" id="noche-h"><span>{{ n.titulo }}</span><small>{{ n.partidos.length }} {{ n.partidos.length === 1 ? 'resultado' : 'resultados' }}</small></h2>
+          <ul class="noche__lista" role="list">
+            @for (p of n.partidos; track p.id; let i = $index) {
+              <li [style.--i]="i">
+                <button type="button" class="noche__p" [attr.data-deporte]="deporteDe(p)" (click)="$event.stopPropagation(); abrirPartido(p)" [attr.aria-label]="resumen(p)">
+                  <span class="noche__liga">{{ ligaCorta(p) }}<i>Final</i></span>
+                  @for (l of lados; track l) {
+                    <span class="noche__eq" [class.noche__eq--gana]="gana(p, l)">
+                      @if (escudo(p[l].equipo); as s) { <img [src]="s" alt="" /> } @else { <span class="noche__abr">{{ abrev(p[l].equipo) }}</span> }
+                      <b>{{ abrev(p[l].equipo) }}</b>
+                      <span class="noche__m">{{ p[l].marcador }}</span>
+                    </span>
+                  }
+                </button>
+              </li>
+            }
+          </ul>
+        </section>
+      }
       <p class="juego__pide"><span>Elige dónde entrar</span></p>
       <ul class="juego__cartas" role="list" (keydown)="flechas($event)">
         @for (c of cartas; track c.id; let i = $index) {
@@ -77,6 +101,54 @@ const DURACION_SALIDA = 340;
 export class InicioJuego {
   private readonly servicio = inject(InicioJuegoService);
   private readonly router = inject(Router);
+  private readonly store = inject(DatosStore);
+  protected readonly lados = ['local', 'visitante'] as const;
+
+  /**
+   * «Mientras dormías»: lo terminado en las últimas 14 horas en todas las competiciones, de lo más importante a lo
+   * menos (como la portada), como mucho 10. Por la mañana se titula «Mientras dormías»; el resto del día, «Lo último».
+   * Si en 14 horas no hay nada, mira 48; si tampoco, no sale.
+   */
+  protected readonly noche = computed(() => {
+    if (this.store.carga() !== 'listo') return null;
+    const ahora = Date.now();
+    const finales = (horas: number) => this.store.todos().filter((p) => p.estado === 'final' && ahora - Date.parse(p.inicio) <= horas * 3_600_000 && Date.parse(p.inicio) <= ahora);
+    let lista = finales(14);
+    if (!lista.length) lista = finales(48);
+    if (!lista.length) return null;
+    lista = [...lista].sort((a, b) => (b.importancia?.puntos ?? 0) - (a.importancia?.puntos ?? 0) || b.inicio.localeCompare(a.inicio)).slice(0, 10);
+    const h = Number(new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: 'numeric', hourCycle: 'h23' }).format(ahora));
+    return { titulo: h >= 5 && h < 14 && finales(14).length ? 'Mientras dormías' : 'Lo último', partidos: lista };
+  });
+  protected deporteDe(p: Partido): string {
+    return INFO_LIGA[p.liga].deporte;
+  }
+  protected ligaCorta(p: Partido): string {
+    return INFO_LIGA[p.liga].corto;
+  }
+  protected escudo(id: string): string | null {
+    return this.store.equipo(id)?.escudo ?? null;
+  }
+  protected abrev(id: string): string {
+    const e = this.store.equipo(id);
+    return e?.abrev || e?.corto || '?';
+  }
+  protected gana(p: Partido, l: 'local' | 'visitante'): boolean {
+    const yo = p[l].marcador ?? 0;
+    const el = p[l === 'local' ? 'visitante' : 'local'].marcador ?? 0;
+    return yo > el;
+  }
+  protected resumen(p: Partido): string {
+    const n = (id: string) => this.store.equipo(id)?.nombre ?? '?';
+    return `${INFO_LIGA[p.liga].nombre}: ${n(p.local.equipo)} ${p.local.marcador}, ${n(p.visitante.equipo)} ${p.visitante.marcador}. Abrir el partido`;
+  }
+  /** Un resultado de la noche lleva a su partido en la portada (?d= y ?p=), con la misma salida que una carta. */
+  protected abrirPartido(p: Partido): void {
+    if (this.elegida()) return;
+    this.elegida.set(INFO_LIGA[p.liga].deporte as Carta['id']);
+    void this.router.navigate(['/'], { queryParams: { d: INFO_LIGA[p.liga].deporte, p: p.id } });
+    this.temporizador = setTimeout(() => this.cerrar(), reducido() ? 120 : DURACION_SALIDA);
+  }
   private readonly dlg = viewChild.required<ElementRef<HTMLDialogElement>>('dlg');
   private readonly marca = viewChild.required<ElementRef<HTMLElement>>('marca');
   protected readonly cartas = CARTAS;

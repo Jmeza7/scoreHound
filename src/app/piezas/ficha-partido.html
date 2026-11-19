@@ -31,9 +31,9 @@
 
   <div class="fp__panel" id="fp-panel" role="tabpanel">
     @if (d === undefined) {
-      <p class="vacio">Cargando el partido…</p>
+      <sh-sabueso texto="Rastreando el partido…" />
     } @else if (d === null) {
-      <p class="vacio">No se han podido cargar las estadísticas de este partido. Prueba otra vez en un rato.</p>
+      <sh-sabueso modo="duerme" texto="No se han podido cargar las estadísticas de este partido. Prueba otra vez en un rato." />
     } @else {
       @switch (pestana()) {
         @case ('resumen') {

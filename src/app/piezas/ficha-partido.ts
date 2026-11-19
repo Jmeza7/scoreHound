@@ -3,6 +3,7 @@ import { DatosStore } from '../datos/datos.store';
 import { dia, hora } from '../datos/formato';
 import { PartidoDetalleService } from '../datos/partido-detalle.service';
 import { DetallePartido, EventoPartido, INFO_LIGA, Partido } from '../datos/tipos';
+import { Sabueso } from './sabueso';
 
 type Pestana = 'resumen' | 'equipos' | 'jugadores';
 
@@ -15,6 +16,7 @@ type Pestana = 'resumen' | 'equipos' | 'jugadores';
 @Component({
   selector: 'sh-ficha-partido',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Sabueso],
   templateUrl: './ficha-partido.html',
 })
 export class FichaPartido {

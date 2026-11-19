@@ -26,6 +26,8 @@ export class DirectoService {
   readonly actualizadoEn = computed(() => this.ultima()?.actualizadoEn ?? null);
   /** Ids de partidos cuyo marcador acaba de cambiar (para destacarlos un momento). */
   readonly cambiados = signal<ReadonlySet<string>>(new Set());
+  /** Quién acaba de marcar en cada partido que ha cambiado (4 s): para el destello con su color. */
+  readonly tantos = signal<ReadonlyMap<string, 'local' | 'visitante'>>(new Map());
 
   private partidos: () => Partido[] = () => [];
   private temporizador: ReturnType<typeof setTimeout> | null = null;
@@ -89,17 +91,37 @@ export class DirectoService {
 
   private marcarCambios(nuevo: RespuestaDirecto): void {
     const cambiados = new Set<string>();
+    const lados = new Map<string, 'local' | 'visitante'>();
     for (const lista of Object.values(nuevo.ligas)) {
       for (const p of lista ?? []) {
         const m = `${p.local.marcador}-${p.visitante.marcador}`;
         const antes = this.previos.get(p.id);
-        if (antes !== undefined && antes !== m) cambiados.add(p.id);
+        if (antes !== undefined && antes !== m) {
+          cambiados.add(p.id);
+          const [l, v] = antes.split('-').map(Number);
+          lados.set(p.id, (p.local.marcador ?? 0) - (l || 0) >= (p.visitante.marcador ?? 0) - (v || 0) ? 'local' : 'visitante');
+        }
         this.previos.set(p.id, m);
       }
     }
     if (!cambiados.size) return;
     this.sonido.tanto();
     this.cambiados.set(cambiados);
-    setTimeout(() => this.cambiados.set(new Set()), 4_000);
+    this.tantos.set(lados);
+    setTimeout(() => {
+      this.cambiados.set(new Set());
+      this.tantos.set(new Map());
+    }, 4_000);
+  }
+
+  /** ?demo=tanto: el destello de un tanto sobre un partido, sin tocar su marcador (solo para verlo). */
+  simularTanto(id: string, lado: 'local' | 'visitante'): void {
+    this.cambiados.set(new Set([id]));
+    this.tantos.set(new Map([[id, lado]]));
+    this.sonido.tanto();
+    setTimeout(() => {
+      this.cambiados.set(new Set());
+      this.tantos.set(new Map());
+    }, 4_000);
   }
 }

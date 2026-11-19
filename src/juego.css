@@ -145,3 +145,41 @@ html:has(.juego[open]) { overflow: hidden; }
   .juego--intro, .juego--menu { animation: j-aparece 200ms ease-out both; }
   .juego--sale { animation: j-sale 120ms linear both; }
 }
+
+/* ---------------------------------------------------------------- «Mientras dormías»: el marcador final de la noche, en fichas de juego */
+.noche { width: min(1080px, 100%); display: grid; gap: 10px; z-index: 1; }
+.noche__h { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 0; font: 500 12px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--marfil); }
+.noche__h small { font-size: 11px; letter-spacing: .08em; color: var(--ceniza); text-transform: none; }
+.noche__lista { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; margin: 0 -16px; padding-inline: 16px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.noche__lista li { flex: none; scroll-snap-align: start; }
+.noche__p {
+  --tinte: #fd4610;
+  position: relative; display: grid; gap: 6px; width: 148px; padding: 10px 12px 12px; border-radius: 14px; text-align: left;
+  background: linear-gradient(180deg, var(--noche-2), var(--noche-1)); border: 1px solid var(--hilo-2);
+  box-shadow: inset 0 2px 0 var(--tinte);
+  transition: transform 160ms var(--ease), border-color 160ms var(--ease);
+}
+.noche__p[data-deporte="nba"] { --tinte: #f0a019; }
+.noche__p[data-deporte="nfl"] { --tinte: #ee4559; }
+.noche__p[data-deporte="lol"] { --tinte: #c79b3b; }
+@media (hover: hover) and (pointer: fine) { .noche__p:hover { transform: translateY(-3px); border-color: var(--tinte); } }
+.noche__p:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; }
+.noche__p:active { transform: scale(.96); }
+.noche__liga { display: flex; justify-content: space-between; font: 600 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tinte); }
+.noche__liga i { font-style: normal; color: var(--ceniza); }
+.noche__eq { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; color: var(--ceniza); }
+.noche__eq img, .noche__abr { width: 22px; height: 22px; object-fit: contain; }
+.noche__abr { display: grid; place-items: center; font: 600 8px/1 var(--mono); border-radius: 6px; background: var(--noche-3); }
+.noche__eq b { font: 600 13px/1 var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.noche__m { font: 600 18px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.noche__eq--gana { color: var(--marfil); }
+.noche__eq--gana .noche__m { color: var(--marfil); }
+/* intro: las fichas entran desde la derecha, una tras otra, justo antes que las cartas; en el menú, rápido */
+.juego--intro .noche__h { animation: j-aparece 300ms var(--ease) 2550ms both; }
+.juego--intro .noche__lista li { animation: j-ficha-noche 420ms cubic-bezier(.33, 1, .68, 1) calc(2550ms + var(--i) * 60ms) both; }
+.juego--menu .noche__h { animation: j-aparece 240ms var(--ease) both; }
+.juego--menu .noche__lista li { animation: j-ficha-noche 320ms cubic-bezier(.33, 1, .68, 1) calc(var(--i) * 40ms) both; }
+@keyframes j-ficha-noche { from { opacity: 0; transform: translateX(40px); } }
+@media (min-width: 900px) { .noche__lista { justify-content: center; flex-wrap: wrap; overflow: visible; margin: 0; padding: 4px 0 8px; } }
+@media (max-width: 899px) { .juego:has(.noche) .juego__marca { width: min(240px, 52vw); } .juego:has(.noche) { gap: 14px; } }
+@media (prefers-reduced-motion: reduce) { .noche__lista li, .noche__h { animation: none !important; } }
