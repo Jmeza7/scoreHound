@@ -1,5 +1,6 @@
 // El titular de una historia, sacado SOLO de los datos del partido (nada inventado):
-// el doblete, la remontada, la estrella o, si no hay nada especial, el marcador. Sin jugar, quién recibe a quién.
+// el doblete, la remontada, la estrella o, si no hay nada especial, quién gana. Sin jugar, quién recibe a quién.
+// El resultado no va en el titular: se ve en grande entre los dos escudos del escenario.
 import { Equipo, INFO_LIGA, Partido } from '../datos/tipos';
 
 export function titular(p: Partido, eq: (id: string) => Equipo | undefined): string {
@@ -18,14 +19,14 @@ export function titular(p: Partido, eq: (id: string) => Equipo | undefined): str
   }
   // En juego: cómo va, nada de lo que solo se sabe al final.
   if (p.estado === 'en_juego') {
-    if (l === v) return `Empate a ${l} entre ${local} y ${visit}`;
-    const [gana, a, b] = l > v ? [local, l, v] : [visit, v, l];
-    return deporte === 'futbol' ? `Gana el ${gana} ${a}–${b}` : deporte === 'lol' ? `${gana} va ${a}–${b}` : `Ganan los ${gana} ${a}–${b}`;
+    if (l === v) return deporte === 'futbol' && l === 0 ? `${local} y ${visit}, sin goles` : `Empate entre ${local} y ${visit}`;
+    const gana = l > v ? local : visit;
+    return deporte === 'futbol' ? `Gana el ${gana}` : deporte === 'lol' ? `${gana} va por delante` : `Ganan los ${gana}`;
   }
   // LoL: una serie al mejor de 1, 3 o 5; en una final, quién la gana.
   if (deporte === 'lol') {
-    const [gana, pierde, a, b] = l > v ? [local, visit, l, v] : [visit, local, v, l];
-    return motivos.some((m) => /· Finals?$/.test(m)) ? `${gana} gana la final ${a}–${b}` : `${gana} gana ${a}–${b} a ${pierde}`;
+    const [gana, pierde] = l > v ? [local, visit] : [visit, local];
+    return motivos.some((m) => /· Finals?$/.test(m)) ? `${gana} gana la final` : `${gana} gana a ${pierde}`;
   }
   if (deporte !== 'futbol' && p.estrella) {
     const unidad = deporte === 'nba' ? 'puntos' : 'yardas de pase';
@@ -39,6 +40,7 @@ export function titular(p: Partido, eq: (id: string) => Equipo | undefined): str
   const decisivo = motivos.find((m) => m.startsWith('gol decisivo en el '));
   if (decisivo && l !== v) return `${l > v ? local : visit} gana en el ${decisivo.replace('gol decisivo en el ', '')}`;
   if (motivos.some((m) => m.startsWith('campanada'))) return `Campanada del ${l > v ? local : visit}`;
-  if (l === v) return `${local} y ${visit} empatan a ${l}`;
-  return `${l > v ? local : visit} gana ${Math.max(l, v)}-${Math.min(l, v)}`;
+  if (l === v) return l === 0 ? `${local} y ${visit}, sin goles` : `${local} y ${visit} empatan`;
+  if (deporte === 'futbol') return l > v ? `El ${local} gana al ${visit}` : `El ${visit} gana en casa del ${local}`;
+  return l > v ? `Los ${local} ganan a los ${visit}` : `Los ${visit} ganan en casa de los ${local}`;
 }

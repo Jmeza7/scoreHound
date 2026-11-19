@@ -150,3 +150,25 @@ html[data-deporte="nba"], html[data-deporte="nfl"] { --zona-top: #3ecf7a; --zona
 .sabueso__z--2 { font-size: 5px; animation-delay: 1.2s; }
 @keyframes sabueso-z { 0% { opacity: 0; transform: translateY(4px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .sabueso__pupila, .sabueso__ojo, .sabueso__z { animation: none !important; } }
+
+/* ---------------------------------------------------------------- avisos del directo (gol, TD, fin de cuarto) fuera de la portada */
+.avd { --serif: "Instrument Serif", Georgia, serif; --mono: "JetBrains Mono", ui-monospace, monospace; --sangre: #fd4610; --sangre-txt: #ff6a3d; --marfil: #ece9e2; position: fixed; z-index: 55; top: 72px; left: 50%; translate: -50% 0; width: min(440px, calc(100vw - 32px)); display: grid; gap: 8px; pointer-events: none; }
+.avd__aviso { --tc: var(--sangre, #d8323c); pointer-events: auto; display: flex; align-items: center; border-radius: 16px; background: #191917; color: #ece9e2;
+  border: 1px solid color-mix(in oklab, var(--tc) 55%, transparent); box-shadow: 0 16px 40px rgb(0 0 0 / .5), 0 0 0 1px rgb(0 0 0 / .4); overflow: hidden; }
+.avd__txt { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 10px 6px 10px 12px; color: inherit; text-decoration: none; }
+.avd__txt:focus-visible { outline: 2px solid var(--marfil, #ece9e2); outline-offset: -4px; border-radius: 14px; }
+.avd__eq { flex: none; display: flex; align-items: center; gap: 6px; }
+.avd__eq img { width: 28px; height: 28px; object-fit: contain; }
+.avd__eq b { font: 500 18px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.avd__eq i { font-style: normal; color: var(--sangre-txt, #ee4559); padding: 0 2px; }
+.avd__cuerpo { min-width: 0; display: grid; gap: 2px; }
+.avd__titulo { font: 400 20px/1.05 var(--serif); }
+.avd__sub { font-size: 13px; color: rgb(236 233 226 / .72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.avd__cerrar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-right: 6px; border-radius: 50%; color: rgb(236 233 226 / .7); }
+.avd__cerrar:hover { background: rgb(236 233 226 / .08); color: #ece9e2; }
+.avd__cerrar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.avd--entra { animation: avd-entra 320ms cubic-bezier(.33, 1, .68, 1) both; }
+.avd--sale { animation: avd-sale 200ms ease-in both; }
+@keyframes avd-entra { from { opacity: 0; transform: translateY(-24px) scale(.96); } }
+@keyframes avd-sale { to { opacity: 0; transform: translateY(-12px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { @keyframes avd-entra { from { opacity: 0; } } @keyframes avd-sale { to { opacity: 0; } } }

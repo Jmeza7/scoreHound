@@ -3,6 +3,17 @@ import { SonidoService } from './sonido.service';
 import { EventoPartido, INFO_LIGA, Partido, RespuestaDirecto } from './tipos';
 import { PartidoDetalleService } from './partido-detalle.service';
 
+/** Un aviso del directo para cuando no se está en la portada: un gol, un TD o el final de un cuarto. */
+export interface AvisoDirecto {
+  clave: string;
+  partido: Partido;
+  /** «¡Gol!», «¡Touchdown!», «Fin del 2.º cuarto»… */
+  titulo: string;
+  /** El autor y el minuto, si se saben. */
+  quien: string | null;
+  lado: 'local' | 'visitante' | null;
+}
+
 /** Un tanto en directo: quién marca (el lado, para su color) y, si se sabe, el grito y el autor («Simeone · 10'»). */
 export interface Tanto {
   lado: 'local' | 'visitante';
@@ -58,6 +69,9 @@ export class DirectoService {
   readonly cambiados = signal<ReadonlySet<string>>(new Set());
   /** Quién acaba de marcar en cada partido que ha cambiado (4 s): el destello con su color, el grito y el autor. */
   readonly tantos = signal<ReadonlyMap<string, Tanto>>(new Map());
+  /** Avisos del directo (los pinta piezas/avisos-directo.ts fuera de la portada); se van solos a los 7 s. */
+  readonly avisos = signal<AvisoDirecto[]>([]);
+  private detallesPrevios = new Map<string, string | null>();
 
   private partidos: () => Partido[] = () => [];
   private temporizador: ReturnType<typeof setTimeout> | null = null;
@@ -134,6 +148,7 @@ export class DirectoService {
           lados.set(p.id, (p.local.marcador ?? 0) - (l || 0) >= (p.visitante.marcador ?? 0) - (v || 0) ? 'local' : 'visitante');
         }
         this.previos.set(p.id, m);
+        this.finDeCuarto(p);
       }
     }
     if (!cambiados.size) return;
@@ -143,6 +158,10 @@ export class DirectoService {
       tantos.set(id, { lado, grito: dep === 'futbol' ? '¡Gol!' : dep === 'nfl' ? '¡Anotan!' : null, quien: null });
     }
     this.anunciar(cambiados, tantos, [...porId.values()].map((p) => INFO_LIGA[p.liga].deporte));
+    for (const p of porId.values()) {
+      const t = tantos.get(p.id)!;
+      if (t.grito) this.avisar(p, t);
+    }
     // Quién ha marcado: la última jugada de anotación del partido (/api/partido, con caché de 30 s en el CDN).
     for (const p of porId.values()) {
       const dep = INFO_LIGA[p.liga].deporte;
@@ -150,9 +169,30 @@ export class DirectoService {
       void this.detalles.cargar(p, true).then((d) => {
         const e = d ? ultimaAnotacion(d.eventos, dep) : null;
         const t = this.tantos().get(p.id);
-        if (e && t) this.tantos.update((m) => new Map(m).set(p.id, { ...t, ...gritoDe(e) }));
+        if (!e) return;
+        const g = gritoDe(e);
+        if (t) this.tantos.update((m) => new Map(m).set(p.id, { ...t, ...g }));
+        this.avisos.update((a) => a.map((x) => (x.partido.id === p.id && !x.quien ? { ...x, titulo: g.grito, quien: g.quien } : x)));
       });
     }
+  }
+
+  /** NBA: al acabar un cuarto (o al descanso), un aviso con el marcador. */
+  private finDeCuarto(p: Partido): void {
+    if (INFO_LIGA[p.liga].deporte !== 'nba') return;
+    const antes = this.detallesPrevios.get(p.id);
+    this.detallesPrevios.set(p.id, p.detalle);
+    if (antes !== undefined && antes !== p.detalle && /^(Fin del|Descanso)/.test(p.detalle ?? '')) this.avisar(p, null, p.detalle!);
+  }
+
+  /** Un aviso nuevo (como mucho 3 a la vista), que se va solo a los 7 s. */
+  private avisar(p: Partido, t: Tanto | null, titulo?: string): void {
+    const a: AvisoDirecto = { clave: `${p.id}-${Date.now()}`, partido: p, titulo: titulo ?? t?.grito ?? '', quien: t?.quien ?? null, lado: t?.lado ?? null };
+    this.avisos.update((x) => [a, ...x].slice(0, 3));
+    setTimeout(() => this.quitarAviso(a.clave), 7_000);
+  }
+  quitarAviso(clave: string): void {
+    this.avisos.update((x) => x.filter((a) => a.clave !== clave));
   }
 
   /** El destello y el sonido de uno o varios tantos (4 s). El gol y el TD suenan con el efecto de su deporte. */
@@ -173,7 +213,11 @@ export class DirectoService {
   /** ?demo=directo: pone un partido «en directo» (sus datos simulados) y, si trae tanto, lo anuncia. */
   simular(p: Partido, tanto: Tanto | null): void {
     this.simulados.update((m) => new Map(m).set(p.id, p));
-    if (tanto) this.anunciar(new Set([p.id]), new Map([[p.id, tanto]]), [INFO_LIGA[p.liga].deporte]);
+    this.finDeCuarto(p);
+    if (tanto) {
+      this.anunciar(new Set([p.id]), new Map([[p.id, tanto]]), [INFO_LIGA[p.liga].deporte]);
+      if (tanto.grito) this.avisar(p, tanto);
+    }
   }
   finSimulacion(): void {
     this.simulados.set(new Map());

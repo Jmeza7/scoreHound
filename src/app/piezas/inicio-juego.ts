@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { InicioJuegoService } from '../datos/inicio-juego.service';
 import { DatosStore } from '../datos/datos.store';
 import { INFO_LIGA, Partido } from '../datos/tipos';
+import { Sabueso } from './sabueso';
 
 interface Carta {
   id: 'futbol' | 'nba' | 'nfl' | 'fantasy' | 'lol';
@@ -38,6 +39,7 @@ const DURACION_SALIDA = 340;
 @Component({
   selector: 'sh-inicio-juego',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Sabueso],
   template: `
     <dialog #dlg class="app juego" [class.juego--lista]="lista()" [class.juego--intro]="fase() === 'intro'" [class.juego--menu]="fase() === 'menu'" [class.juego--sale]="elegida() !== null"
       aria-label="Elige dónde entrar" (cancel)="$event.preventDefault(); cerrar()" (click)="saltar()" (keydown)="teclaGlobal($event)">
@@ -56,7 +58,11 @@ const DURACION_SALIDA = 340;
       @if (noche(); as n) {
         <!-- «Mientras dormías»: los resultados de la noche de todos los deportes, como el marcador final de un juego -->
         <section class="noche" aria-labelledby="noche-h">
-          <h2 class="noche__h" id="noche-h"><span>{{ n.titulo }}</span><small>{{ n.partidos.length }} {{ n.partidos.length === 1 ? 'resultado' : 'resultados' }}</small></h2>
+          <div class="noche__cab">
+            <span class="noche__ojos" aria-hidden="true"><sh-sabueso [modo]="n.titulo === 'Mientras dormías' ? 'duerme' : 'rastrea'" texto="" /></span>
+            <h2 class="noche__h" id="noche-h">{{ n.titulo }}</h2>
+            <small class="noche__n">{{ n.partidos.length }} {{ n.partidos.length === 1 ? 'resultado' : 'resultados' }} · {{ n.horas }}</small>
+          </div>
           <ul class="noche__lista" role="list">
             @for (p of n.partidos; track p.id; let i = $index) {
               <li [style.--i]="i">
@@ -126,7 +132,8 @@ export class InicioJuego {
     while (repartido.length < 10 && colas.some((c) => c.length)) for (const c of colas) if (c.length && repartido.length < 10) repartido.push(c.shift()!);
     lista = repartido;
     const h = Number(new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: 'numeric', hourCycle: 'h23' }).format(ahora));
-    return { titulo: h >= 5 && h < 14 && finales(14).length ? 'Mientras dormías' : 'Lo último', partidos: lista };
+    const noche = finales(14).length > 0;
+    return { titulo: h >= 5 && h < 14 && noche ? 'Mientras dormías' : 'Lo último', horas: noche ? 'últimas 14 h' : 'últimas 48 h', partidos: lista };
   });
   protected deporteDe(p: Partido): string {
     return INFO_LIGA[p.liga].deporte;
