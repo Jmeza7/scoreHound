@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { InicioJuegoService } from '../datos/inicio-juego.service';
 import { DatosStore } from '../datos/datos.store';
 import { INFO_LIGA, Partido } from '../datos/tipos';
-import { Sabueso } from './sabueso';
 
 interface Carta {
   id: 'futbol' | 'nba' | 'nfl' | 'fantasy' | 'lol';
@@ -39,7 +38,6 @@ const DURACION_SALIDA = 340;
 @Component({
   selector: 'sh-inicio-juego',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Sabueso],
   template: `
     <dialog #dlg class="app juego" [class.juego--lista]="lista()" [class.juego--intro]="fase() === 'intro'" [class.juego--menu]="fase() === 'menu'" [class.juego--sale]="elegida() !== null"
       aria-label="Elige dónde entrar" (cancel)="$event.preventDefault(); cerrar()" (click)="saltar()" (keydown)="teclaGlobal($event)">
@@ -59,8 +57,20 @@ const DURACION_SALIDA = 340;
         <!-- «Mientras dormías»: los resultados de la noche de todos los deportes, como el marcador final de un juego -->
         <section class="noche" aria-labelledby="noche-h">
           <div class="noche__cab">
-            <span class="noche__ojos" aria-hidden="true"><sh-sabueso [modo]="n.titulo === 'Mientras dormías' ? 'duerme' : 'rastrea'" texto="" /></span>
-            <h2 class="noche__h" id="noche-h">{{ n.titulo }}</h2>
+            @if (n.titulo === 'Mientras dormías') {
+              <!-- el sabueso de la intro, dormido, que se despierta de golpe al ver los resultados -->
+              <span class="noche__hound" aria-hidden="true">
+                <img src="img/logo/scorehound-480.webp" alt="" width="480" height="270" />
+                <i class="noche__parpado noche__parpado--i"></i><i class="noche__parpado noche__parpado--d"></i>
+                <i class="noche__brillo noche__brillo--i"></i><i class="noche__brillo noche__brillo--d"></i>
+                <b class="noche__z">z</b><b class="noche__z noche__z--2">z</b><b class="noche__z noche__z--3">Z</b>
+                <b class="noche__susto">!</b>
+              </span>
+              <h2 class="noche__h" id="noche-h">{{ n.titulo }}</h2>
+            } @else {
+              <!-- «Lo último», con las dos oes convertidas en los ojos del sabueso, que miran a un lado y a otro -->
+              <h2 class="noche__h noche__h--ojos" id="noche-h"><span class="sr-only">Lo último</span><span aria-hidden="true">L<i class="noche__o"><i></i></i> últim<i class="noche__o"><i></i></i></span></h2>
+            }
             <small class="noche__n">{{ n.partidos.length }} {{ n.partidos.length === 1 ? 'resultado' : 'resultados' }} · {{ n.horas }}</small>
           </div>
           <ul class="noche__lista" role="list">
