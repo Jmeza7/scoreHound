@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" fill="none">
+  <!-- un boleto con su muesca y el corte perforado; dibujado para scoreHound -->
+  <path d="M10 14h100v16a10 10 0 0 0 0 20v16H10V50a10 10 0 0 0 0-20z" fill="#191917" stroke="#ece9e2" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M42 18v44" stroke="#ece9e2" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+  <path d="M56 32h38M56 44h26" stroke="#ece9e2" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <path d="M22 41l5 5 9-11" stroke="#3ecf7a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

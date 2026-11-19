@@ -259,6 +259,13 @@
 .cara--grande { --cara: 56px; }
 .dir__num { font: 500 24px/1 var(--mono); }
 .dir__j--juega .dir__num { color: var(--sangre-txt); }
+/* juega hoy: la chapa de cada jugador y el resumen de «Mis jugadores» */
+.hoy { flex: none; padding: 2px 6px; border-radius: 6px; font: 600 10px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--marfil); background: color-mix(in oklab, var(--sangre) 32%, transparent); }
+.hoy--vivo { color: var(--noche); background: #3ecf7a; }
+.hoy__resumen { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; color: var(--marfil-2); }
+.hoy__filtro { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--hilo-2); font-size: 13px; font-weight: 500; color: var(--marfil-2); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.hoy__filtro[aria-pressed="true"] { background: var(--marfil); border-color: var(--marfil); color: var(--noche); }
+.hoy__filtro:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
 /* el historial de jugadas, cada una con su icono */
 .dir__jugadas { display: grid; gap: 6px; }
 .jugada { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--noche-1); border: 1px solid var(--hilo); font-size: 14px; animation: fx-entra 260ms var(--ease) both; }
@@ -318,3 +325,73 @@
 .evo__linea { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .evo__linea--a { stroke: var(--sangre); }
 .evo__linea--b { stroke: color-mix(in oklab, var(--marfil) 55%, transparent); }
+
+/* ---------------------------------------------------------------- apuestas: apuntar a la izquierda, seguir a la derecha */
+.apu__intro { max-width: 62ch; color: var(--marfil-2); }
+.apu__cols { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.apu__nueva { position: sticky; top: calc(var(--barra-h, 64px) + 16px); display: grid; gap: 18px; padding: 20px; border-radius: 18px; background: var(--noche-1); border: 1px solid var(--hilo); }
+.apu__mias { display: grid; gap: 14px; align-content: start; }
+.apu__campo { display: grid; gap: 8px; }
+.apu__campo > span { font-size: 12px; color: var(--ceniza); }
+.apu__campo select, .apu__campo input { width: 100%; height: 44px; padding: 0 12px; font: 15px var(--sans); color: var(--marfil); background: var(--noche-2); border: 1px solid var(--hilo-2); border-radius: 10px; }
+.apu__campo select:focus-visible, .apu__campo input:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.apu__campo--corto input { max-width: 140px; font-family: var(--mono); }
+.apu__subir { position: relative; display: grid; justify-items: center; gap: 8px; padding: 28px 20px; border-radius: 16px; border: 1.5px dashed var(--hilo-2); text-align: center; cursor: pointer; transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
+.apu__subir:hover { border-color: var(--sangre); background: color-mix(in oklab, var(--sangre) 6%, transparent); }
+.apu__subir:focus-within { outline: 2px solid var(--foco); outline-offset: 2px; }
+.apu__subir svg { width: 34px; height: 34px; fill: none; stroke: var(--sangre-txt); stroke-width: 1.6; stroke-linejoin: round; }
+.apu__subir b { font: 400 22px/1.15 var(--serif); }
+.apu__subir small, .apu__ayuda { font-size: 12px; line-height: 1.5; color: var(--ceniza); }
+.apu__leyendo { display: grid; gap: 10px; padding: 20px 0; }
+.apu__leyendo p { font: 400 22px/1.1 var(--serif); }
+.apu__leyendo small { font-size: 12px; color: var(--ceniza); }
+.apu__barra { height: 4px; border-radius: 2px; background: var(--noche-3); overflow: hidden; }
+.apu__barra span { display: block; height: 100%; background: var(--sangre); transform-origin: 0 50%; transition: transform 200ms var(--ease); }
+.apu__sel { position: relative; display: grid !important; gap: 10px; padding: 12px 44px 12px 12px !important; }
+.apu__sel .apu__quitar { position: absolute; top: 6px; right: 6px; }
+.apu__fila { display: flex; flex-wrap: wrap; gap: 10px; }
+.apu__fila > .apu__campo { flex: 1 1 140px; }
+.apu__fila > .apu__campo--corto { flex: 0 0 96px; }
+.apu__mano { justify-self: start; min-height: 36px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--marfil-2); border: 1px solid var(--hilo-2); transition: color 160ms var(--ease), border-color 160ms var(--ease); }
+.apu__mano:hover { color: var(--marfil); border-color: var(--marfil-2); }
+.apu__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.apu__boleto { display: grid; gap: 12px; padding-top: 16px; border-top: 1px dashed var(--hilo-2); }
+.apu__boleto-h { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--sangre-txt); }
+.apu__boleto ul { display: grid; gap: 6px; }
+.apu__boleto li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--noche-2); }
+.apu__boleto li > span { display: grid; gap: 2px; min-width: 0; }
+.apu__boleto small { font-size: 11px; color: var(--ceniza); }
+.apu__dinero { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.apu__dinero input { font-family: var(--mono); }
+.apu__posible { font-size: 13px; color: var(--marfil-2); }
+.apu__posible b { font-family: var(--mono); color: var(--marfil); }
+.apu__quitar { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--ceniza); transition: color 160ms var(--ease), background-color 160ms var(--ease); }
+.apu__quitar:hover { color: var(--marfil); background: var(--noche-3); }
+.apu__quitar svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.apu__lista { display: grid; gap: 10px; }
+.apuesta { --tc: var(--hilo-2); display: grid; gap: 10px; padding: 14px 16px; border-radius: 16px; background: var(--noche-1); border: 1px solid var(--hilo); box-shadow: inset 3px 0 0 var(--tc); }
+.apuesta[data-estado="gana"], .apuesta[data-estado="va-gana"] { --tc: #3ecf7a; }
+.apuesta[data-estado="pierde"], .apuesta[data-estado="va-pierde"] { --tc: #ff7686; }
+.apuesta[data-estado="nula"], .apuesta[data-estado="va-nula"] { --tc: var(--ceniza); }
+.apuesta__cab { display: flex; align-items: center; gap: 10px; }
+.apuesta__estado { padding: 5px 9px; border-radius: 999px; font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--noche); background: var(--tc); }
+.apuesta[data-estado="pendiente"] .apuesta__estado { background: var(--noche-3); color: var(--marfil-2); }
+.apuesta__tipo { flex: 1; font-size: 12px; color: var(--ceniza); }
+.apuesta__sels { display: grid; gap: 8px; }
+.apuesta__sels li { display: grid; gap: 4px; padding-top: 8px; border-top: 1px solid var(--hilo); }
+.apuesta__sels li:first-child { padding-top: 0; border-top: 0; }
+.apuesta__partido { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; font-size: 14px; }
+.apuesta__partido:hover b { text-decoration: underline; text-decoration-color: var(--sangre); text-underline-offset: 3px; }
+.apuesta__partido img { width: 20px; height: 20px; object-fit: contain; }
+.apuesta__partido b { font-weight: 500; }
+.apuesta__marcador { font: 600 15px/1 var(--mono); color: var(--marfil); padding: 0 2px; }
+.apuesta__contra { color: var(--ceniza); }
+.apuesta__sel { font: 400 20px/1.15 var(--serif); }
+.apuesta__sels li[data-estado="gana"] .apuesta__sel, .apuesta__sels li[data-estado="va-gana"] .apuesta__sel { color: #3ecf7a; }
+.apuesta__sels li[data-estado="pierde"] .apuesta__sel, .apuesta__sels li[data-estado="va-pierde"] .apuesta__sel { color: #ff7686; }
+.apuesta__cuando { font-size: 12px; color: var(--ceniza); }
+.apuesta__dinero { font: 500 12px/1.4 var(--mono); color: var(--marfil-2); }
+@media (max-width: 899px) {
+  .apu__cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .apu__nueva { position: static; }
+}

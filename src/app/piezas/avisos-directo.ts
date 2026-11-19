@@ -16,11 +16,11 @@ import { INFO_LIGA } from '../datos/tipos';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   template: `
-    @if (fuera()) {
+    @if (visibles().length) {
       <div class="avd" role="status" aria-live="polite">
-        @for (a of directo.avisos(); track a.clave) {
-          <div class="avd__aviso" [attr.data-lado]="a.lado" animate.enter="avd--entra" animate.leave="avd--sale">
-            <a class="avd__txt" routerLink="/" [queryParams]="{ d: deporte(a), p: a.partido.id }" (click)="directo.quitarAviso(a.clave)">
+        @for (a of visibles(); track a.clave) {
+          <div class="avd__aviso" [attr.data-lado]="a.lado" [attr.data-apuesta]="a.apuesta ?? null" animate.enter="avd--entra" animate.leave="avd--sale">
+            <a class="avd__txt" [routerLink]="a.apuesta ? '/apuestas' : '/'" [queryParams]="a.apuesta ? {} : { d: deporte(a), p: a.partido.id }" (click)="directo.quitarAviso(a.clave)">
               <span class="avd__eq">
                 @if (escudo(a.partido.local.equipo); as s) { <img [src]="s" alt="" /> }
                 <b>{{ a.partido.local.marcador }}<i>–</i>{{ a.partido.visitante.marcador }}</b>
@@ -51,8 +51,9 @@ export class AvisosDirecto {
     ),
     { initialValue: typeof location !== 'undefined' ? location.pathname : '/' },
   );
-  /** Solo fuera de la portada. */
+  /** Fuera de la portada, todos; en la portada (donde el escenario ya cuenta el directo), solo los de tus apuestas. */
   protected readonly fuera = computed(() => this.ruta() !== '/');
+  protected readonly visibles = computed(() => (this.fuera() ? this.directo.avisos() : this.directo.avisos().filter((a) => a.apuesta)));
   protected deporte(a: AvisoDirecto): string {
     return INFO_LIGA[a.partido.liga].deporte;
   }

@@ -9,7 +9,7 @@ import { FichaEquipo, INFO_LIGA, Partido, PartidoCopa, ROLES_LOL, RolLol } from 
 export type Pestana = 'competiciones' | 'jugadores' | 'plantilla' | 'partidos';
 const PESTANAS: { id: Pestana; nombre: string }[] = [
   { id: 'competiciones', nombre: 'Competiciones' },
-  { id: 'jugadores', nombre: 'Jugadores' },
+  { id: 'jugadores', nombre: 'Estadísticas' },
   { id: 'plantilla', nombre: 'Plantilla' },
   { id: 'partidos', nombre: 'Partidos' },
 ];

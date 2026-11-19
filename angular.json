@@ -51,6 +51,7 @@
                 "input": "public"
               }
             ],
+            "allowedCommonJsDependencies": ["tesseract.js", "regenerator-runtime/runtime"],
             "styles": [
               "src/styles.css",
               "src/inicio.css",

@@ -617,6 +617,7 @@ button.cal__dia:active { transform: scale(.95); }
 .barra__fantasy { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--hilo); color: var(--marfil-2); font-weight: 500; text-decoration: none; transition: border-color 160ms var(--ease), color 160ms var(--ease); }
 .barra__fantasy:hover { color: var(--marfil); border-color: var(--hilo-2); }
 .barra__fantasy { gap: 8px; }
+.barra__fantasy img { width: 18px; height: 18px; object-fit: contain; }
 .barra__fantasy svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .barra__logo { flex: none; }
 @media (max-width: 639px) {
@@ -635,6 +636,9 @@ button.cal__dia:active { transform: scale(.95); }
 
 /* ---------------------------------------------------------------- el buscador de equipos (en la barra) */
 .barra__fantasy.es-activa { color: var(--marfil); border-color: var(--sangre); }
+.barra__apuestas { position: relative; aspect-ratio: 1; padding: 0; justify-content: center; background: none; font: inherit; cursor: not-allowed; }
+.barra__apuestas > :not(.barra__pronto) { opacity: .5; }
+.barra .barra__pronto { display: block; position: absolute; top: calc(100% + 6px); right: 0; z-index: 5; padding: 4px 10px; border-radius: 8px; background: var(--noche-3); border: 1px solid var(--hilo-2); color: var(--marfil); font-size: .8rem; font-weight: 500; white-space: nowrap; animation: cuadro-entra 200ms cubic-bezier(.33, 1, .68, 1); }
 .buscador { width: min(560px, calc(100% - 32px)); max-width: none; max-height: min(640px, calc(100dvh - 64px)); margin-top: 72px; padding: 0; border: 1px solid var(--hilo-2); border-radius: 18px; background: var(--noche-3); color: var(--marfil); overflow: hidden; }
 .buscador::backdrop { background: rgb(0 0 0 / .6); }
 .buscador[open] { display: flex; animation: cuadro-entra 260ms cubic-bezier(.33, 1, .68, 1); }
@@ -743,8 +747,15 @@ html[data-deporte="lol"] .app img[src*="nocookie"] { filter: drop-shadow(0 0 1px
   .barra__logo .logo-img { height: 36px; }
 }
 @media (max-width: 479px) { .barra__deportes { gap: 0; } }
-/* muy estrecho (390 px): Fantasy sale de la barra; se entra desde el menú del logo, que tiene su carta */
-@media (max-width: 419px) { .barra .barra__fantasy { display: none; } }
+/* muy estrecho (390 px): caben Fantasy y Apuestas (solo se entra desde aquí) apretando la barra */
+@media (max-width: 419px) {
+  .barra { padding: 0 12px; gap: 4px; }
+  .barra__fin { gap: 3px; }
+  .barra .barra__fantasy, .barra .sonido, .barra__buscar { width: 32px; height: 32px; }
+  .barra__logo .logo-img { height: 28px; }
+  .pest { padding: 0 4px; }
+  .pest[aria-selected="true"]::after { left: 4px; right: 4px; }
+}
 
 /* ---------------------------------------------------------------- LoL: los equipos de la competición y sus plantillas */
 .lol-equipos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; align-items: start; }

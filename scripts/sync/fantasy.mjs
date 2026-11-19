@@ -39,7 +39,7 @@ export async function tendenciasFantasy(json, ahora) {
 }
 
 /** Solo si el archivo tiene más de 20 h (o no existe): Sleeper pide no bajar la lista más de una vez al día. */
-export async function jugadoresFantasy(ruta, ahora) {
+export async function jugadoresFantasy(ruta, ahora, json, espnSite) {
   try {
     const s = await stat(ruta);
     if (Date.now() - s.mtimeMs < 20 * 3_600_000) return null;
@@ -61,5 +61,23 @@ export async function jugadoresFantasy(ruta, ahora) {
       x: p.espn_id ? String(p.espn_id) : null,
     };
   }
+  await idsDeEspn(jugadores, json, espnSite);
   return { actualizadoEn: ahora, jugadores };
 }
+
+/** Sleeper ya no trae el id de ESPN de casi nadie llegado después de 2020: se busca por nombre en la plantilla de su equipo en ESPN. */
+async function idsDeEspn(jugadores, json, espnSite) {
+  const sinId = Object.values(jugadores).filter((j) => !j.x && j.e && j.p !== 'DEF');
+  const equipos = [...new Set(sinId.map((j) => j.e))];
+  const porEquipo = new Map();
+  for (const e of equipos) {
+    const r = await json(`${espnSite}/football/nfl/teams/${e === 'WAS' ? 'wsh' : e.toLowerCase()}/roster`).catch(() => null);
+    porEquipo.set(e, new Map((r?.athletes ?? []).flatMap((g) => g.items ?? []).map((a) => [nombreLlano(a.fullName), String(a.id)])));
+  }
+  for (const j of sinId) j.x = porEquipo.get(j.e)?.get(nombreLlano(j.n)) ?? null;
+}
+
+/** «Kyle Pitts Sr.» y «Kyle Pitts», «Ja'Marr» y «JaMarr», «D.J.» y «DJ» cuentan como el mismo nombre. */
+const SUFIJOS = new Set(['jr', 'sr', 'ii', 'iii', 'iv', 'v']);
+export const nombreLlano = (n = '') =>
+  n.normalize('NFD').replace(/[^A-Za-z ]+/g, '').toLowerCase().split(' ').filter((w) => w && !SUFIJOS.has(w)).join(' ');

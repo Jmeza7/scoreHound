@@ -13,7 +13,7 @@ import { fotoJugador, logoNfl } from '../datos/nfl-imagenes';
     @if (src(); as s) {
       <img [src]="s" alt="" loading="lazy" decoding="async" (error)="fallos.update((n) => n + 1)" />
     } @else {
-      <span class="cara__inicial" aria-hidden="true">{{ nombre().charAt(0) }}</span>
+      <span class="cara__inicial" aria-hidden="true">{{ iniciales() }}</span>
     }
     @if (pos()) { <span class="cara__pos">{{ pos() }}</span> }
   `,
@@ -27,5 +27,10 @@ export class CaraJugador {
   protected readonly fallos = signal(0);
   private readonly fuentes = computed(() => [fotoJugador(this.espn()), logoNfl(this.equipo())].filter((x): x is string => !!x));
   protected readonly src = computed(() => this.fuentes()[this.fallos()] ?? null);
+  /** «Amon-Ra St. Brown» → «AB»: nombre y último apellido, sin sufijos (Jr., III…). */
+  protected readonly iniciales = computed(() => {
+    const p = this.nombre().split(' ').filter((w) => w && !/^(jr|sr|ii|iii|iv|v)\.?$/i.test(w));
+    return ((p[0]?.charAt(0) ?? '') + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase();
+  });
   protected readonly foto = computed(() => this.src() !== null && this.src() === fotoJugador(this.espn()));
 }

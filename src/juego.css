@@ -50,7 +50,7 @@ html:has(.juego[open]) { overflow: hidden; }
 
 /* ---------------------------------------------------------------- las cartas */
 .juego__cartas { width: min(1080px, 100%); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; z-index: 1; }
-.juego__carta-li--grande { grid-column: 1 / -1; }
+.juego__carta-li--grande, .juego__cartas li:last-child { grid-column: 1 / -1; }
 .juego__cartas li { opacity: 0; }
 .juego--lista .juego__cartas li, .juego--intro .juego__cartas li, .juego--menu .juego__cartas li { opacity: 1; }
 .juego__carta {
@@ -89,8 +89,8 @@ html:has(.juego[open]) { overflow: hidden; }
 
 @media (min-width: 900px) {
   .juego__marca { width: 420px; }
-  .juego__cartas { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-  .juego__carta-li--grande { grid-column: auto; }
+  .juego__cartas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  .juego__carta-li--grande, .juego__cartas li:last-child { grid-column: auto; }
   .juego__carta { min-height: 232px; padding: 24px 16px; gap: 8px; }
   .juego__escudos { --alto: 104px; }
   .juego__nombre { font-size: 30px; }

@@ -114,7 +114,7 @@
     <nav class="fondo__indice" aria-label="Secciones de la liga">
       <a href="#liga-partidos" (click)="irA($event, 'liga-partidos')">Partidos</a>
       <a href="#liga-clasificacion" (click)="irA($event, 'liga-clasificacion')">Clasificación</a>
-      <a href="#liga-jugadores" (click)="irA($event, 'liga-jugadores')">Jugadores</a>
+      <a href="#liga-jugadores" (click)="irA($event, 'liga-jugadores')">Estadísticas</a>
     </nav>
   </header>
 
@@ -345,7 +345,7 @@
   } @else {
   <section class="bloque" id="liga-jugadores" aria-labelledby="lj-h">
     <div class="bloque__cab">
-      <h3 id="lj-h">Jugadores</h3>
+      <h3 id="lj-h">Estadísticas</h3>
       <div class="segmento" role="tablist" aria-label="Qué estadísticas" (keydown)="teclas($event, periodos.length, periodos.indexOf(periodo()), irPeriodo)">
         @for (v of periodos; track v) {
           <button type="button" role="tab" [attr.aria-selected]="v === periodo()" [tabIndex]="v === periodo() ? 0 : -1" aria-controls="lj-panel" (click)="periodo.set(v)">{{ v === 'temporada' ? 'Temporada' : 'Última jornada' }}</button>
