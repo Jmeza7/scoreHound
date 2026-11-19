@@ -85,7 +85,7 @@ Crítica hecha con Design Critique. Skills: design-critique, frontend-design, im
 ---
 
 ## Ideas para después
-- **Apuestas (Winamax u otra casa)**: avisos cuando cambia, se gana o se pierde una apuesta. Ojo: Winamax no tiene API pública; conectarse a la cuenta de cada usuario exigiría sus credenciales (no se pueden pedir ni guardar) y probablemente choca con sus condiciones. Habría que mirar alternativas (que cada uno apunte sus apuestas a mano y scoreHound las siga con los marcadores, o alguna integración oficial si existe). Además, scoreHound es no comercial y sin publicidad: nada de enlaces de afiliación. Pedido por Juan el 18 nov 2026.
+- **Apuestas** — HECHO (v1, 19 nov 2026) en `/apuestas`: Winamax no tiene API y no se piden contraseñas, así que cada uno sube la captura de «Mis apuestas» de su casa, scoreHound la lee en el navegador (OCR con tesseract.js, la imagen no sale del dispositivo) y la revisa antes de seguirla (ganador/1X2, doble oportunidad, más/menos, ambos marcan, hándicap; simples o combinadas; importe y cuota opcionales) y scoreHound las sigue con los marcadores y avisa cuando cambian de rumbo o se deciden. Solo en el navegador de cada uno. Queda para después: compartirlas con los amigos (necesitaría servidor) y apuestas a jugadores.
 - **Avisos de fantasy con la web cerrada** (notificaciones push en el móvil): hace falta un service worker y un servidor que mande las notificaciones; hoy los avisos solo salen con scoreHound abierto y visible.
 
 ## Decisiones tomadas

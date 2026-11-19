@@ -330,7 +330,7 @@ async function main() {
   for (const [nombre, tarea] of [
     ['noticias', () => noticiasFantasy(json, ESPN_SITE, ahora)],
     ['tendencias', () => tendenciasFantasy(json, ahora)],
-    ['jugadores', () => jugadoresFantasy(join(dirFantasy, 'jugadores.json'), ahora)],
+    ['jugadores', () => jugadoresFantasy(join(dirFantasy, 'jugadores.json'), ahora, json, ESPN_SITE)],
   ]) {
     try {
       const datos = await tarea();

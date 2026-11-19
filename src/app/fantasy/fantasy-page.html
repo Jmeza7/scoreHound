@@ -131,7 +131,7 @@
                                 <span class="jug__txt">
                                   <b>{{ f.jugador.n }}@if (lesion(f.jugador.l); as les) { <em>{{ les }}</em> }</b>
                                   <small class="jug__partido">
-                                    @if (f.partido; as p) { @if (logo(p.rival); as lg) { <img [src]="lg" alt="" /> }{{ partidoTexto(p) }} } @else { Sin partido }
+                                    @if (f.partido; as p) { @if (marca(p); as mc) { <span class="hoy" [class.hoy--vivo]="p.estado === 'en_juego'">{{ mc }}</span> }@if (logo(p.rival); as lg) { <img [src]="lg" alt="" /> }{{ partidoTexto(p) }} } @else { {{ partidoTexto(null, f.jugador.e) }} }
                                   </small>
                                   @if (f.linea && f.partido?.estado !== 'programado') { <small class="jug__linea">{{ f.linea }}</small> }
                                 </span>
@@ -177,7 +177,7 @@
                     <h3 class="fx__h3">Tu banquillo</h3>
                     <ul class="fx__banquillo">
                       @for (id of m.yo.banquillo; track id) {
-                        <li><sh-cara [espn]="jugador(id).x" [equipo]="jugador(id).e" [pos]="jugador(id).p" [nombre]="jugador(id).n" /><span class="jug__txt"><b>{{ jugador(id).n }}</b><small>{{ jugador(id).e ?? 'Libre' }}@if (lesion(jugador(id).l); as les) { · <em>{{ les }}</em> }</small></span></li>
+                        <li><sh-cara [espn]="jugador(id).x" [equipo]="jugador(id).e" [pos]="jugador(id).p" [nombre]="jugador(id).n" /><span class="jug__txt"><b>{{ jugador(id).n }}@if (lesion(jugador(id).l); as les) { <em>{{ les }}</em> }</b><small class="jug__partido">@if (partidoDe(id); as p) { @if (marca(p); as mc) { <span class="hoy" [class.hoy--vivo]="p.estado === 'en_juego'">{{ mc }}</span> }{{ partidoTexto(p) }} } @else { {{ partidoTexto(null, jugador(id).e) }} }</small></span></li>
                       }
                     </ul>
                   }
@@ -258,13 +258,20 @@
               {{ sleeper.ligas().length > 1 ? ' · avisos de tus ' + sleeper.ligas().length + ' ligas' : '' }}
             </p>
           </div>
+          @if (misJugadores().length) {
+            <div class="hoy__resumen">
+              <p>{{ resumenHoy() }}</p>
+              <button type="button" class="hoy__filtro" [attr.aria-pressed]="soloHoy()" (click)="soloHoy.set(!soloHoy())">Solo los de hoy</button>
+            </div>
+          }
           <ul class="dir__lista">
             @for (f of misJugadores(); track f.id; let i = $index) {
+              @if (!soloHoy() || (f.partido?.hoy && f.partido.estado !== 'final')) {
               <li class="dir__j" [class.dir__j--juega]="f.partido?.estado === 'en_juego'" [style.--i]="i">
                 <sh-cara class="cara--grande" [espn]="f.jugador.x" [equipo]="f.jugador.e" [pos]="f.jugador.p" [nombre]="f.jugador.n" />
                 <span class="jug__txt">
                   <b>{{ f.jugador.n }}</b>
-                  <small class="jug__partido">@if (f.partido; as p) { @if (logo(p.rival); as lg) { <img [src]="lg" alt="" /> }{{ partidoTexto(p) }} } @else { Sin partido }</small>
+                  <small class="jug__partido">@if (f.partido; as p) { @if (marca(p); as mc) { <span class="hoy" [class.hoy--vivo]="p.estado === 'en_juego'">{{ mc }}</span> }@if (logo(p.rival); as lg) { <img [src]="lg" alt="" /> }{{ partidoTexto(p) }} } @else { {{ partidoTexto(null, f.jugador.e) }} }</small>
                   @if (f.linea && f.partido?.estado !== 'programado') { <small class="jug__linea">{{ f.linea }}</small> }
                 </span>
                 <span class="jug__pts">
@@ -273,6 +280,7 @@
                 </span>
                 <span class="jug__barra" aria-hidden="true"><i [style.width.%]="progreso(f.puntos, f.proy)" [class.jug__barra--supera]="f.proy !== null && (f.puntos ?? 0) > f.proy"></i></span>
               </li>
+              }
             } @empty {
               <li class="vacio">Esta semana no tienes titulares en tu liga.</li>
             }

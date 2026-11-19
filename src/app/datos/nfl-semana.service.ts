@@ -24,6 +24,8 @@ export interface PartidoJugador {
   texto: string;
   /** Qué parte del partido queda por jugar, de 1 (sin empezar) a 0 (terminado). */
   queda: number;
+  /** Se juega hoy (o se está jugando). */
+  hoy: boolean;
 }
 
 /** ESPN y Sleeper usan las mismas abreviaturas salvo Washington. */
@@ -43,6 +45,10 @@ export function quedaDelPartido(p: Partido | undefined): number {
   const restoCuarto = reloj ? (Number(reloj[1]) + Number(reloj[2]) / 60) / 15 : 0.5;
   return Math.max(0, Math.min(1, (4 - cuarto + restoCuarto) / 4));
 }
+
+const fFecha = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', dateStyle: 'short' });
+/** El día de un partido en Madrid, con la madrugada contada como la noche anterior (el de las 02:20 es del domingo). */
+const diaDe = (t: number) => fFecha.format(t - 6 * 3_600_000);
 
 const fDia = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' });
 
@@ -70,6 +76,9 @@ export class NflSemanaService {
       .catch(() => (this.calendarioPedido = null));
   }
 
+  /** Ya está el calendario: un equipo sin partido esa semana descansa. */
+  readonly calendarioListo = computed(() => this.calendario().length > 0);
+
   /** Contra quién juega un equipo de la NFL esa semana y cómo va el partido. */
   partidoDe(equipo: string | null, semana: number): PartidoJugador | null {
     if (!equipo) return null;
@@ -81,7 +90,8 @@ export class NflSemanaService {
     const estado: PartidoJugador['estado'] = espn?.estado === 'en_juego' || j.status === 'in_game' ? 'en_juego' : espn?.estado === 'final' || j.status === 'complete' ? 'final' : 'programado';
     const texto = estado === 'final' ? 'Final' : estado === 'en_juego' ? (espn?.detalle ?? 'En juego') : espn ? fDia.format(new Date(espn.inicio)).replace(/\./g, '') : 'Por jugar';
     const queda = estado === 'final' ? 0 : estado === 'programado' ? 1 : quedaDelPartido(espn);
-    return { rival, enCasa, estado, texto, queda };
+    const hoy = estado === 'en_juego' || (!!espn && diaDe(Date.parse(espn.inicio)) === diaDe(this.reloj.ahora()));
+    return { rival, enCasa, estado, texto, queda, hoy };
   }
 
   /** El partido de ESPN (con hora y directo) de esos dos equipos esa semana. */

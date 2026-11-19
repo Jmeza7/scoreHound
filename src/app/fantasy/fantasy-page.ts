@@ -199,10 +199,30 @@ export class FantasyPage {
     return { a: linea('a'), b: linea('b'), n: ps.length };
   });
   private puntosVistos = new Map<string, number>();
-  protected partidoTexto(p: PartidoJugador | null): string {
-    if (!p) return 'Sin partido';
+  protected partidoTexto(p: PartidoJugador | null, equipo?: string | null): string {
+    if (!p) return equipo === null ? 'Sin equipo' : this.nflSemana.calendarioListo() ? 'Descansa esta semana' : 'Sin partido';
     return `${p.enCasa ? 'vs' : '@'} ${p.rival} · ${p.texto}`;
   }
+  /** La chapa de cada jugador: si juega hoy o ya está jugando. */
+  protected marca(p: PartidoJugador | null): string | null {
+    return p?.estado === 'en_juego' ? 'En juego' : p?.hoy && p.estado === 'programado' ? 'Hoy' : null;
+  }
+  /** El partido de un suplente esta semana. */
+  protected partidoDe(id: string): PartidoJugador | null {
+    const semana = this.sleeper.semana();
+    return semana ? this.nflSemana.partidoDe(this.jugador(id).e, semana) : null;
+  }
+  /** «Mis jugadores» solo con los que juegan hoy. */
+  protected readonly soloHoy = signal(false);
+  /** De un vistazo: cuántos de mis titulares juegan hoy, cuántos ya jugaron y cuántos descansan. */
+  protected readonly resumenHoy = computed(() => {
+    const fs = this.misJugadores();
+    const n = (f: (p: PartidoJugador | null) => boolean) => fs.filter((x) => f(x.partido)).length;
+    const hoy = n((p) => !!p?.hoy && p.estado !== 'final');
+    const jugaron = n((p) => p?.estado === 'final');
+    const descansan = this.nflSemana.calendarioListo() ? n((p) => !p) : 0;
+    return [`Hoy juegan ${hoy} de ${fs.length}`, jugaron ? `${jugaron} ya ${jugaron === 1 ? 'jugó' : 'jugaron'}` : '', descansan ? `${descansan} ${descansan === 1 ? 'descansa' : 'descansan'}` : ''].filter(Boolean).join(' · ');
+  });
   protected pct(x: number): string {
     return `${Math.round(x * 100)} %`;
   }
