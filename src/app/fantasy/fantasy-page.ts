@@ -263,7 +263,7 @@ export class FantasyPage {
   protected readonly noticiasVisibles = signal(6);
 
   constructor() {
-    usarMarcaDeporte(() => 'nfl');
+    usarMarcaDeporte(() => 'nfl', 'menu'); // el acento de la NFL, con la música del menú de inicio
     void json<{ jugadores: Record<string, Jugador> }>('data/fantasy/jugadores.json').then((j) => this.jugadores.set(j?.jugadores ?? {}));
     void json<{ noticias: NoticiaFantasy[] }>('data/fantasy/noticias.json').then((j) => this.noticias.set(j?.noticias ?? []));
     void json<Tendencias>('data/fantasy/tendencias.json').then((j) => this.tendencias.set(j));

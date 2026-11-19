@@ -3,7 +3,8 @@
 // Se ejecuta solo antes de `npm start` y de `npm run build` (también en Vercel). Node 22, sin dependencias.
 //
 // Convenciones:
-//   soundtrack/<deporte>/      música de fondo de ese deporte; si hay varias, se encadenan en bucle.
+//   soundtrack/<deporte>/      música de fondo de ese deporte (30 s al llegar, sin bucle).
+//   soundtrack/menu/           música del menú de inicio (la intro y las cartas).
 //   soundeffects/<deporte>/    efectos: los que empiezan por «llegada» suenan al llegar al deporte;
 //                              el resto, al hacer clic dentro de él (uno al azar). Si no hay ningún
 //                              «llegada», al llegar suena también uno de los de clic.
@@ -36,6 +37,9 @@ for (const d of DEPORTES) {
   manifiesto.efectos[d] = { llegada: e.lista.filter(esLlegada), clic: e.lista.filter((s) => !esLlegada(s)) };
   manifiesto.creditos.push(...m.creditos, ...e.creditos);
 }
+const menu = archivos('soundtrack', 'menu');
+manifiesto.musica.menu = menu.lista;
+manifiesto.creditos.push(...menu.creditos);
 writeFileSync(join(PUBLIC, 'sonidos.json'), JSON.stringify(manifiesto, null, 2) + '\n');
 const n = (o) => Object.values(o).flat().length;
 console.log(`sonidos: ${n(manifiesto.musica)} pistas y ${Object.values(manifiesto.efectos).reduce((a, x) => a + x.llegada.length + x.clic.length, 0)} efectos en public/sonidos.json`);

@@ -39,7 +39,7 @@ const DURACION_SALIDA = 340;
   selector: 'sh-inicio-juego',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <dialog #dlg class="app juego" [class.juego--lista]="lista()" [class.juego--intro]="fase() === 'intro'" [class.juego--menu]="fase() === 'menu'" [class.juego--sale]="elegida() !== null"
+    <dialog #dlg class="app juego" [class.juego--lista]="lista()" [class.juego--puerta]="fase() === 'puerta'" [class.juego--intro]="fase() === 'intro'" [class.juego--menu]="fase() === 'menu'" [class.juego--sale]="elegida() !== null"
       aria-label="Elige dónde entrar" (cancel)="$event.preventDefault(); cerrar()" (click)="saltar()" (keydown)="teclaGlobal($event)">
       <div class="juego__luz" aria-hidden="true"></div>
       <div class="juego__marca" #marca aria-hidden="true">
@@ -53,6 +53,7 @@ const DURACION_SALIDA = 340;
         </div>
       </div>
       <h1 class="sr-only">scoreHound</h1>
+      @if (fase() === 'puerta') { <p class="juego__puerta">Toca para entrar</p> }
       @if (noche(); as n) {
         <!-- «Mientras dormías»: los resultados de la noche de todos los deportes, como el marcador final de un juego -->
         <section class="noche" aria-labelledby="noche-h">
@@ -180,7 +181,8 @@ export class InicioJuego {
   protected readonly cartas = CARTAS;
   protected readonly rastreo = RASTREO;
   /** «intro»: la secuencia entera; «menu»: las cartas se reparten rápido (desde la barra o al saltar la intro). */
-  protected readonly fase = signal<'intro' | 'menu'>(this.servicio.modo() === 'intro' ? 'intro' : 'menu');
+  /** «puerta»: antes de la intro, solo los ojos y «Toca para entrar»; ese toque deja sonar la música desde el principio (el navegador no deja sin él). */
+  protected readonly fase = signal<'puerta' | 'intro' | 'menu'>(this.servicio.modo() === 'intro' ? 'puerta' : 'menu');
   /** Las cartas ya se pueden pulsar: al acabar la intro, al saltarla o desde el principio en el menú. */
   protected readonly lista = signal(this.servicio.modo() !== 'intro');
   protected readonly elegida = signal<Carta['id'] | null>(null);
@@ -194,21 +196,21 @@ export class InicioJuego {
       d.showModal();
       const m = this.marca().nativeElement;
       d.style.setProperty('--centro', `${Math.round(d.clientHeight / 2 - (m.offsetTop + m.offsetHeight / 2))}px`);
-      if (this.fase() === 'intro') this.temporizador = setTimeout(() => this.listaYa(), reducido() ? 0 : DURACION_INTRO);
-      else this.enfocarPrimera();
+      if (this.fase() === 'menu') this.enfocarPrimera();
     });
     inject(DestroyRef).onDestroy(() => clearTimeout(this.temporizador));
   }
 
   /** Un clic o una tecla durante la intro la salta; ya en el menú, un clic en el fondo no hace nada. */
   protected saltar(): void {
-    if (!this.lista()) this.alMenu();
+    if (this.fase() === 'puerta') this.entrar();
+    else if (!this.lista()) this.alMenu();
   }
 
   protected teclaGlobal(e: KeyboardEvent): void {
     if (!this.lista() && e.key !== 'Escape' && e.key !== 'Tab') {
       e.preventDefault();
-      this.alMenu();
+      this.saltar();
     }
   }
 
@@ -235,6 +237,12 @@ export class InicioJuego {
     clearTimeout(this.temporizador);
     this.dlg().nativeElement.close();
     this.servicio.cerrar();
+  }
+
+  /** El toque en la puerta: empieza la intro (y, con ese mismo toque, su música). */
+  private entrar(): void {
+    this.fase.set('intro');
+    this.temporizador = setTimeout(() => this.listaYa(), reducido() ? 0 : DURACION_INTRO);
   }
 
   /** Saltar la intro: las cartas se reparten ya, en versión rápida. */

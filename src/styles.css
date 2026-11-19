@@ -39,6 +39,21 @@ button.sonido:hover { color: #ece9e2; border-color: rgb(236 233 226 / .14); }
 .sonido:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
 .sonido svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .sonido .sonido__altavoz { fill: currentColor; fill-opacity: .18; }
+.volumen { position: relative; display: block; }
+.volumen__panel { position: absolute; z-index: 60; top: calc(100% + 8px); right: 0; width: 220px; display: grid; gap: 10px; padding: 12px; border-radius: 12px; background: #22221f; border: 1px solid rgb(236 233 226 / .14); box-shadow: 0 12px 32px rgb(0 0 0 / .45); color: #ece9e2; transform-origin: top right; animation: volumen-entra 180ms cubic-bezier(.33, 1, .68, 1); }
+@keyframes volumen-entra { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .volumen__panel { animation-name: volumen-funde; } @keyframes volumen-funde { from { opacity: 0; } } }
+.volumen__mute { height: 36px; border-radius: 8px; border: 1px solid rgb(236 233 226 / .14); background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
+.volumen__mute[aria-pressed="true"] { border-color: #fd4610; }
+.volumen__mute:focus-visible, .volumen__fila input:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
+.volumen__fila { display: flex; align-items: center; gap: 10px; }
+/* el deslizador, dibujado a mano para que salga igual en todos los navegadores: relleno con el naranja de los ojos del sabueso */
+.volumen__fila input { flex: 1; min-width: 0; height: 24px; -webkit-appearance: none; appearance: none; background: none; cursor: pointer; }
+.volumen__fila input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #ff783c var(--p, 100%), rgb(236 233 226 / .16) var(--p, 100%)); }
+.volumen__fila input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #ff783c var(--p, 100%), rgb(236 233 226 / .16) var(--p, 100%)); }
+.volumen__fila input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5px; border-radius: 50%; border: 0; background: #ff783c; box-shadow: 0 0 10px rgb(255 120 60 / .6); }
+.volumen__fila input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; border: 0; background: #ff783c; box-shadow: 0 0 10px rgb(255 120 60 / .6); }
+.volumen__fila output { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; font-size: .85rem; color: #c9c5bc; }
 
 /* ---------------------------------------------------------------- cada deporte, su estilo
    Un acento cálido por deporte dentro de la noche de scoreHound (el naranja del logo es el del fútbol). */
