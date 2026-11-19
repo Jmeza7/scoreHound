@@ -5,11 +5,12 @@ import { Router } from '@angular/router';
 import { DatosStore } from '../datos/datos.store';
 import { FavoritosService } from '../datos/favoritos.service';
 import { Reloj, dia, haceCuanto, hora } from '../datos/formato';
-import { DEPORTES, Deporte, Equipo, FilaClasificacion, INFO_LIGA, LigaSlug, Noticia, Partido } from '../datos/tipos';
+import { DEPORTES, Deporte, Equipo, FilaClasificacion, INFO_LIGA, LigaSlug, Noticia, Partido, ROLES_LOL, RolLol } from '../datos/tipos';
 import { Barra } from '../piezas/barra';
 import { Pie } from '../piezas/pie';
 import { FichaEquipoPieza } from '../piezas/ficha-equipo';
 import { CuadroPlayoffs } from '../piezas/cuadro-playoffs';
+import { CuadroLol } from '../piezas/cuadro-lol';
 import { FichaPartido } from '../piezas/ficha-partido';
 import type { Pestana } from '../piezas/ficha-equipo';
 import { Cifra } from '../piezas/cifra';
@@ -60,7 +61,7 @@ const plano = (t: string) => ` ${t.normalize('NFD').replace(/\p{Diacritic}/gu, '
   selector: 'main[sh-inicio]',
   host: { id: 'top', class: 'app' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, Barra, Pie, FichaEquipoPieza, CuadroPlayoffs, FichaPartido, Calendario, Cifra, Sabueso],
+  imports: [NgTemplateOutlet, Barra, Pie, FichaEquipoPieza, CuadroPlayoffs, CuadroLol, FichaPartido, Calendario, Cifra, Sabueso],
   templateUrl: './inicio-page.html',
 })
 export class InicioPage {
@@ -70,7 +71,8 @@ export class InicioPage {
   protected readonly info = INFO_LIGA;
   protected readonly dia = dia;
   protected readonly hora = hora;
-  protected readonly trozos = ['izq', 'der'] as const;
+  /** El zarpazo: cuatro garras en diagonal parten la escena que se va en cinco tiras (ver `zarpazo()`). */
+  protected readonly zarpazo = zarpazo();
   protected readonly deportes = (['futbol', 'nba', 'nfl'] as const).map((id) => ({ id, nombre: DEPORTES[id].nombre }));
 
   // ---------------------------------------------------------------- lo elegido
@@ -246,7 +248,7 @@ export class InicioPage {
   }
 
   // ---------------------------------------------------------------- el desgarro entre escenas
-  /** La escena que se va: se pinta en dos trozos encima de la nueva y se rompe. */
+  /** La escena que se va: se pinta en cinco tiras encima de la nueva y un zarpazo la desgarra. */
   protected readonly saliente = signal<{ escena: Escena; titular: string } | null>(null);
   private anterior: { escena: Escena; titular: string } | null = null;
   private temporizador: ReturnType<typeof setTimeout> | undefined;
@@ -298,7 +300,7 @@ export class InicioPage {
         if (this.anterior && e && this.anterior.escena.clave !== e.clave && !this.sinDesgarro) {
           this.saliente.set(this.anterior);
           clearTimeout(this.temporizador);
-          this.temporizador = setTimeout(() => this.saliente.set(null), 620);
+          this.temporizador = setTimeout(() => this.saliente.set(null), 820);
         }
         this.anterior = e ? { escena: e, titular: t } : null;
       });
@@ -331,7 +333,22 @@ export class InicioPage {
     return c.grupos.length === 1 ? c.grupos[0].filas : c.grupos.flatMap((g) => g.filas).sort((a, b) => a.pos - b.pos);
   });
   /** Los grupos de la tabla (conferencias en la NBA, divisiones en la NFL), cada uno en su orden. */
-  protected readonly gruposTabla = computed(() => this.store.clasificaciones()[this.liga()]?.grupos ?? []);
+  protected readonly gruposTabla = computed(() => {
+    const c = this.store.clasificaciones()[this.liga()];
+    // LoL con los playoffs terminados: manda la posición final (el campeón primero), no la tabla de la fase regular.
+    const fin = c?.playoffs?.posiciones;
+    if (c && fin?.length) {
+      const dentro = new Set(fin.map((f) => f.equipo));
+      const resto = c.grupos.flatMap((g) => g.filas).filter((f) => !dentro.has(f.equipo)).sort((a, b) => a.pos - b.pos);
+      const filas = [
+        ...fin.map((f) => ({ pos: f.pos, equipo: f.equipo })),
+        // Los que no entraron en playoffs, detrás, con su puesto de la tabla (empatados si lo estaban).
+        ...resto.map((f) => ({ pos: fin.length + 1 + resto.findIndex((x) => x.pos === f.pos), equipo: f.equipo })),
+      ];
+      return [{ nombre: 'Posición final', filas }];
+    }
+    return c?.grupos ?? [];
+  });
 
   protected readonly actualizado = computed(() => {
     const en = this.store.actualizadoEn();
@@ -374,7 +391,7 @@ export class InicioPage {
   /** LoL: los equipos de la competición elegida, por su puesto en la clasificación (y si no están, por nombre). */
   protected readonly equiposLiga = computed(() => {
     const l = this.liga();
-    const orden = new Map((this.store.clasificaciones()[l]?.grupos ?? []).flatMap((g) => g.filas).map((f, i) => [f.equipo, i]));
+    const orden = new Map(this.gruposTabla().flatMap((g) => g.filas).map((f, i) => [f.equipo, i]));
     return this.store
       .listaEquipos()
       .filter((e) => e.ligas.includes(l))
@@ -383,6 +400,38 @@ export class InicioPage {
   protected hayRumores(e: Equipo): boolean {
     return [...(e.cambios?.llegan ?? []), ...(e.cambios?.seVan ?? [])].some((c) => c.estado === 'rumor');
   }
+  // ---------------------------------------------------------------- LoL: equipos y cambios de roster
+  protected readonly vistaLol = signal<'equipos' | 'roster'>('equipos');
+  protected readonly vistasLol = ['equipos', 'roster'] as const;
+  protected readonly irVistaLol = (i: number) => this.vistaLol.set(this.vistasLol[i]);
+  /** «Ver todas las plantillas»: cada tarjeta de equipo se despliega con sus jugadores, sin abrir la ficha. */
+  protected readonly plantillasAbiertas = signal(false);
+  protected readonly rolesLol = ROLES_LOL;
+  protected readonly siglasRol: Record<RolLol, string> = { top: 'TOP', jungla: 'JGL', mid: 'MID', adc: 'ADC', support: 'SUP' };
+  /**
+   * Los cambios de roster, como en Sheep Esports: puesto a puesto, la plantilla de su último torneo a la izquierda y
+   * la que viene a la derecha. A la derecha solo va lo que se sabe: los fichajes (oficiales, o rumores con su fuente);
+   * si el de la izquierda se va y no llega nadie, una raya; si no hay noticias de ese puesto, vacío.
+   */
+  protected readonly rosterLiga = computed(() =>
+    this.equiposLiga()
+      .map((e) => {
+        const c = e.cambios ?? { llegan: [], seVan: [] };
+        const puestos = (Object.keys(ROLES_LOL) as RolLol[]).map((rol) => {
+          const suyos = (e.plantilla ?? []).filter((j) => j.rol === rol);
+          // También los que se van sin estar en la última convocatoria (un suplente, uno que ya no jugó).
+          const antes = [
+            ...suyos.map((j) => ({ nick: j.nick, sale: c.seVan.find((x) => x.nick === j.nick) ?? null })),
+            ...c.seVan.filter((x) => x.rol === rol && !suyos.some((j) => j.nick === x.nick)).map((x) => ({ nick: x.nick, sale: x })),
+          ];
+          const despues = c.llegan.filter((x) => x.rol === rol);
+          return { rol, antes, despues, hueco: !despues.length && antes.some((j) => j.sale) };
+        });
+        const movimientos = c.llegan.length + c.seVan.length;
+        return { e, puestos, movimientos, rumores: this.hayRumores(e) };
+      })
+      .sort((a, b) => Number(b.movimientos > 0) - Number(a.movimientos > 0)),
+  );
   protected titularesLol(e: Equipo): { nick: string }[] {
     return (e.plantilla ?? []).filter((j) => !j.suplente);
   }
@@ -624,4 +673,54 @@ export class InicioPage {
   }
   protected readonly irDeporte = (i: number) => this.elegirDeporte(this.deportes[i].id);
   protected readonly irLiga = (i: number) => this.elegirLiga(this.ligasDelDeporte()[i]);
+}
+
+/**
+ * El zarpazo del sabueso: cuatro garras bajan en diagonal (de arriba a la derecha hacia abajo a la izquierda, con
+ * un poco de curva) y parten la escena en cinco tiras de borde rasgado. Cada garra es un tajo: una herida oscura,
+ * ancha en el centro y en punta en los extremos, que se abre de arriba abajo en 150 ms; luego cada tira cae hacia
+ * su lado, girando, una detrás de otra. El borde rasgado sale de un ruido fijo, para que no cambie de un clic a otro.
+ */
+function zarpazo() {
+  const ARRIBA = [31, 47, 63, 79];
+  const INCLINA = 24; // cuánto se desplaza cada garra hacia la izquierda de arriba abajo, en % del ancho
+  const CURVA = 3.5; // la panza del zarpazo, en % del ancho
+  const PASOS = 28;
+  let semilla = 7;
+  const ruido = () => ((semilla = (semilla * 9301 + 49297) % 233280) / 233280) * 2 - 1;
+  const r = (n: number) => Math.round(n * 10) / 10;
+  const centro = (x0: number, t: number) => x0 - INCLINA * t + CURVA * Math.sin(Math.PI * t);
+  // Cada corte, de arriba abajo: la línea de la garra con un temblor de ±0,9 % (el papel rasgado).
+  const cortes = ARRIBA.map((x0) =>
+    Array.from({ length: PASOS + 1 }, (_, k) => {
+      const t = k / PASOS;
+      return [r(centro(x0, t) + (k === 0 || k === PASOS ? 0 : ruido() * 0.9)), r(t * 100)] as const;
+    }),
+  );
+  const punto = ([x, y]: readonly [number, number]) => `${x}% ${y}%`;
+  // Cada tira: el corte de su izquierda de abajo arriba y el de su derecha de arriba abajo (o el borde de la escena).
+  const tiras = Array.from({ length: cortes.length + 1 }, (_, i) => {
+    const izq = i === 0 ? ['0% 100%', '0% 0%'] : [...cortes[i - 1]].reverse().map(punto);
+    const der = i === cortes.length ? ['100% 0%', '100% 100%'] : cortes[i].map(punto);
+    const lado = i < 2 ? -1 : i > 2 ? 1 : 0;
+    return {
+      clip: `polygon(${[...izq, ...der].join(', ')})`,
+      // La de en medio cae recta; las de los lados se abren hacia fuera.
+      dx: `${lado * (8 + Math.abs(i - 2) * 6)}%`,
+      dy: `${18 + (i % 2) * 10}%`,
+      giro: `${(i - 2) * 4 + (i % 2 ? 2 : -2)}deg`,
+      espera: `${130 + (cortes.length - i) * 28}ms`,
+    };
+  });
+  // Cada tajo: el contorno de la herida, ancho en el centro (hasta 2,4 %) y en punta arriba y abajo.
+  const garras = ARRIBA.map((x0, i) => {
+    const borde = (signo: number) =>
+      Array.from({ length: 21 }, (_, k) => {
+        const t = 0.02 + (k / 20) * 0.96;
+        const ancho = 2.4 * Math.pow(Math.sin(Math.PI * t), 0.7) * (0.8 + 0.2 * Math.sin(i * 1.7 + t * 9));
+        return `${r(centro(x0, t) + signo * ancho / 2)} ${r(t * 100)}`;
+      });
+    return { d: `M${borde(-1).join(' L')} L${borde(1).reverse().join(' L')} Z`, espera: `${i * 24}ms` };
+  });
+  return { tiras, garras };
 }

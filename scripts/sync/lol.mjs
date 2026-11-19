@@ -89,6 +89,110 @@ function importancia(m, torneo) {
   return { puntos, motivos: [m.Tab ? `${torneo} · ${m.Tab}` : torneo] };
 }
 
+/** «Quarterfinals» → «Cuartos de final»; «Round 2» → «Ronda 2». */
+function nombreRonda(tab) {
+  if (/^Quarter/i.test(tab)) return 'Cuartos de final';
+  if (/^Semi/i.test(tab)) return 'Semifinales';
+  if (/^Finals?$/i.test(tab)) return 'Final';
+  const n = tab.match(/^Round\s+(\d+)/i)?.[1];
+  return n ? `Ronda ${n}` : tab;
+}
+
+/** Una serie de Leaguepedia en el formato de los cuadros: los dos equipos, su marcador y quién gana. */
+function serie(m) {
+  const final = m.Winner === '1' || m.Winner === '2';
+  return {
+    inicio: iso(m['DateTime UTC']),
+    bo: num(m.BestOf),
+    a: { equipo: idEquipo(m.Team1), marcador: final ? num(m.Team1Score) ?? 0 : null },
+    b: { equipo: idEquipo(m.Team2), marcador: final ? num(m.Team2Score) ?? 0 : null },
+    ganador: m.Winner === '1' ? 'a' : m.Winner === '2' ? 'b' : null,
+  };
+}
+const conEquipos = (m) => m.Team1 && m.Team2 && m.Team1 !== 'TBD' && m.Team2 !== 'TBD';
+const porOrden = (x, y) => (num(x['N TabInPage']) ?? 0) - (num(y['N TabInPage']) ?? 0) || (num(x['N MatchInTab']) ?? 0) - (num(y['N MatchInTab']) ?? 0);
+
+/**
+ * El cuadro de playoffs a partir de sus series. Sirve para eliminación simple (el Mundial) y doble (LEC, LCK…):
+ * una serie es del cuadro inferior si alguno de los dos ya había perdido antes en estos playoffs. Con la final
+ * jugada, el campeón y las posiciones finales: cada equipo cae en su última serie, y los que caen en la misma ronda
+ * del mismo cuadro comparten puesto (más tarde = mejor puesto).
+ */
+function cuadroPlayoffs(partidos, nombre) {
+  const orden = partidos.filter(conEquipos).sort((x, y) => (x['DateTime UTC'] ?? '').localeCompare(y['DateTime UTC'] ?? '') || porOrden(x, y));
+  const derrotas = new Map();
+  const abajo = new Set(); // los que ya juegan en el cuadro inferior (también los que empiezan en él, como el 5.º y el 6.º de la LEC)
+  const lado = new Map();
+  for (const m of orden) {
+    const [t1, t2] = [idEquipo(m.Team1), idEquipo(m.Team2)];
+    const inferior = (derrotas.get(t1) ?? 0) + (derrotas.get(t2) ?? 0) > 0 || abajo.has(t1) || abajo.has(t2);
+    lado.set(m, /^Finals?$/i.test(m.Tab ?? '') ? 'final' : inferior ? 'inferior' : 'superior');
+    if (inferior) abajo.add(t1).add(t2);
+    if (m.Winner === '1') derrotas.set(t2, (derrotas.get(t2) ?? 0) + 1);
+    if (m.Winner === '2') derrotas.set(t1, (derrotas.get(t1) ?? 0) + 1);
+  }
+  const rondas = [];
+  for (const m of [...orden].sort(porOrden)) {
+    const clave = `${m.Tab}|${lado.get(m)}`;
+    let r = rondas.find((x) => x.clave === clave);
+    if (!r) rondas.push((r = { clave, nombre: nombreRonda(m.Tab ?? ''), cuadro: lado.get(m), series: [] }));
+    r.series.push(serie(m));
+  }
+  const final = orden.filter((m) => lado.get(m) === 'final').at(-1);
+  const campeon = final && (final.Winner === '1' || final.Winner === '2') ? idEquipo(final.Winner === '1' ? final.Team1 : final.Team2) : null;
+  let posiciones = null;
+  if (campeon) {
+    // La última serie de cada equipo: ahí cae (salvo el campeón).
+    const ultima = new Map();
+    orden.forEach((m, i) => { for (const t of [m.Team1, m.Team2]) ultima.set(idEquipo(t), { m, i }); });
+    const caidas = new Map();
+    for (const [eq, { m, i }] of ultima) {
+      if (eq === campeon) continue;
+      const clave = `${m.Tab}|${lado.get(m)}`;
+      const g = caidas.get(clave) ?? { i, m, equipos: [] };
+      g.i = Math.max(g.i, i);
+      g.equipos.push(eq);
+      caidas.set(clave, g);
+    }
+    posiciones = [{ pos: 1, equipo: campeon, etiqueta: 'Campeón' }];
+    for (const g of [...caidas.values()].sort((x, y) => y.i - x.i)) {
+      const pos = posiciones.length + 1;
+      const etiqueta = lado.get(g.m) === 'final' ? 'Subcampeón' : `Fuera en ${nombreRonda(g.m.Tab ?? '').toLowerCase()}${lado.get(g.m) === 'inferior' ? ' (cuadro inferior)' : ''}`;
+      for (const equipo of g.equipos) posiciones.push({ pos, equipo, etiqueta });
+    }
+  }
+  return { nombre, campeon, rondas: rondas.map(({ clave, ...r }) => r), posiciones };
+}
+
+/** La fase suiza del Mundial, ronda a ronda: en cada una, las series agrupadas por el balance con el que llegan. */
+function rondasSuizas(partidos) {
+  const balance = new Map();
+  const rondas = [];
+  const porTab = new Map();
+  for (const m of [...partidos].filter(conEquipos).sort(porOrden)) porTab.set(m.Tab, [...(porTab.get(m.Tab) ?? []), m]);
+  for (const [tab, ms] of porTab) {
+    const grupos = new Map();
+    for (const m of ms) {
+      const [v, d] = balance.get(idEquipo(m.Team1)) ?? [0, 0];
+      const clave = `${v}-${d}`;
+      grupos.set(clave, [...(grupos.get(clave) ?? []), serie(m)]);
+    }
+    for (const m of ms) {
+      if (m.Winner !== '1' && m.Winner !== '2') continue;
+      const [g, p] = m.Winner === '1' ? [m.Team1, m.Team2] : [m.Team2, m.Team1];
+      const bg = balance.get(idEquipo(g)) ?? [0, 0];
+      const bp = balance.get(idEquipo(p)) ?? [0, 0];
+      balance.set(idEquipo(g), [bg[0] + 1, bg[1]]);
+      balance.set(idEquipo(p), [bp[0], bp[1] + 1]);
+    }
+    rondas.push({
+      nombre: nombreRonda(tab ?? ''),
+      grupos: [...grupos].sort(([a], [b]) => Number(b.split('-')[0]) - Number(a.split('-')[0])).map(([balance, series]) => ({ balance, series })),
+    });
+  }
+  return rondas;
+}
+
 export async function datosLol(ahora) {
   const ahoraSql = ahora.slice(0, 19).replace('T', ' ');
   const anio = Number(ahora.slice(0, 4));
@@ -159,6 +263,44 @@ export async function datosLol(ahora) {
       grupos.sort((x, y) => x[0].pos - y[0].pos || y.length - x.length);
     }
     const filas = grupos.flat();
+    // El formato: el Mundial juega una fase suiza (se clasifica con 3 victorias, se cae con 3 derrotas) y luego un
+    // cuadro de eliminación; las ligas, una temporada regular y sus playoffs. El campeón es el de los playoffs, no
+    // el primero de la tabla: las posiciones finales salen del cuadro.
+    let formato = null;
+    let playoffs = null;
+    let suizo = null;
+    if (conTabla) {
+      const campos = 'Team1,Team2,Winner,Team1Score,Team2Score,DateTime_UTC,BestOf,Tab,N_TabInPage,N_MatchInTab';
+      const esSuizo = liga.slug === 'lolint' && filas.length > 0 && filas.every((f) => f.valores.v === 3 || f.valores.d === 3);
+      if (esSuizo) {
+        formato = 'suizo';
+        const todo = await cargo({ tables: 'MatchSchedule', fields: campos, where: `OverviewPage = '${conTabla.OverviewPage.replace(/'/g, "\\'")}'`, limit: '100' });
+        const eliminatoria = (m) => /^(Quarter|Semi|Finals?$)/i.test(m.Tab ?? '');
+        suizo = rondasSuizas(todo.filter((m) => !eliminatoria(m)));
+        const bracket = todo.filter(eliminatoria);
+        if (bracket.length) playoffs = cuadroPlayoffs(bracket, 'Playoffs');
+      } else {
+        formato = 'liga';
+        // Los playoffs de esa temporada regular: el primer torneo de la liga con «Playoffs» (en la LPL, «Grand
+        // Finals») que empieza después.
+        const inicio = conTabla.DateStart ?? '';
+        const pagina = suyos
+          .filter((t) => /Playoffs|Grand Finals/i.test(t.OverviewPage) && (t.DateStart ?? '') >= inicio)
+          .sort((a, b) => (a.DateStart ?? '').localeCompare(b.DateStart ?? ''))[0];
+        if (pagina) {
+          const todo = await cargo({ tables: 'MatchSchedule', fields: campos, where: `OverviewPage = '${pagina.OverviewPage.replace(/'/g, "\\'")}'`, limit: '100' });
+          if (todo.length) playoffs = cuadroPlayoffs(todo, 'Playoffs');
+        }
+      }
+      // Las zonas de la tabla: en el suizo, clasificados y eliminados; en las ligas, quién entró en playoffs.
+      const enPlayoffs = new Set((playoffs?.rondas ?? []).flatMap((r) => r.series.flatMap((x) => [x.a.equipo, x.b.equipo])));
+      for (const f of filas) f.zona = formato === 'suizo' ? (f.valores.v === 3 ? 'top' : 'rel') : enPlayoffs.has(f.equipo) ? 'top' : '';
+    }
+    // En el suizo, la tabla se parte en clasificados y eliminados (en vez de los grupos por cruces).
+    if (formato === 'suizo') {
+      grupos.length = 0;
+      grupos.push(filas.filter((f) => f.zona === 'top'), filas.filter((f) => f.zona === 'rel'));
+    }
     salida.push({
       slug: liga.slug,
       calendario: { liga: liga.slug, actualizadoEn: ahora, desde: partidos[0]?.inicio ?? ahora, hasta: partidos.at(-1)?.inicio ?? ahora, partidos },
@@ -174,8 +316,22 @@ export async function datosLol(ahora) {
               { clave: 'pp', etiqueta: 'PP', titulo: 'Partidas perdidas' },
               { clave: 'dif', etiqueta: 'Dif', titulo: 'Diferencia de partidas' },
             ],
-            grupos: grupos.length > 1 ? grupos.map((g, i) => ({ nombre: `Grupo ${'ABCDEFGH'[i]}`, filas: g })) : [{ nombre: '', filas }],
-            leyenda: [],
+            grupos:
+              formato === 'suizo'
+                ? [{ nombre: 'Clasificados a playoffs', filas: grupos[0] }, { nombre: 'Eliminados', filas: grupos[1] }].filter((g) => g.filas.length)
+                : grupos.length > 1
+                  ? grupos.map((g, i) => ({ nombre: `Grupo ${'ABCDEFGH'[i]}`, filas: g }))
+                  : [{ nombre: '', filas }],
+            leyenda:
+              formato === 'suizo'
+                ? [{ zona: 'top', etiqueta: '3 victorias: a playoffs' }, { zona: 'rel', etiqueta: '3 derrotas: eliminado' }]
+                : playoffs
+                  ? [{ zona: 'top', etiqueta: 'Playoffs' }]
+                  : [],
+            formato,
+            fase: formato === 'suizo' ? 'Fase suiza' : 'Temporada regular',
+            suizo,
+            playoffs,
           }
         : null,
       lideres: { liga: liga.slug, actualizadoEn: ahora, categorias: [] },
