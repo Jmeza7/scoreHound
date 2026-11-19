@@ -36,6 +36,13 @@
       "skillPath": "skills/motion-design/SKILL.md",
       "computedHash": "3933de8904719703e21293dbe25c50da329105802780837a07587f29ecc0f1cc"
     },
+    "ponytail": {
+      "source": "DietrichGebert/ponytail",
+      "commit": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b"
+    },
     "transitions-dev": {
       "source": "Jakubantalik/transitions.dev",
       "commit": "738de6da39c042fd71ae10c8d819b42630880a29",
