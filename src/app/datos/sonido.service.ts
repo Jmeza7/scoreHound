@@ -1,9 +1,32 @@
-import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
+import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
+import { InicioJuegoService } from './inicio-juego.service';
 import { Deporte } from './tipos';
 
 const CLAVE = 'sh-sonido';
+const CLAVE_VOL = 'sh-volumen';
+/** La salida general a volumen 100 %. */
+const SALIDA = 0.8;
 const VOL_MUSICA = 0.16; // de fondo: que el efecto de un gol se oiga por encima
 const FUNDIDO = 0.8;
+/** La música suena 30 s al llegar a un deporte, sin bucle, y se apaga con un fundido de 2 s. */
+const DURA_MUSICA = 30;
+/**
+ * Volumen de cada sonido del 1 al 10, como lo nota el oído (lo ajusta Juan a oído): 10 = −14 LUFS y cada punto, 3 dB.
+ * «menu» es la música del menú de inicio y «fantasy», la misma pista en Fantasy.
+ */
+const NIVEL = {
+  efecto: { futbol: 9.2, nba: 4, nfl: 6, lol: 7 },
+  musica: { futbol: 2.6, nba: 3, nfl: 1.3, lol: 5, menu: 6.1, fantasy: 3 },
+};
+/** Sonoridad medida de cada archivo (LUFS, `ffmpeg -af ebur128`): cada archivo viene a un volumen. Si se cambia uno, se vuelve a medir. */
+const LUFS = {
+  efecto: { futbol: -15.3, nba: -5.1, nfl: -17.8, lol: -11 },
+  musica: { futbol: -19.6, nba: -18.9, nfl: -21.8, lol: -7.3, menu: -8.9, fantasy: -8.9 },
+};
+const ganancias = (t: 'efecto' | 'musica'): Partial<Record<string, number>> =>
+  Object.fromEntries(Object.entries(NIVEL[t]).map(([k, n]) => [k, 10 ** ((-14 - 3 * (10 - n) - (LUFS[t] as Record<string, number>)[k]) / 20)]));
+const VOL_EFECTO = ganancias('efecto');
+const VOL_MUSICA_DEPORTE = ganancias('musica');
 /**
  * Lo que suena al hacer clic: solo los controles marcados con data-sonido, que abren algo grande (las
  * estadísticas o el resumen de un partido, el cuadro de playoffs, el directo). Lo que se hace decenas de
@@ -15,7 +38,8 @@ const PAUSA_CLIC = 4000;
 
 /** public/sonidos.json, que escribe scripts/sonidos.mjs con lo que haya en soundtrack/ y soundeffects/. */
 export interface Manifiesto {
-  musica: Partial<Record<Deporte, string[]>>;
+  /** Por deporte y «menu», la del menú de inicio. */
+  musica: Partial<Record<Deporte | 'menu', string[]>>;
   efectos: Partial<Record<Deporte, { llegada: string[]; clic: string[] }>>;
   creditos: string[];
 }
@@ -23,7 +47,9 @@ export interface Manifiesto {
 interface Pista {
   src: AudioBufferSourceNode;
   gain: GainNode;
-  deporte: Deporte;
+  deporte: Deporte | 'menu';
+  /** Cuándo empezó (en el reloj del AudioContext), para mantener el fundido final al cambiar de volumen. */
+  inicio: number;
 }
 
 /**
@@ -37,10 +63,16 @@ interface Pista {
 export class SonidoService {
   private readonly doc = inject(DOCUMENT);
   readonly activo = signal(leer());
+  /** El volumen general, de 0 a 1 (el control del botón de sonido); se guarda en localStorage. */
+  readonly volumen = signal(leerVolumen());
   readonly manifiesto = signal<Manifiesto | null>(null);
   private ctx: AudioContext | null = null;
   private salida: GainNode | null = null;
   private actual: Deporte | null = null;
+  /** La música de fondo de la página: la del deporte o, en Fantasy, la del menú. */
+  private fondo: Deporte | 'menu' | null = null;
+  /** Con el menú de inicio abierto suena su música, no la del deporte de debajo. */
+  private menu = false;
   private pista: Pista | null = null;
   private voz: AudioBufferSourceNode | null = null;
   private ocupadoHasta = 0;
@@ -48,11 +80,18 @@ export class SonidoService {
   private readonly buffers = new Map<string, Promise<AudioBuffer | null>>();
 
   constructor() {
+    const juego = inject(InicioJuegoService);
+    effect(() => {
+      const abierto = juego.modo() !== null;
+      if (abierto === this.menu) return;
+      this.menu = abierto;
+      this.sonarAhora();
+    });
     const desbloquear = () => {
       this.contexto();
       this.doc.removeEventListener('pointerdown', desbloquear, true);
       this.doc.removeEventListener('keydown', desbloquear, true);
-      if (this.actual) void this.musica(this.actual);
+      this.sonarAhora();
     };
     this.doc.addEventListener('pointerdown', desbloquear, true);
     this.doc.addEventListener('keydown', desbloquear, true);
@@ -70,7 +109,7 @@ export class SonidoService {
       .then((r) => (r.ok ? r.json() : null))
       .then((m: Manifiesto | null) => {
         this.manifiesto.set(m);
-        if (this.actual) void this.musica(this.actual);
+        this.sonarAhora();
       })
       .catch(() => undefined);
   }
@@ -86,15 +125,27 @@ export class SonidoService {
     this.aplicarEstado();
     if (v) {
       this.toque();
-      if (this.actual) void this.musica(this.actual);
+      this.sonarAhora();
     }
   }
 
+  ponerVolumen(v: number): void {
+    this.volumen.set(v);
+    try {
+      localStorage.setItem(CLAVE_VOL, String(v));
+    } catch {
+      /* sin almacenamiento: dura lo que dure la pestaña */
+    }
+    if (this.salida && this.ctx) this.salida.gain.setTargetAtTime(SALIDA * v, this.ctx.currentTime, 0.03);
+    if (v > 0 && !this.activo()) this.alternar();
+  }
+
   /** El deporte que se está viendo: cambia la música y deja listos sus efectos. */
-  enDeporte(d: Deporte): void {
-    if (d === this.actual) return;
+  enDeporte(d: Deporte, fondo: Deporte | 'menu' = d): void {
+    if (d === this.actual && fondo === this.fondo) return;
     this.actual = d;
-    void this.musica(d);
+    this.fondo = fondo;
+    if (!this.menu) void this.musica(fondo);
     const e = this.manifiesto()?.efectos[d];
     if (e && this.ctx) for (const u of [...e.llegada, ...e.clic]) void this.buffer(u);
   }
@@ -246,7 +297,7 @@ export class SonidoService {
     const src = a.ctx.createBufferSource();
     src.buffer = buf;
     const g = a.ctx.createGain();
-    g.gain.value = 0.9;
+    g.gain.value = VOL_EFECTO[d] ?? 0.9;
     src.connect(g).connect(this.salida!);
     src.start(a.t);
     this.voz = src;
@@ -254,32 +305,56 @@ export class SonidoService {
     return true;
   }
 
-  /** La música del deporte, en bucle, con un fundido cruzado al cambiar de deporte. */
-  private async musica(d: Deporte): Promise<void> {
+  private sonarAhora(): void {
+    const k = this.menu ? 'menu' : this.fondo;
+    if (k) void this.musica(k);
+  }
+
+  /** La música del deporte (o del menú), 30 s y en silencio después, con un fundido cruzado al cambiar. */
+  private async musica(d: Deporte | 'menu'): Promise<void> {
     const lista = this.manifiesto()?.musica[d] ?? [];
-    if (!this.ctx || !this.activo() || this.pista?.deporte === d) return;
+    if (!this.ctx || !this.activo()) return;
+    if (this.pista?.deporte === d) {
+      // La misma pista sigue (del menú a Fantasy): solo cambia su volumen, sin cortarla.
+      this.ajustarVolumen(this.pista);
+      return;
+    }
     this.pararMusica();
     if (!lista.length) return;
     const buf = await this.buffer(lista[Math.floor(Math.random() * lista.length)]);
-    if (!buf || !this.ctx || this.actual !== d || this.pista) return;
+    if (!buf || !this.ctx || (this.menu ? 'menu' : this.fondo) !== d || this.pista) return;
     const ctx = this.ctx;
     const t = ctx.currentTime;
     const src = ctx.createBufferSource();
     src.buffer = buf;
-    src.loop = lista.length === 1;
+    const vol = this.volMusica(d);
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(VOL_MUSICA, t + FUNDIDO);
+    gain.gain.exponentialRampToValueAtTime(vol, t + FUNDIDO);
+    gain.gain.setValueAtTime(vol, t + DURA_MUSICA - 2);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + DURA_MUSICA);
     src.connect(gain).connect(this.salida!);
     src.start(t);
-    // Con varias pistas, al acabar una entra otra.
-    src.onended = () => {
-      if (this.pista?.src === src) {
-        this.pista = null;
-        void this.musica(d);
-      }
-    };
-    this.pista = { src, gain, deporte: d };
+    src.stop(t + DURA_MUSICA);
+    // Al acabar no entra otra: la página se queda en silencio (la pista sigue apuntada para no repetirla).
+    this.pista = { src, gain, deporte: d, inicio: t };
+  }
+
+  /** La pista del menú suena más baja en Fantasy que en el propio menú. */
+  private volMusica(d: Deporte | 'menu'): number {
+    return VOL_MUSICA_DEPORTE[d === 'menu' && !this.menu ? 'fantasy' : d] ?? VOL_MUSICA;
+  }
+
+  private ajustarVolumen(p: Pista): void {
+    const t = this.ctx!.currentTime;
+    const fin = p.inicio + DURA_MUSICA;
+    if (t >= fin - 2) return; // ya se está apagando
+    const vol = this.volMusica(p.deporte);
+    p.gain.gain.cancelScheduledValues(t);
+    p.gain.gain.setValueAtTime(Math.max(p.gain.gain.value, 0.0001), t);
+    p.gain.gain.linearRampToValueAtTime(vol, t + 0.5);
+    p.gain.gain.setValueAtTime(vol, fin - 2);
+    p.gain.gain.exponentialRampToValueAtTime(0.0001, fin);
   }
 
   private pararMusica(): void {
@@ -343,8 +418,17 @@ export class SonidoService {
     if (this.ctx || typeof AudioContext === 'undefined') return;
     this.ctx = new AudioContext();
     this.salida = this.ctx.createGain();
-    this.salida.gain.value = 0.8;
+    this.salida.gain.value = SALIDA * this.volumen();
     this.salida.connect(this.ctx.destination);
+  }
+}
+
+function leerVolumen(): number {
+  try {
+    const v = Number(localStorage.getItem(CLAVE_VOL) ?? 1);
+    return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 1;
+  } catch {
+    return 1;
   }
 }
 
