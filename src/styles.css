@@ -135,3 +135,18 @@ html[data-deporte="nba"], html[data-deporte="nfl"] { --zona-top: #3ecf7a; --zona
 
 .aviso__ligas { display: block; margin-top: 2px; font-size: 11px; color: #f2b33d; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .aviso__liga-pts { font: 600 11px/1 "JetBrains Mono", monospace; color: #3ecf7a; margin-left: 3px; }
+
+/* ---------------------------------------------------------------- el sabueso de los estados de espera y vacíos (piezas/sabueso.ts) */
+.sabueso { display: flex; align-items: center; gap: 12px; color: #9b978d; font-size: 14px; line-height: 1.4; }
+.sabueso__ojos { flex: none; width: 56px; height: 22px; overflow: visible; }
+.sabueso__ojo path { fill: #1d0c06; stroke: #fd4610; stroke-width: 1.2; }
+.sabueso__pupila { fill: #ff8a3d; filter: drop-shadow(0 0 3px #fd4610); }
+.sabueso[data-modo="rastrea"] .sabueso__pupila { animation: sabueso-mira 1.8s ease-in-out infinite; }
+.sabueso[data-modo="rastrea"] .sabueso__ojo { transform-box: fill-box; transform-origin: center; animation: sabueso-parpadea 3.6s ease-in-out infinite; }
+@keyframes sabueso-mira { 0%, 100% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
+@keyframes sabueso-parpadea { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.sabueso__parpado { fill: none; stroke: #fd4610; stroke-width: 2; stroke-linecap: round; opacity: .7; }
+.sabueso__z { font: 600 7px/1 "JetBrains Mono", monospace; fill: #9b978d; animation: sabueso-z 2.4s ease-out infinite; }
+.sabueso__z--2 { font-size: 5px; animation-delay: 1.2s; }
+@keyframes sabueso-z { 0% { opacity: 0; transform: translateY(4px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .sabueso__pupila, .sabueso__ojo, .sabueso__z { animation: none !important; } }

@@ -19,7 +19,7 @@
     <ol class="partidos">
       @for (p of destacados(); track p.id; let i = $index) {
         <li>
-          <button type="button" class="partido" [attr.aria-pressed]="i === elegido()" (click)="elegido.set(i)" [style.--i]="i">
+          <button type="button" class="partido" [class.partido--tanto]="tantoDe(p.id)" [attr.aria-pressed]="i === elegido()" (click)="elegirPartido(i, $event)" [style.--i]="i">
             <span class="partido__eq">
               @if (escudo(p.local.equipo); as e) { <img [src]="e" alt="" /> }
               <b [class.pierde]="(p.local.marcador ?? 0) < (p.visitante.marcador ?? 0)">{{ corto(p.local.equipo) }}</b>
@@ -34,7 +34,10 @@
           </button>
         </li>
       } @empty {
-        <li class="vacio">{{ store.carga() === 'cargando' ? 'Rastreando los partidos…' : 'Esta competición no tiene partidos terminados en las dos últimas semanas.' }}</li>
+        <li class="vacio">
+          @if (store.carga() === 'cargando') { <sh-sabueso texto="Rastreando los partidos…" /> }
+          @else { <sh-sabueso modo="duerme" texto="Esta competición no tiene partidos en las dos últimas semanas ni en las próximas tres." /> }
+        </li>
       }
     </ol>
     @if (modo() !== 'proximos' && proximo(); as p) {
@@ -55,7 +58,11 @@
     @if (escena(); as e) {
       <ng-container *ngTemplateOutlet="capa; context: { $implicit: e, titular: titular() }" />
     } @else {
-      <div class="capa capa--vacia"><p>{{ store.carga() === 'error' ? 'No se han podido cargar los resultados. Prueba a recargar la página.' : 'Rastreando…' }}</p></div>
+      <div class="capa capa--vacia">
+        @if (store.carga() === 'error') { <sh-sabueso modo="duerme" texto="No se han podido cargar los resultados. Prueba a recargar la página." /> }
+        @else if (store.carga() === 'cargando') { <sh-sabueso texto="Rastreando los resultados…" /> }
+        @else { <sh-sabueso modo="duerme" texto="Nada que contar en esta competición por ahora." /> }
+      </div>
     }
     @if (saliente(); as s) {
       <!-- el desgarro: la escena que se va se rompe en dos trozos que se separan y dejan ver la nueva -->
@@ -383,7 +390,14 @@
 </ng-template>
 
 <ng-template #capa let-e let-t="titular" let-copia="copia">
-  <div class="capa" [class.capa--foto]="e.foto" [style.--c1]="e.colores[0]" [style.--c2]="e.colores[1]">
+  <div class="capa" [class.capa--foto]="e.foto" [class.capa--tanto]="!copia && tantoDe(e.partido.id)" [attr.data-tanto]="copia ? null : tantoDe(e.partido.id)" [style.--c1]="e.colores[0]" [style.--c2]="e.colores[1]">
+    @if (!copia && tantoDe(e.partido.id); as lado) {
+      <!-- el momento del tanto: un destello con el color del que marca y, en fútbol y NFL, su grito -->
+      <div class="capa__destello" aria-hidden="true"></div>
+      @if (gritoTanto(e.partido); as grito) {
+        <p class="capa__grito" role="status"><b>{{ grito }}</b><span>{{ corto(lado === 'local' ? e.partido.local.equipo : e.partido.visitante.equipo) }}@if (demoTanto) { (demo) }</span></p>
+      }
+    }
     @if (e.foto) {
       <img class="capa__foto" [src]="e.foto.src" [attr.srcset]="e.foto.srcset ?? null" sizes="(min-width: 900px) 80vw, 100vw" [alt]="copia ? '' : e.foto.alt" [style.object-position]="e.foto.pos" />
     }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, Injector, afterNextRender, computed, effect, inject, input, linkedSignal, signal, untracked, viewChild } from '@angular/core';
+import { ApplicationRef, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, effect, inject, input, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -13,6 +13,8 @@ import { CuadroPlayoffs } from '../piezas/cuadro-playoffs';
 import { FichaPartido } from '../piezas/ficha-partido';
 import type { Pestana } from '../piezas/ficha-equipo';
 import { Cifra } from '../piezas/cifra';
+import { Sabueso } from '../piezas/sabueso';
+import { DirectoService } from '../datos/directo.service';
 import { usarMarcaDeporte } from '../piezas/marca-deporte';
 import { SonidoService } from '../datos/sonido.service';
 import { titular } from './titular';
@@ -57,7 +59,7 @@ const plano = (t: string) => ` ${t.normalize('NFD').replace(/\p{Diacritic}/gu, '
   selector: 'main[sh-inicio]',
   host: { id: 'top', class: 'app' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, Barra, Pie, FichaEquipoPieza, CuadroPlayoffs, FichaPartido, Calendario, Cifra],
+  imports: [NgTemplateOutlet, Barra, Pie, FichaEquipoPieza, CuadroPlayoffs, FichaPartido, Calendario, Cifra, Sabueso],
   templateUrl: './inicio-page.html',
 })
 export class InicioPage {
@@ -75,6 +77,8 @@ export class InicioPage {
   readonly d = input<string>();
   /** ?equipo=futbol:83: el buscador de la barra abre la ficha de ese equipo. */
   readonly equipo = input<string>();
+  /** ?p=<id>: abre un partido concreto (desde «Mientras dormías» del inicio): su deporte, su liga y su escena. */
+  readonly p = input<string>();
   private readonly router = inject(Router);
   private readonly inyector = inject(Injector);
   protected readonly deporte = signal<Deporte>('futbol');
@@ -85,6 +89,54 @@ export class InicioPage {
 
   private readonly sonido = inject(SonidoService);
   protected readonly nombreDeporte = computed(() => DEPORTES[this.deporte()].nombre);
+
+  // ---------------------------------------------------------------- el partido que se convierte en escenario
+  private readonly appRef = inject(ApplicationRef);
+  /** Mientras dura la transición del partido al escenario no hay desgarro (los escudos ya cuentan el cambio). */
+  private sinDesgarro = false;
+  /**
+   * Elegir un partido de la lista: sus escudos vuelan hasta el escenario (View Transition), en vez del desgarro.
+   * En el móvil, si el escenario está fuera de la vista, sube hasta él. Sin soporte o con movimiento reducido, cambia sin más.
+   */
+  protected elegirPartido(i: number, ev: Event): void {
+    if (i === this.elegido()) return;
+    const escenario = document.querySelector<HTMLElement>('.escenario');
+    if (escenario && escenario.getBoundingClientRect().bottom < 120) escenario.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
+    if (!doc.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.elegido.set(i);
+      return;
+    }
+    const nombres = ['vt-local', 'vt-visitante'];
+    const de = [...(ev.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('.partido__eq img')];
+    de.forEach((img, k) => (img.style.viewTransitionName = nombres[k] ?? ''));
+    this.sinDesgarro = true;
+    document.documentElement.classList.add('vt-partido');
+    const t = doc.startViewTransition(() => {
+      de.forEach((img) => (img.style.viewTransitionName = ''));
+      this.elegido.set(i);
+      this.appRef.tick();
+      document.querySelectorAll<HTMLElement>('.escenario > .capa .capa__escudos img').forEach((img, k) => (img.style.viewTransitionName = nombres[k] ?? ''));
+    });
+    void t.finished.finally(() => {
+      document.querySelectorAll<HTMLElement>('.capa__escudos img').forEach((img) => (img.style.viewTransitionName = ''));
+      document.documentElement.classList.remove('vt-partido');
+      this.sinDesgarro = false;
+    });
+  }
+
+  // ---------------------------------------------------------------- el momento del tanto en directo
+  private readonly directo = inject(DirectoService);
+  /** ?demo=tanto: el destello cada pocos segundos sobre el partido del escenario, sin tocar ningún marcador. */
+  protected readonly demoTanto = typeof location !== 'undefined' && new URLSearchParams(location.search).get('demo') === 'tanto';
+  protected tantoDe(id: string): 'local' | 'visitante' | null {
+    return this.directo.tantos().get(id) ?? null;
+  }
+  /** El grito de cada deporte; en la NBA (una canasta cada pocos segundos) y en LoL, sin cartel: solo el pulso. */
+  protected gritoTanto(p: Partido): string | null {
+    const dep = INFO_LIGA[p.liga].deporte;
+    return dep === 'futbol' ? '¡Gol!' : dep === 'nfl' ? '¡Anotan!' : null;
+  }
 
   protected elegirDeporte(d: Deporte): void {
     if (d !== this.deporte()) this.sonido.llegada(d);
@@ -208,6 +260,33 @@ export class InicioPage {
       const d = this.d();
       if (d === 'futbol' || d === 'nba' || d === 'nfl' || d === 'lol') untracked(() => this.elegirDeporte(d));
     });
+    // ?p=<id>: su deporte, su liga y, si está entre los destacados, su escena; si no, sus estadísticas.
+    effect(() => {
+      const id = this.p();
+      if (!id || this.store.carga() !== 'listo') return;
+      const par = this.store.todos().find((x) => x.id === id);
+      untracked(() => {
+        if (par) {
+          const dep = INFO_LIGA[par.liga].deporte;
+          if (dep !== this.deporte()) this.elegirDeporte(dep);
+          this.ligaElegida.update((m) => ({ ...m, [dep]: par.liga }));
+          const i = this.destacados().findIndex((x) => x.id === id);
+          if (i >= 0) this.elegido.set(i);
+          else if (this.conEstadisticas(par)) afterNextRender(() => this.abrirPartido(par), { injector: this.inyector });
+        }
+        void this.router.navigate([], { queryParams: { p: null }, queryParamsHandling: 'merge', replaceUrl: true });
+      });
+    });
+    if (this.demoTanto) {
+      let lado: 'local' | 'visitante' = 'local';
+      const t = setInterval(() => {
+        const e = this.escena();
+        if (!e || document.visibilityState !== 'visible') return;
+        this.directo.simularTanto(e.partido.id, lado);
+        lado = lado === 'local' ? 'visitante' : 'local';
+      }, 7000);
+      inject(DestroyRef).onDestroy(() => clearInterval(t));
+    }
     effect(() => {
       const id = this.equipo();
       if (id && this.store.carga() === 'listo') untracked(() => afterNextRender(() => this.store.equipo(id) && this.abrirEquipo(id), { injector: this.inyector }));
@@ -216,7 +295,7 @@ export class InicioPage {
       const e = this.escena();
       const t = this.titular();
       untracked(() => {
-        if (this.anterior && e && this.anterior.escena.clave !== e.clave) {
+        if (this.anterior && e && this.anterior.escena.clave !== e.clave && !this.sinDesgarro) {
           this.saliente.set(this.anterior);
           clearTimeout(this.temporizador);
           this.temporizador = setTimeout(() => this.saliente.set(null), 620);

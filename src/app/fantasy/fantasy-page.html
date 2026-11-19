@@ -64,7 +64,7 @@
               }
 
               @if (sleeper.cargandoLiga()) {
-                <p class="vacio">Cargando la liga…</p>
+                <sh-sabueso texto="Rastreando la liga…" />
               } @else if (lados(); as l) {
                 <div class="mu" [class.mu--mio]="l.mio">
                   <div class="mu__nav">
@@ -354,7 +354,7 @@
             }
           </div>
         } @else {
-          <p class="vacio">Rastreando las tendencias…</p>
+          <sh-sabueso texto="Rastreando las tendencias…" />
         }
       }
 
@@ -374,7 +374,7 @@
               </a>
             </li>
           } @empty {
-            <li class="vacio">{{ noticias() === null ? 'Rastreando las noticias…' : 'No hay noticias de fantasy ahora mismo.' }}</li>
+            <li class="vacio">@if (noticias() === null) { <sh-sabueso texto="Rastreando las noticias…" /> } @else { <sh-sabueso modo="duerme" texto="No hay noticias de fantasy ahora mismo." /> }</li>
           }
         </ul>
         @if ((noticias()?.length ?? 0) > noticiasVisibles()) {
