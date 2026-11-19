@@ -161,6 +161,27 @@ html:has(.juego[open]) { overflow: hidden; }
 @keyframes o-parpadea { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
 @keyframes o-respira { from { opacity: .88; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .noche__o { animation: none; } }
+/* «Lo último» en el bosque: detrás, dos filas de pinos (la de lejos más clara, en la niebla) y una bruma que sube
+   del suelo; las letras, de corteza y musgo casi negros, salen de la oscuridad (de borrosas a nítidas) después de que
+   se enciendan los ojos, que son lo único con luz. */
+.noche__h--bosque { position: relative; isolation: isolate; padding: .28em .9em .12em; letter-spacing: .02em; }
+.noche__bosque { position: absolute; z-index: -1; left: -6%; right: -6%; bottom: -.08em; width: 112%; height: 1.35em;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.noche__pinos--lejos { fill: #24302a; opacity: .9; }
+.noche__pinos--cerca { fill: #111813; }
+.noche__h--bosque::after { content: ""; position: absolute; z-index: -1; inset: auto -8% -.1em; height: .7em; pointer-events: none;
+  background: radial-gradient(60% 100% at 50% 100%, rgb(160 185 165 / .22), transparent 70%); filter: blur(4px); animation: niebla 9s ease-in-out infinite alternate; }
+@keyframes niebla { from { transform: translateX(-4%); opacity: .7; } to { transform: translateX(4%); opacity: 1; } }
+.noche__letra { background: linear-gradient(180deg, #dfe5d6 0%, #a9b59f 40%, #6b7861 78%, #3e4838 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 rgb(0 0 0 / .9)) drop-shadow(0 0 .25em rgb(0 0 0 / .8)); animation: sale-del-bosque 1.8s cubic-bezier(.33, 1, .68, 1) .5s both; }
+@keyframes sale-del-bosque { from { opacity: 0; filter: blur(8px) drop-shadow(0 0 0 transparent); } to { opacity: 1; } }
+.noche__h--bosque .noche__o { position: relative; z-index: 1; animation: ojos-en-la-oscuridad 900ms ease-out both, o-parpadea 5s ease-in-out 2.4s infinite, o-respira 3.2s ease-in-out 900ms infinite alternate;
+  filter: drop-shadow(0 0 .08em #fd4610) drop-shadow(0 0 .3em rgb(253 70 16 / .65)) drop-shadow(0 0 .7em rgb(253 70 16 / .25)); }
+@keyframes ojos-en-la-oscuridad { 0% { opacity: 0; } 35% { opacity: 1; } 50% { opacity: .25; } 70%, 100% { opacity: 1; } }
+/* en la intro, la cabecera aparece a los 2,55 s: los ojos se encienden entonces y las letras salen detrás */
+.juego--intro .noche__h--bosque .noche__o { animation-delay: 2.6s, 5s, 3.5s; }
+.juego--intro .noche__letra { animation-delay: 3.1s; }
+@media (prefers-reduced-motion: reduce) { .noche__letra, .noche__h--bosque::after, .noche__h--bosque .noche__o { animation: none; } }
 .noche__lista { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; margin: 0 -16px; padding-inline: 16px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .noche__lista li { flex: none; scroll-snap-align: start; }
 .noche__p {
