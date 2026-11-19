@@ -65,15 +65,20 @@
       </div>
     }
     @if (saliente(); as s) {
-      <!-- el desgarro: la escena que se va se rompe en dos trozos que se separan y dejan ver la nueva -->
+      <!-- el zarpazo: cuatro garras parten la escena que se va en cinco tiras que caen y dejan ver la nueva -->
       <div class="desgarro" aria-hidden="true">
-        @for (t of trozos; track t) {
-          <div class="trozo" [class]="'trozo trozo--' + t">
-            <div class="trozo__papel">
+        @for (t of zarpazo.tiras; track $index) {
+          <div class="trozo" [style.--dx]="t.dx" [style.--dy]="t.dy" [style.--giro]="t.giro" [style.--espera]="t.espera">
+            <div class="trozo__papel" [style.clip-path]="t.clip">
               <ng-container *ngTemplateOutlet="capa; context: { $implicit: s.escena, titular: s.titular, copia: true }" />
             </div>
           </div>
         }
+        <svg class="garras" viewBox="0 0 100 100" preserveAspectRatio="none">
+          @for (g of zarpazo.garras; track $index) {
+            <path class="garra" [attr.d]="g.d" [style.--espera]="g.espera" />
+          }
+        </svg>
       </div>
     }
   </section>
@@ -95,6 +100,7 @@
     }
   </nav>
 </div>
+
 
 <!-- la liga a fondo: lo mismo que arriba, con todo el detalle -->
 <div class="fondo" id="liga" #fondo>
@@ -195,6 +201,10 @@
       }
     </div>
     @if (clasificacion(); as c) {
+      @if (c.playoffs || c.suizo?.length) {
+        <sh-cuadro-lol [c]="c" (equipo)="abrirEquipo($event)" />
+        @if (c.fase) { <h4 class="lbloque__h lbloque__h--tabla">{{ c.fase }}</h4> }
+      }
       <div class="tablas" [class.tablas--varias]="c.grupos.length > 1">
         @for (g of c.grupos; track g.nombre) {
           <div class="tabla" tabindex="0" [attr.aria-label]="'Clasificación ' + (g.nombre || info[liga()].nombre)">
@@ -223,28 +233,114 @@
   </section>
 
   @if (deporte() === 'lol') {
-  <!-- LoL: los equipos de la competición; al pulsar uno, su plantilla (top, jungla, mid, ADC, support) -->
+  <!-- LoL: los equipos de la competición (con todas las plantillas desplegables) y, aparte, los cambios de roster -->
   <section class="bloque" id="liga-jugadores" aria-labelledby="lj-h">
-    <div class="bloque__cab"><h3 id="lj-h">Equipos</h3></div>
-    <ul class="lol-equipos">
+    <div class="bloque__cab">
+      <h3 id="lj-h">{{ vistaLol() === 'equipos' ? 'Equipos' : 'Cambios de roster' }}</h3>
+      <div class="bloque__acciones">
+        @if (vistaLol() === 'equipos') {
+          <button type="button" class="bloque__boton" [attr.aria-pressed]="plantillasAbiertas()" aria-controls="lj-panel" (click)="plantillasAbiertas.set(!plantillasAbiertas())">
+            <svg viewBox="0 0 20 20" aria-hidden="true">@if (plantillasAbiertas()) { <path d="M5 12l5-5 5 5" /> } @else { <path d="M5 8l5 5 5-5" /> }</svg>
+            {{ plantillasAbiertas() ? 'Plegar plantillas' : 'Ver todas las plantillas' }}
+          </button>
+        }
+        <div class="segmento" role="tablist" aria-label="Qué ver de los equipos" (keydown)="teclas($event, vistasLol.length, vistasLol.indexOf(vistaLol()), irVistaLol)">
+          <button type="button" role="tab" [attr.aria-selected]="vistaLol() === 'equipos'" [tabIndex]="vistaLol() === 'equipos' ? 0 : -1" aria-controls="lj-panel" (click)="vistaLol.set('equipos')">Equipos</button>
+          <button type="button" role="tab" [attr.aria-selected]="vistaLol() === 'roster'" [tabIndex]="vistaLol() === 'roster' ? 0 : -1" aria-controls="lj-panel" (click)="vistaLol.set('roster')">Cambios de roster</button>
+        </div>
+      </div>
+    </div>
+    <div id="lj-panel" role="tabpanel">
+    @if (vistaLol() === 'equipos') {
+    <ul class="lol-equipos" [class.lol-equipos--abiertas]="plantillasAbiertas()">
       @for (e of equiposLiga(); track e.id; let i = $index) {
         <li [style.--i]="i">
-          <button type="button" class="lol-equipo" (click)="abrirEquipo(e.id, 'plantilla')" [attr.aria-label]="'Plantilla de ' + e.nombre">
-            @if (e.escudo) { <img [src]="e.escudo" alt="" loading="lazy" /> } @else { <span class="lol-equipo__abr">{{ e.abrev }}</span> }
-            <b>{{ e.nombre }}</b>
-            <small>@for (j of titularesLol(e); track j.nick; let ultimo = $last) {{{ j.nick }}@if (!ultimo) { · }} @empty {Sin plantilla}</small>
-            @if (e.cambios; as c) {
-              @if (c.llegan.length || c.seVan.length) {
-                <span class="lol-equipo__mercado"><i data-tipo="llega">+{{ c.llegan.length }}</i><i data-tipo="sale">−{{ c.seVan.length }}</i>@if (hayRumores(e)) { <i data-tipo="rumor">rumores</i> }</span>
+          <div class="lol-equipo" [class.lol-equipo--abierta]="plantillasAbiertas()">
+            <button type="button" class="lol-equipo__cab" (click)="abrirEquipo(e.id, 'plantilla')" [attr.aria-label]="'Ficha de ' + e.nombre">
+              @if (e.escudo) { <img [src]="e.escudo" alt="" loading="lazy" /> } @else { <span class="lol-equipo__abr">{{ e.abrev }}</span> }
+              <b>{{ e.nombre }}</b>
+              @if (!plantillasAbiertas()) {
+                <small>@for (j of titularesLol(e); track j.nick; let ultimo = $last) {{{ j.nick }}@if (!ultimo) { · }} @empty {Sin plantilla}</small>
+              } @else {
+                <small>{{ e.plantillaDe ?? 'Su último torneo' }}</small>
               }
+              @if (e.cambios; as c) {
+                @if (c.llegan.length || c.seVan.length) {
+                  <span class="lol-equipo__mercado"><i data-tipo="llega">+{{ c.llegan.length }}</i><i data-tipo="sale">−{{ c.seVan.length }}</i>@if (hayRumores(e)) { <i data-tipo="rumor">rumores</i> }</span>
+                }
+              }
+            </button>
+            @if (plantillasAbiertas()) {
+              <ol class="lol-plantilla" [attr.aria-label]="'Plantilla de ' + e.nombre">
+                @for (j of e.plantilla ?? []; track j.nick) {
+                  <li [class.suplente]="j.suplente">
+                    <span class="rol" [attr.data-rol]="j.rol" [title]="rolesLol[j.rol]">{{ siglasRol[j.rol] }}</span>
+                    <b>{{ j.nick }}</b>
+                    <small>{{ j.suplente ? 'Suplente' : (j.pais ?? '') }}</small>
+                  </li>
+                } @empty {
+                  <li class="vacio">Leaguepedia no tiene su plantilla.</li>
+                }
+              </ol>
             }
-          </button>
+          </div>
         </li>
       } @empty {
         <li class="vacio">Aún no hay equipos de esta competición.</li>
       }
     </ul>
-    <p class="bloque__nota">La plantilla de cada equipo en su último torneo y, con +/−, lo que se mueve para la temporada que viene (fichajes oficiales y rumores), de Leaguepedia. Pulsa un equipo para verlo puesto a puesto.</p>
+    <p class="bloque__nota">La plantilla de cada equipo en su último torneo, de Leaguepedia; con +/−, lo que se mueve para la temporada que viene (el detalle, en «Cambios de roster»). Pulsa un equipo para abrir su ficha.</p>
+    } @else {
+    <ul class="roster">
+      @for (r of rosterLiga(); track r.e.id; let i = $index) {
+        <li class="roster__eq" [style.--i]="i" [style.--tc]="r.e.color">
+          <button type="button" class="roster__cab" (click)="abrirEquipo(r.e.id, 'plantilla')" [attr.aria-label]="'Ficha de ' + r.e.nombre">
+            @if (r.e.escudo) { <img [src]="r.e.escudo" alt="" loading="lazy" /> } @else { <span class="lol-equipo__abr">{{ r.e.abrev }}</span> }
+            <b>{{ r.e.nombre }}</b>
+            <span class="roster__cuenta">@if (r.movimientos) { {{ r.movimientos }} {{ r.movimientos === 1 ? 'movimiento' : 'movimientos' }} } @else { Sin noticias }</span>
+          </button>
+          <table class="roster__tabla">
+            <caption class="sr-only">Cambios de roster de {{ r.e.nombre }}: su último torneo y la temporada que viene</caption>
+            <tbody>
+              @for (p of r.puestos; track p.rol) {
+                <tr>
+                  <th scope="row"><span class="rol" [attr.data-rol]="p.rol" [title]="rolesLol[p.rol]">{{ siglasRol[p.rol] }}</span></th>
+                  <td class="roster__antes">
+                    @for (j of p.antes; track j.nick; let ultimo = $last) {
+                      <span [attr.data-sale]="j.sale?.estado ?? null" [title]="j.sale ? (j.sale.estado === 'oficial' ? 'Se va' : 'Suena para irse') + (j.sale.otro ? ' a ' + j.sale.otro : '') : ''">{{ j.nick }}</span>@if (!ultimo) { <i> / </i> }
+                    } @empty { <span class="roster__nadie">—</span> }
+                  </td>
+                  <td class="roster__flecha" aria-hidden="true">@if (p.despues.length || p.hueco) { → }</td>
+                  <td class="roster__despues">
+                    @for (j of p.despues; track j.nick) {
+                      <span class="roster__nuevo" [attr.data-estado]="j.estado">
+                        <b>{{ j.nick }}</b>
+                        @if (j.estado === 'rumor') { <em>sin confirmar@if (j.fuente) { · {{ j.fuente }} }</em> }
+                        @else if (j.otro) { <em>desde {{ j.otro }}</em> }
+                      </span>
+                    } @empty {
+                      @if (p.hueco) { <span class="roster__nadie" title="Se va y aún no hay sustituto">—</span> }
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </li>
+      } @empty {
+        <li class="vacio">Aún no hay equipos de esta competición.</li>
+      }
+    </ul>
+    <ul class="roster__leyenda">
+      <li><b class="roster__muestra" data-estado="oficial">Nick</b> fichaje oficial</li>
+      <li><b class="roster__muestra" data-estado="rumor">Nick</b> rumor, sin confirmar</li>
+      <li><span class="roster__muestra" data-sale="oficial">Nick</span> se va</li>
+      <li><span class="roster__nadie">—</span> se va y aún no hay sustituto</li>
+      <li>Vacío: sin noticias de ese puesto</li>
+    </ul>
+    <p class="bloque__nota">A la izquierda, la plantilla de su último torneo; a la derecha, lo que se sabe de la temporada que viene: fichajes y salidas oficiales y rumores abiertos, de Leaguepedia, que cita la fuente de cada rumor (Sheep Esports, X…). Puede cambiar hasta que empiece la temporada.</p>
+    }
+    </div>
   </section>
   } @else {
   <section class="bloque" id="liga-jugadores" aria-labelledby="lj-h">

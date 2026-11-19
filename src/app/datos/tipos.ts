@@ -117,6 +117,29 @@ export interface Clasificacion {
   columnas: Columna[];
   grupos: { nombre: string; filas: FilaClasificacion[] }[];
   leyenda: { zona: string; etiqueta: string }[];
+  /** Solo LoL: «suizo» (Mundial: fase suiza y cuadro) o «liga» (temporada regular y playoffs). */
+  formato?: 'suizo' | 'liga' | null;
+  /** Solo LoL: el nombre de la tabla («Fase suiza», «Temporada regular»). */
+  fase?: string;
+  /** Solo LoL (Mundial): la fase suiza ronda a ronda, con las series agrupadas por el balance con el que llegan. */
+  suizo?: { nombre: string; grupos: { balance: string; series: SerieLol[] }[] }[] | null;
+  /** Solo LoL: el cuadro de playoffs; con la final jugada, el campeón y las posiciones finales. */
+  playoffs?: PlayoffsLol | null;
+}
+
+/** Una serie de LoL en un cuadro: a y b con las partidas que ganan; ganador null si no se ha jugado. */
+export interface SerieLol {
+  inicio: string | null;
+  bo: number | null;
+  a: { equipo: string; marcador: number | null };
+  b: { equipo: string; marcador: number | null };
+  ganador: 'a' | 'b' | null;
+}
+export interface PlayoffsLol {
+  nombre: string;
+  campeon: string | null;
+  rondas: { nombre: string; cuadro: 'superior' | 'inferior' | 'final'; series: SerieLol[] }[];
+  posiciones: { pos: number; equipo: string; etiqueta: string }[] | null;
 }
 
 export interface Calendario {
