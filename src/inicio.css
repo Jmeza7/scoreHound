@@ -852,11 +852,11 @@ html[data-deporte="lol"] .app img[src*="nocookie"] { filter: drop-shadow(0 0 1px
 .capa[data-tanto="local"] { --tc: var(--c1); }
 .capa[data-tanto="visitante"] { --tc: var(--c2); }
 @keyframes tanto-destello { 0% { opacity: 0; transform: scale(.9); } 12% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.15); } }
-.capa--tanto .capa__escudos img:nth-child(1) { animation: tanto-escudo 700ms cubic-bezier(.34, 1.56, .64, 1); }
-.capa[data-tanto="visitante"] .capa__escudos img:nth-child(1) { animation: none; }
-.capa[data-tanto="visitante"] .capa__escudos img:nth-child(2) { animation: tanto-escudo 700ms cubic-bezier(.34, 1.56, .64, 1); }
+.capa--tanto .capa__escudo--l { animation: tanto-escudo 700ms cubic-bezier(.34, 1.56, .64, 1); }
+.capa[data-tanto="visitante"] .capa__escudo--l { animation: none; }
+.capa[data-tanto="visitante"] .capa__escudo--v { animation: tanto-escudo 700ms cubic-bezier(.34, 1.56, .64, 1); }
 @keyframes tanto-escudo { 0% { transform: scale(1); } 35% { transform: scale(1.22); } 100% { transform: scale(1); } }
-.capa--tanto .capa__marcador b { animation: tanto-marcador 900ms ease-out; }
+.capa--tanto .capa__tanteo { animation: tanto-tanteo 700ms cubic-bezier(.33, 1, .68, 1) 2.1s both; }
 @keyframes tanto-marcador { 0%, 100% { text-shadow: none; } 25% { text-shadow: 0 0 18px var(--tc, var(--sangre)); } }
 /* el grito ocupa el hueco de los escudos, que se apagan mientras dura (como el «GOAL» de un videojuego) */
 .capa__grito { position: absolute; z-index: 4; inset: 0 0 30% 0; display: grid; place-content: center; justify-items: center; gap: 6px; pointer-events: none; animation: tanto-grito 2.4s cubic-bezier(.33, 1, .68, 1) both; }
@@ -877,7 +877,7 @@ html.vt-partido::view-transition-old(root), html.vt-partido::view-transition-new
 .capa--vacia .sabueso { max-width: 32ch; }
 @media (prefers-reduced-motion: reduce) {
   .capa__destello, .capa__grito { animation-duration: 1ms; }
-  .capa--tanto .capa__escudos img, .capa--tanto .capa__marcador b, .partido--tanto { animation: none !important; }
+  .capa--tanto .capa__escudos img, .capa--tanto .capa__tanteo, .partido--tanto { animation: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { .capa__grito { animation: tanto-grito-fijo 2.4s linear both; } @keyframes tanto-grito-fijo { 0%, 85% { opacity: 1; } 100% { opacity: 0; } } }
 
@@ -892,3 +892,13 @@ html.vt-partido::view-transition-old(root), html.vt-partido::view-transition-new
 .partido[data-tanto="local"] .partido__eq:first-child .partido__m, .partido[data-tanto="visitante"] .partido__eq:last-of-type .partido__m { color: var(--sangre-txt); }
 @media (max-width: 639px) { .capa__directo { top: auto; bottom: 12px; left: 12px; font-size: 11px; } .capa__grito-quien { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .capa__directo i { animation: none; } }
+
+/* ---------------------------------------------------------------- el marcador, en grande entre los dos escudos */
+.capa__tanteo { display: inline-flex; align-items: baseline; gap: .12em; font: 400 clamp(56px, 8vw, 120px)/1 var(--serif); letter-spacing: -.02em; color: var(--marfil); font-variant-numeric: tabular-nums; text-shadow: 0 8px 36px rgb(0 0 0 / .75); white-space: nowrap; }
+.capa__tanteo i { font-style: normal; color: var(--sangre-txt); padding: 0 .06em; }
+.capa--foto .capa__tanteo { font-size: clamp(44px, 6vw, 92px); }
+.capa__marcador--nombres { display: flex; gap: .6em; align-items: baseline; }
+.capa__marcador--nombres::after { content: none; }
+/* al marcar: el grito primero; cuando se apaga, el marcador nuevo da un golpe con el color del que marca */
+@keyframes tanto-tanteo { 0% { transform: scale(1); text-shadow: 0 8px 36px rgb(0 0 0 / .75); } 30% { transform: scale(1.14); text-shadow: 0 0 34px var(--tc, var(--sangre)); } 100% { transform: scale(1); text-shadow: 0 8px 36px rgb(0 0 0 / .75); } }
+@media (max-width: 639px) { .capa__tanteo, .capa--foto .capa__tanteo { font-size: 44px; align-self: center; } .capa__escudos, .capa--foto .capa__escudos { gap: 20px; } .capa__escudos img, .capa--foto .capa__escudos img { max-width: 26%; } }

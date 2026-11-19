@@ -5,6 +5,8 @@ import { RouterOutlet } from '@angular/router';
 import { SonidoService } from './datos/sonido.service';
 import { FantasyEnVivoService } from './datos/fantasy-en-vivo.service';
 import { Avisos } from './piezas/avisos';
+import { AvisosDirecto } from './piezas/avisos-directo';
+import { DemoDirectoService } from './datos/demo-directo.service';
 import { InicioJuego } from './piezas/inicio-juego';
 import { InicioJuegoService } from './datos/inicio-juego.service';
 import { demoActiva } from './demo/demo-fantasy';
@@ -12,7 +14,7 @@ import { demoActiva } from './demo/demo-fantasy';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Avisos, InicioJuego],
+  imports: [RouterOutlet, Avisos, AvisosDirecto, InicioJuego],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
 })
@@ -28,6 +30,8 @@ export class App {
   constructor() {
     // El directo de fantasy vive en todas las páginas (sus avisos también).
     inject(FantasyEnVivoService);
+    // ?demo=directo: la demostración del directo, en cualquier página (sus avisos también).
+    inject(DemoDirectoService);
     // El sonido acompaña al paso de página (portada, Fantasy, Créditos).
     const sonido = inject(SonidoService);
     // El inicio tipo videojuego: la primera vez en la sesión que se entra a la portada sin parámetros.

@@ -1,4 +1,4 @@
-import { ApplicationRef, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, effect, inject, input, linkedSignal, signal, untracked, viewChild } from '@angular/core';
+import { ApplicationRef, ChangeDetectionStrategy, Component, ElementRef, Injector, afterNextRender, computed, effect, inject, input, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -14,8 +14,8 @@ import { FichaPartido } from '../piezas/ficha-partido';
 import type { Pestana } from '../piezas/ficha-equipo';
 import { Cifra } from '../piezas/cifra';
 import { Sabueso } from '../piezas/sabueso';
-import { DirectoService, Tanto, gritoDe } from '../datos/directo.service';
-import { PartidoDetalleService } from '../datos/partido-detalle.service';
+import { DirectoService, Tanto } from '../datos/directo.service';
+import { DemoDirectoService } from '../datos/demo-directo.service';
 import { usarMarcaDeporte } from '../piezas/marca-deporte';
 import { SonidoService } from '../datos/sonido.service';
 import { titular } from './titular';
@@ -128,59 +128,12 @@ export class InicioPage {
 
   // ---------------------------------------------------------------- el momento del tanto en directo
   private readonly directo = inject(DirectoService);
-  private readonly detalles = inject(PartidoDetalleService);
-  /**
-   * ?demo=directo (o ?demo=tanto): repite «en directo» el último partido jugado de la liga elegida con sus datos
-   * reales (los goles con su autor y minuto, las jugadas de anotación de la NFL o los cuartos de la NBA), un paso
-   * cada 6 s, para ver el directo sin esperar a que haya partidos. No toca ningún dato guardado.
-   */
-  protected readonly demoDirecto = typeof location !== 'undefined' && ['directo', 'tanto'].includes(new URLSearchParams(location.search).get('demo') ?? '');
+  /** ?demo=directo: la demostración del directo (datos/demo-directo.service.ts); aquí, su partido va al escenario. */
+  private readonly demo = inject(DemoDirectoService);
+  protected readonly demoDirecto = this.demo.activa;
   protected tantoDe(id: string): Tanto | null {
     return this.directo.tantos().get(id) ?? null;
   }
-  private demoEnMarcha = false;
-  private async demostracion(): Promise<void> {
-    if (this.demoEnMarcha) return;
-    const p = this.store.ultimos(this.liga())[0];
-    if (!p) return;
-    this.demoEnMarcha = true;
-    const d = await this.detalles.cargar(p);
-    const dep = INFO_LIGA[p.liga].deporte;
-    type Paso = { l: number; v: number; detalle: string; tanto: Tanto | null };
-    const pasos: Paso[] = [{ l: 0, v: 0, detalle: dep === 'futbol' ? "1'" : '1.er cuarto', tanto: null }];
-    if (d && (dep === 'futbol' || dep === 'nfl')) {
-      let [pl, pv] = [0, 0];
-      for (const e of d.eventos) {
-        const m = e.marcador?.match(/^(\d+)-(\d+)$/);
-        if (!m || ![...'gol gol_propia penalti td fg safety dos'.split(' ')].includes(e.tipo)) continue;
-        const [l, v] = [Number(m[1]), Number(m[2])];
-        pasos.push({ l, v, detalle: e.minuto ?? '', tanto: { lado: l - pl >= v - pv ? 'local' : 'visitante', ...gritoDe(e) } });
-        [pl, pv] = [l, v];
-      }
-    } else if (d && dep === 'nba') {
-      let [l, v] = [0, 0];
-      d.local.parciales.forEach((x, i) => {
-        const [dl, dv] = [x ?? 0, d.visitante.parciales[i] ?? 0];
-        l += dl;
-        v += dv;
-        pasos.push({ l, v, detalle: i < 4 ? `Fin del ${i + 1}.${i === 0 || i === 2 ? 'er' : 'º'} cuarto` : 'Prórroga', tanto: { lado: dl >= dv ? 'local' : 'visitante', grito: null, quien: null } });
-      });
-    }
-    let i = 0;
-    const paso = () => {
-      if (!this.demoEnMarcha) return;
-      const x = pasos[i];
-      // Lo del final (importancia, estrella, goles, vídeo) no vale mientras «se juega».
-      const { importancia: _i, estrella: _e, goles: _g, video: _v, ...base } = p;
-      this.directo.simular({ ...base, estado: 'en_juego', detalle: x.detalle, local: { ...p.local, marcador: x.l }, visitante: { ...p.visitante, marcador: x.v } }, x.tanto);
-      const j = this.destacados().findIndex((y) => y.id === p.id);
-      if (j >= 0 && j !== this.elegido()) this.elegido.set(j);
-      i = (i + 1) % pasos.length;
-      this.temporizadorDemo = setTimeout(paso, i === 0 ? 9000 : 6000);
-    };
-    paso();
-  }
-  private temporizadorDemo: ReturnType<typeof setTimeout> | undefined;
 
   protected elegirDeporte(d: Deporte): void {
     if (d !== this.deporte()) this.sonido.llegada(d);
@@ -323,12 +276,15 @@ export class InicioPage {
     });
     if (this.demoDirecto) {
       effect(() => {
-        if (this.store.carga() === 'listo' && this.liga()) untracked(() => void this.demostracion());
+        const l = this.liga();
+        untracked(() => this.demo.cambiarLiga(l));
       });
-      inject(DestroyRef).onDestroy(() => {
-        this.demoEnMarcha = false;
-        clearTimeout(this.temporizadorDemo);
-        this.directo.finSimulacion();
+      effect(() => {
+        const p = this.demo.partido();
+        const ds = this.destacados();
+        if (!p) return;
+        const k = ds.findIndex((y) => y.id === p.id);
+        if (k >= 0 && k !== untracked(this.elegido)) untracked(() => this.elegido.set(k));
       });
     }
     effect(() => {

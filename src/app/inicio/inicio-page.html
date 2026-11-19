@@ -409,9 +409,13 @@
       <img class="capa__foto" [src]="e.foto.src" [attr.srcset]="e.foto.srcset ?? null" sizes="(min-width: 900px) 80vw, 100vw" [alt]="copia ? '' : e.foto.alt" [style.object-position]="e.foto.pos" />
     }
     <div class="capa__tinte" aria-hidden="true"></div>
+    <!-- escudo · marcador · escudo: el resultado en grande en el centro (el texto accesible va en .capa__marcador) -->
     <div class="capa__escudos" aria-hidden="true">
-      @if (escudo(e.partido.local.equipo); as s) { <img [src]="s" alt="" /> }
-      @if (escudo(e.partido.visitante.equipo); as s) { <img [src]="s" alt="" /> }
+      @if (escudo(e.partido.local.equipo); as s) { <img class="capa__escudo capa__escudo--l" [src]="s" alt="" /> }
+      @if (e.partido.estado !== 'programado') {
+        <b class="capa__tanteo"><sh-cifra [valor]="e.partido.local.marcador" [decimales]="0" /><i>–</i><sh-cifra [valor]="e.partido.visitante.marcador" [decimales]="0" /></b>
+      }
+      @if (escudo(e.partido.visitante.equipo); as s) { <img class="capa__escudo capa__escudo--v" [src]="s" alt="" /> }
     </div>
     @if (e.credito && !copia) { <p class="capa__credito">{{ e.credito }}</p> }
     <div class="capa__luz" aria-hidden="true"></div>
@@ -425,8 +429,8 @@
           @for (c of cuenta(e.partido); track c.u) { <span><sh-cifra class="cuenta__n" [valor]="c.n" [decimales]="0" [enteros]="2" />{{ c.u }}</span> }
         </p>
       } @else {
-        <p class="capa__marcador">
-          {{ corto(e.partido.local.equipo) }} <b><sh-cifra [valor]="e.partido.local.marcador" [decimales]="0" /><i>-</i><sh-cifra [valor]="e.partido.visitante.marcador" [decimales]="0" /></b> {{ corto(e.partido.visitante.equipo) }}
+        <p class="capa__marcador capa__marcador--nombres">
+          {{ corto(e.partido.local.equipo) }} <b class="sr-only"><sh-cifra [valor]="e.partido.local.marcador" [decimales]="0" /><i>-</i><sh-cifra [valor]="e.partido.visitante.marcador" [decimales]="0" /></b><span class="capa__contra" aria-hidden="true">·</span> {{ corto(e.partido.visitante.equipo) }}
         </p>
       }
       @if (e.partido.importancia?.motivos?.length) {

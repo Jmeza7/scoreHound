@@ -2,7 +2,7 @@ import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
 import { Deporte } from './tipos';
 
 const CLAVE = 'sh-sonido';
-const VOL_MUSICA = 0.32;
+const VOL_MUSICA = 0.16; // de fondo: que el efecto de un gol se oiga por encima
 const FUNDIDO = 0.8;
 /**
  * Lo que suena al hacer clic: solo los controles marcados con data-sonido, que abren algo grande (las
