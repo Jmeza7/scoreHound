@@ -79,7 +79,16 @@ export class FichaEquipoPieza {
     return d && d !== 'cargando' ? d : null;
   });
   protected readonly posiciones = computed(() => this.store.posiciones(this.id()));
-  protected readonly suyos = computed(() => this.store.todos().filter((p) => p.local.equipo === this.id() || p.visitante.equipo === this.id()));
+  /**
+   * Sus partidos: los de la ventana del sync (todas sus competiciones, con el directo al día) y, de su ficha, toda la
+   * temporada de liga, para poder ir hacia atrás hasta el primer partido. Si un partido está en los dos, manda el de la ventana.
+   */
+  protected readonly suyos = computed(() => {
+    const id = this.id();
+    const ventana = this.store.todos().filter((p) => p.local.equipo === id || p.visitante.equipo === id);
+    const vistos = new Set(ventana.map((p) => p.id));
+    return [...ventana, ...(this.ficha()?.partidos ?? []).filter((p) => !vistos.has(p.id))];
+  });
   protected readonly recientes = computed(() => this.suyos().filter((p) => p.estado === 'final').sort((a, b) => b.inicio.localeCompare(a.inicio)).slice(0, 6));
   protected readonly siguientes = computed(() => this.suyos().filter((p) => p.estado === 'programado').sort((a, b) => a.inicio.localeCompare(b.inicio)).slice(0, 5));
   // ---------------------------------------------------------------- su calendario

@@ -185,6 +185,8 @@ Una por equipo de LaLiga, Premier, Championship, NBA y NFL (los de Champions que
 }
 ```
 
+`partidos` (desde el 20 nov 2026): todos los partidos de liga del equipo en la temporada, jugados y por jugar, con el formato de `Partido` de `calendario.json`, de `site/v2/.../teams/<id>/schedule` (en fútbol, más `?fixture=true`). La ficha los junta con los de la ventana del sync para que su calendario llegue al primer partido.
+
 Fuentes: `site/v2/.../teams/<id>/roster` (plantilla y, en fútbol, las cifras de cada jugador en la liga), `site/v2/.../teams/<id>` (a favor y en contra), `core/v2/.../teams/<id>/leaders` (líderes de NBA y NFL) y `site/v2/sports/soccer/<copa>/teams/<id>/schedule` (copas, jugados y con `?fixture=true` los próximos).
 
 

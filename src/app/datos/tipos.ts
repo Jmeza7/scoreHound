@@ -245,6 +245,8 @@ export interface FichaEquipo {
   resumen: { unidad: string; aFavor: number | null; enContra: number | null; partidos: number | null } | null;
   lideres: { clave: string; titulo: string; unidad: string; jugadores: LiderEquipo[] }[];
   copas: { competicion: string; estado: 'sin_debutar' | 'sigue' | 'eliminado' | 'campeon'; partidos: PartidoCopa[] }[];
+  /** Todos sus partidos de liga de la temporada, jugados y por jugar (scripts/sync/fichas.mjs). */
+  partidos?: Partido[];
   plantilla: JugadorPlantilla[];
 }
 
