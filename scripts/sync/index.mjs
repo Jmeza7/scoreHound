@@ -14,6 +14,7 @@ import { COLUMNAS, ESPN_SITE, ESPN_STANDINGS, LIGAS, NOMBRE_GRUPO, VENTANA } fro
 import { cortoEs, nombreEs } from './nombres.mjs';
 import { idEquipo, partidoDesdeEspn } from '../../api/_lib/partido.mjs';
 import { importancia, rangos } from './importancia.mjs';
+import { defensaNfl } from './defensa.mjs';
 import { lideresDeLiga } from './lideres.mjs';
 import { archivoFicha, fichaDeEquipo, ligaPrincipal } from './fichas.mjs';
 import { noticiasDeLiga } from './noticias.mjs';
@@ -244,6 +245,15 @@ async function main() {
         clasificacionDeLiga(liga, ahora),
         calendarioDeLiga(liga, ahora),
       ]);
+      // NFL: los líderes defensivos (sacks e intercepciones) del resumen de cada partido; un extra que puede fallar.
+      if (liga.deporte === 'nfl') {
+        try {
+          const n = await defensaNfl(liga, calendario, await leeJson(join(SALIDA, 'ligas', liga.slug, 'calendario.json')), json, enParalelo, ESPN_SITE);
+          console.log(`   nfl: defensa de ${n} partidos`);
+        } catch (e) {
+          console.warn(`   nfl: sin defensa (${e.message})`);
+        }
+      }
       // Cada partido terminado lleva su importancia y sus motivos (scripts/sync/importancia.mjs).
       const rango = rangos(clasificacion, liga.deporte);
       for (const p of calendario.partidos) if (p.estado === 'final') p.importancia = importancia(p, liga.deporte, rango);

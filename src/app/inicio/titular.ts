@@ -1,7 +1,18 @@
 // El titular de una historia, sacado SOLO de los datos del partido (nada inventado):
-// el doblete, la remontada, la estrella o, si no hay nada especial, quién gana. Sin jugar, quién recibe a quién.
+// el doblete, la remontada, la estrella (si se salió) o, si no hay nada especial, quién gana. Sin jugar, quién recibe a quién.
 // El resultado no va en el titular: se ve en grande entre los dos escudos del escenario.
-import { Equipo, INFO_LIGA, Partido } from '../datos/tipos';
+import { Equipo, INFO_LIGA, Partido, TipoDestacado } from '../datos/tipos';
+
+const UNIDAD: Record<TipoDestacado, string> = {
+  puntos: 'puntos',
+  asistencias: 'asistencias',
+  rebotes: 'rebotes',
+  pase: 'yardas de pase',
+  carrera: 'yardas de carrera',
+  recepcion: 'yardas de recepción',
+  sacks: 'sacks',
+  intercepciones: 'intercepciones',
+};
 
 export function titular(p: Partido, eq: (id: string) => Equipo | undefined): string {
   const c = (id: string) => eq(id)?.corto ?? '?';
@@ -28,10 +39,9 @@ export function titular(p: Partido, eq: (id: string) => Equipo | undefined): str
     const [gana, pierde] = l > v ? [local, visit] : [visit, local];
     return motivos.some((m) => /· Finals?$/.test(m)) ? `${gana} gana la final` : `${gana} gana a ${pierde}`;
   }
-  if (deporte !== 'futbol' && p.estrella) {
-    const unidad = deporte === 'nba' ? 'puntos' : 'yardas de pase';
-    return `${p.estrella.valor} ${unidad} de ${p.estrella.nombre}`;
-  }
+  // El jugador que se salió (los límites, en api/_lib/partido.mjs); si nadie, quién gana a quién.
+  const d = deporte === 'nba' || deporte === 'nfl' ? p.destacado : null;
+  if (d) return `${d.valor} ${UNIDAD[d.tipo]} de ${d.nombre}`;
   const hat = motivos.find((m) => m.startsWith('hat-trick de '));
   if (hat) return `Hat-trick de ${hat.replace('hat-trick de ', '')}`;
   const doblete = motivos.find((m) => m.startsWith('doblete de '));
@@ -42,5 +52,6 @@ export function titular(p: Partido, eq: (id: string) => Equipo | undefined): str
   if (motivos.some((m) => m.startsWith('campanada'))) return `Campanada del ${l > v ? local : visit}`;
   if (l === v) return l === 0 ? `${local} y ${visit}, sin goles` : `${local} y ${visit} empatan`;
   if (deporte === 'futbol') return l > v ? `El ${local} gana al ${visit}` : `El ${visit} gana en casa del ${local}`;
-  return l > v ? `Los ${local} ganan a los ${visit}` : `Los ${visit} ganan en casa de los ${local}`;
+  // Sin «en casa de»: se leía como que el ganador jugaba en casa. Quién es local ya se ve en el escenario (el de la izquierda).
+  return l > v ? `Los ${local} ganan a los ${visit}` : `Los ${visit} ganan a los ${local}`;
 }

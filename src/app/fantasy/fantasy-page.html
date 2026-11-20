@@ -74,7 +74,7 @@
                     @if (!l.mio) { <button type="button" class="paso__volver" (click)="verMatchup.set(0)">Ir al mío</button> }
                   </div>
 
-                  <!-- el marcador: los dos equipos y, en medio, el donut de la probabilidad de victoria -->
+                  <!-- el marcador: los dos equipos y, debajo, la barra de la probabilidad de ganar de cada uno -->
                   <div class="mu__marcador">
                     @for (x of [l.a, l.b]; track $index) {
                       <div class="mu__lado" [class.mu__lado--b]="$index === 1" [class.mu__lado--gana]="terminado() && x && (($index === 0 && (l.a?.actual ?? 0) > (l.b?.actual ?? 0)) || ($index === 1 && (l.b?.actual ?? 0) > (l.a?.actual ?? 0)))">
@@ -90,14 +90,7 @@
                       </div>
                       @if ($index === 0) {
                         <div class="mu__centro">
-                          @if (l.prob !== null && !terminado()) {
-                            <svg class="dona" viewBox="0 0 100 100" role="img" [attr.aria-label]="'Probabilidad de victoria: ' + pct(l.prob) + ' contra ' + pct(1 - l.prob)">
-                              <circle class="dona__fondo" cx="50" cy="50" r="42" />
-                              <circle class="dona__arco" cx="50" cy="50" r="42" [attr.stroke-dasharray]="(l.prob * circunferencia) + ' ' + circunferencia" />
-                              <text x="50" y="49" class="dona__pct">{{ pct(l.prob) }}</text>
-                              <text x="50" y="64" class="dona__txt">gana</text>
-                            </svg>
-                          } @else if (terminado()) {
+                          @if (terminado()) {
                             <span class="mu__final">Final</span>
                           } @else {
                             <span class="mu__vs">vs</span>
@@ -106,6 +99,15 @@
                       }
                     }
                   </div>
+                  @if (l.prob !== null && !terminado()) {
+                    <!-- la probabilidad de ganar como un pulso: cada equipo empuja desde su lado, con su porcentaje en su extremo -->
+                    <div class="pulso" role="img" [attr.aria-label]="'Probabilidad de ganar: ' + l.a?.eq?.nombre + ' ' + pct(l.prob) + ', ' + l.b?.eq?.nombre + ' ' + pct(1 - l.prob)">
+                      <span class="pulso__n num" [class.pulso__n--fav]="l.prob > 0.5">{{ pct(l.prob) }}</span>
+                      <span class="pulso__barra"><i [style.width.%]="l.prob * 100"></i></span>
+                      <span class="pulso__n num" [class.pulso__n--fav]="l.prob < 0.5">{{ pct(1 - l.prob) }}</span>
+                      <small class="pulso__txt">probabilidad de ganar</small>
+                    </div>
+                  }
                   @if (grafica(); as g) {
                     <figure class="evo">
                       <figcaption class="evo__cab"><span class="evo__a">{{ l.a?.eq?.nombre }}</span><span class="evo__b">{{ l.b?.eq?.nombre }}</span><small>Así va desde que abriste la página · {{ g.n }} actualizaciones</small></figcaption>
@@ -116,7 +118,7 @@
                     </figure>
                   }
                   @if (l.prob !== null && !terminado()) {
-                    <p class="fx__nota mu__nota">El donut es la probabilidad de victoria de {{ l.a?.eq?.nombre }}: lo que lleva cada titular más lo que le queda de su proyección de Sleeper.</p>
+                    <p class="fx__nota mu__nota">El porcentaje de cada equipo es su probabilidad de ganar: lo que lleva cada titular más lo que le queda de su proyección de Sleeper.</p>
                   }
 
                   <!-- los titulares: cara, partido, línea de estadísticas y puntos con su barrita sobre la proyección -->
@@ -221,10 +223,10 @@
                                 </div>
                                 @if (e.banquillo.length) {
                                   <div>
-                                    <h4>Banquillo (plantilla de hoy)</h4>
+                                    <h4>Banquillo (plantilla de hoy)@if (e.puntosDe) { · <span class="fx__no-suma">sus puntos no suman</span> }</h4>
                                     <ul class="fx__banquillo fx__banquillo--lista">
                                       @for (id of e.banquillo; track id) {
-                                        <li><sh-cara [espn]="jugador(id).x" [equipo]="jugador(id).e" [pos]="jugador(id).p" [nombre]="jugador(id).n" /><span class="jug__txt"><b>{{ jugador(id).n }}</b><small>{{ jugador(id).e ?? 'Libre' }}@if (lesion(jugador(id).l); as les) { · <em>{{ les }}</em> }</small></span></li>
+                                        <li><sh-cara [espn]="jugador(id).x" [equipo]="jugador(id).e" [pos]="jugador(id).p" [nombre]="jugador(id).n" /><span class="jug__txt"><b>{{ jugador(id).n }}</b><small>{{ jugador(id).e ?? 'Libre' }}@if (lesion(jugador(id).l); as les) { · <em>{{ les }}</em> }</small></span>@if (e.puntosDe) { <span class="banca__pts num" [attr.aria-label]="(e.puntosDe[id] ?? 0) + ' puntos en el banquillo, no suman'">{{ e.puntosDe[id] !== undefined ? puntos(e.puntosDe[id]) : '–' }}</span> }</li>
                                       }
                                     </ul>
                                   </div>
@@ -330,7 +332,7 @@
               <li [style.--i]="i" [class.rk--primero]="i === 0">
                 <span class="rk__n num">{{ i + 1 }}</span>
                 <sh-cara [espn]="jugador(x.id).x" [equipo]="x.equipo" [nombre]="x.nombre" />
-                <span class="jug__txt"><b>{{ x.nombre }}</b><small>{{ x.equipo ?? '' }}@if (x.rival) { contra {{ x.rival }} } · {{ x.linea }}</small></span>
+                <span class="jug__txt"><b>{{ x.nombre }}@if (sleeper.equipoDe().size) { @let eq = sleeper.equipoDe().get(x.id); <span class="rk__dueno" [class.rk__dueno--fa]="!eq" [title]="eq ? 'En tu liga: ' + eq : 'Agente libre en tu liga'">{{ eq ?? 'FA' }}</span> }</b><small>{{ x.equipo ?? '' }}@if (x.rival) { contra {{ x.rival }} } · {{ x.linea }}</small></span>
                 <span class="rk__pts num">{{ puntos(x.puntos) }}</span>
                 <span class="rk__barra" aria-hidden="true"><i [style.width.%]="(x.puntos / rkMax()) * 100"></i></span>
               </li>
