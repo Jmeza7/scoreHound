@@ -46,3 +46,4 @@ Contrato completo en `docs/data-contract.md`. No cambies la forma de los JSON si
 - `npm run build` debe pasar antes de cada commit.
 - Commits pequeños y en español.
 - **Ponytail siempre activo** (nivel full, `.claude/skills/ponytail/SKILL.md`), en cualquier tarea de código, sin que haga falta pedirlo: el cambio más pequeño que resuelva entera la tarea y respuestas cortas. Además, para gastar menos: leer solo las partes de los archivos que hacen falta, comprobar las pantallas con texto (`get_page_text`, `read_page`) y dejar las capturas para lo visual, y no repetir comprobaciones que ya pasaron.
+- Campeones de la temporada pasada: `CAMPEONES` en src/app/datos/tipos.ts (a mano; corona dorada `sh-corona` en tabla, escudos, ficha y tarjetas LoL). Actualizar al acabar cada temporada.

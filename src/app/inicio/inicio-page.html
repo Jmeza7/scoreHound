@@ -92,6 +92,7 @@
           <li>
             <button type="button" class="escudo" [class.es-fav]="fav.es(f.equipo)" (click)="abrirEquipo(f.equipo)" [attr.aria-label]="f.pos + '.º ' + (g.nombre ? 'en ' + g.nombre + ', ' : '') + nombreEquipo(store.equipo(f.equipo))">
               <span class="escudo__pos">{{ f.pos }}</span>
+              @if (campeon(f.equipo); as t) { <sh-corona [titulo]="t" /> }
               @if (escudo(f.equipo); as e) { <img [src]="e" alt="" /> } @else { <span class="escudo__abr">{{ corto(f.equipo) }}</span> }
             </button>
           </li>
@@ -215,7 +216,7 @@
                 @for (f of g.filas; track f.equipo) {
                   <tr [attr.data-zona]="f.zona || null" [class.es-fav]="fav.es(f.equipo)">
                     <td class="tabla__pos">{{ f.pos }}</td>
-                    <th scope="row"><button type="button" class="tabla__eq" (click)="abrirEquipo(f.equipo)">@if (escudo(f.equipo); as e) { <img [src]="e" alt="" /> }<span class="largo">{{ nombreEquipo(store.equipo(f.equipo)) }}</span><span class="corto">{{ corto(f.equipo) }}</span></button></th>
+                    <th scope="row"><button type="button" class="tabla__eq" (click)="abrirEquipo(f.equipo)">@if (escudo(f.equipo); as e) { <img [src]="e" alt="" /> }<span class="largo">{{ nombreEquipo(store.equipo(f.equipo)) }}</span><span class="corto">{{ corto(f.equipo) }}</span>@if (campeon(f.equipo); as t) { <sh-corona [titulo]="t" /> }</button></th>
                     @for (col of c.columnas; track col.clave) { <td [class.tabla__clave]="col.clave === 'pts' || col.clave === 'pct'">{{ f.valores[col.clave] }}</td> }
                   </tr>
                 }
@@ -258,7 +259,7 @@
           <div class="lol-equipo" [class.lol-equipo--abierta]="plantillasAbiertas()">
             <button type="button" class="lol-equipo__cab" (click)="abrirEquipo(e.id, 'plantilla')" [attr.aria-label]="'Ficha de ' + e.nombre">
               @if (e.escudo) { <img [src]="e.escudo" alt="" loading="lazy" /> } @else { <span class="lol-equipo__abr">{{ e.abrev }}</span> }
-              <b>{{ e.nombre }}</b>
+              <b>{{ e.nombre }}@if (campeon(e.id); as t) { <sh-corona [titulo]="t" /> }</b>
               @if (!plantillasAbiertas()) {
                 <small>@for (j of titularesLol(e); track j.nick; let ultimo = $last) {{{ j.nick }}@if (!ultimo) { · }} @empty {Sin plantilla}</small>
               } @else {
