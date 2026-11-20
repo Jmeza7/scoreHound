@@ -1,7 +1,7 @@
 // La ficha de cada equipo (public/data/equipos/<deporte>-<id>.json): plantilla, sus mejores jugadores,
 // goles o puntos a favor y en contra y, en fútbol, cómo va en las copas. Todo de ESPN; lo que falte, falta.
 // Ver docs/data-contract.md, «equipos/<id>.json».
-import { idEquipo } from '../../api/_lib/partido.mjs';
+import { idEquipo, partidoDesdeEspn } from '../../api/_lib/partido.mjs';
 
 const CORE = 'https://sports.core.api.espn.com/v2/sports';
 
@@ -179,6 +179,27 @@ async function copasDe(liga, espnId, json, espnSite) {
  * @param equipo  entrada de equipos.json ({ id, deporte, ligas })
  * @param liga    la liga principal del equipo (config.mjs)
  */
+/**
+ * Todos los partidos de liga del equipo en la temporada (jugados y por jugar), del calendario del equipo en ESPN,
+ * para que su ficha deje ir hasta el primer partido aunque la ventana del sync sea de 14 días. El calendario del
+ * equipo trae el marcador como objeto ({ value, displayValue }): se pasa a texto y se normaliza como siempre.
+ */
+export async function temporadaDe(liga, espnId, json, espnSite) {
+  const base = `${espnSite}/${liga.espn}/teams/${espnId}/schedule`;
+  const [jugados, futuros] = await Promise.all([json(base).catch(() => null), liga.deporte === 'futbol' ? json(`${base}?fixture=true`).catch(() => null) : null]);
+  const texto = (ev) => ({ ...ev, competitions: (ev.competitions ?? []).map((c) => ({ ...c, competitors: (c.competitors ?? []).map((x) => ({ ...x, score: x.score?.displayValue ?? x.score })) })) });
+  const vistos = new Map();
+  for (const ev of [...(jugados?.events ?? []), ...(futuros?.events ?? [])]) {
+    try {
+      const p = partidoDesdeEspn(texto(ev), liga.slug, liga.deporte);
+      if (p) vistos.set(p.id, p);
+    } catch {
+      /* un partido raro no tumba la ficha */
+    }
+  }
+  return [...vistos.values()].sort((a, b) => a.inicio.localeCompare(b.inicio));
+}
+
 export async function fichaDeEquipo(equipo, liga, json, ahora, espnSite) {
   const espnId = equipo.id.split(':')[1];
   const base = `${espnSite}/${liga.espn}/teams/${espnId}`;
@@ -208,6 +229,12 @@ export async function fichaDeEquipo(equipo, liga, json, ahora, espnSite) {
       console.error(`aviso ${equipo.id}: sin copas (${e?.message ?? e})`);
     }
   }
+  let partidos = [];
+  try {
+    partidos = await temporadaDe(liga, espnId, json, espnSite);
+  } catch (e) {
+    console.error(`aviso ${equipo.id}: sin temporada (${e?.message ?? e})`);
+  }
   return {
     id: equipo.id,
     actualizadoEn: ahora,
@@ -216,6 +243,7 @@ export async function fichaDeEquipo(equipo, liga, json, ahora, espnSite) {
     resumen: resumenDe(teamJ?.team, deporte),
     lideres,
     copas,
+    partidos,
     plantilla,
   };
 }
