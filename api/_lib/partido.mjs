@@ -64,8 +64,7 @@ function golesDesdeEspn(comp) {
  * El jugador del partido en NBA (más puntos) o NFL (más yardas de pase). ESPN da los líderes del
  * partido (NFL) o de cada equipo (NBA): se miran los dos y gana el mayor.
  */
-function estrellaDesdeEspn(comp, deporte) {
-  const stat = deporte === 'nba' ? 'points' : 'passingYards';
+function estrellaDesdeEspn(comp, deporte, stat = deporte === 'nba' ? 'points' : 'passingYards') {
   const grupos = [
     ...(comp?.leaders ?? []),
     ...(comp?.competitors ?? []).flatMap((x) => (x.leaders ?? []).map((l) => ({ ...l, equipo: x.team?.id }))),
@@ -82,6 +81,38 @@ function estrellaDesdeEspn(comp, deporte) {
     valor: lider.value ?? 0,
     equipo: lider.equipo ? idEquipo(deporte, lider.equipo) : null,
   };
+}
+
+/**
+ * El jugador que se salió, para el titular (lo pidió Juan, 20 nov 2026). Sin ninguno, null: el titular dice quién ganó.
+ * NBA, por este orden: más de 25 puntos, más de 15 asistencias, más de 20 rebotes.
+ * NFL: más de 300 yardas de pase, más de 150 de carrera o de recepción, 3 sacks o 2 intercepciones (la defensa
+ * la añade el sync desde el resumen del partido); si se salen varios, el que más se pasa de su límite.
+ */
+const NBA = [['points', 'puntos', 25], ['assists', 'asistencias', 15], ['rebounds', 'rebotes', 20]];
+function destacadoNba(comp) {
+  for (const [stat, tipo, umbral] of NBA) {
+    const e = estrellaDesdeEspn(comp, 'nba', stat);
+    if (e && e.valor > umbral) return { ...e, tipo };
+  }
+  return null;
+}
+export const UMBRAL_NFL = { pase: 300, carrera: 150, recepcion: 150, sacks: 3, intercepciones: 2 };
+const supera = (l) => (l.tipo === 'sacks' || l.tipo === 'intercepciones' ? l.valor >= UMBRAL_NFL[l.tipo] : l.valor > UMBRAL_NFL[l.tipo]);
+export function destacadoNfl(lideres) {
+  const d = (lideres ?? []).filter(supera).sort((a, b) => b.valor / UMBRAL_NFL[b.tipo] - a.valor / UMBRAL_NFL[a.tipo])[0];
+  if (!d) return null;
+  const { td, ...e } = d;
+  return e;
+}
+/** NFL: los líderes de pase, carrera y recepción del partido, con sus touchdowns. */
+function lideresNfl(comp) {
+  return [['passingYards', 'pase'], ['rushingYards', 'carrera'], ['receivingYards', 'recepcion']]
+    .map(([stat, tipo]) => {
+      const e = estrellaDesdeEspn(comp, 'nfl', stat);
+      return e && { ...e, tipo, td: Number(e.dato?.match(/(\d+) TD/)?.[1] ?? 0) };
+    })
+    .filter(Boolean);
 }
 
 /** Evento de ESPN -> Partido. Devuelve null si el evento no trae los dos equipos. */
@@ -113,6 +144,11 @@ export function partidoDesdeEspn(ev, liga, deporte) {
   if (conMarcador) {
     if (deporte === 'futbol') p.goles = golesDesdeEspn(comp);
     else p.estrella = estrellaDesdeEspn(comp, deporte);
+    if (deporte === 'nfl') {
+      p.lideres = lideresNfl(comp);
+      p.destacado = destacadoNfl(p.lideres);
+    }
+    if (deporte === 'nba') p.destacado = destacadoNba(comp);
   }
   return p;
 }

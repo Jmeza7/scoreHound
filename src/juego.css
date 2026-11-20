@@ -44,13 +44,13 @@ html:has(.juego[open]) { overflow: hidden; }
 .juego__rastreo img { grid-area: 1 / 1; height: 62%; width: 62%; object-fit: contain; opacity: 0; }
 
 /* ---------------------------------------------------------------- «Elige dónde entrar» */
-.juego__pide { font: 500 12px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--foco); z-index: 1; }
+.juego__pide { text-align: center; font: 500 12px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--foco); z-index: 1; }
 .juego--lista .juego__pide span { animation: j-pulso 1.6s ease-in-out infinite alternate; }
 @keyframes j-pulso { to { opacity: .35; } }
 
 /* ---------------------------------------------------------------- las cartas */
 .juego__cartas { width: min(1080px, 100%); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; z-index: 1; }
-.juego__carta-li--grande, .juego__cartas li:last-child { grid-column: 1 / -1; }
+.juego__carta-li--grande { grid-column: 1 / -1; }
 .juego__cartas li { opacity: 0; }
 .juego--lista .juego__cartas li, .juego--intro .juego__cartas li, .juego--menu .juego__cartas li { opacity: 1; }
 .juego__carta {
@@ -89,8 +89,8 @@ html:has(.juego[open]) { overflow: hidden; }
 
 @media (min-width: 900px) {
   .juego__marca { width: 420px; }
-  .juego__cartas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
-  .juego__carta-li--grande, .juego__cartas li:last-child { grid-column: auto; }
+  .juego__cartas { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .juego__carta-li--grande { grid-column: auto; }
   .juego__carta { min-height: 232px; padding: 24px 16px; gap: 8px; }
   .juego__escudos { --alto: 104px; }
   .juego__nombre { font-size: 30px; }

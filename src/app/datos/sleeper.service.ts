@@ -59,6 +59,8 @@ export interface EquipoFantasy {
   puntos: number | null;
   titulares: { id: string; puntos: number | null }[];
   banquillo: string[];
+  /** Puntos de cada jugador esa semana (titulares y banquillo), según Sleeper; null sin matchup. */
+  puntosDe: Record<string, number> | null;
 }
 
 async function pide<T>(ruta: string): Promise<T> {
@@ -260,15 +262,28 @@ export class SleeperService {
     const todos = m?.starters ?? r.starters ?? [];
     return {
       rosterId: r.roster_id,
-      nombre: dueno?.metadata?.team_name || dueno?.display_name || `Equipo ${r.roster_id}`,
+      nombre: this.nombreEquipo(r),
       dueno: dueno?.display_name ?? '',
       avatar: dueno?.avatar ?? null,
       balance: `${s.wins ?? 0}-${s.losses ?? 0}${s.ties ? `-${s.ties}` : ''}`,
       puntos: m ? m.points : null,
       titulares: titulares.map((id) => ({ id, puntos: m ? (pts[todos.indexOf(id)] ?? m.players_points?.[id] ?? 0) : null })),
       banquillo: (r.players ?? []).filter((id) => !(r.starters ?? []).includes(id) && !(r.reserve ?? []).includes(id)),
+      puntosDe: m?.players_points ?? null,
     };
   }
+
+  private nombreEquipo(r: RosterSleeper): string {
+    const dueno = this.miembros().find((x) => x.user_id === r.owner_id);
+    return dueno?.metadata?.team_name || dueno?.display_name || `Equipo ${r.roster_id}`;
+  }
+
+  /** De qué equipo de tu liga es cada jugador (vacío sin liga). */
+  readonly equipoDe = computed(() => {
+    const m = new Map<string, string>();
+    for (const r of this.rosters()) for (const id of r.players ?? []) m.set(id, this.nombreEquipo(r));
+    return m;
+  });
 
   private puntosTemporada(r: RosterSleeper): number {
     return (r.settings?.fpts ?? 0) + (r.settings?.fpts_decimal ?? 0) / 100;

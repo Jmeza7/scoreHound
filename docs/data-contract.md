@@ -67,6 +67,8 @@ Ventana: 14 días atrás y 21 adelante desde el día del sync.
 - Los partidos con un equipo «por decidir» (ids negativos de ESPN) no se incluyen.
 - `goles` (solo fútbol, `en_juego` o `final`): `[{ minuto: "45'", segundos: 2700, jugador, equipo, propia, penalti }]`, en orden. `[]` si no hubo goles.
 - `estrella` (solo NBA y NFL, `en_juego` o `final`): el jugador con más puntos (NBA) o yardas de pase (NFL): `{ nombre, foto, dato, valor, equipo }`. `foto` es el retrato de ESPN; `null` si no hay líder.
+- `destacado` (NBA y NFL, `en_juego` o `final`): el jugador que se salió, para el titular: `{ nombre, foto, dato, valor, equipo, tipo }`. NBA, por este orden: más de 25 puntos, más de 15 asistencias o más de 20 rebotes (`tipo` `puntos`, `asistencias`, `rebotes`). NFL: más de 300 yardas de pase, más de 150 de carrera o de recepción, 3 sacks o 2 intercepciones (`pase`, `carrera`, `recepcion`, `sacks`, `intercepciones`); si se salen varios, el que más se pasa de su límite. `null` si nadie pasa.
+- `lideres` (solo NFL, `en_juego` o `final`): los líderes de pase, carrera y recepción y, en los terminados, de sacks e intercepciones (del resumen del partido, que lee el sync): `{ nombre, foto, dato, valor, equipo, tipo, td }`.
 - `importancia` (solo `final`, solo en el sync): `{ puntos, motivos: string[] }`. La calcula `scripts/sync/importancia.mjs`: lo que había en juego por la clasificación, la competición, la sorpresa, la igualdad y el final (remontada, gol decisivo, prórroga) y las actuaciones. Los motivos son frases cortas en español («duelo de arriba (1.º contra 3.º)», «remontada»). Los favoritos no entran: los ordena el cliente.
 
 ## `public/data/ligas/<liga>/clasificacion.json`

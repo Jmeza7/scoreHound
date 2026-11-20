@@ -14,6 +14,8 @@ export interface Gol {
   penalti: boolean;
 }
 
+export type TipoDestacado = 'puntos' | 'asistencias' | 'rebotes' | 'pase' | 'carrera' | 'recepcion' | 'sacks' | 'intercepciones';
+
 export interface Estrella {
   nombre: string;
   foto: string | null;
@@ -39,6 +41,8 @@ export interface Partido {
   sede: string | null;
   goles?: Gol[];
   estrella?: Estrella | null;
+  /** NBA y NFL: el jugador que se salió (para el titular); null si nadie pasó de los límites (api/_lib/partido.mjs). */
+  destacado?: (Estrella & { tipo: TipoDestacado }) | null;
   importancia?: { puntos: number; motivos: string[] };
   /** El vídeo resumen de ESPN de un partido terminado; null si ESPN no tiene (scripts/sync/videos.mjs). */
   video?: VideoResumen | null;

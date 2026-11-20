@@ -17,6 +17,7 @@ import { CaraJugador } from '../piezas/cara-jugador';
 import { IconoJugada } from '../piezas/icono-jugada';
 import { Sabueso } from '../piezas/sabueso';
 import { logoNfl } from '../datos/nfl-imagenes';
+import { DatosStore } from '../datos/datos.store';
 
 type Vista = 'liga' | 'directo' | 'tendencias' | 'noticias';
 const VISTAS: { id: Vista; nombre: string }[] = [
@@ -165,7 +166,6 @@ export class FantasyPage {
     return Math.max(0, Math.min(100, ((puntos ?? 0) / proy) * 100));
   }
   /** El donut de la probabilidad de victoria: la longitud del arco (r = 42). */
-  protected readonly circunferencia = 2 * Math.PI * 42;
   protected logo(abrev: string | null | undefined): string | null {
     return logoNfl(abrev, 48);
   }
@@ -238,6 +238,7 @@ export class FantasyPage {
 
   // ---------------------------------------------------------------- los mejores de la semana
   protected readonly ranking = inject(RankingFantasyService);
+  private readonly store = inject(DatosStore);
   protected readonly posiciones: PosicionFantasy[] = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF'];
   protected readonly formatos: { id: Formato; nombre: string }[] = [
     { id: 'ppr', nombre: 'PPR' },
@@ -245,10 +246,14 @@ export class FantasyPage {
     { id: 'std', nombre: 'Estándar' },
   ];
   protected readonly semanasRanking = computed(() => Array.from({ length: this.semana() ?? 0 }, (_, i) => i + 1));
-  /** Por defecto, la última semana terminada (la actual aún se juega). */
-  protected readonly rkSemana = linkedSignal<number | null, number | null>({
-    source: () => this.semana(),
-    computation: (s) => (s ? Math.max(1, s - 1) : null),
+  /** Por defecto, la semana actual en cuanto termina su primer partido; antes, la anterior. */
+  protected readonly rkSemana = linkedSignal<number | null>(() => {
+    const s = this.semana();
+    if (!s) return null;
+    // Terminado, o empezado hace más de 4 h (los datos del sync pueden ir unas horas por detrás).
+    const hace4h = Date.now() - 4 * 3_600_000;
+    const empezada = this.store.todos().some((p) => p.liga === 'nfl' && p.jornada === s && (p.estado === 'final' || Date.parse(p.inicio) < hace4h));
+    return empezada ? s : Math.max(1, s - 1);
   });
   protected readonly rkPos = signal<PosicionFantasy>('QB');
   protected readonly rkFormato = signal<Formato>('ppr');

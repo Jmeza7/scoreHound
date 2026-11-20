@@ -186,19 +186,13 @@
 .mu__total { grid-area: total; margin-top: 12px; font: 500 44px/1 var(--mono); }
 .mu--mio .mu__lado:first-child .mu__total { color: var(--sangre-txt); }
 .mu__lado .mu__proy { grid-area: proy; margin-top: 6px; font-size: 12px; color: var(--ceniza); }
-.mu__lado--b { text-align: right; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nombre av" "meta av" "total total" "proy proy"; }
+.mu__lado--b .mu__lado--b { text-align: right; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nombre av" "meta av" "total total" "proy proy"; }
 .mu__lado--b .mu__total { justify-content: flex-end; }
 .mu__centro { display: grid; place-items: center; width: 112px; }
 .mu__vs, .mu__final { font: 400 22px/1 var(--serif); color: var(--ceniza); }
 .mu__final { color: var(--marfil); }
 .mu__nota { margin-top: -6px; }
 /* el donut: la probabilidad de victoria del equipo de la izquierda */
-.dona { width: 112px; height: 112px; }
-.dona circle { fill: none; stroke-width: 9; }
-.dona__fondo { stroke: color-mix(in oklab, var(--marfil) 14%, transparent); }
-.dona__arco { stroke: var(--sangre); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dasharray 700ms cubic-bezier(.22, 1, .36, 1); }
-.dona__pct { font: 500 19px/1 var(--mono); fill: var(--marfil); text-anchor: middle; }
-.dona__txt { font: 400 10px/1 var(--sans); fill: var(--ceniza); text-anchor: middle; letter-spacing: .08em; text-transform: uppercase; }
 
 /* los titulares de cada lado */
 .fx__matchup { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -301,7 +295,6 @@
   .mu__centro { grid-column: 1 / -1; grid-row: 1; width: auto; }
   .mu__total { font-size: 32px; }
   .mu__lado { padding: 12px; }
-  .dona { width: 96px; height: 96px; }
   .fx__matchup { grid-template-columns: minmax(0, 1fr); }
   .duelo__filas li { grid-template-columns: 48px minmax(0, 1fr) 40px minmax(0, 1fr) 48px; gap: 6px; }
 }
@@ -309,7 +302,7 @@
   .fx-panel > *, .dir__j, .jugada, .rk li, .fx__noticias li, .mu__delta { animation: fx-funde 160ms ease-out both !important; animation-delay: 0ms !important; }
   @keyframes fx-funde { from { opacity: 0; } }
   .duelo__barra i, .rk__barra i { animation: none; }
-  .fx-tabs__pildora, .dona__arco, .jug__barra i { transition: none; }
+  .fx-tabs__pildora, .jug__barra i { transition: none; }
   .fx-tabs__vivo, .dir__estado i { animation: none; }
 }
 
@@ -395,3 +388,23 @@
   .apu__cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .apu__nueva { position: static; }
 }
+
+/* el banquillo de cada equipo en la clasificación: sus puntos, apagados y tachados de la suma (no cuentan) */
+.fx__no-suma { font-weight: 400; color: var(--ceniza); }
+.banca__pts { margin-left: auto; padding: 2px 8px; border-radius: 6px; border: 1px dashed var(--hilo-2); font: 500 13px/1.3 var(--mono); color: var(--ceniza); }
+
+/* en «Los mejores de la semana»: de qué equipo de tu liga es cada jugador, o «FA» si está libre */
+.rk__dueno { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; vertical-align: 2px; font: 500 10.5px/1.5 var(--sans); letter-spacing: .02em; color: var(--marfil-2); background: color-mix(in oklab, var(--marfil) 10%, transparent); max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rk__dueno--fa { color: #3ecf7a; background: color-mix(in oklab, #3ecf7a 14%, transparent); }
+
+/* la probabilidad de ganar: una barra que empujan los dos equipos, cada uno desde su lado, con su porcentaje en su extremo */
+.pulso { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; margin: 14px 0 4px; }
+.pulso__n { font: 500 17px/1 var(--mono); color: var(--ceniza); min-width: 4ch; }
+.pulso__n:last-of-type { text-align: right; }
+.pulso__n--fav { color: var(--sangre-txt); }
+.pulso__barra { position: relative; height: 10px; border-radius: 5px; overflow: hidden; background: color-mix(in oklab, var(--marfil) 22%, transparent); }
+.pulso__barra i { display: block; height: 100%; background: var(--sangre); border-right: 2px solid var(--noche, #000); transition: width 700ms cubic-bezier(.22, 1, .36, 1); }
+/* la marca del 50 %: quién va por delante se ve sin leer números */
+.pulso__barra::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: color-mix(in oklab, var(--marfil) 55%, transparent); }
+.pulso__txt { grid-column: 1 / -1; justify-self: center; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ceniza); }
+@media (prefers-reduced-motion: reduce) { .pulso__barra i { transition: none; } }

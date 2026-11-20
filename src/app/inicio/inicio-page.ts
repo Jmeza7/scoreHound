@@ -163,18 +163,102 @@ export class InicioPage {
   });
 
   /**
-   * Los partidos de la columna, siempre mezclados: lo que se juega ahora, lo que se juega hoy o mañana
-   * (aunque los resultados estén más cerca) y los resultados más importantes. Si lo que viene está más
-   * cerca, va primero y con más sitio; los resultados quedan debajo.
+   * Los partidos de la columna, al menos 5: lo que se juega ahora, los últimos jugados (hasta 5) y lo que queda
+   * de esa jornada (hasta 5). Si lo que viene está más cerca, va primero (y es el escenario); si no, el último
+   * jugado. En la NBA y la NFL los jugados van del más reciente hacia atrás; en fútbol y LoL, por importancia.
+   * La jornada: la semana en la NFL y LoL; sin ella, lo que se juega hasta 4 días después del último partido
+   * (fútbol) o en los dos próximos días (la NBA juega a diario).
+   * NBA: solo la última noche (hasta 5, los más importantes) y luego 3 de los de hoy (favoritos y mejor clasificados).
+   * NFL: con la semana ya empezada, solo sus partidos (el último jugado primero) y los que le quedan.
    */
+  protected readonly porFecha = computed(() => ['nba', 'nfl'].includes(INFO_LIGA[this.liga()].deporte));
   protected readonly destacados = computed(() => {
     const l = this.liga();
     const vivos = this.store.enJuego(l);
-    const ultimos = this.store.ultimos(l).filter((p) => !vivos.some((v) => v.id === p.id));
-    if (this.modo() === 'proximos') return [...this.store.proximos(l, 21).slice(0, 3), ...ultimos.slice(0, 2)];
-    const pronto = this.store.proximos(l, 2).slice(0, 2);
-    return [...vivos, ...pronto, ...ultimos].slice(0, 5);
+    const jugados = this.store.ultimos(l).filter((p) => !vivos.some((v) => v.id === p.id));
+    const ultimos = this.porFecha() ? [...jugados].sort((a, b) => b.inicio.localeCompare(a.inicio)) : jugados;
+    const futuros = this.store.proximos(l, 21);
+    const reciente = [...jugados].sort((a, b) => b.inicio.localeCompare(a.inicio))[0];
+    // La jornada en curso: la del partido que se juega ahora o, si no, la del último jugado.
+    const jornada = (vivos[0] ?? reciente)?.jornada ?? null;
+    const hasta = reciente ? Date.parse(reciente.inicio) + 4 * 86_400_000 : 0;
+    const deJornada = futuros.filter((p) =>
+      jornada !== null ? p.jornada === jornada : INFO_LIGA[l].deporte === 'nba' ? Date.parse(p.inicio) < Date.now() + 2 * 86_400_000 : Date.parse(p.inicio) < hasta,
+    );
+    const dep = INFO_LIGA[l].deporte;
+    if (dep === 'nba') {
+      const ultima = reciente ? Date.parse(reciente.inicio) : 0;
+      const noche = jugados.filter((p) => Date.parse(p.inicio) >= ultima - 12 * 3_600_000).slice(0, 5);
+      const hoy = [...this.store.proximos(l, 1)].sort((a, b) => this.peso(a) - this.peso(b)).slice(0, 3);
+      return [...vivos, ...noche, ...hoy];
+    }
+    if (dep === 'nfl') return this.columnaNfl(l, vivos);
+    if (dep === 'futbol') {
+      // Si la jornada nueva ya ha empezado (tiene partidos jugados y por jugar), la anterior sale de la columna.
+      const enCurso = jornadaFutbol(this.store.partidosDe(l), vivos[0] ?? reciente);
+      if (enCurso.some((p) => p.estado === 'programado')) {
+        const jug = jugados.filter((p) => enCurso.includes(p));
+        const pen = enCurso.filter((p) => p.estado === 'programado' && Date.parse(p.inicio) > Date.now());
+        return [...vivos, ...jug.slice(0, 5), ...pen.slice(0, 5)];
+      }
+    }
+    const pendientes = (deJornada.length ? deJornada : futuros).slice(0, 5);
+    const lista = this.modo() === 'proximos' ? [...vivos, ...pendientes, ...ultimos.slice(0, 5)] : [...vivos, ...ultimos.slice(0, 5), ...pendientes];
+    // Al menos 5: se completa con lo que venga después y, si aún faltan, con más resultados.
+    for (const p of [...futuros, ...ultimos]) {
+      if (lista.length >= 5) break;
+      if (!lista.includes(p)) lista.push(p);
+    }
+    return lista;
   });
+
+  /**
+   * La columna de la NFL según el día (hora de Madrid) y la franja de cada partido (día en la costa este):
+   * vie y sáb, el resultado del jueves y la primera tanda del domingo; dom, todo el domingo y abajo el jueves;
+   * lun, el del lunes por la noche y los resultados del domingo; mar, el del lunes y los del domingo;
+   * mié y jue, el del jueves que viene, el del lunes y algunos del domingo. Lo que se juega ahora, siempre arriba.
+   */
+  private columnaNfl(l: LigaSlug, vivos: Partido[]): Partido[] {
+    const ahora = this.reloj.ahora();
+    const H = 3_600_000;
+    const todos = this.store.partidosDe(l);
+    const orden = this.store.orden();
+    const franja = (p: Partido) => diaSemana(Date.parse(p.inicio), 'America/New_York');
+    const jugados = (dia: string, horas: number) =>
+      todos.filter((p) => p.estado === 'final' && franja(p) === dia && ahora - Date.parse(p.inicio) < horas * H).sort(orden);
+    const vienen = (dia: string, horas: number) =>
+      todos.filter((p) => p.estado === 'programado' && franja(p) === dia && Date.parse(p.inicio) > ahora && Date.parse(p.inicio) - ahora < horas * H).sort((a, b) => a.inicio.localeCompare(b.inicio));
+    const domingo = vienen('Sun', 72);
+    const primeraTanda = domingo.filter((p) => p.inicio === domingo[0]?.inicio);
+    const hoy = diaSemana(ahora, 'Europe/Madrid');
+    const partes: Partido[][] = {
+      Fri: [jugados('Thu', 72), primeraTanda],
+      Sat: [jugados('Sat', 24), jugados('Thu', 96), vienen('Sat', 24), primeraTanda],
+      Sun: [jugados('Sun', 30), vienen('Sun', 30), jugados('Thu', 96)],
+      Mon: [vienen('Mon', 30), jugados('Sun', 48)],
+      Tue: [jugados('Mon', 48), jugados('Sun', 72)],
+      Wed: [vienen('Thu', 48), jugados('Mon', 72), jugados('Sun', 96).slice(0, 3)],
+      Thu: [vienen('Thu', 30), jugados('Mon', 96), jugados('Sun', 120).slice(0, 3)],
+    }[hoy] ?? [];
+    const lista = [...vivos];
+    for (const p of partes.flat()) if (!lista.includes(p)) lista.push(p);
+    // Al menos 5: se completa con los últimos resultados.
+    for (const p of this.store.ultimos(l)) {
+      if (lista.length >= 5) break;
+      if (!lista.includes(p)) lista.push(p);
+    }
+    return lista;
+  }
+
+  /** Lo destacado de un partido por jugar: los favoritos primero y luego los de mejor clasificación (menos es más). */
+  private peso(p: Partido): number {
+    const fav = this.fav.es(p.local.equipo) || this.fav.es(p.visitante.equipo) ? -1000 : 0;
+    const filas = this.store.clasificaciones()[p.liga]?.grupos.flatMap((g) => g.filas) ?? [];
+    const pos = (id: string) => filas.find((f) => f.equipo === id)?.pos ?? 15;
+    return fav + pos(p.local.equipo) + pos(p.visitante.equipo);
+  }
+
+  protected readonly hayProximos = computed(() => this.destacados().some((p) => p.estado === 'programado'));
 
   protected readonly escena = computed<Escena | null>(() => {
     const p = this.destacados()[Math.min(this.elegido(), this.destacados().length - 1)];
@@ -723,4 +807,26 @@ function zarpazo() {
     return { d: `M${borde(-1).join(' L')} L${borde(1).reverse().join(' L')} Z`, espera: `${i * 24}ms` };
   });
   return { tiras, garras };
+}
+
+/** El día de la semana («Mon», «Sun»…) de un instante en una zona horaria. */
+function diaSemana(ms: number, zona: string): string {
+  return new Intl.DateTimeFormat('en-US', { timeZone: zona, weekday: 'short' }).format(ms);
+}
+
+/**
+ * La jornada de fútbol de un partido: los de su liga sin un hueco de más de 2 días entre uno y el siguiente
+ * (ESPN no da el número de jornada en fútbol). Sin partido, vacía.
+ */
+function jornadaFutbol(partidos: Partido[], ref: Partido | undefined): Partido[] {
+  if (!ref) return [];
+  const orden = [...partidos].sort((a, b) => a.inicio.localeCompare(b.inicio));
+  const i = orden.indexOf(ref);
+  if (i < 0) return [];
+  const hueco = (a: Partido, b: Partido) => Date.parse(b.inicio) - Date.parse(a.inicio) > 2 * 86_400_000;
+  let a = i;
+  let b = i;
+  while (a > 0 && !hueco(orden[a - 1], orden[a])) a--;
+  while (b < orden.length - 1 && !hueco(orden[b], orden[b + 1])) b++;
+  return orden.slice(a, b + 1);
 }

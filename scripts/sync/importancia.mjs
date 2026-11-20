@@ -101,6 +101,14 @@ export function importancia(p, deporte, rango) {
       motivos.push(`${p.estrella.nombre}: ${v} yardas${td ? ` y ${td} TD` : ''}`);
     }
   }
+  // NFL: 3 TD o más de un corredor o un receptor (a un QB se le piden 4, arriba).
+  if (deporte === 'nfl') {
+    const tds = (p.lideres ?? []).filter((l) => l.tipo !== 'pase' && l.td >= 3).sort((a, b) => b.td - a.td)[0];
+    if (tds) {
+      s += 2;
+      motivos.push(`${tds.nombre}: ${tds.td} TD`);
+    }
+  }
   return { puntos: Math.round(s * 10) / 10, motivos };
 }
 

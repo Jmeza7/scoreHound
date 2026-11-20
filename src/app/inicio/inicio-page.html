@@ -15,7 +15,7 @@
         }
       </div>
     }
-    <h2 class="izq__h" id="izq-h">{{ modo() === 'vivo' ? 'Ahora mismo' : destacados()[0]?.estado === 'programado' ? 'Lo que viene y lo último' : 'Lo más importante' }} <span>{{ info[liga()].nombre }}</span></h2>
+    <h2 class="izq__h" id="izq-h">{{ modo() === 'vivo' ? 'Ahora mismo' : destacados()[0]?.estado === 'programado' ? 'Lo que viene y lo último' : hayProximos() ? 'Lo último y lo que viene' : porFecha() ? 'Lo último' : 'Lo más importante' }} <span>{{ info[liga()].nombre }}</span></h2>
     <ol class="partidos">
       @for (p of destacados(); track p.id; let i = $index) {
         <li>
