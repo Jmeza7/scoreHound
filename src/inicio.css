@@ -251,9 +251,11 @@
 }
 
 /* ---------------------------------------------------------------- la liga a fondo: debajo del tablero, con aire */
-.fondo { border-top: 1px solid var(--hilo); padding: 56px clamp(16px, 4vw, 56px) 96px; display: grid; gap: 72px; scroll-margin-top: var(--barra-h); }
+.fondo { border-top: 1px solid var(--hilo); padding: 56px clamp(16px, 4vw, 56px) 96px; display: grid; row-gap: 72px; scroll-margin-top: var(--barra-h); }
 /* centrado y con el mismo ancho que Fantasy: en pantallas anchas, las tablas no se estiran de lado a lado */
-.fondo { grid-template-columns: minmax(0, 1180px); justify-content: center; }
+.fondo { --hueco: clamp(16px, 4vw, 56px); grid-template-columns: [lleno-start] minmax(var(--hueco), 1fr) [centro-start] minmax(0, 1180px) [centro-end] minmax(var(--hueco), 1fr) [lleno-end]; padding-inline: 0; }
+.fondo { column-gap: 0; }
+.fondo > :not(.lateral) { grid-column: centro; }
 .fondo__cab { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .fondo__cab > img { width: 56px; height: 56px; object-fit: contain; padding: 8px; background: var(--marfil); border-radius: 14px; }
 .fondo__cab h2 { font: 400 clamp(36px, 4vw, 56px)/1 var(--serif); letter-spacing: -0.012em; }
@@ -329,7 +331,7 @@ tr.es-fav .tabla__eq { color: var(--sangre-txt); }
 .jugador--lider .jugador__valor { color: var(--foco); }
 
 @media (max-width: 1023px) {
-  .fondo { padding: 40px 16px 72px; gap: 56px; }
+  .fondo { padding: 40px 0 72px; row-gap: 56px; --hueco: 16px; }
   .fondo__indice { margin-left: 0; width: 100%; overflow-x: auto; }
   .segmento { width: 100%; overflow-x: auto; }
 }
@@ -373,7 +375,7 @@ tr.es-fav .tabla__eq { color: var(--sangre-txt); }
   opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity 200ms var(--ease), transform 200ms var(--ease);
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
   padding: 10px max(clamp(16px, 4vw, 56px), (100% - 1180px) / 2);
-  background: rgb(10 10 9 / .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--hilo);
+  background: rgb(10 10 9 / .92); background: color-mix(in oklab, color-mix(in oklab, var(--liga, #3a3935) 30%, var(--noche)) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--hilo);
 }
 .fondo__pegada--fija { opacity: 1; transform: none; pointer-events: auto; }
 .fondo__ligas { display: flex; gap: 4px; padding: 3px; background: var(--noche-1); border: 1px solid var(--hilo); border-radius: 999px; }
@@ -570,16 +572,16 @@ button.cal__dia:active { transform: scale(.95); }
 .jornada__dia::first-letter { text-transform: uppercase; }
 
 /* la cabecera de cada liga: su color y su logo de fondo, como una portada de sección */
-.fondo__cab { --liga: #3a3935; position: relative; overflow: hidden; isolation: isolate; min-height: 168px; padding: 28px clamp(20px, 3vw, 36px); border-radius: 20px; border: 1px solid rgb(255 255 255 / .08);
+.fondo, .fondo__cab { --liga: #3a3935; } .fondo__cab { position: relative; overflow: hidden; isolation: isolate; min-height: 168px; padding: 28px clamp(20px, 3vw, 36px); border-radius: 20px; border: 1px solid rgb(255 255 255 / .08);
   background: radial-gradient(120% 140% at 100% 50%, color-mix(in oklab, var(--liga) 80%, black), color-mix(in oklab, var(--liga) 38%, var(--noche)) 55%, var(--noche-1)); }
 .fondo__cab .fondo__marca { position: absolute; z-index: -1; right: -2%; top: 50%; width: min(46%, 340px); height: auto; aspect-ratio: 1; padding: 0; object-fit: contain; background: none; border-radius: 0; transform: translateY(-50%) rotate(-8deg); filter: grayscale(1) invert(1) contrast(1.4); mix-blend-mode: screen; opacity: .22; }
 .fondo__cab p { color: rgb(236 233 226 / .7); }
-.fondo__cab[data-liga="laliga"] { --liga: #ff4b44; }
-.fondo__cab[data-liga="premier"] { --liga: #7a2bb8; }
-.fondo__cab[data-liga="championship"] { --liga: #1f5bd8; }
-.fondo__cab[data-liga="champions"] { --liga: #1b3fa8; }
-.fondo__cab[data-liga="nba"] { --liga: #1d5ad6; }
-.fondo__cab[data-liga="nfl"] { --liga: #1a4a9e; }
+[data-liga="laliga"] { --liga: #ff4b44; }
+[data-liga="premier"] { --liga: #7a2bb8; }
+[data-liga="championship"] { --liga: #1f5bd8; }
+[data-liga="champions"] { --liga: #1b3fa8; }
+[data-liga="nba"] { --liga: #1d5ad6; }
+[data-liga="nfl"] { --liga: #1a4a9e; }
 @media (max-width: 639px) { .fondo__cab { min-height: 136px; padding: 22px 18px; } .fondo__cab .fondo__marca { width: 62%; right: -14%; } }
 .capa__texto { z-index: 2; }
 @media (max-width: 639px) { .capa__credito { top: auto; bottom: 6px; right: 10px; max-width: 70%; } }
@@ -963,14 +965,40 @@ html.vt-partido::view-transition-old(root), html.vt-partido::view-transition-new
 @media (prefers-reduced-motion: reduce) { .capa__directo i { animation: none; } }
 
 /* ---------------------------------------------------------------- el marcador, en grande entre los dos escudos */
-.capa__tanteo { display: inline-flex; align-items: baseline; gap: .12em; font: 400 clamp(56px, 8vw, 120px)/1 var(--serif); letter-spacing: -.02em; color: var(--marfil); font-variant-numeric: tabular-nums; text-shadow: 0 8px 36px rgb(0 0 0 / .75); white-space: nowrap; }
-.capa__tanteo i { font-style: normal; color: var(--sangre-txt); padding: 0 .06em; }
-.capa--foto .capa__tanteo { font-size: clamp(44px, 6vw, 92px); }
+/* el luminoso: la tipografía de los marcadores de pabellón, grande; sin raya: el que pierde se apaga y cada número
+   lleva su equipo debajo. Encima, el estado y los ojos del sabueso (que parpadean si el partido está en juego). */
+.capa__tanteo { --tanteo: clamp(72px, 10vw, 156px); position: relative; display: grid; grid-template-columns: auto auto; column-gap: .34em; align-items: end; font: 900 var(--tanteo)/.8 "Big Shoulders Display", var(--sans); letter-spacing: -.01em; color: var(--marfil); font-variant-numeric: tabular-nums; text-shadow: 0 10px 40px rgb(0 0 0 / .7); white-space: nowrap; }
+.capa--foto .capa__tanteo { --tanteo: clamp(64px, 8.5vw, 140px); }
+/* con marcador, escudos más pequeños (como en la propuesta A): el resultado manda */
+.capa__escudos:has(.capa__tanteo) img { width: clamp(76px, 8vw, 128px); }
+.capa--foto .capa__escudos:has(.capa__tanteo) img { width: clamp(64px, 6.5vw, 108px); }
+.capa__escudos:has(.capa__tanteo), .capa--foto .capa__escudos:has(.capa__tanteo) { gap: clamp(24px, 4vw, 72px); }
+.capa__lado { display: grid; justify-items: center; gap: .2em; transition: color 300ms var(--ease); }
+.capa__lado small { font: 800 clamp(12px, 1.2vw, 20px)/1 "Big Shoulders Display", var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ceniza); text-shadow: 0 2px 10px rgb(0 0 0 / .8); }
+.capa__lado--pierde { color: rgb(236 233 226 / .38); }
+.capa__estado { grid-column: 1 / -1; justify-self: center; display: grid; justify-items: center; gap: 13px; margin-bottom: calc(var(--tanteo) * .36); font: 800 clamp(12px, 1.15vw, 19px)/1 "Big Shoulders Display", var(--sans); letter-spacing: .3em; text-indent: .3em; text-transform: uppercase; color: #ff783c; text-shadow: 0 2px 12px rgb(0 0 0 / .8); }
+.capa__ojos { display: flex; gap: 14px; }
+.capa__ojos i { width: 17px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 50% 55%, #ffd2a8 0 18%, #ff783c 45%, #b8320a 100%); box-shadow: 0 0 10px 2px rgb(255 120 60 / .65), 0 0 28px 6px rgb(253 70 16 / .3); }
+.capa__tanteo--vivo .capa__ojos i { animation: ojos-vivo 4s ease-in-out infinite; }
+@keyframes ojos-vivo { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@media (prefers-reduced-motion: reduce) { .capa__tanteo--vivo .capa__ojos i { animation: none; } }
 .capa__marcador--nombres { display: flex; gap: .6em; align-items: baseline; }
 .capa__marcador--nombres::after { content: none; }
 /* al marcar: el grito primero; cuando se apaga, el marcador nuevo da un golpe con el color del que marca */
 @keyframes tanto-tanteo { 0% { transform: scale(1); text-shadow: 0 8px 36px rgb(0 0 0 / .75); } 30% { transform: scale(1.14); text-shadow: 0 0 34px var(--tc, var(--sangre)); } 100% { transform: scale(1); text-shadow: 0 8px 36px rgb(0 0 0 / .75); } }
-@media (max-width: 639px) { .capa__tanteo, .capa--foto .capa__tanteo { font-size: 44px; align-self: center; } .capa__escudos, .capa--foto .capa__escudos { gap: 20px; } .capa__escudos img, .capa--foto .capa__escudos img { max-width: 26%; } }
+@media (max-width: 639px) {
+  .capa__escudos, .capa--foto .capa__escudos { gap: 20px; } .capa__escudos img, .capa--foto .capa__escudos img { max-width: 26%; }
+  /* en el móvil: arriba, solos y con aire, el estado y los ojos; más abajo, escudos y números más grandes */
+  .escenario:has(.capa__tanteo) { height: clamp(560px, 86svh, 720px); }
+  .capa__escudos:has(.capa__tanteo), .capa--foto .capa__escudos:has(.capa__tanteo) { inset: 0 0 auto 0; height: 236px; padding-top: 56px; gap: 18px; }
+  /* los nombres ya van bajo los números: la línea «Texans · Colts» se oculta a la vista (no a los lectores de pantalla) */
+  .capa:has(.capa__tanteo) .capa__marcador--nombres { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .capa__escudos:has(.capa__tanteo) img, .capa--foto .capa__escudos:has(.capa__tanteo) img { width: 68px; height: auto; max-width: 20%; }
+  .capa__tanteo, .capa--foto .capa__tanteo { --tanteo: 84px; position: static; align-self: center; }
+  .capa__estado { position: absolute; top: 14px; left: 50%; translate: -50% 0; margin: 0; gap: 9px; font-size: 13px; }
+  .capa__ojos { gap: 11px; } .capa__ojos i { width: 13px; height: 7px; }
+  .capa__lado small { font-size: 13px; }
+}
 
 /* ---------------------------------------------------------------- LoL: campeón, cuadro de playoffs y fase suiza */
 tr[data-zona="rel"] .tabla__pos::before, .leyenda li[data-zona="rel"]::before { background: #ff7686; }
@@ -1031,3 +1059,112 @@ sh-cuadro-lol { display: block; min-width: 0; max-width: 100%; }
 .ficha__campeon { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 3px 10px 3px 8px; border: 1px solid rgb(242 179 61 / .35); border-radius: 999px; background: rgb(242 179 61 / .08); color: var(--foco); font-size: 12px; font-weight: 500; }
 .ficha__campeon + .ficha__campeon { margin-left: 6px; }
 .lol-equipo__cab b { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---------------------------------------------------------------- PRUEBA: banner a todo el ancho y el fondo de la liga con su color */
+.fondo--color { --ceniza: #aca89e; --sangre-txt: #ff8a5c; overflow-x: clip; padding-top: 0; border-top: 0;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--liga) 34%, var(--noche)), color-mix(in oklab, var(--liga) 14%, var(--noche)) 900px, color-mix(in oklab, var(--liga) 10%, var(--noche))); }
+.fondo--color > .fondo__cab { grid-column: lleno; border-radius: 0; border: 0; border-bottom: 1px solid rgb(255 255 255 / .08);
+  padding-inline: max(var(--hueco), (100% - 1180px) / 2); min-height: 220px;
+  background: radial-gradient(80% 160% at 85% 50%, color-mix(in oklab, var(--liga) 80%, black), color-mix(in oklab, var(--liga) 34%, var(--noche)) 70%); }
+.fondo--color .fondo__cab .fondo__marca { right: max(2%, (100% - 1180px) / 2); }
+
+/* Partidos: por jugar a la izquierda, el calendario en medio, lo jugado a la derecha */
+.partidos-dia { grid-template-columns: minmax(0, 1fr) 300px minmax(0, 1fr); grid-template-areas: "proximos nav jugados"; gap: 28px; }
+.partidos-dia__nav { grid-area: nav; }
+.partidos-dia__nav > .segmento { justify-self: center; }
+.partidos-dia__col--proximos { grid-area: proximos; }
+.partidos-dia__col--jugados { grid-area: jugados; }
+.partidos-dia__col .tarjetas { grid-template-columns: minmax(0, 1fr); }
+.partidos-dia__lado { margin-bottom: 8px; font: 600 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ceniza); }
+.partidos-dia__col--jugados .partidos-dia__lado { color: var(--sangre-txt); }
+.partidos-dia__col .jornada__h { font-size: 22px; }
+@media (max-width: 1023px) {
+  .partidos-dia { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nav" "proximos" "jugados"; }
+  .partidos-dia__nav { position: static; }
+}
+
+/* PRUEBA: las noticias de la liga en los laterales, solo si sobra sitio a los lados del contenido */
+.fondo--color { position: relative; }
+.lateral { display: none; }
+@media (min-width: 1720px) {
+  .lateral { display: block; position: absolute; top: 300px; bottom: 96px; width: calc((100% - 1180px) / 2 - 64px); }
+  .lateral--izq { left: 32px; }
+  .lateral--der { right: 32px; }
+  .lateral__pegado { position: sticky; top: calc(var(--barra-h) + 76px); display: grid; gap: 14px; }
+  .lateral__h { font: 400 22px/1.1 var(--serif); color: var(--marfil); }
+  .lateral__lista { display: grid; }
+  .lateral__lista li { padding: 12px 0; border-top: 1px solid var(--hilo-2); }
+  .lateral__lista .noticia__titulo { font-size: 14px; }
+  .lateral__entradilla { font-size: 13px; line-height: 1.45; color: var(--marfil-2); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media all {
+  .lateral__pegado { gap: 28px; }
+  .lateral__bloque { display: grid; gap: 10px; }
+  .lateral__sub { margin-top: -6px; font-size: 12px; color: var(--ceniza); }
+  /* mini-Fantasy */
+  .minifx { display: grid; gap: 6px; padding: 12px; background: rgb(10 10 9 / .45); border: 1px solid var(--hilo-2); border-radius: 14px; color: inherit; text-decoration: none; transition: border-color 160ms var(--ease); }
+  .minifx:hover { border-color: rgb(255 120 60 / .5); }
+  .minifx__semana { font-size: 11px; color: var(--ceniza); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .minifx__fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--marfil-2); }
+  .minifx__fila b { font: 500 18px/1 var(--mono); }
+  .minifx__fila--gana { color: var(--marfil); }
+  .minifx__fila--gana b { color: #ff783c; }
+  .minifx__nombre { min-width: 0; font-weight: 500; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .minifx__nombre small { display: block; font-weight: 400; font-size: 11px; color: var(--ceniza); }
+  .minifx--vacio { font-size: 13px; color: var(--marfil-2); line-height: 1.45; }
+  /* racha y forma: los mismos colores que la forma de la ficha (V dorada, D naranja) */
+  .racha { display: grid; gap: 2px; }
+  .racha__fila { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; }
+  .racha__eq { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-weight: 500; font-size: 13px; }
+  .racha__eq img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+  .racha__eq span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .racha__eq:hover span { text-decoration: underline; text-decoration-color: var(--sangre); text-underline-offset: 3px; }
+  .racha__bolas { display: flex; gap: 3px; flex: none; }
+  .racha__bolas i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; font: 500 10px/1 var(--mono); font-style: normal; background: var(--noche-1); color: var(--ceniza); }
+  .racha__bolas i[data-r="V"] { background: rgb(242 179 61 / .14); color: var(--foco); }
+  .racha__bolas i[data-r="D"] { background: rgb(253 70 16 / .16); color: var(--sangre-txt); }
+  .racha__corte { height: 1px; margin: 4px 0; background: var(--hilo-2); }
+  /* bajas */
+  .bajas { display: grid; gap: 2px; }
+  .bajas li { display: flex; align-items: center; gap: 10px; min-height: 42px; }
+  .bajas img, .bajas__sin { width: 32px; height: 32px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: var(--noche-2); }
+  .bajas__txt { flex: 1; min-width: 0; }
+  .bajas__txt b { display: block; font-weight: 500; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bajas__txt small { display: block; font-size: 11px; color: var(--ceniza); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bajas__estado { flex: none; padding: 3px 7px; border-radius: 999px; font-size: 10px; font-weight: 600; background: rgb(217 72 59 / .16); color: #ff8a7d; }
+  .bajas__estado[data-estado="Duda"], .bajas__estado[data-estado="Duda leve"], .bajas__estado[data-estado="Día a día"] { background: rgb(242 179 61 / .14); color: var(--foco); }
+}
+
+/* ---------------------------------------------------------------- la semana o la jornada, en grande en el banner */
+.fondo__jornada { display: grid; gap: 4px; margin-left: auto; padding-left: 24px; border-left: 1px solid rgb(255 255 255 / .18); }
+.fondo__jornada b { font: 400 clamp(28px, 3vw, 44px)/1 var(--serif); letter-spacing: -0.01em; color: var(--marfil); }
+.fondo__jornada span { font-size: 12px; color: rgb(236 233 226 / .75); }
+.fondo__jornada span::first-letter { text-transform: uppercase; }
+.fondo__cab .fondo__jornada + .fondo__indice { margin-left: 24px; }
+@media (max-width: 1023px) {
+  .fondo__jornada { margin-left: 0; padding-left: 0; border-left: 0; width: 100%; order: 1; }
+  .fondo__cab .fondo__indice { order: 2; }
+  .fondo__cab .fondo__jornada + .fondo__indice { margin-left: 0; }
+}
+
+/* ---------------------------------------------------------------- Partidos: títulos de columna */
+.partidos-dia__lado span { color: inherit; }
+
+/* ---------------------------------------------------------------- el panel de la liga: lateral derecho o franja */
+.racha__grupo { margin-top: 2px; font: 600 10px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--foco); }
+.racha__grupo--mal { margin-top: 10px; color: var(--sangre-txt); }
+.franja { display: none; }
+@media (max-width: 1719px) {
+  .franja { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px 40px; padding: 20px 24px; background: rgb(10 10 9 / .35); border: 1px solid var(--hilo-2); border-radius: 18px; }
+}
+@media (min-width: 1720px) {
+  .lateral { top: 320px; }
+  .lateral__pegado { max-height: calc(100dvh - var(--barra-h) - 100px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--hilo-2) transparent; padding-right: 4px; }
+}
+/* menos ruido a los lados: títulos de lateral como etiquetas, texto más callado; el centro manda */
+.lateral__h { font: 600 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ceniza); }
+.lateral { opacity: .92; }
+.lateral .noticia__titulo { font-weight: 500; color: var(--marfil-2); }
+.lateral .noticia:hover .noticia__titulo { color: var(--marfil); }
+.lateral__lista li { padding: 10px 0; border-top-color: var(--hilo); }
+.franja .lateral__bloque, .lateral__bloque { display: grid; gap: 10px; align-content: start; }

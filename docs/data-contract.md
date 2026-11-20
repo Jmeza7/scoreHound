@@ -214,3 +214,11 @@ Lo de cada usuario (ligas, plantillas, matchups) no se guarda: lo pide el navega
 
 
 Fútbol sin vídeo de ESPN (`videosFutbolYoutube`): se busca cada partido en YouTube (región España) y solo vale un resultado del canal de su competición que nombre a los dos equipos y, si trae marcador, con el de ese partido. Premier: DAZN Fútbol / DAZN ES (`incrustable: false`, se abre en YouTube). Championship: EFL (`incrustable: true`). Champions: el canal oficial de uno de los dos clubes (`incrustable: true`). Campos extra: `youtube`, `incrustable`, `fuente` (nombre del canal). Comprobado desde España en noviembre de 2026; si un canal cambia de política, el vídeo puede dejar de verse dentro de la página.
+
+## `ligas/<liga>/forma.json` (fútbol, NBA y NFL)
+
+`{ liga, actualizadoEn, equipos: { "<id de equipo>": ["V","E","D",…] } }`: los últimos 5 resultados de liga de cada equipo, del más antiguo al último, sacados del calendario de cada equipo en ESPN (`teams/<id>/schedule`), porque la ventana del sync no llega a 5 partidos. LoL no tiene archivo: la web la calcula con los partidos de la ventana. Lo escribe `scripts/sync/forma.mjs`; si falla, se queda el anterior.
+
+## `ligas/<nba|nfl>/bajas.json`
+
+`{ liga, actualizadoEn, bajas: [{ nombre, foto, posicion, equipo, estado, lesion, vuelta, fecha }] }`: bajas y lesionados de ESPN (`/injuries`), las últimas novedades primero (máx. 80). `estado`: `Baja`, `Lesionado`, `Duda`, `Duda leve`, `Día a día` o `Sancionado`; `lesion`, la parte del cuerpo en español. Nunca se guarda el comentario de ESPN. El fútbol no tiene (ESPN no las da). Lo escribe `scripts/sync/bajas.mjs`.

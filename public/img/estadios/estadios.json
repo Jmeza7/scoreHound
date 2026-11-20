@@ -540,5 +540,543 @@
     "autor": "Nigel Davies",
     "licencia": "CC BY-SA 2.0",
     "enlace": "https://commons.wikimedia.org/wiki/File:New_Morfa_Stadium_-_geograph.org.uk_-_32243.jpg"
+  },
+  "nba:30": {
+    "archivo": "img/estadios/nba-30.jpg",
+    "estadio": "Spectrum Center",
+    "articulo": "Spectrum Center",
+    "autor": "Matthew D. Britt from Ballston Lake, NY, U.S.A.",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Spectrum_Center_2018.jpg",
+    "hd": "img/estadios/nba-30@2x.jpg"
+  },
+  "nba:5": {
+    "archivo": "img/estadios/nba-5.jpg",
+    "estadio": "Rocket Arena",
+    "articulo": "Rocket Arena",
+    "autor": "Cards84664",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Rocket_Mortgage_FieldHouse_2022_(cropped).png",
+    "hd": "img/estadios/nba-5@2x.jpg"
+  },
+  "nba:6": {
+    "archivo": "img/estadios/nba-6.jpg",
+    "estadio": "American Airlines Center",
+    "articulo": "American Airlines Center",
+    "autor": "Michael Barera",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:American_Airlines_Center_August_2015.jpg",
+    "hd": "img/estadios/nba-6@2x.jpg"
+  },
+  "nba:29": {
+    "archivo": "img/estadios/nba-29.jpg",
+    "estadio": "FedExForum",
+    "articulo": "FedExForum",
+    "autor": "Marco Espino-Ovalle",
+    "licencia": "Public domain",
+    "enlace": "https://commons.wikimedia.org/wiki/File:FedExForum_at_night.jpg",
+    "hd": "img/estadios/nba-29@2x.jpg"
+  },
+  "nba:15": {
+    "archivo": "img/estadios/nba-15.jpg",
+    "estadio": "Fiserv Forum",
+    "articulo": "Fiserv Forum",
+    "autor": "Fleyzk",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Milwaukee_Fiserv_Forum.jpg",
+    "hd": "img/estadios/nba-15@2x.jpg"
+  },
+  "nba:3": {
+    "archivo": "img/estadios/nba-3.jpg",
+    "estadio": "Smoothie King Center",
+    "articulo": "Smoothie King Center",
+    "autor": "Infrogmation of New Orleans",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:New_Orleans_Arena,_exterior_view,_10_January_2022_(cropped).jpg",
+    "hd": "img/estadios/nba-3@2x.jpg"
+  },
+  "nba:13": {
+    "archivo": "img/estadios/nba-13.jpg",
+    "estadio": "crypto.com Arena",
+    "articulo": "Crypto.com Arena",
+    "autor": "Troutfarm27",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Crypto.com_Arena_exterior_2023.jpg",
+    "hd": "img/estadios/nba-13@2x.jpg"
+  },
+  "nba:23": {
+    "archivo": "img/estadios/nba-23.jpg",
+    "estadio": "Golden 1 Center",
+    "articulo": "Golden 1 Center",
+    "autor": "Quintin Soloviev",
+    "licencia": "CC BY 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Golden_1_Center_aerial_view.jpg",
+    "hd": "img/estadios/nba-23@2x.jpg"
+  },
+  "nba:11": {
+    "archivo": "img/estadios/nba-11.jpg",
+    "estadio": "Gainbridge Fieldhouse",
+    "articulo": "Gainbridge Fieldhouse",
+    "autor": "Diego Delso",
+    "licencia": "CC BY-SA 3.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Bankers_Life_Fieldhouse,_Indian%C3%A1polis,_Estados_Unidos,_2012-10-22,_DD_02.jpg",
+    "hd": "img/estadios/nba-11@2x.jpg"
+  },
+  "nba:25": {
+    "archivo": "img/estadios/nba-25.jpg",
+    "estadio": "Paycom Center",
+    "articulo": "Paycom Center",
+    "autor": "Quintin Soloviev",
+    "licencia": "CC BY 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Paycom_Center_exterior_aerial_view.jpg",
+    "hd": "img/estadios/nba-25@2x.jpg"
+  },
+  "nba:9": {
+    "archivo": "img/estadios/nba-9.jpg",
+    "estadio": "Chase Center",
+    "articulo": "Chase Center",
+    "autor": "dtstuff9",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Chase_Center.jpg",
+    "hd": "img/estadios/nba-9@2x.jpg"
+  },
+  "nba:21": {
+    "archivo": "img/estadios/nba-21.jpg",
+    "estadio": "Mortgage Matchup Center",
+    "articulo": "Mortgage Matchup Center",
+    "autor": "Wikifan3934564",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Mortgage_Matchup_Center.webp"
+  },
+  "nba:22": {
+    "archivo": "img/estadios/nba-22.jpg",
+    "estadio": "Moda Center",
+    "articulo": "Moda Center",
+    "autor": "CrispyCream27",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Modacenter2019.jpg",
+    "hd": "img/estadios/nba-22@2x.jpg"
+  },
+  "nba:28": {
+    "archivo": "img/estadios/nba-28.jpg",
+    "estadio": "Scotiabank Arena",
+    "articulo": "Scotiabank Arena",
+    "autor": "Adam Bishop",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Scotiabank_Arena_summer_2022.jpg",
+    "hd": "img/estadios/nba-28@2x.jpg"
+  },
+  "nba:10": {
+    "archivo": "img/estadios/nba-10.jpg",
+    "estadio": "Toyota Center (Houston)",
+    "articulo": "Toyota Center",
+    "autor": "Ed Uthman from Houston, TX, USA",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Toyota_Center_entr.jpg",
+    "hd": "img/estadios/nba-10@2x.jpg"
+  },
+  "nba:20": {
+    "archivo": "img/estadios/nba-20.jpg",
+    "estadio": "Xfinity Mobile Arena",
+    "articulo": "Xfinity Mobile Arena",
+    "autor": "Jen Smith",
+    "licencia": "CC BY 3.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Center_-_2019_OWL_Grand_Finals.jpg",
+    "hd": "img/estadios/nba-20@2x.jpg"
+  },
+  "nba:26": {
+    "archivo": "img/estadios/nba-26.jpg",
+    "estadio": "Delta Center",
+    "articulo": "Delta Center",
+    "autor": "Lomrjyo",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Delta_Center_2023.jpg",
+    "hd": "img/estadios/nba-26@2x.jpg"
+  },
+  "nba:27": {
+    "archivo": "img/estadios/nba-27.jpg",
+    "estadio": "Capital One Arena",
+    "articulo": "Capital One Arena",
+    "autor": "APK",
+    "licencia": "CC BY 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Capital_One_Arena_-_Washington,_D.C.jpg",
+    "hd": "img/estadios/nba-27@2x.jpg"
+  },
+  "nba:14": {
+    "archivo": "img/estadios/nba-14.jpg",
+    "estadio": "Kaseya Center",
+    "articulo": "Kaseya Center",
+    "autor": "Phillip Pessar",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Kaseya_Center_Downtown_Miami_FL,_5_April_2024.jpg",
+    "hd": "img/estadios/nba-14@2x.jpg"
+  },
+  "nba:24": {
+    "archivo": "img/estadios/nba-24.jpg",
+    "estadio": "Frost Bank Center",
+    "articulo": "Frost Bank Center",
+    "autor": "Atristan 77",
+    "licencia": "CC BY-SA 3.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:AT%26T_Center_at_day.jpg"
+  },
+  "nba:2": {
+    "archivo": "img/estadios/nba-2.jpg",
+    "estadio": "TD Garden",
+    "articulo": "TD Garden",
+    "autor": "ajay_suresh",
+    "licencia": "CC BY 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:TD_Garden_(54960947755).jpg",
+    "hd": "img/estadios/nba-2@2x.jpg"
+  },
+  "nba:17": {
+    "archivo": "img/estadios/nba-17.jpg",
+    "estadio": "Barclays Center",
+    "articulo": "Barclays Center",
+    "autor": "Ajay Suresh",
+    "licencia": "CC BY 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Barclays_Center_-_2026_(55268559424).jpg",
+    "hd": "img/estadios/nba-17@2x.jpg"
+  },
+  "nba:7": {
+    "archivo": "img/estadios/nba-7.jpg",
+    "estadio": "Ball Arena",
+    "articulo": "Ball Arena",
+    "autor": "Troutfarm27",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Ball_Arena_exterior_2022.jpg",
+    "hd": "img/estadios/nba-7@2x.jpg"
+  },
+  "nfl:11": {
+    "archivo": "img/estadios/nfl-11.jpg",
+    "estadio": "Lucas Oil Stadium",
+    "articulo": "Lucas Oil Stadium",
+    "autor": "Carol M. Highsmith",
+    "licencia": "Public domain",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Indianapolis,_Indiana,_with_a_focus_on_Lucas_Oil_Stadium,_highsm.40934.jpg",
+    "hd": "img/estadios/nfl-11@2x.jpg"
+  },
+  "nfl:12": {
+    "archivo": "img/estadios/nfl-12.jpg",
+    "estadio": "Arrowhead Stadium",
+    "articulo": "Arrowhead Stadium",
+    "autor": "Ichabod",
+    "licencia": "CC BY-SA 3.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Arrowhead_Stadium_08-31-2013.jpg",
+    "hd": "img/estadios/nfl-12@2x.jpg"
+  },
+  "nfl:15": {
+    "archivo": "img/estadios/nfl-15.jpg",
+    "estadio": "Hard Rock Stadium",
+    "articulo": "Hard Rock Stadium",
+    "autor": "elisfkc2",
+    "licencia": "CC BY-SA 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Hard_Rock_Stadium_for_Super_Bowl_LIV_(49606710103).jpg",
+    "hd": "img/estadios/nfl-15@2x.jpg"
+  },
+  "nfl:18": {
+    "archivo": "img/estadios/nfl-18.jpg",
+    "estadio": "Caesars Superdome",
+    "articulo": "Caesars Superdome",
+    "autor": "DHSgov",
+    "licencia": "Public domain",
+    "enlace": "https://commons.wikimedia.org/wiki/File:DHS_Agencies_Support_Super_Bowl_LIX_Security_February_2025_-_108.jpg",
+    "hd": "img/estadios/nfl-18@2x.jpg"
+  },
+  "nfl:21": {
+    "archivo": "img/estadios/nfl-21.jpg",
+    "estadio": "Lincoln Financial Field",
+    "articulo": "Lincoln Financial Field",
+    "autor": "Dough4872",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Lincoln_Financial_Field,_Philadelphia,_Pennsylvania,_United_States.jpg",
+    "hd": "img/estadios/nfl-21@2x.jpg"
+  },
+  "nfl:28": {
+    "archivo": "img/estadios/nfl-28.jpg",
+    "estadio": "Northwest Stadium",
+    "articulo": "Northwest Stadium",
+    "autor": "Maryland GovPics",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Commanders_vs_Giants_(53345178211).jpg",
+    "hd": "img/estadios/nfl-28@2x.jpg"
+  },
+  "nfl:29": {
+    "archivo": "img/estadios/nfl-29.jpg",
+    "estadio": "Bank of America Stadium",
+    "articulo": "Bank of America Stadium",
+    "autor": "Quintin Soloviev",
+    "licencia": "CC BY 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Bank_of_America_Stadium_in_Charlotte.jpg",
+    "hd": "img/estadios/nfl-29@2x.jpg"
+  },
+  "nfl:24": {
+    "archivo": "img/estadios/nfl-24.jpg",
+    "estadio": "SoFi Stadium",
+    "articulo": "SoFi Stadium",
+    "autor": "Troutfarm27",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:SoFi_Stadium_2023.jpg",
+    "hd": "img/estadios/nfl-24@2x.jpg"
+  },
+  "nfl:17": {
+    "archivo": "img/estadios/nfl-17.jpg",
+    "estadio": "Gillette Stadium",
+    "articulo": "Gillette Stadium",
+    "autor": "Art N.",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Gillette_Stadium_(Top_View).jpg",
+    "hd": "img/estadios/nfl-17@2x.jpg"
+  },
+  "nfl:25": {
+    "archivo": "img/estadios/nfl-25.jpg",
+    "estadio": "Levi's Stadium",
+    "articulo": "Levi's Stadium",
+    "autor": "U.S. Customs and Border Protection",
+    "licencia": "Public domain",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Levi%27s_Stadium_in_February_2016_prior_to_Super_Bowl_50_(24398261729).jpg",
+    "hd": "img/estadios/nfl-25@2x.jpg"
+  },
+  "nfl:26": {
+    "archivo": "img/estadios/nfl-26.jpg",
+    "estadio": "Lumen Field",
+    "articulo": "Lumen Field",
+    "autor": "SounderBruce",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:2026_FIFA_World_Cup_-_Belgium_v._Egypt_in_Seattle_-_04.jpg",
+    "hd": "img/estadios/nfl-26@2x.jpg"
+  },
+  "nfl:3": {
+    "archivo": "img/estadios/nfl-3.jpg",
+    "estadio": "Soldier Field",
+    "articulo": "Soldier Field",
+    "autor": "Sea Cow",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Soldier_Field_S.jpg",
+    "hd": "img/estadios/nfl-3@2x.jpg"
+  },
+  "nfl:19": {
+    "archivo": "img/estadios/nfl-19.jpg",
+    "estadio": "MetLife Stadium",
+    "articulo": "MetLife Stadium",
+    "autor": "Anthony Quintano from Hillsborough, NJ, United States",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Metlife_stadium_(Aerial_view).jpg",
+    "hd": "img/estadios/nfl-19@2x.jpg"
+  },
+  "nfl:8": {
+    "archivo": "img/estadios/nfl-8.jpg",
+    "estadio": "Ford Field",
+    "articulo": "Ford Field",
+    "autor": "Michael Barera",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Detroit_December_2015_09_(Ford_Field).jpg",
+    "hd": "img/estadios/nfl-8@2x.jpg"
+  },
+  "nfl:5": {
+    "archivo": "img/estadios/nfl-5.jpg",
+    "estadio": "Huntington Bank Field",
+    "articulo": "Huntington Bank Field",
+    "autor": "Cards84664",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:FirstEnergy_Stadium_50_yardline_panorama.png",
+    "hd": "img/estadios/nfl-5@2x.jpg"
+  },
+  "nfl:9": {
+    "archivo": "img/estadios/nfl-9.jpg",
+    "estadio": "Lambeau Field",
+    "articulo": "Lambeau Field",
+    "autor": "Tony Webster",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_-_Green_Bay_Packers_Football_Stadium_-_Wisconsin.jpg",
+    "hd": "img/estadios/nfl-9@2x.jpg"
+  },
+  "nfl:20": {
+    "archivo": "img/estadios/nfl-20.jpg",
+    "estadio": "MetLife Stadium",
+    "articulo": "MetLife Stadium",
+    "autor": "Anthony Quintano from Hillsborough, NJ, United States",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Metlife_stadium_(Aerial_view).jpg",
+    "hd": "img/estadios/nfl-20@2x.jpg"
+  },
+  "nfl:22": {
+    "archivo": "img/estadios/nfl-22.jpg",
+    "estadio": "State Farm Stadium",
+    "articulo": "State Farm Stadium",
+    "autor": "Troutfarm27",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:State_Farm_Stadium_2022.jpg",
+    "hd": "img/estadios/nfl-22@2x.jpg"
+  },
+  "nfl:6": {
+    "archivo": "img/estadios/nfl-6.jpg",
+    "estadio": "AT&T Stadium",
+    "articulo": "AT&T Stadium",
+    "autor": "Michael Barera",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Arlington_June_2020_4_(AT%26T_Stadium).jpg",
+    "hd": "img/estadios/nfl-6@2x.jpg"
+  },
+  "nfl:4": {
+    "archivo": "img/estadios/nfl-4.jpg",
+    "estadio": "Paycor Stadium",
+    "articulo": "Paycor Stadium",
+    "autor": "JonRidinger",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Paul_Brown_Stadium_interior_2017.jpg",
+    "hd": "img/estadios/nfl-4@2x.jpg"
+  },
+  "nfl:33": {
+    "archivo": "img/estadios/nfl-33.jpg",
+    "estadio": "M&T Bank Stadium",
+    "articulo": "M&T Bank Stadium",
+    "autor": "Quintin Soloviev",
+    "licencia": "CC BY 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:M%26T_Bank_Stadium_in_Baltimore.jpg",
+    "hd": "img/estadios/nfl-33@2x.jpg"
+  },
+  "nfl:2": {
+    "archivo": "img/estadios/nfl-2.jpg",
+    "estadio": "Highmark Stadium",
+    "articulo": "Highmark Stadium",
+    "autor": "Dekema",
+    "licencia": "CC0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Bills_Stadium_May26.jpg",
+    "hd": "img/estadios/nfl-2@2x.jpg"
+  },
+  "nfl:7": {
+    "archivo": "img/estadios/nfl-7.jpg",
+    "estadio": "Empower Field at Mile High",
+    "articulo": "Empower Field at Mile High",
+    "autor": "Pdubs.94",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Empower_Field_at_Mile_High_20241001.jpg",
+    "hd": "img/estadios/nfl-7@2x.jpg"
+  },
+  "nfl:14": {
+    "archivo": "img/estadios/nfl-14.jpg",
+    "estadio": "SoFi Stadium",
+    "articulo": "SoFi Stadium",
+    "autor": "Troutfarm27",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:SoFi_Stadium_2023.jpg",
+    "hd": "img/estadios/nfl-14@2x.jpg"
+  },
+  "nfl:23": {
+    "archivo": "img/estadios/nfl-23.jpg",
+    "estadio": "Acrisure Stadium",
+    "articulo": "Acrisure Stadium",
+    "autor": "Cramerwiki",
+    "licencia": "CC0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Acrisure_Stadium_2024.jpg",
+    "hd": "img/estadios/nfl-23@2x.jpg"
+  },
+  "nfl:30": {
+    "archivo": "img/estadios/nfl-30.jpg",
+    "estadio": "EverBank Stadium",
+    "articulo": "EverBank Stadium",
+    "autor": "Quintin Soloviev",
+    "licencia": "CC BY 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:EverBank_Stadium_aerial_view.jpg",
+    "hd": "img/estadios/nfl-30@2x.jpg"
+  },
+  "nfl:27": {
+    "archivo": "img/estadios/nfl-27.jpg",
+    "estadio": "Raymond James Stadium",
+    "articulo": "Raymond James Stadium",
+    "autor": "Devin Morris",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Raymond_James_Stadium_Aerial_(2).jpg",
+    "hd": "img/estadios/nfl-27@2x.jpg"
+  },
+  "nba:1": {
+    "archivo": "img/estadios/nba-1.jpg",
+    "estadio": "State Farm Arena",
+    "articulo": "State Farm Arena",
+    "autor": "Warren LeMay from Cincinnati, OH, United States",
+    "licencia": "CC0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:State_Farm_(Philips)_Arena,_Atlanta,_GA_(46558861525)_-_2019.jpg",
+    "hd": "img/estadios/nba-1@2x.jpg"
+  },
+  "nba:4": {
+    "archivo": "img/estadios/nba-4.jpg",
+    "estadio": "United Center",
+    "articulo": "United Center",
+    "autor": "Alacoolwiki",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:United_Center_1.jpg",
+    "hd": "img/estadios/nba-4@2x.jpg"
+  },
+  "nba:8": {
+    "archivo": "img/estadios/nba-8.jpg",
+    "estadio": "Little Caesars Arena",
+    "articulo": "Little Caesars Arena",
+    "autor": "Michael Barera",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Detroit_August_2025_07_(Little_Caesars_Arena).jpg",
+    "hd": "img/estadios/nba-8@2x.jpg"
+  },
+  "nba:12": {
+    "archivo": "img/estadios/nba-12.jpg",
+    "estadio": "Intuit Dome",
+    "articulo": "Intuit Dome",
+    "autor": "Haruhi8",
+    "licencia": "CC BY 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Intuit_Dome_Fa%C3%A7ade.jpg",
+    "hd": "img/estadios/nba-12@2x.jpg"
+  },
+  "nba:18": {
+    "archivo": "img/estadios/nba-18.jpg",
+    "estadio": "Madison Square Garden",
+    "articulo": "Madison Square Garden",
+    "autor": "Ajay Suresh from New York, NY, USA",
+    "licencia": "CC BY 2.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Madison_Square_Garden_(MSG)_-_Full_(48124330357).jpg",
+    "hd": "img/estadios/nba-18@2x.jpg"
+  },
+  "nba:19": {
+    "archivo": "img/estadios/nba-19.jpg",
+    "estadio": "Kia Center",
+    "articulo": "Kia Center",
+    "autor": "Csab6482",
+    "licencia": "CC0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Kia_Center_12-22-24.jpg",
+    "hd": "img/estadios/nba-19@2x.jpg"
+  },
+  "nfl:1": {
+    "archivo": "img/estadios/nfl-1.jpg",
+    "estadio": "Mercedes-Benz Stadium",
+    "articulo": "Mercedes-Benz Stadium",
+    "autor": "Atlanta Falcons",
+    "licencia": "CC BY 3.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Mercedes_Benz_Stadium_time_lapse_capture_2017-08-13.jpg",
+    "hd": "img/estadios/nfl-1@2x.jpg"
+  },
+  "nfl:16": {
+    "archivo": "img/estadios/nfl-16.jpg",
+    "estadio": "U.S. Bank Stadium",
+    "articulo": "U.S. Bank Stadium",
+    "autor": "Lectrician2",
+    "licencia": "CC BY-SA 4.0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:U.S._Bank_Stadium_(cropped).jpg",
+    "hd": "img/estadios/nfl-16@2x.jpg"
+  },
+  "nfl:13": {
+    "archivo": "img/estadios/nfl-13.jpg",
+    "estadio": "Allegiant Stadium",
+    "articulo": "Allegiant Stadium",
+    "autor": "U.S. Customs and Border Protection",
+    "licencia": "Public domain",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium_Street_View_on_Super_Bowl_LVIII.jpg",
+    "hd": "img/estadios/nfl-13@2x.jpg"
+  },
+  "nfl:34": {
+    "archivo": "img/estadios/nfl-34.jpg",
+    "estadio": "Reliant Stadium",
+    "articulo": "Reliant Stadium",
+    "autor": "Carlos.dkfi",
+    "licencia": "CC0",
+    "enlace": "https://commons.wikimedia.org/wiki/File:Nrg_stadium.jpg",
+    "hd": "img/estadios/nfl-34@2x.jpg"
   }
 }

@@ -1,12 +1,13 @@
 import { ApplicationRef, ChangeDetectionStrategy, Component, ElementRef, Injector, afterNextRender, computed, effect, inject, input, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { DatosStore } from '../datos/datos.store';
 import { FavoritosService } from '../datos/favoritos.service';
 import { Reloj, dia, haceCuanto, hora } from '../datos/formato';
 import { DEPORTES, Deporte, Equipo, FilaClasificacion, INFO_LIGA, LigaSlug, Noticia, Partido, ROLES_LOL, RolLol, campeonDe } from '../datos/tipos';
 import { Corona } from '../piezas/corona';
+import { SleeperService } from '../datos/sleeper.service';
 import { Barra } from '../piezas/barra';
 import { Pie } from '../piezas/pie';
 import { FichaEquipoPieza } from '../piezas/ficha-equipo';
@@ -62,7 +63,7 @@ const plano = (t: string) => ` ${t.normalize('NFD').replace(/\p{Diacritic}/gu, '
   selector: 'main[sh-inicio]',
   host: { id: 'top', class: 'app' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, Barra, Pie, FichaEquipoPieza, CuadroPlayoffs, CuadroLol, FichaPartido, Calendario, Cifra, Sabueso, Corona],
+  imports: [NgTemplateOutlet, RouterLink, Barra, Pie, FichaEquipoPieza, CuadroPlayoffs, CuadroLol, FichaPartido, Calendario, Cifra, Sabueso, Corona],
   templateUrl: './inicio-page.html',
 })
 export class InicioPage {
@@ -269,12 +270,34 @@ export class InicioPage {
     const p = this.destacados()[Math.min(this.elegido(), this.destacados().length - 1)];
     if (!p) return null;
     const dep = INFO_LIGA[p.liga].deporte;
-    // Fútbol: la foto propia del equipo si la hay; si no, el estadio del que juega en casa (Commons).
-    const est = this.store.estadios()[p.local.equipo];
+    // Fútbol, NBA y NFL: la foto propia del equipo si la hay; si no, el estadio (o pabellón) donde se juega: el de
+    // la sede si es otro (la NFL en Madrid o Londres) y si no, el del que juega en casa (Commons). Sin foto, la del deporte.
+    const estadios = this.store.estadios();
+    const est = (p.sede ? Object.values(estadios).find((e) => e.estadio === p.sede) : undefined) ?? estadios[p.local.equipo];
     const propia = FOTO_EQUIPO[p.local.equipo] ?? FOTO_EQUIPO[p.visitante.equipo] ?? null;
     const lol = dep === 'lol' ? FOTO_LOL[p.liga] ?? null : null;
-    const foto = lol ?? (dep !== 'futbol' ? FOTO_DEPORTE[dep] ?? null : propia ?? (est ? { src: est.archivo, srcset: est.hd ? `${est.archivo} 1280w, ${est.hd} 2560w` : undefined, alt: `${est.estadio}, el estadio del ${this.corto(p.local.equipo)}`, pos: '50% 50%' } : null));
-    const credito = lol?.credito ?? (dep === 'futbol' && !propia && est ? `Foto: ${est.autor}, ${est.licencia}, Wikimedia Commons` : null);
+    const lugar = dep === 'nba' ? 'el pabellón' : 'el estadio';
+    const deEst = est ? { src: est.archivo, srcset: est.hd ? `${est.archivo} 1280w, ${est.hd} 2560w` : undefined, alt: `${est.estadio}, ${lugar} ${dep === 'futbol' ? 'del' : 'de los'} ${this.corto(p.local.equipo)}`, pos: '50% 50%' } : null;
+    // Para variar: el estadio, las estrellas de los dos equipos o el entrenador del de casa. Si el partido ya tiene a
+    // alguien que se salió y hay foto suya, va él; si no, se elige con el id del partido (siempre la misma para ese partido).
+    const caras = this.store.caras();
+    const cara = (nombre: string | null | undefined, que: string) => {
+      const c = nombre ? caras.personas[nombre] : undefined;
+      return c ? { foto: { src: c.archivo, alt: `${nombre}, ${que}`, pos: c.vertical ? '50% 18%' : '50% 35%' }, credito: `Foto: ${c.autor}, ${c.licencia}, Wikimedia Commons` } : null;
+    };
+    const de = (id: string) => `${dep === 'futbol' ? 'del' : 'de los'} ${this.corto(id)}`;
+    const quien = p.destacado?.nombre ?? (p.estado !== 'programado' ? p.estrella?.nombre : null);
+    const estrella = cara(quien, p.destacado ? `que se salió en el partido` : `la figura del partido`);
+    const opciones = [
+      deEst ? { foto: deEst, credito: `Foto: ${est!.autor}, ${est!.licencia}, Wikimedia Commons` } : null,
+      cara(caras.equipos[p.local.equipo]?.estrella, `la estrella ${de(p.local.equipo)}`),
+      cara(caras.equipos[p.visitante.equipo]?.estrella, `la estrella ${de(p.visitante.equipo)}`),
+      cara(caras.equipos[p.local.equipo]?.entrenador, `entrenador ${de(p.local.equipo)}`),
+    ].filter((o) => o !== null);
+    const hash = [...p.id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+    const elegida = lol || propia ? null : estrella ?? opciones[hash % Math.max(1, opciones.length)] ?? null;
+    const foto = lol ?? propia ?? elegida?.foto ?? FOTO_DEPORTE[dep] ?? null;
+    const credito = lol?.credito ?? (propia ? null : elegida?.credito ?? null);
     return {
       clave: p.id,
       partido: p,
@@ -683,6 +706,113 @@ export class InicioPage {
     return this.bloquesLiga().find((b) => b.partidos.some((p) => p.id === ps[0].id))?.titulo ?? null;
   });
   protected readonly tituloDia = (k: string) => tituloDia(k, this.deporte());
+  /**
+   * Las dos columnas de Partidos, con el calendario en medio: a la izquierda lo que queda por jugar (desde el día o la
+   * jornada elegidos hacia delante) y a la derecha lo ya jugado o en juego (desde ahí hacia atrás).
+   */
+  protected readonly columnas = computed(() => {
+    const dep = this.deporte();
+    const porJugar = (p: Partido) => p.estado === 'programado' || p.estado === 'aplazado';
+    const jugado = (p: Partido) => p.estado === 'en_juego' || p.estado === 'final';
+    const porJornada = this.modoLista() === 'jornada' && this.conJornadas();
+    const grupos: { clave: string; titulo: string; partidos: Partido[] }[] = porJornada
+      ? this.bloquesLiga().map((b) => ({ clave: b.clave, titulo: b.titulo, partidos: b.partidos }))
+      : [...this.porDia()].map(([clave, partidos]) => ({ clave, titulo: this.tituloDia(clave), partidos }));
+    const elegido = porJornada ? this.bloqueElegido() : this.diaElegido();
+    let i = grupos.findIndex((g) => g.clave === elegido);
+    if (i < 0) i = grupos.length - 1;
+    const busca = (paso: 1 | -1, vale: (p: Partido) => boolean) => {
+      for (let k = i; k >= 0 && k < grupos.length; k += paso) if (grupos[k].partidos.some(vale)) return grupos[k];
+      return null;
+    };
+    const columna = (lado: 'proximos' | 'jugados', g: (typeof grupos)[number] | null, vale: (p: Partido) => boolean) => {
+      const ps = (g?.partidos ?? []).filter(vale);
+      const m = new Map<string, Partido[]>();
+      for (const p of ps) m.set(claveDia(p, dep), [...(m.get(claveDia(p, dep)) ?? []), p]);
+      const contexto = !g ? null : porJornada ? `${ps.length} ${ps.length === 1 ? 'partido' : 'partidos'}` : this.conJornadas() ? (this.bloquesLiga().find((b) => b.partidos.some((p) => p.id === ps[0]?.id))?.titulo ?? null) : null;
+      return { lado, titulo: g?.titulo ?? null, contexto, dias: [...m].map(([clave, partidos]) => ({ clave, partidos })) };
+    };
+    return [columna('proximos', busca(1, porJugar), porJugar), columna('jugados', busca(-1, jugado), jugado)];
+  });
+  // ---------------------------------------------------------------- PRUEBA: los laterales del fondo
+  /** A la izquierda, las noticias de la liga. */
+  protected readonly noticiasLateral = computed(() => this.noticias().slice(0, 6));
+  /** Hay algo para el panel de la liga (Fantasy en la NFL, forma o bajas): lateral derecho o franja. */
+  protected readonly hayPanel = computed(() => this.deporte() === 'nfl' || !!this.forma() || this.bajasLateral().length > 0);
+  /** G/E/P para leer en voz alta: ganado, empatado, perdido (las mismas letras que la ficha). */
+  protected letrasForma(r: string[]): string[] {
+    return r.map((x) => (x === 'V' ? 'ganado' : x === 'D' ? 'perdido' : 'empatado'));
+  }
+  /**
+   * La semana (NFL) o la jornada (fútbol) en la que estamos, para el banner. En el fútbol, ESPN no numera las
+   * jornadas: es la más jugada de la clasificación (o la siguiente si la jornada que viene aún no ha empezado).
+   */
+  protected readonly jornadaActual = computed<{ titulo: string; estado: string } | null>(() => {
+    const dep = this.deporte();
+    if (dep !== 'nfl' && dep !== 'futbol') return null;
+    const ref = this.vivos()[0] ?? this.siguientes()[0] ?? this.jornada()[0];
+    if (!ref) return null;
+    const bloque = this.bloquesLiga().find((b) => b.partidos.some((p) => p.id === ref.id));
+    const ps = bloque?.partidos ?? [ref];
+    const empezada = ps.some((p) => p.estado === 'en_juego' || p.estado === 'final');
+    const acabada = ps.every((p) => p.estado === 'final' || p.estado === 'cancelado');
+    const estado = acabada ? 'terminada' : ps.some((p) => p.estado === 'en_juego') ? 'en juego' : empezada ? 'en curso' : 'próxima: ' + (bloque?.titulo ?? '').replace(/^(Jornada|Semana \d+)\s*/, '').trim();
+    if (dep === 'nfl') return ref.jornada ? { titulo: `Semana ${ref.jornada}`, estado: estado.replace(/:\s*$/, '') } : null;
+    const filas = this.clasificacion()?.grupos.flatMap((g) => g.filas) ?? [];
+    const pj = Math.max(0, ...filas.map((f) => Number(f.valores['pj']) || 0));
+    if (!pj && !empezada) return null;
+    const n = empezada ? pj : pj + 1;
+    // La Champions solo numera la fase liga (8 jornadas); después, las eliminatorias tienen su propio nombre.
+    if (this.liga() === 'champions' && n > 8) return null;
+    return { titulo: `Jornada ${n}`, estado: estado.replace(/:\s*$/, '') };
+  });
+  /** Racha y forma: los últimos 5 resultados de cada equipo; los 3 más en forma y los 3 peores. */
+  protected readonly forma = computed(() => {
+    const finales = this.store
+      .partidosDe(this.liga())
+      .filter((p) => p.estado === 'final' && p.local.marcador != null && p.visitante.marcador != null)
+      .sort((a, b) => b.inicio.localeCompare(a.inicio));
+    const m = new Map<string, ('V' | 'E' | 'D')[]>();
+    // Del sync (todo el calendario de cada equipo); si no hay (LoL), de los partidos de la ventana.
+    const delSync = this.store.forma()[this.liga()]?.equipos;
+    if (delSync) for (const [id, r] of Object.entries(delSync)) m.set(id, [...r].reverse());
+    else for (const p of finales) {
+      for (const [yo, otro] of [[p.local, p.visitante], [p.visitante, p.local]] as const) {
+        const r = m.get(yo.equipo) ?? [];
+        if (r.length < 5) r.push(yo.marcador! > otro.marcador! ? 'V' : yo.marcador! < otro.marcador! ? 'D' : 'E');
+        m.set(yo.equipo, r);
+      }
+    }
+    const nota = (r: string[]) => r.reduce((n, x) => n + (x === 'V' ? 3 : x === 'E' ? 1 : 0), 0);
+    const racha = (r: string[]) => {
+      const k = r.findIndex((x) => x !== r[0]);
+      return k < 0 ? r.length : k;
+    };
+    const equipos = [...m]
+      .filter(([, r]) => r.length >= 2)
+      .map(([equipo, r]) => ({ equipo, r: [...r].reverse(), nota: nota(r), racha: racha(r) * (r[0] === 'V' ? 1 : -1) }))
+      .sort((a, b) => b.nota - a.nota || b.racha - a.racha);
+    if (equipos.length < 6) return null;
+    return { arriba: equipos.slice(0, 3), abajo: equipos.slice(-3) };
+  });
+  /** Bajas: las de los jugadores conocidos (los líderes de la liga y, en la NFL, los que dan puntos en Fantasy) antes. */
+  protected readonly bajasLateral = computed(() => {
+    const b = this.store.bajas()[this.liga()]?.bajas ?? [];
+    const lideres = new Set((this.lideres()?.categorias ?? []).flatMap((c) => c.jugadores.map((j) => j.nombre)));
+    const nfl = this.deporte() === 'nfl';
+    const peso = (x: (typeof b)[number]) =>
+      (lideres.has(x.nombre) ? 0 : 2) + (!nfl || ['QB', 'RB', 'WR', 'TE'].includes(x.posicion ?? '') ? 0 : 2) + (x.estado === 'Duda leve' || x.estado === 'Día a día' ? 1 : 0);
+    return [...b].sort((x, y) => peso(x) - peso(y)).slice(0, 5);
+  });
+  /** Mini-Fantasy (solo NFL): mi enfrentamiento de Sleeper de la semana, con quién va ganando. */
+  protected readonly sleeper = inject(SleeperService);
+  protected readonly miniFantasy = computed(() => {
+    const f = this.deporte() === 'nfl' ? this.sleeper.enfrentamiento() : null;
+    if (!f) return null;
+    const a = f.yo.puntos ?? 0;
+    const b = f.rival?.puntos ?? 0;
+    return { ...f, gana: !f.rival || a === b ? null : a > b ? 'yo' : 'rival' };
+  });
   protected irAVivo(): void {
     const v = this.vivos()[0];
     if (v) this.diaElegido.set(claveDia(v, this.deporte()));

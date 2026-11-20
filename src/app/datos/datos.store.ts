@@ -16,6 +16,8 @@ import {
   Lideres,
   Noticias,
   Partido,
+  Bajas,
+  Forma,
 } from './tipos';
 
 export type Carga = 'cargando' | 'listo' | 'error';
@@ -55,8 +57,17 @@ export class DatosStore {
   readonly lideres = signal<Partial<Record<LigaSlug, Lideres>>>({});
   /** Fotos de estadios de Commons por equipo (scripts/estadios.mjs). Extra: si falta, escudos y colores. */
   readonly estadios = signal<Record<string, { archivo: string; hd?: string; estadio: string; autor: string; licencia: string; enlace: string }>>({});
+  /** Fotos de Commons de estrellas, entrenadores y destacados (scripts/caras.mjs), para variar el escenario. */
+  readonly caras = signal<{
+    personas: Record<string, { archivo: string; rol: 'jugador' | 'entrenador'; vertical: boolean; autor: string; licencia: string; enlace: string }>;
+    equipos: Record<string, { estrella: string | null; entrenador: string | null }>;
+  }>({ personas: {}, equipos: {} });
   /** Titulares de ESPN en español y AS por liga (extra: si faltan, la página funciona igual). */
   readonly noticias = signal<Partial<Record<LigaSlug, Noticias>>>({});
+  /** Bajas y lesionados: solo la NBA y la NFL tienen (ESPN no da las del fútbol). */
+  readonly bajas = signal<Partial<Record<LigaSlug, Bajas>>>({});
+  /** Racha y forma de cada equipo (scripts/sync/forma.mjs); LoL no tiene archivo: la saca la web del calendario. */
+  readonly forma = signal<Partial<Record<LigaSlug, Forma>>>({});
 
   constructor() {
     void this.cargar();
@@ -98,8 +109,16 @@ export class DatosStore {
     void json<Record<string, { archivo: string; hd?: string; estadio: string; autor: string; licencia: string; enlace: string }>>('img/estadios/estadios.json')
       .then((e) => this.estadios.set(e))
       .catch(() => undefined);
+    void json<ReturnType<typeof this.caras>>('img/caras/caras.json')
+      .then((c) => this.caras.set({ personas: c.personas ?? {}, equipos: c.equipos ?? {} }))
+      .catch(() => undefined);
     this.lideres.set(await this.porLiga<Lideres>('lideres'));
     this.noticias.set(await this.porLiga<Noticias>('noticias'));
+    const [nba, nfl] = await Promise.all((['nba', 'nfl'] as const).map((l) => json<Bajas>(`data/ligas/${l}/bajas.json`).catch(() => null)));
+    this.bajas.set({ ...(nba ? { nba } : {}), ...(nfl ? { nfl } : {}) });
+    const conForma = [...DEPORTES.futbol.ligas, ...DEPORTES.nba.ligas, ...DEPORTES.nfl.ligas];
+    const formas = await Promise.all(conForma.map((l) => json<Forma>(`data/ligas/${l}/forma.json`).catch(() => null)));
+    this.forma.set(Object.fromEntries(conForma.map((l, i) => [l, formas[i]]).filter(([, f]) => f)));
   }
 
   /** Un archivo extra por liga; el que falte, simplemente no está. */

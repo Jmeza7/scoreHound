@@ -1,0 +1,2165 @@
+{
+  "personas": {
+    "Eddie Howe": {
+      "archivo": "img/caras/eddie-howe.jpg",
+      "rol": "entrenador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Eddie Howe",
+      "autor": "Timmy96",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Eddie_Howe_24052026_(1).jpg"
+    },
+    "Jacoby Brissett": {
+      "archivo": "img/caras/jacoby-brissett.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Jacoby Brissett",
+      "autor": "Staff Sgt. Christina Russo",
+      "licencia": "Public domain",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Jacoby_Brissett_2026_Hall_of_Fame_(4)_9856741_(cropped).jpg"
+    },
+    "Mike LaFleur": {
+      "archivo": "img/caras/mike-lafleur.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Mike LaFleur",
+      "autor": "WOH3030",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Lafleur26.jpg"
+    },
+    "Martin Ødegaard": {
+      "archivo": "img/caras/martin-degaard.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Martin Ødegaard",
+      "autor": "Bryan Berlin",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Martin_Odegaard_France_v_Norway_26_June_26-014.jpg"
+    },
+    "Arsene Wenger": {
+      "archivo": "img/caras/arsene-wenger.jpg",
+      "rol": "entrenador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Arsène Wenger",
+      "autor": "Barcex",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Ars%C3%A8ne_Wenger_-_240422_192850_(cropped).jpg"
+    },
+    "Nicolas Jackson": {
+      "archivo": "img/caras/nicolas-jackson.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Nicolas Jackson",
+      "autor": "Bryan Berlin",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Nicolas_Jackson_France_v_Senegal_16_June_2026-369_(cropped).jpg"
+    },
+    "Kevin Stefanski": {
+      "archivo": "img/caras/kevin-stefanski.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Kevin Stefanski",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Kevin_Stefanski_AUG2023_(cropped).jpg"
+    },
+    "Nickeil Alexander-Walker": {
+      "archivo": "img/caras/nickeil-alexander-walker.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Nickeil Alexander-Walker",
+      "autor": "Sandro Halank, Wikimedia Commons",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:2023-08-09_Deutschland_gegen_Kanada_(Basketball-L%C3%A4nderspiel)_by_Sandro_Halank%E2%80%93067.jpg"
+    },
+    "Quin Snyder": {
+      "archivo": "img/caras/quin-snyder.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Quin Snyder",
+      "autor": "Floridagal17",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Head_Coach_Quin_Snyder.jpg"
+    },
+    "Álex Baena": {
+      "archivo": "img/caras/alex-baena.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Álex Baena",
+      "autor": "Bryan Berlin",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Alex_Baena_France_v_Spain_7.24.26-024.jpg"
+    },
+    "Lamar Jackson": {
+      "archivo": "img/caras/lamar-jackson.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Lamar Jackson",
+      "autor": "Maryland GovPics",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:149th_Preakness_(53731145142)_(cropped).jpg"
+    },
+    "Jesse Minter": {
+      "archivo": "img/caras/jesse-minter.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": false,
+      "articulo": "Jesse Minter",
+      "autor": "Bobak Ha'Eri",
+      "licencia": "CC BY 3.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:2024-0106-Jesse_Minter.jpg"
+    },
+    "Jayson Tatum": {
+      "archivo": "img/caras/jayson-tatum.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Jayson Tatum",
+      "autor": "Hameltion",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Celtics_at_Wizards_2024-12-044_(cropped_2).jpg"
+    },
+    "Joe Mazzulla": {
+      "archivo": "img/caras/joe-mazzulla.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Joe Mazzulla",
+      "autor": "Hameltion",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Celtics_at_Wizards_2024-12-046_(cropped)_(cropped).jpg"
+    },
+    "Kevin Schade": {
+      "archivo": "img/caras/kevin-schade.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Kevin Schade",
+      "autor": "Timmy96",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Kevin_Schade_02082025_(1).jpg"
+    },
+    "Scott Twine": {
+      "archivo": "img/caras/scott-twine.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Scott Twine",
+      "autor": "Timmy96",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Scott_Twine_11042026_(4).jpg"
+    },
+    "Julius Randle": {
+      "archivo": "img/caras/julius-randle.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Julius Randle",
+      "autor": "Keith Allison from Hanover, MD, USA",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Julius_Randle_with_Lakers.jpg"
+    },
+    "Jordi Fernandez": {
+      "archivo": "img/caras/jordi-fernandez.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Jordi Fernández",
+      "autor": "Sandro Halank, Wikimedia Commons",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:2023-08-09_Deutschland_gegen_Kanada_(Basketball-L%C3%A4nderspiel)_by_Sandro_Halank%E2%80%93161.jpg"
+    },
+    "Josh Allen": {
+      "archivo": "img/caras/josh-allen.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Josh Allen",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Josh_Allen_SEPT2021_(cropped2).jpg"
+    },
+    "Sean Dyche": {
+      "archivo": "img/caras/sean-dyche.jpg",
+      "rol": "entrenador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Sean Dyche",
+      "autor": "Toffee TV : Everton Fan Channel",
+      "licencia": "CC BY 3.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Sean_Dyche_-_Toffee_TV_EFC.png"
+    },
+    "Bryce Young": {
+      "archivo": "img/caras/bryce-young.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Bryce Young",
+      "autor": "Sgt. Andrew Skiver",
+      "licencia": "Public domain",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Bryce_Young_at_W.P.T._Hill_Field_-_2024_-_02_(cropped).jpg"
+    },
+    "Pablo Durán": {
+      "archivo": "img/caras/pablo-duran.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Pablo Durán",
+      "autor": "Galizianwiki",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Fot_pablito.jpg"
+    },
+    "Tyreece Campbell": {
+      "archivo": "img/caras/tyreece-campbell.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Tyreece Campbell",
+      "autor": "Timmy96",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Tyreece_Campbell_0802025_(9).jpg"
+    },
+    "Morgan Rogers": {
+      "archivo": "img/caras/morgan-rogers.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Morgan Rogers",
+      "autor": "Bryan Berlin",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Morgan_Rogers_England_v_Panama_27_June_26-144_(cropped).jpg"
+    },
+    "Jose Mourinho": {
+      "archivo": "img/caras/jose-mourinho.jpg",
+      "rol": "entrenador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "José Mourinho",
+      "autor": "Zafer",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Mourinho_20250206_(1).jpg"
+    },
+    "Caleb Williams": {
+      "archivo": "img/caras/caleb-williams.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Caleb Williams",
+      "autor": "All-Pro Reels from District of Columbia, USA",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Caleb_Williams_(54858668366)_(cropped).jpg"
+    },
+    "Norman Powell": {
+      "archivo": "img/caras/norman-powell.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Norman Powell",
+      "autor": "GabboT",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Norman_Powell_at_2017_Toronto_Film_Festival.jpg"
+    },
+    "Tiago Splitter": {
+      "archivo": "img/caras/tiago-splitter.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Tiago Splitter",
+      "autor": "Sandro Halank, Wikimedia Commons",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:2024-10-29_ALBA_Berlin_gegen_Paris_Basketball_(EuroLeague_2024-25)_by_Sandro_Halank%E2%80%93132.jpg"
+    },
+    "Zac Taylor": {
+      "archivo": "img/caras/zac-taylor.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Zac Taylor",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Zac_Taylor_2019.jpg"
+    },
+    "Deshaun Watson": {
+      "archivo": "img/caras/deshaun-watson.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Deshaun Watson",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Deshaun_Watson_(53142891313)_(cropped).jpg"
+    },
+    "Todd Monken": {
+      "archivo": "img/caras/todd-monken.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Todd Monken",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Todd_Monken_(cropped).jpg"
+    },
+    "Donovan Mitchell": {
+      "archivo": "img/caras/donovan-mitchell.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Donovan Mitchell",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Donovan_Mitchell_Pregame.jpg"
+    },
+    "Kenny Atkinson": {
+      "archivo": "img/caras/kenny-atkinson.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Kenny Atkinson",
+      "autor": "User:Zafer",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Kenny_Atkinson_20260826_(3)_(cropped).JPG"
+    },
+    "Jack Rudoni": {
+      "archivo": "img/caras/jack-rudoni.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Jack Rudoni",
+      "autor": "MilesaMFC",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Jack_Rudoni.png"
+    },
+    "Alan Pardew": {
+      "archivo": "img/caras/alan-pardew.jpg",
+      "rol": "entrenador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Alan Pardew",
+      "autor": "Biser Todorov",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Alan_Pardew.jpg"
+    },
+    "Dak Prescott": {
+      "archivo": "img/caras/dak-prescott.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Dak Prescott",
+      "autor": "Gage Skidmore",
+      "licencia": "CC BY-SA 3.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Dak_Prescott_by_Gage_Skidmore.jpg"
+    },
+    "Brian Schottenheimer": {
+      "archivo": "img/caras/brian-schottenheimer.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Brian Schottenheimer",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Brian_Schottenheimer_2025.jpg"
+    },
+    "Cooper Flagg": {
+      "archivo": "img/caras/cooper-flagg.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Cooper Flagg",
+      "autor": "Hameltion",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Duke_at_UNC,_Mar_2025,_Flagg.jpg"
+    },
+    "Dusty May": {
+      "archivo": "img/caras/dusty-may.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Dusty May",
+      "autor": "TonyTheTiger",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:20260211_Dusty_May_crop_01.jpg"
+    },
+    "Sean Payton": {
+      "archivo": "img/caras/sean-payton.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Sean Payton",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Sean_Payton_2021.jpg"
+    },
+    "David Adelman": {
+      "archivo": "img/caras/david-adelman.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": false,
+      "articulo": "David Adelman (basketball)",
+      "autor": "Houston Roundball Review Media Group",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:David_Adelman_interview,_2025.png"
+    },
+    "Pierre-Emerick Aubameyang": {
+      "archivo": "img/caras/pierre-emerick-aubameyang.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Pierre-Emerick Aubameyang",
+      "autor": "Chensiyuan",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:1_Pierre-Emerick_Aubameyang_(cropped).jpg"
+    },
+    "Bobby Clark": {
+      "archivo": "img/caras/bobby-clark.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Bobby Clark (footballer, born 2005)",
+      "autor": "Adybhatt",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Bobby_Clark_2026.jpg"
+    },
+    "Jared Goff": {
+      "archivo": "img/caras/jared-goff.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Jared Goff",
+      "autor": "Gage Skidmore",
+      "licencia": "CC BY-SA 3.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Jared_Goff_by_Gage_Skidmore.jpg"
+    },
+    "Cade Cunningham": {
+      "archivo": "img/caras/cade-cunningham.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Cade Cunningham",
+      "autor": "Chensiyuan",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:1_cade_cunningham_2024.jpg"
+    },
+    "J.B. Bickerstaff": {
+      "archivo": "img/caras/j-b-bickerstaff.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "J. B. Bickerstaff",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:J.B._Bickerstaff_(cropped).jpg"
+    },
+    "Raphinha": {
+      "archivo": "img/caras/raphinha.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Raphinha",
+      "autor": "Bryan Berlin",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Raphinha_Brazil_V_Morocco_13_June_2026-133_(cropped).jpg"
+    },
+    "Josep Guardiola": {
+      "archivo": "img/caras/josep-guardiola.jpg",
+      "rol": "entrenador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Pep Guardiola",
+      "autor": "Steffen Prößdorf",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Josep_Guardiola_2023-10-04_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Manchester_City_FC_1DX_2797_(cropped).jpg"
+    },
+    "Josh King": {
+      "archivo": "img/caras/josh-king.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Josh King (footballer, born 2007)",
+      "autor": "Timmy96",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Josh_King_01112025_(1).jpg"
+    },
+    "Chris Coleman": {
+      "archivo": "img/caras/chris-coleman.jpg",
+      "rol": "entrenador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Chris Coleman (footballer)",
+      "autor": "Steindy (talk) 16:08, 10 November 2016 (UTC)",
+      "licencia": "CC BY-SA 3.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:AUT_vs._WAL_2016-10-06_(097).jpg"
+    },
+    "Alperen Sengun": {
+      "archivo": "img/caras/alperen-sengun.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Alperen Şengün",
+      "autor": "Zafer",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Alperen_%C5%9Eeng%C3%BCn_23_T%C3%BCrkiye_20250823_(1).jpg"
+    },
+    "Ime Udoka": {
+      "archivo": "img/caras/ime-udoka.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Ime Udoka",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:ImeUdoka2022.jpg"
+    },
+    "Mohamed Belloumi": {
+      "archivo": "img/caras/mohamed-belloumi.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Mohamed Belloumi",
+      "autor": "Timmy96",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Mohamed_Belloumi_2026.jpg"
+    },
+    "Pascal Siakam": {
+      "archivo": "img/caras/pascal-siakam.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Pascal Siakam",
+      "autor": "Chensiyuan",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:1_pascal_siakam_2025_(cropped).jpg"
+    },
+    "Daniel Jones": {
+      "archivo": "img/caras/daniel-jones.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Daniel Jones (American football)",
+      "autor": "AlexanderJonesi",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Daniel_Jones_2019_crop.jpg"
+    },
+    "Leif Davis": {
+      "archivo": "img/caras/leif-davis.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Leif Davis",
+      "autor": "COYB123",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Davis_220826.jpg"
+    },
+    "Trevor Lawrence": {
+      "archivo": "img/caras/trevor-lawrence.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Trevor Lawrence",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Trevor_Lawrence_(52377887812)_(cropped).jpg"
+    },
+    "Patrick Mahomes": {
+      "archivo": "img/caras/patrick-mahomes.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Patrick Mahomes",
+      "autor": "All-Pro Reels from District of Columbia, USA",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Patrick_Mahomes_(51615475056).jpg"
+    },
+    "Andy Reid": {
+      "archivo": "img/caras/andy-reid.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Andy Reid",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Andy_Reid_(Kansas_City_Chiefs_at_Washington_Football_Team,_October_17,_2021)_(cropped).jpg"
+    },
+    "Darius Garland": {
+      "archivo": "img/caras/darius-garland.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Darius Garland",
+      "autor": "DeAndre Patrick",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Darius_Garland_2021-2022.jpg"
+    },
+    "Tyronn Lue": {
+      "archivo": "img/caras/tyronn-lue.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Tyronn Lue",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Ty_Lue_Sideline_2022_(cropped).jpg"
+    },
+    "Kirk Cousins": {
+      "archivo": "img/caras/kirk-cousins.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Kirk Cousins",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Cousins_2022.jpg"
+    },
+    "Dominic Calvert-Lewin": {
+      "archivo": "img/caras/dominic-calvert-lewin.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Dominic Calvert-Lewin",
+      "autor": "Timmy96",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Dominic_Calvert-Lewin_13092025_(5).jpg"
+    },
+    "Alexander Isak": {
+      "archivo": "img/caras/alexander-isak.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Alexander Isak",
+      "autor": "Mikael Hervestad",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Alexander_Isak_-_Sweden_-_Greece21_(cropped).jpg"
+    },
+    "Justin Herbert": {
+      "archivo": "img/caras/justin-herbert.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Justin Herbert",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Justin_Herbert_presnap_against_the_Washington_Commanders.jpg"
+    },
+    "Jim Harbaugh": {
+      "archivo": "img/caras/jim-harbaugh.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Jim Harbaugh",
+      "autor": "Maize &amp; Blue Nation",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Jim_Harbaugh_(Michigan_Wolverines_football_coach)_during_Sept._29,_2018_game_against_Northwestern_Wildcats_at_Ryan_Field_(441201710451).jpg"
+    },
+    "JJ Redick": {
+      "archivo": "img/caras/jj-redick.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "JJ Redick",
+      "autor": "Keith Allison",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Tomas_Satoransky,_JJ_Redick_(cropped).jpg"
+    },
+    "Matthew Stafford": {
+      "archivo": "img/caras/matthew-stafford.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Matthew Stafford",
+      "autor": "Sewageboy",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Stafford_6_731_(cropped3).jpg"
+    },
+    "Erling Haaland": {
+      "archivo": "img/caras/erling-haaland.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Erling Haaland",
+      "autor": "Bryan Berlin",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Erling_Haaland_Morocco_v_Norway_7_June_2026-51.jpg"
+    },
+    "Bruno Fernandes": {
+      "archivo": "img/caras/bruno-fernandes.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Bruno Fernandes",
+      "autor": "Bryan Berlin",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Bruno_Fernandes_USMNT_v_Portugal_Mar_31_2026-27_(cropped).jpg"
+    },
+    "Ty Jerome": {
+      "archivo": "img/caras/ty-jerome.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Ty Jerome",
+      "autor": "SneakinDeacon from New River Valley, Va, United States",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:TY_JEROME_(cropped).jpg"
+    },
+    "Tuomas Iisalo": {
+      "archivo": "img/caras/tuomas-iisalo.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Tuomas Iisalo",
+      "autor": "Steffen Prößdorf",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:2019-10-26_Basketball,_easyCredit_Basketball-Bundesliga,_Syntainics_MBC_(Mitteldeutscher_BC)_-_Hakro_Merlins_Crailsheim_1DX_2926_by_Stepro.jpg"
+    },
+    "Malik Willis": {
+      "archivo": "img/caras/malik-willis.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Malik Willis",
+      "autor": "Tennessee Titans",
+      "licencia": "CC BY 3.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Malik_Willis_interview.jpg"
+    },
+    "Giannis Antetokounmpo": {
+      "archivo": "img/caras/giannis-antetokounmpo.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Giannis Antetokounmpo",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Giannis_Antetokounmpo_(51915153421)_(cropped).jpg"
+    },
+    "Erik Spoelstra": {
+      "archivo": "img/caras/erik-spoelstra.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Erik Spoelstra",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Erik_Spoelstra_2022_(cropped).jpg"
+    },
+    "Steve McClaren": {
+      "archivo": "img/caras/steve-mcclaren.jpg",
+      "rol": "entrenador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Steve McClaren",
+      "autor": "Thomas Rodenbücher",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Steve_McClaren_2012_1_(cropped).jpg"
+    },
+    "Lyndon Dykes": {
+      "archivo": "img/caras/lyndon-dykes.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Lyndon Dykes",
+      "autor": "Bryan Berlin",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Lyndon_Dykes_Scotland_v_Bolivia_6_June_2026-65.jpg"
+    },
+    "Ayo Dosunmu": {
+      "archivo": "img/caras/ayo-dosunmu.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Ayo Dosunmu",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Ayo_Dosunmu_with_the_Chicago_Bulls_in_January_1,_2022.jpg"
+    },
+    "Kevin O'Connell": {
+      "archivo": "img/caras/kevin-o-connell.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Kevin O'Connell",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Kevin_O%27Connell_2019_(cropped).jpg"
+    },
+    "Zion Williamson": {
+      "archivo": "img/caras/zion-williamson.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Zion Williamson",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Zion_Williamson_2020_(cropped).jpg"
+    },
+    "Kellen Moore": {
+      "archivo": "img/caras/kellen-moore.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Kellen Moore",
+      "autor": "Kevind810",
+      "licencia": "CC BY-SA 3.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Kellen_Moore_in_2012.jpg"
+    },
+    "Jameis Winston": {
+      "archivo": "img/caras/jameis-winston.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Jameis Winston",
+      "autor": "All-Pro Reels from District of Columbia, USA",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:WFT_vs._Saints_(51583434549).jpg"
+    },
+    "John Harbaugh": {
+      "archivo": "img/caras/john-harbaugh.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "John Harbaugh",
+      "autor": "Maryland GovPics",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:John_Harbaugh_(52093585046)_(cropped).jpg"
+    },
+    "Geno Smith": {
+      "archivo": "img/caras/geno-smith.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Geno Smith",
+      "autor": "All-Pro Reels from District of Columbia, USA",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Geno_Smith_Raiders_2025_(cropped).jpg"
+    },
+    "Mike Brown": {
+      "archivo": "img/caras/mike-brown.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Mike Brown (basketball, born 1970)",
+      "autor": "Mike Brown NBA.jpg: Keith Allison from Baltimore, USA derivative work: Chris! my talk",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Mike_Brown_NBA_cropped.jpg"
+    },
+    "Harvey Barnes": {
+      "archivo": "img/caras/harvey-barnes.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Harvey Barnes",
+      "autor": "Timmy96",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Harvey_Barnes_and_Rodrigo_Muniz_24052026_(1).jpg"
+    },
+    "Mohamed Toure": {
+      "archivo": "img/caras/mohamed-toure.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Mohamed Touré (soccer, born 2004)",
+      "autor": "Bryan Berlin",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Mohamed_Toure_Australia_v_USA_19_June_2026-181_(cropped).jpg"
+    },
+    "Shai Gilgeous-Alexander": {
+      "archivo": "img/caras/shai-gilgeous-alexander.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Shai Gilgeous-Alexander",
+      "autor": "Sandro Halank, Wikimedia Commons",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:2023-08-09_Deutschland_gegen_Kanada_(Basketball-L%C3%A4nderspiel)_by_Sandro_Halank%E2%80%93109.jpg"
+    },
+    "Franz Wagner": {
+      "archivo": "img/caras/franz-wagner.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Franz Wagner",
+      "autor": "Sandro Halank, Wikimedia Commons",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:2023-08-09_Deutschland_gegen_Kanada_(Basketball-L%C3%A4nderspiel)_by_Sandro_Halank%E2%80%93138.jpg"
+    },
+    "Ante Budimir": {
+      "archivo": "img/caras/ante-budimir.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Ante Budimir",
+      "autor": "Bryan Berlin",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Ante_Budimir_Croatia_v_Portugal_2_July_2026-034.jpg"
+    },
+    "Tyrese Maxey": {
+      "archivo": "img/caras/tyrese-maxey.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Tyrese Maxey",
+      "autor": "Chensiyuan",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:1_tyrese_maxey_2026.jpg"
+    },
+    "Nick Nurse": {
+      "archivo": "img/caras/nick-nurse.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Nick Nurse",
+      "autor": "Chensiyuan",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:1_nick_nurse_2026.jpg"
+    },
+    "Jalen Hurts": {
+      "archivo": "img/caras/jalen-hurts.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Jalen Hurts",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Jalen_Hurts_11-14-22_(cropped).jpg"
+    },
+    "Devin Booker": {
+      "archivo": "img/caras/devin-booker.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Devin Booker",
+      "autor": "Clément Bardot",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Devin_Booker,_Olympic_Games_2024_(cropped).jpg"
+    },
+    "Aaron Rodgers": {
+      "archivo": "img/caras/aaron-rodgers.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Aaron Rodgers",
+      "autor": "Cramerwiki",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:AaronRodgersSteelers_(cropped).jpg"
+    },
+    "Mike McCarthy": {
+      "archivo": "img/caras/mike-mccarthy.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Mike McCarthy",
+      "autor": "Gingersnap6288",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Mike_McCarthy_(cropped).jpg"
+    },
+    "Deni Avdija": {
+      "archivo": "img/caras/deni-avdija.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Deni Avdija",
+      "autor": "MxMcPhoto",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Deni-Avdija.jpg"
+    },
+    "Callum Lang": {
+      "archivo": "img/caras/callum-lang.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Callum Lang",
+      "autor": "MilesaMFC",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Callum_Lang.png"
+    },
+    "Richard Kone": {
+      "archivo": "img/caras/richard-kone.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Richard Kone",
+      "autor": "Timmy96",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Richard_Kone_20092025_(3).jpg"
+    },
+    "Yassir Zabiri": {
+      "archivo": "img/caras/yassir-zabiri.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Yassir Zabiri",
+      "autor": "Abdelali Bentarki",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Yassir_Zabiri_(cropped).jpg"
+    },
+    "Marc Bartra": {
+      "archivo": "img/caras/marc-bartra.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Marc Bartra",
+      "autor": "Gabriel Corbacho",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Marc_Bartra,_durante_un_encuentro_con_el_Real_Betis_Balompi%C3%A9_(cropped).jpg"
+    },
+    "Kylian Mbappé": {
+      "archivo": "img/caras/kylian-mbappe.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Kylian Mbappé",
+      "autor": "Bryan Berlin",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg"
+    },
+    "Luka Sucic": {
+      "archivo": "img/caras/luka-sucic.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Luka Sučić",
+      "autor": "Bryan Berlin",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Luka_Sucic_Croatia_v_Portugal_2_July_2026-062.jpg"
+    },
+    "Victor Wembanyama": {
+      "archivo": "img/caras/victor-wembanyama.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Victor Wembanyama",
+      "autor": "Frenchieinportland",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Victor_Wembanyama_San_Antonio_Spurs_2024.jpg"
+    },
+    "Brock Purdy": {
+      "archivo": "img/caras/brock-purdy.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Brock Purdy",
+      "autor": "Jar-Lar",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:BrockPurdy2021_(cropped).jpg"
+    },
+    "Kyle Shanahan": {
+      "archivo": "img/caras/kyle-shanahan.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Kyle Shanahan",
+      "autor": "AlexanderJonesi",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Kyle_Shanahan_(tight_crop).jpg"
+    },
+    "Sam Darnold": {
+      "archivo": "img/caras/sam-darnold.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Sam Darnold",
+      "autor": "SounderBruce",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Seattle_Seahawks_Super_Bowl_LX_parade_-_16_(Sam_Darnold_crop).jpg"
+    },
+    "Mike Macdonald": {
+      "archivo": "img/caras/mike-macdonald.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Mike Macdonald",
+      "autor": "Washington National Guard",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Mike_Macdonald_2_11_2026.jpg"
+    },
+    "Cyle Larin": {
+      "archivo": "img/caras/cyle-larin.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Cyle Larin",
+      "autor": "Bryan Berlin",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Cyle_Larin_Canada_v_Qatar_18_June_2026-037_(cropped).jpg"
+    },
+    "Enzo Le Fée": {
+      "archivo": "img/caras/enzo-le-fee.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Enzo Le Fée",
+      "autor": "13tez",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Enzo_Le_F%C3%A9e_SAFC_August_2025.jpg"
+    },
+    "Sam Allardyce": {
+      "archivo": "img/caras/sam-allardyce.jpg",
+      "rol": "entrenador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Sam Allardyce",
+      "autor": "Egghead06",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Big_Sam_Allardyce_signs_autographs_for_fans_October_2014.jpg"
+    },
+    "Adam Idah": {
+      "archivo": "img/caras/adam-idah.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Adam Idah",
+      "autor": "YantsImages",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Styopa_Mkrtchyan,_Adam_Idah,_Benoit_Bastien_YantsImages_-_Asatur_Yesayants_688_(cropped).jpg"
+    },
+    "Baker Mayfield": {
+      "archivo": "img/caras/baker-mayfield.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Baker Mayfield",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Baker_Mayfield_(cropped).jpg"
+    },
+    "Todd Bowles": {
+      "archivo": "img/caras/todd-bowles.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": false,
+      "articulo": "Todd Bowles",
+      "autor": "YESNetwork",
+      "licencia": "CC BY 3.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Tampa_Bay_Buccaneers_HC_Todd_Bowles_with_Meredith_Marakovits_(71Zy1MYJ2tk)_shadows_lifted.png"
+    },
+    "Robert Saleh": {
+      "archivo": "img/caras/robert-saleh.jpg",
+      "rol": "entrenador",
+      "deporte": "nfl",
+      "vertical": false,
+      "articulo": "Robert Saleh",
+      "autor": "Tennessee Titans",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:2026_Titans_HC_Interview_-_Robert_Saleh_(cropped).png"
+    },
+    "Scottie Barnes": {
+      "archivo": "img/caras/scottie-barnes.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Scottie Barnes",
+      "autor": "All-Pro Reels from District of Columbia, USA",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Scottie_Barnes,_Wizards_vs_Raptors_on_October_12,_2021.jpg"
+    },
+    "Jan Paul van Hecke": {
+      "archivo": "img/caras/jan-paul-van-hecke.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": false,
+      "articulo": "Jan Paul van Hecke",
+      "autor": "Timmy96",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Jan_Paul_van_Hecke_24012026_(2)_(cropped).jpg"
+    },
+    "Keyonte George": {
+      "archivo": "img/caras/keyonte-george.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Keyonte George",
+      "autor": "Brady Saylor",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Keyonte_George_Jan_14_2026.jpg"
+    },
+    "Will Hardy": {
+      "archivo": "img/caras/will-hardy.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Will Hardy",
+      "autor": "Gabbystockard",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:WillHardy_2023_(cropped).jpg"
+    },
+    "Umar Sadiq": {
+      "archivo": "img/caras/umar-sadiq.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Umar Sadiq",
+      "autor": "Estevoaei",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:SD_Negreira_-_Real_Sociedad,_Copa_do_Rei_2025-26_06_-_Umar_Sadiq.jpg"
+    },
+    "Pape Gueye": {
+      "archivo": "img/caras/pape-gueye.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Pape Gueye",
+      "autor": "Bryan Berlin",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Pape_Gueye_France_v_Senegal_16_June_2026-359_(cropped).jpg"
+    },
+    "Anthony Davis": {
+      "archivo": "img/caras/anthony-davis.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Anthony Davis",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Anthony_Davis_pre-game_(cropped).jpg"
+    },
+    "Brian Keefe": {
+      "archivo": "img/caras/brian-keefe.jpg",
+      "rol": "entrenador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Brian Keefe",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:2025_Washington_Wizards_Media_Day_10.jpg"
+    },
+    "Amin Nabizada": {
+      "archivo": "img/caras/amin-nabizada.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": false,
+      "articulo": "Amin Nabizada",
+      "autor": "Timmy96",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Amin_Nabizada_12072025_(1).jpg"
+    },
+    "Aidy Boothroyd": {
+      "archivo": "img/caras/aidy-boothroyd.jpg",
+      "rol": "entrenador",
+      "deporte": "futbol",
+      "vertical": false,
+      "articulo": "Aidy Boothroyd",
+      "autor": "Sven Mandel",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:2017083191759_2017-03-24_Fussball_U21_Deutschland_vs_England_-_Sven_-_1D_X_II_-_0005_-_AK8I2817_mod.jpg"
+    },
+    "Glenn Hoddle": {
+      "archivo": "img/caras/glenn-hoddle.jpg",
+      "rol": "entrenador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Glenn Hoddle",
+      "autor": "Doha Stadium Plus Qatar",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Glenn_Hoddle_2014_(cropped).jpg"
+    },
+    "Kieffer Moore": {
+      "archivo": "img/caras/kieffer-moore.jpg",
+      "rol": "jugador",
+      "deporte": "futbol",
+      "vertical": false,
+      "articulo": "Kieffer Moore",
+      "autor": "Timmy96",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Kieffer_Moore_30082025_(4).jpg"
+    },
+    "Kyshawn George": {
+      "archivo": "img/caras/kyshawn-george.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Kyshawn George",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Kyshawn_George_2025_Washington_Wizards_Media_Day.jpg"
+    },
+    "Ajay Mitchell": {
+      "archivo": "img/caras/ajay-mitchell.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Ajay Mitchell",
+      "autor": "Daiei Onoguchi",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Ajay_Mitchell_OKCThunder_2025_at_the_NBA_Cup_(cropped).jpg"
+    },
+    "RJ Barrett": {
+      "archivo": "img/caras/rj-barrett.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "RJ Barrett",
+      "autor": "Sandro Halank, Wikimedia Commons",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:2023-08-09_Deutschland_gegen_Kanada_(Basketball-L%C3%A4nderspiel)_by_Sandro_Halank%E2%80%93063.jpg"
+    },
+    "Austin Reaves": {
+      "archivo": "img/caras/austin-reaves.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Austin Reaves",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Austin_Reaves_drives.jpg"
+    },
+    "Kyle Kuzma": {
+      "archivo": "img/caras/kyle-kuzma.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Kyle Kuzma",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Kyle_Kuzma_(51815879993)_(cropped).jpg"
+    },
+    "Grayson Allen": {
+      "archivo": "img/caras/grayson-allen.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Grayson Allen",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Grayson_Allen,_Wizards_vs._Bucks_on_November_7,_2021.jpg"
+    },
+    "Paul George": {
+      "archivo": "img/caras/paul-george.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Paul George",
+      "autor": "Chensiyuan",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:1_paul_george_2026_(cropped)_(cropped).jpg"
+    },
+    "James Harden": {
+      "archivo": "img/caras/james-harden.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "James Harden",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Harden_dribbling_midcourt,_Cavaliers_vs_Nets_on_January_17,_2022_(cropped).jpg"
+    },
+    "Yaxel Lendeborg": {
+      "archivo": "img/caras/yaxel-lendeborg.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Yaxel Lendeborg",
+      "autor": "TonyTheTiger",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:20260211_Yaxel_Lendeborg_05.jpg"
+    },
+    "Bones Hyland": {
+      "archivo": "img/caras/bones-hyland.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Bones Hyland",
+      "autor": "Tim Weight",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Nahshon_Hyland.jpg"
+    },
+    "Saddiq Bey": {
+      "archivo": "img/caras/saddiq-bey.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Saddiq Bey",
+      "autor": "User:Zafer",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Saddiq_Bey_20260826_(cropped).JPG"
+    },
+    "Nikola Jokic": {
+      "archivo": "img/caras/nikola-jokic.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Nikola Jokić",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Nikola_Jokic_free_throw_(cropped).jpg"
+    },
+    "Kyrie Irving": {
+      "archivo": "img/caras/kyrie-irving.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Kyrie Irving",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Kyrie_Irving_(51830909437)_(cropped).jpg"
+    },
+    "Kasparas Jakucionis": {
+      "archivo": "img/caras/kasparas-jakucionis.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Kasparas Jakučionis",
+      "autor": "Pajicz",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Kasparas_Jaku%C4%8Dionis_at_the_2024_U18_EuroBasket.jpg"
+    },
+    "Cameron Boozer": {
+      "archivo": "img/caras/cameron-boozer.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Cameron Boozer",
+      "autor": "CIarke",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Boozer_%E2%80%93_Clemson_%E2%80%93_February_14_2026_(cropped).png"
+    },
+    "Joel Embiid": {
+      "archivo": "img/caras/joel-embiid.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Joel Embiid",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Joel_Embiid_2019.jpg"
+    },
+    "Terrence Shannon Jr.": {
+      "archivo": "img/caras/terrence-shannon-jr.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Terrence Shannon Jr.",
+      "autor": "Nathan Lowe",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Terrence_Shannon_Jr.jpg"
+    },
+    "Brice Sensabaugh": {
+      "archivo": "img/caras/brice-sensabaugh.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Brice Sensabaugh",
+      "autor": "Joshua Sukoff",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Brice_Sensabaugh_(cropped).jpg"
+    },
+    "Quentin Grimes": {
+      "archivo": "img/caras/quentin-grimes.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Quentin Grimes",
+      "autor": "Gamecock Central",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Quentin_Grimes_(cropped).jpg"
+    },
+    "Matas Buzelis": {
+      "archivo": "img/caras/matas-buzelis.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Matas Buzelis",
+      "autor": "Brady Saylor",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Matas_Buzelis_Jan_14_2026.jpg"
+    },
+    "Jaylen Wells": {
+      "archivo": "img/caras/jaylen-wells.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Jaylen Wells",
+      "autor": "Senior Airman TraVonna Hawkins",
+      "licencia": "Public domain",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Jaylen_Wells_(240910-F-UM667-4692)_(cropped).jpg"
+    },
+    "Damian Lillard": {
+      "archivo": "img/caras/damian-lillard.jpg",
+      "rol": "jugador",
+      "deporte": "nba",
+      "vertical": true,
+      "articulo": "Damian Lillard",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Damian_Lillard_(2021)_(cropped).jpg"
+    },
+    "Ja'Marr Chase": {
+      "archivo": "img/caras/ja-marr-chase.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Ja'Marr Chase",
+      "autor": "All-Pro Reels",
+      "licencia": "CC BY-SA 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Ja%27Marr_Chase.jpg"
+    },
+    "CeeDee Lamb": {
+      "archivo": "img/caras/ceedee-lamb.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "CeeDee Lamb",
+      "autor": "Gage Skidmore",
+      "licencia": "CC BY-SA 3.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:CeeDee_Lamb_by_Gage_Skidmore_(cropped).jpg"
+    },
+    "Shedeur Sanders": {
+      "archivo": "img/caras/shedeur-sanders.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Shedeur Sanders",
+      "autor": "Erik Drost",
+      "licencia": "CC BY 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Shedeur_Sanders_8_23_2025_(cropped).jpg"
+    },
+    "Jahmyr Gibbs": {
+      "archivo": "img/caras/jahmyr-gibbs.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Jahmyr Gibbs",
+      "autor": "Ck18102006",
+      "licencia": "CC0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:JahmyrGibbs_(cropped).jpg"
+    },
+    "Kyle McCord": {
+      "archivo": "img/caras/kyle-mccord.jpg",
+      "rol": "jugador",
+      "deporte": "nfl",
+      "vertical": true,
+      "articulo": "Kyle McCord",
+      "autor": "Kiran891",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Kyle_McCord_at_Syracuse_Orange_football_quad_walk_(2024)_01.jpg"
+    },
+    "Harry Redknapp": {
+      "archivo": "img/caras/harry-redknapp.jpg",
+      "rol": "entrenador",
+      "deporte": "futbol",
+      "vertical": true,
+      "articulo": "Harry Redknapp",
+      "autor": "James Boyes from UK",
+      "licencia": "CC BY 2.0",
+      "enlace": "https://commons.wikimedia.org/wiki/File:Harry_Redknapp_2011_(cropped).jpg"
+    }
+  },
+  "equipos": {
+    "futbol:349": {
+      "estrella": "Marcus Tavernier",
+      "entrenador": "Eddie Howe"
+    },
+    "futbol:96": {
+      "estrella": "Lucas Boyé",
+      "entrenador": null
+    },
+    "nfl:22": {
+      "estrella": "Jacoby Brissett",
+      "entrenador": "Mike LaFleur"
+    },
+    "futbol:359": {
+      "estrella": "Martin Ødegaard",
+      "entrenador": "Arsene Wenger"
+    },
+    "futbol:362": {
+      "estrella": "Nicolas Jackson",
+      "entrenador": "David O'Leary"
+    },
+    "futbol:93": {
+      "estrella": "Álex Berenguer",
+      "entrenador": null
+    },
+    "nfl:1": {
+      "estrella": "Michael Penix Jr.",
+      "entrenador": "Kevin Stefanski"
+    },
+    "nba:1": {
+      "estrella": "Nickeil Alexander-Walker",
+      "entrenador": "Quin Snyder"
+    },
+    "futbol:1068": {
+      "estrella": "Álex Baena",
+      "entrenador": null
+    },
+    "nfl:33": {
+      "estrella": "Lamar Jackson",
+      "entrenador": "Jesse Minter"
+    },
+    "futbol:392": {
+      "estrella": "August Priske",
+      "entrenador": "Steve Bruce"
+    },
+    "futbol:365": {
+      "estrella": "Andri Gudjohnsen",
+      "entrenador": "Mark Hughes"
+    },
+    "futbol:358": {
+      "estrella": "Sam Dalby",
+      "entrenador": "Gary Megson"
+    },
+    "nba:2": {
+      "estrella": "Jayson Tatum",
+      "entrenador": "Joe Mazzulla"
+    },
+    "futbol:337": {
+      "estrella": "Kevin Schade",
+      "entrenador": null
+    },
+    "futbol:331": {
+      "estrella": "Pascal Gross",
+      "entrenador": null
+    },
+    "futbol:333": {
+      "estrella": "Scott Twine",
+      "entrenador": null
+    },
+    "nba:17": {
+      "estrella": "Julius Randle",
+      "entrenador": "Jordi Fernandez"
+    },
+    "nfl:2": {
+      "estrella": "Josh Allen",
+      "entrenador": "Joe Brady"
+    },
+    "futbol:379": {
+      "estrella": "Largie Ramazani",
+      "entrenador": "Sean Dyche"
+    },
+    "futbol:347": {
+      "estrella": "Jack Moylan",
+      "entrenador": "Dave Jones"
+    },
+    "nfl:29": {
+      "estrella": "Bryce Young",
+      "entrenador": "Dave Canales"
+    },
+    "futbol:85": {
+      "estrella": "Pablo Durán",
+      "entrenador": null
+    },
+    "nba:30": {
+      "estrella": "Brandon Miller",
+      "entrenador": "Charles Lee"
+    },
+    "futbol:372": {
+      "estrella": "Tyreece Campbell",
+      "entrenador": "Alan Curbishley"
+    },
+    "futbol:363": {
+      "estrella": "Morgan Rogers",
+      "entrenador": "Jose Mourinho"
+    },
+    "nfl:3": {
+      "estrella": "Caleb Williams",
+      "entrenador": "Ben Johnson"
+    },
+    "nba:4": {
+      "estrella": "Norman Powell",
+      "entrenador": "Tiago Splitter"
+    },
+    "nfl:4": {
+      "estrella": "Joe Burrow",
+      "entrenador": "Zac Taylor"
+    },
+    "nfl:5": {
+      "estrella": "Deshaun Watson",
+      "entrenador": "Todd Monken"
+    },
+    "nba:5": {
+      "estrella": "Donovan Mitchell",
+      "entrenador": "Kenny Atkinson"
+    },
+    "futbol:388": {
+      "estrella": "Jack Rudoni",
+      "entrenador": "Micky Adams"
+    },
+    "futbol:384": {
+      "estrella": "Tyrick Mitchell",
+      "entrenador": "Alan Pardew"
+    },
+    "nfl:6": {
+      "estrella": "Dak Prescott",
+      "entrenador": "Brian Schottenheimer"
+    },
+    "nba:6": {
+      "estrella": "Cooper Flagg",
+      "entrenador": "Dusty May"
+    },
+    "nfl:7": {
+      "estrella": "Bo Nix",
+      "entrenador": "Sean Payton"
+    },
+    "nba:7": {
+      "estrella": "Jamal Murray",
+      "entrenador": "David Adelman"
+    },
+    "futbol:90": {
+      "estrella": "Pierre-Emerick Aubameyang",
+      "entrenador": null
+    },
+    "futbol:374": {
+      "estrella": "Bobby Clark",
+      "entrenador": "Paul Jewell"
+    },
+    "nfl:8": {
+      "estrella": "Jared Goff",
+      "entrenador": "Dan Campbell"
+    },
+    "nba:8": {
+      "estrella": "Cade Cunningham",
+      "entrenador": "J.B. Bickerstaff"
+    },
+    "futbol:3751": {
+      "estrella": "Fer Niño",
+      "entrenador": null
+    },
+    "futbol:88": {
+      "estrella": "Roberto Fernández",
+      "entrenador": null
+    },
+    "futbol:368": {
+      "estrella": "Thierno Barry",
+      "entrenador": "David Moyes"
+    },
+    "futbol:83": {
+      "estrella": "Raphinha",
+      "entrenador": "Josep Guardiola"
+    },
+    "futbol:370": {
+      "estrella": "Josh King",
+      "entrenador": "Chris Coleman"
+    },
+    "futbol:2922": {
+      "estrella": "Martín Satriano",
+      "entrenador": null
+    },
+    "nba:9": {
+      "estrella": "Stephen Curry",
+      "entrenador": "Steve Kerr"
+    },
+    "nfl:9": {
+      "estrella": "Jordan Love",
+      "entrenador": "Matt LaFleur"
+    },
+    "nba:10": {
+      "estrella": "Alperen Sengun",
+      "entrenador": "Ime Udoka"
+    },
+    "nfl:34": {
+      "estrella": "C.J. Stroud",
+      "entrenador": "DeMeco Ryans"
+    },
+    "futbol:306": {
+      "estrella": "Mohamed Belloumi",
+      "entrenador": "Steve Bruce"
+    },
+    "nba:11": {
+      "estrella": "Pascal Siakam",
+      "entrenador": "Rick Carlisle"
+    },
+    "nfl:11": {
+      "estrella": "Daniel Jones",
+      "entrenador": "Shane Steichen"
+    },
+    "futbol:373": {
+      "estrella": "Leif Davis",
+      "entrenador": null
+    },
+    "nfl:30": {
+      "estrella": "Trevor Lawrence",
+      "entrenador": "Liam Coen"
+    },
+    "nfl:12": {
+      "estrella": "Patrick Mahomes",
+      "entrenador": "Andy Reid"
+    },
+    "nba:12": {
+      "estrella": "Darius Garland",
+      "entrenador": "Tyronn Lue"
+    },
+    "nfl:13": {
+      "estrella": "Kirk Cousins",
+      "entrenador": "Klint Kubiak"
+    },
+    "futbol:357": {
+      "estrella": "Dominic Calvert-Lewin",
+      "entrenador": null
+    },
+    "futbol:1538": {
+      "estrella": "Roger Brugué",
+      "entrenador": null
+    },
+    "futbol:314": {
+      "estrella": "Mikkel Ladefoged",
+      "entrenador": null
+    },
+    "futbol:364": {
+      "estrella": "Alexander Isak",
+      "entrenador": "Kenny Dalglish"
+    },
+    "nfl:24": {
+      "estrella": "Justin Herbert",
+      "entrenador": "Jim Harbaugh"
+    },
+    "nba:13": {
+      "estrella": "Luka Doncic",
+      "entrenador": "JJ Redick"
+    },
+    "nfl:14": {
+      "estrella": "Matthew Stafford",
+      "entrenador": "Sean McVay"
+    },
+    "futbol:99": {
+      "estrella": "Adrián Niño",
+      "entrenador": null
+    },
+    "futbol:382": {
+      "estrella": "Erling Haaland",
+      "entrenador": "Mark Hughes"
+    },
+    "futbol:360": {
+      "estrella": "Bruno Fernandes",
+      "entrenador": "Jose Mourinho"
+    },
+    "nba:29": {
+      "estrella": "Ty Jerome",
+      "entrenador": "Tuomas Iisalo"
+    },
+    "nfl:15": {
+      "estrella": "Malik Willis",
+      "entrenador": "Jeff Hafley"
+    },
+    "nba:14": {
+      "estrella": "Giannis Antetokounmpo",
+      "entrenador": "Erik Spoelstra"
+    },
+    "futbol:369": {
+      "estrella": "Will Lankshear",
+      "entrenador": "Steve McClaren"
+    },
+    "futbol:391": {
+      "estrella": "Lyndon Dykes",
+      "entrenador": null
+    },
+    "nba:15": {
+      "estrella": "Tyler Herro",
+      "entrenador": "Taylor Jenkins"
+    },
+    "nba:16": {
+      "estrella": "Ayo Dosunmu",
+      "entrenador": "Chris Finch"
+    },
+    "nfl:16": {
+      "estrella": "Kyler Murray",
+      "entrenador": "Kevin O'Connell"
+    },
+    "nfl:17": {
+      "estrella": "Drake Maye",
+      "entrenador": "Mike Vrabel"
+    },
+    "nba:3": {
+      "estrella": "Zion Williamson",
+      "entrenador": "Jamahl Mosley"
+    },
+    "nfl:18": {
+      "estrella": "Tyler Shough",
+      "entrenador": "Kellen Moore"
+    },
+    "nfl:19": {
+      "estrella": "Jameis Winston",
+      "entrenador": "John Harbaugh"
+    },
+    "nfl:20": {
+      "estrella": "Geno Smith",
+      "entrenador": "Aaron Glenn"
+    },
+    "nba:18": {
+      "estrella": "Jalen Brunson",
+      "entrenador": "Mike Brown"
+    },
+    "futbol:361": {
+      "estrella": "Harvey Barnes",
+      "entrenador": "Alan Pardew"
+    },
+    "futbol:381": {
+      "estrella": "Mohamed Toure",
+      "entrenador": "Nigel Worthington"
+    },
+    "futbol:393": {
+      "estrella": "Liam Delap",
+      "entrenador": "Gary Megson"
+    },
+    "nba:25": {
+      "estrella": "Shai Gilgeous-Alexander",
+      "entrenador": "Mark Daigneault"
+    },
+    "nba:19": {
+      "estrella": "Franz Wagner",
+      "entrenador": "Sean Sweeney"
+    },
+    "futbol:97": {
+      "estrella": "Ante Budimir",
+      "entrenador": null
+    },
+    "nba:20": {
+      "estrella": "Tyrese Maxey",
+      "entrenador": "Nick Nurse"
+    },
+    "nfl:21": {
+      "estrella": "Jalen Hurts",
+      "entrenador": "Nick Sirianni"
+    },
+    "nba:21": {
+      "estrella": "Devin Booker",
+      "entrenador": "Jordan Ott"
+    },
+    "nfl:23": {
+      "estrella": "Aaron Rodgers",
+      "entrenador": "Mike McCarthy"
+    },
+    "nba:22": {
+      "estrella": "Deni Avdija",
+      "entrenador": "Micah Nori"
+    },
+    "futbol:385": {
+      "estrella": "Terry Devlin",
+      "entrenador": "Harry Redknapp"
+    },
+    "futbol:394": {
+      "estrella": "Callum Lang",
+      "entrenador": null
+    },
+    "futbol:334": {
+      "estrella": "Richard Kone",
+      "entrenador": "Harry Redknapp"
+    },
+    "futbol:87": {
+      "estrella": "Yassir Zabiri",
+      "entrenador": null
+    },
+    "futbol:101": {
+      "estrella": "Sergio Camello",
+      "entrenador": null
+    },
+    "futbol:244": {
+      "estrella": "Marc Bartra",
+      "entrenador": null
+    },
+    "futbol:86": {
+      "estrella": "Kylian Mbappé",
+      "entrenador": "Jose Mourinho"
+    },
+    "futbol:89": {
+      "estrella": "Luka Sucic",
+      "entrenador": null
+    },
+    "nba:23": {
+      "estrella": "Darius Acuff Jr.",
+      "entrenador": "Doug Christie"
+    },
+    "nba:24": {
+      "estrella": "Victor Wembanyama",
+      "entrenador": "Mitch Johnson"
+    },
+    "nfl:25": {
+      "estrella": "Brock Purdy",
+      "entrenador": "Kyle Shanahan"
+    },
+    "nfl:26": {
+      "estrella": "Sam Darnold",
+      "entrenador": "Mike Macdonald"
+    },
+    "futbol:243": {
+      "estrella": "Isaac Romero",
+      "entrenador": null
+    },
+    "futbol:398": {
+      "estrella": "Patrick Bamford",
+      "entrenador": "Neil Warnock"
+    },
+    "futbol:376": {
+      "estrella": "Cyle Larin",
+      "entrenador": "Claude Puel"
+    },
+    "futbol:336": {
+      "estrella": "Jack McGlynn",
+      "entrenador": "Mark Hughes"
+    },
+    "futbol:366": {
+      "estrella": "Enzo Le Fée",
+      "entrenador": "Sam Allardyce"
+    },
+    "futbol:318": {
+      "estrella": "Adam Idah",
+      "entrenador": "Bob Bradley"
+    },
+    "nfl:27": {
+      "estrella": "Baker Mayfield",
+      "entrenador": "Todd Bowles"
+    },
+    "nfl:10": {
+      "estrella": "Cam Ward",
+      "entrenador": "Robert Saleh"
+    },
+    "nba:28": {
+      "estrella": "Scottie Barnes",
+      "entrenador": "Darko Rajakovic"
+    },
+    "futbol:367": {
+      "estrella": "Jan Paul van Hecke",
+      "entrenador": "Harry Redknapp"
+    },
+    "nba:26": {
+      "estrella": "Keyonte George",
+      "entrenador": "Will Hardy"
+    },
+    "futbol:94": {
+      "estrella": "Umar Sadiq",
+      "entrenador": null
+    },
+    "futbol:102": {
+      "estrella": "Pape Gueye",
+      "entrenador": null
+    },
+    "nfl:28": {
+      "estrella": "Jayden Daniels",
+      "entrenador": "Dan Quinn"
+    },
+    "nba:27": {
+      "estrella": "Anthony Davis",
+      "entrenador": "Brian Keefe"
+    },
+    "futbol:395": {
+      "estrella": "Amin Nabizada",
+      "entrenador": "Aidy Boothroyd"
+    },
+    "futbol:383": {
+      "estrella": "Isaac Price",
+      "entrenador": "Bryan Robson"
+    },
+    "futbol:371": {
+      "estrella": "Jarrod Bowen",
+      "entrenador": "Alan Curbishley"
+    },
+    "futbol:380": {
+      "estrella": "Fernando López",
+      "entrenador": "Glenn Hoddle"
+    },
+    "futbol:352": {
+      "estrella": "Kieffer Moore",
+      "entrenador": null
+    }
+  },
+  "sinFoto": [
+    "Marcus Tavernier",
+    "Lucas Boyé",
+    "David O'Leary",
+    "Álex Berenguer",
+    "Michael Penix Jr.",
+    "August Priske",
+    "Steve Bruce",
+    "Andri Gudjohnsen",
+    "Mark Hughes",
+    "Sam Dalby",
+    "Gary Megson",
+    "Pascal Gross",
+    "Largie Ramazani",
+    "Jack Moylan",
+    "Dave Jones",
+    "Dave Canales",
+    "Brandon Miller",
+    "Charles Lee",
+    "Alan Curbishley",
+    "Joe Burrow",
+    "Micky Adams",
+    "Tyrick Mitchell",
+    "Bo Nix",
+    "Jamal Murray",
+    "Paul Jewell",
+    "Dan Campbell",
+    "Fer Niño",
+    "Roberto Fernández",
+    "Thierno Barry",
+    "David Moyes",
+    "Martín Satriano",
+    "Stephen Curry",
+    "Steve Kerr",
+    "Jordan Love",
+    "Matt LaFleur",
+    "C.J. Stroud",
+    "DeMeco Ryans",
+    "Rick Carlisle",
+    "Shane Steichen",
+    "Liam Coen",
+    "Klint Kubiak",
+    "Roger Brugué",
+    "Mikkel Ladefoged",
+    "Kenny Dalglish",
+    "Luka Doncic",
+    "Sean McVay",
+    "Adrián Niño",
+    "Jeff Hafley",
+    "Will Lankshear",
+    "Tyler Herro",
+    "Taylor Jenkins",
+    "Chris Finch",
+    "Kyler Murray",
+    "Drake Maye",
+    "Mike Vrabel",
+    "Jamahl Mosley",
+    "Tyler Shough",
+    "Aaron Glenn",
+    "Nigel Worthington",
+    "Liam Delap",
+    "Mark Daigneault",
+    "Sean Sweeney",
+    "Nick Sirianni",
+    "Jordan Ott",
+    "Micah Nori",
+    "Terry Devlin",
+    "Sergio Camello",
+    "Darius Acuff Jr.",
+    "Doug Christie",
+    "Isaac Romero",
+    "Patrick Bamford",
+    "Neil Warnock",
+    "Claude Puel",
+    "Jack McGlynn",
+    "Bob Bradley",
+    "Cam Ward",
+    "Darko Rajakovic",
+    "Jayden Daniels",
+    "Dan Quinn",
+    "Isaac Price",
+    "Bryan Robson",
+    "Jarrod Bowen",
+    "P.J. Washington",
+    "Jalen Johnson",
+    "Jaylen Brown",
+    "Trey Murphy III",
+    "Jordan Goodwin",
+    "Bam Adebayo",
+    "Stephon Castle",
+    "Cedric Coward",
+    "Dylan Harper",
+    "Amen Thompson",
+    "Jonathan Kuminga",
+    "Joe Milton",
+    "Drew Lock",
+    "J.J. McCarthy",
+    "James Cook III",
+    "Jaxon Smith-Njigba",
+    "Joe Brady",
+    "Ben Johnson",
+    "Jalen Brunson",
+    "Mitch Johnson",
+    "Fernando López"
+  ]
+}

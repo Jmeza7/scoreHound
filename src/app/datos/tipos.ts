@@ -176,6 +176,31 @@ export interface Noticia {
   fecha: string;
 }
 
+/** public/data/ligas/<nba|nfl>/bajas.json: bajas y lesionados de ESPN (scripts/sync/bajas.mjs), las últimas primero. */
+export interface Baja {
+  nombre: string;
+  foto: string | null;
+  posicion: string | null;
+  equipo: string | null;
+  estado: 'Baja' | 'Lesionado' | 'Duda' | 'Duda leve' | 'Día a día' | 'Sancionado';
+  lesion: string | null;
+  vuelta: string | null;
+  fecha: string | null;
+}
+
+/** public/data/ligas/<liga>/forma.json: los últimos 5 resultados de liga de cada equipo, del más antiguo al último. */
+export interface Forma {
+  liga: LigaSlug;
+  actualizadoEn: string;
+  equipos: Record<string, ('V' | 'E' | 'D')[]>;
+}
+
+export interface Bajas {
+  liga: LigaSlug;
+  actualizadoEn: string;
+  bajas: Baja[];
+}
+
 export interface Noticias {
   liga: LigaSlug;
   actualizadoEn: string;
@@ -302,6 +327,9 @@ export const CAMPEONES: Partial<Record<LigaSlug, { equipo: string; titulo: strin
   nfl: { equipo: 'nfl:26', titulo: 'Campeón de la Super Bowl LX' },
   lolint: { equipo: 'lol:bilibili-gaming', titulo: 'Campeón del Mundial 2026' },
   lck: { equipo: 'lol:gen-g', titulo: 'Campeón de la LCK 2026' },
+  lpl: { equipo: 'lol:anyone-s-legend', titulo: 'Campeón de la LPL 2026' },
+  lec: { equipo: 'lol:g2-esports', titulo: 'Campeón de la LEC 2026' },
+  lcs: { equipo: 'lol:team-liquid', titulo: 'Campeón de la LCS 2026' },
 };
 
 /** Los títulos del equipo (en esa liga o en todas); vacío si no es campeón de nada. */

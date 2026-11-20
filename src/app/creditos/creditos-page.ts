@@ -26,10 +26,15 @@ import { Pie } from '../piezas/pie';
           <li>LoL, LCK: el estadio del LoL Park de Seúl, de Altostratus, CC BY-SA 4.0, Wikimedia Commons.</li>
           <li>LoL, LPL: la final del Mundial 2017 en Pekín, de Richard Ye, CC BY-SA 2.0, Wikimedia Commons.</li>
         </ul>
-        <h2 class="fx__h">Estadios</h2>
-        <p>Fotos de Wikimedia Commons, una por estadio, con su autor y su licencia. Las CC BY-SA se usan sin más cambios que el tamaño y el tinte del escenario, y siguen bajo la misma licencia.</p>
+        <h2 class="fx__h">Estadios y pabellones</h2>
+        <p>Fotos de Wikimedia Commons, una por estadio o pabellón (fútbol, NBA y NFL), con su autor y su licencia. Las CC BY-SA se usan sin más cambios que el tamaño y el tinte del escenario, y siguen bajo la misma licencia.</p>
         <ul class="creditos">
           @for (e of estadios(); track e.archivo) { <li>{{ e.estadio }}: {{ e.autor }}, {{ e.licencia }}, <a [href]="e.enlace" target="_blank" rel="noopener">Wikimedia Commons</a>.</li> }
+        </ul>
+        <h2 class="fx__h">Jugadores y entrenadores</h2>
+        <p>Fotos de Wikimedia Commons de las estrellas, los entrenadores y los jugadores que se salieron, para el escenario de la portada, con su autor y su licencia. Las CC BY-SA siguen bajo la misma licencia.</p>
+        <ul class="creditos">
+          @for (c of caras(); track c.nombre) { <li>{{ c.nombre }}: {{ c.autor }}, {{ c.licencia }}, <a [href]="c.enlace" target="_blank" rel="noopener">Wikimedia Commons</a>.</li> }
         </ul>
         <h2 class="fx__h">Datos, escudos y retratos</h2>
         <ul class="creditos">
@@ -66,6 +71,7 @@ export class CreditosPage {
   protected readonly sonido = inject(SonidoService);
   private readonly store = inject(DatosStore);
   protected readonly estadios = computed(() => Object.values(this.store.estadios()).sort((a, b) => a.estadio.localeCompare(b.estadio, 'es')));
+  protected readonly caras = computed(() => Object.entries(this.store.caras().personas).map(([nombre, c]) => ({ nombre, ...c })).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')));
   /** Archivos de sonido que no aparecen en ningún creditos.txt. */
   protected readonly sinCredito = computed(() => {
     const m = this.sonido.manifiesto();
