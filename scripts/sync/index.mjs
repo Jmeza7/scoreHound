@@ -18,6 +18,8 @@ import { defensaNfl } from './defensa.mjs';
 import { lideresDeLiga } from './lideres.mjs';
 import { archivoFicha, fichaDeEquipo, ligaPrincipal } from './fichas.mjs';
 import { noticiasDeLiga } from './noticias.mjs';
+import { bajasDeLiga } from './bajas.mjs';
+import { formaDeLiga } from './forma.mjs';
 import { videosDeLiga, videosFutbolYoutube, videosNflYoutube } from './videos.mjs';
 import { jugadoresFantasy, noticiasFantasy, tendenciasFantasy } from './fantasy.mjs';
 import { LIGAS_LOL, datosLol } from './lol.mjs';
@@ -160,6 +162,16 @@ async function calendarioDeLiga(liga, ahora) {
     dias.map((d) => () => json(`${ESPN_SITE}/${liga.espn}/scoreboard?dates=${fechaEspn(d)}&limit=300`)),
     4,
   );
+  // NFL: la ventana de 21 días no llega al final de la temporada regular; se piden además sus 18 semanas
+  // (de la que ya empezó en adelante cuenta lo que no ha pasado de la ventana).
+  if (liga.deporte === 'nfl') {
+    const semanas = await enParalelo(
+      Array.from({ length: 18 }, (_, i) => () => json(`${ESPN_SITE}/${liga.espn}/scoreboard?seasontype=2&week=${i + 1}&limit=300`).catch(() => null)),
+      4,
+    );
+    const desde = dias[0].toISOString();
+    respuestas.push(...semanas.map((r) => (r ? { events: (r.events ?? []).filter((ev) => ev.date >= desde) } : null)));
+  }
   const vistos = new Map();
   for (const r of respuestas) {
     for (const ev of r?.events ?? []) {
@@ -301,6 +313,20 @@ async function main() {
         if (noticias.noticias.length || !existsSync(ruta)) await escribe(ruta, noticias);
       } catch (e) {
         console.error(`aviso ${liga.slug}: sin noticias (${e?.message ?? e})`);
+      }
+      // Racha y forma: los últimos 5 resultados de cada equipo (un extra; si falla, se queda el archivo anterior).
+      try {
+        const forma = await formaDeLiga(liga, eqs, json, enParalelo, ESPN_SITE, ahora);
+        if (Object.keys(forma.equipos).length) await escribe(join(SALIDA, 'ligas', liga.slug, 'forma.json'), forma);
+      } catch (e) {
+        console.error(`aviso ${liga.slug}: sin forma (${e?.message ?? e})`);
+      }
+      // Bajas y lesionados (solo NBA y NFL): otro extra; si falla, se queda el archivo anterior.
+      try {
+        const bajas = await bajasDeLiga(liga, json, ahora, ESPN_SITE);
+        if (bajas) await escribe(join(SALIDA, 'ligas', liga.slug, 'bajas.json'), bajas);
+      } catch (e) {
+        console.error(`aviso ${liga.slug}: sin bajas (${e?.message ?? e})`);
       }
       estado.ligas[liga.slug] = { ok: true, actualizadoEn: ahora, partidos: calendario.partidos.length };
       console.log(`ok ${liga.slug}: ${eqs.length} equipos, ${calendario.partidos.length} partidos`);

@@ -104,7 +104,7 @@
 
 
 <!-- la liga a fondo: lo mismo que arriba, con todo el detalle -->
-<div class="fondo" id="liga" #fondo>
+<div class="fondo fondo--color" id="liga" #fondo [attr.data-liga]="liga()">
   <header class="fondo__cab" #cabLiga [attr.data-liga]="liga()">
     <img class="fondo__marca" [src]="info[liga()].logo" alt="" aria-hidden="true" />
     <img [src]="info[liga()].logo" alt="" />
@@ -112,6 +112,9 @@
       <h2>{{ info[liga()].nombre }}</h2>
       @if (clasificacion()?.temporada; as t) { <p>{{ deporte() === 'lol' ? t : 'Temporada ' + t.split(' ')[0] }}</p> }
     </div>
+    @if (jornadaActual(); as j) {
+      <p class="fondo__jornada"><b>{{ j.titulo }}</b><span>{{ j.estado }}</span></p>
+    }
     <nav class="fondo__indice" aria-label="Secciones de la liga">
       <a href="#liga-partidos" (click)="irA($event, 'liga-partidos')">Partidos</a>
       <a href="#liga-clasificacion" (click)="irA($event, 'liga-clasificacion')">Clasificación</a>
@@ -164,32 +167,28 @@
           <sh-calendario [dias]="diasCalendario()" [elegido]="diaElegido()" [desplazamiento]="desplazamiento()" [etiqueta]="'Días con partidos de ' + info[liga()].nombre" (elegir)="diaElegido.set($event)" />
         }
       </div>
-      <div class="partidos-dia__lista" id="lp-lista" role="tabpanel" aria-live="polite">
-        @if (modoLista() === 'jornada' && conJornadas()) {
-          @if (bloque(); as b) { <h4 class="jornada__h">{{ b.titulo }} <span>{{ b.partidos.length }} partidos</span></h4> }
-          @for (d of diasDelBloque(); track d.clave) {
-            <h5 class="jornada__dia">{{ tituloDia(d.clave) }}</h5>
+      @for (c of columnas(); track c.lado) {
+        <section class="partidos-dia__col partidos-dia__col--{{ c.lado }}" [attr.aria-labelledby]="'lp-' + c.lado">
+          <h4 class="partidos-dia__lado" [id]="'lp-' + c.lado">@if (c.lado === 'proximos') { <span aria-hidden="true">←</span> Por jugar } @else { Jugados <span aria-hidden="true">→</span> }</h4>
+          @if (c.titulo) { <h5 class="jornada__h">{{ c.titulo }}@if (c.contexto) { <span>{{ c.contexto }}</span> }</h5> }
+          @for (d of c.dias; track d.clave) {
+            @if (c.dias.length > 1) { <h6 class="jornada__dia">{{ tituloDia(d.clave) }}</h6> }
             <ul class="tarjetas">
               @for (p of d.partidos; track p.id; let i = $index) { <ng-container *ngTemplateOutlet="tarjeta; context: { $implicit: p, i: i }" /> }
             </ul>
           } @empty {
-            <p class="vacio">No hay partidos en estas fechas.</p>
+            <p class="vacio">{{ store.carga() === 'cargando' ? 'Rastreando los partidos…' : c.lado === 'proximos' ? 'No quedan partidos por jugar en estas fechas.' : 'Aún no hay resultados en estas fechas.' }}</p>
           }
-        } @else {
-          @if (diaElegido(); as d) {
-            <h4 class="jornada__h">{{ tituloDia(d) }}@if (contextoDia(); as c) { <span>{{ c }}</span> }</h4>
-          }
-          <ul class="tarjetas">
-            @for (p of partidosDelDia(); track p.id; let i = $index) {
-              <ng-container *ngTemplateOutlet="tarjeta; context: { $implicit: p, i: i }" />
-            } @empty {
-              <li class="vacio">{{ store.carga() === 'cargando' ? 'Rastreando los partidos…' : 'No hay partidos en estas fechas.' }}</li>
-            }
-          </ul>
-        }
-      </div>
+        </section>
+      }
     </div>
   </section>
+
+  @if (hayPanel()) {
+    <section class="franja" aria-label="La liga ahora: Fantasy, forma y bajas">
+      <ng-container *ngTemplateOutlet="panelLiga" />
+    </section>
+  }
 
   <section class="bloque" id="liga-clasificacion" aria-labelledby="lc-h">
     <div class="bloque__cab">
@@ -405,7 +404,98 @@
     </div>
   </section>
   }
+
+  <!-- los laterales (solo en pantallas muy anchas): noticias a la izquierda; Fantasy, forma y bajas a la derecha.
+       Al final del fondo para que el orden de lectura empiece por la liga; se colocan con position: absolute -->
+  @if (noticiasLateral().length) {
+    <aside class="lateral lateral--izq" [attr.aria-label]="'Noticias de ' + info[liga()].nombre">
+      <div class="lateral__pegado">
+        <h3 class="lateral__h">Noticias</h3>
+        <ol class="lateral__lista">
+          @for (n of noticiasLateral(); track n.enlace; let primera = $first) {
+            <li>
+              <a class="noticia" [href]="n.enlace" target="_blank" rel="noopener">
+                <span class="noticia__meta"><b [attr.data-fuente]="n.fuente">{{ n.fuente }}</b>{{ hace(n.fecha) }}</span>
+                <span class="noticia__titulo">{{ n.titulo }}</span>
+                @if (primera && n.entradilla) { <span class="lateral__entradilla">{{ n.entradilla }}</span> }
+              </a>
+            </li>
+          }
+        </ol>
+      </div>
+    </aside>
+  }
+  @if (hayPanel()) {
+    <aside class="lateral lateral--der" aria-label="Fantasy, forma y bajas">
+      <div class="lateral__pegado"><ng-container *ngTemplateOutlet="panelLiga" /></div>
+    </aside>
+  }
 </div>
+
+<ng-template #panelLiga>
+  @if (deporte() === 'nfl') {
+    <section class="lateral__bloque">
+      <h3 class="lateral__h">Tu Fantasy</h3>
+      @if (miniFantasy(); as f) {
+        <a class="minifx" routerLink="/fantasy">
+          <span class="minifx__semana">{{ sleeper.liga()?.name }} · semana {{ sleeper.semana() }}</span>
+          <span class="minifx__fila" [class.minifx__fila--gana]="f.gana === 'yo'">
+            <span class="minifx__nombre">{{ f.yo.nombre }}<small>Tú</small></span>
+            <b>{{ f.yo.puntos === null ? '—' : cifra(f.yo.puntos) }}</b>
+          </span>
+          @if (f.rival; as r) {
+            <span class="minifx__fila" [class.minifx__fila--gana]="f.gana === 'rival'">
+              <span class="minifx__nombre">{{ r.nombre }}<small>{{ r.dueno }}</small></span>
+              <b>{{ r.puntos === null ? '—' : cifra(r.puntos) }}</b>
+            </span>
+          }
+        </a>
+      } @else if (sleeper.estado() === 'cargando' || sleeper.cargandoLiga()) {
+        <p class="minifx minifx--vacio" role="status">Cargando tu liga…</p>
+      } @else {
+        <a class="minifx minifx--vacio" routerLink="/fantasy">Conecta tu Sleeper y sigue aquí tu enfrentamiento de la semana →</a>
+      }
+    </section>
+  }
+  @if (forma(); as f) {
+    <section class="lateral__bloque">
+      <h3 class="lateral__h">Racha y forma</h3>
+      <p class="lateral__sub">Últimos 5 partidos, el más reciente a la derecha</p>
+      <p class="racha__grupo">En racha</p>
+      <ol class="racha">
+        @for (e of f.arriba; track e.equipo) { <ng-container *ngTemplateOutlet="filaForma; context: { $implicit: e }" /> }
+      </ol>
+      <p class="racha__grupo racha__grupo--mal">En crisis</p>
+      <ol class="racha">
+        @for (e of f.abajo; track e.equipo) { <ng-container *ngTemplateOutlet="filaForma; context: { $implicit: e }" /> }
+      </ol>
+    </section>
+  }
+  @if (bajasLateral().length) {
+    <section class="lateral__bloque">
+      <h3 class="lateral__h">Bajas</h3>
+      <ul class="bajas">
+        @for (b of bajasLateral(); track b.nombre) {
+          <li>
+            @if (b.foto) { <img [src]="b.foto" alt="" loading="lazy" /> } @else { <span class="bajas__sin"></span> }
+            <span class="bajas__txt"><b>{{ b.nombre }}</b><small>@if (b.equipo) { {{ corto(b.equipo) }} · }{{ b.lesion ?? b.posicion }}</small></span>
+            <span class="bajas__estado" [attr.data-estado]="b.estado">{{ b.estado }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</ng-template>
+
+<ng-template #filaForma let-e>
+  <li class="racha__fila">
+    <button type="button" class="racha__eq" (click)="abrirEquipo(e.equipo)">
+      @if (escudo(e.equipo); as s) { <img [src]="s" alt="" /> }
+      <span>{{ corto(e.equipo) }}</span>
+    </button>
+    <span class="racha__bolas" role="img" [attr.aria-label]="'Últimos resultados: ' + letrasForma(e.r).join(', ')">@for (x of e.r; track $index) { <i [attr.data-r]="x" aria-hidden="true">{{ x === 'V' ? 'G' : x === 'D' ? 'P' : 'E' }}</i> }</span>
+  </li>
+</ng-template>
 
 <sh-pie />
 
@@ -510,7 +600,12 @@
     <div class="capa__escudos" aria-hidden="true">
       @if (escudo(e.partido.local.equipo); as s) { <img class="capa__escudo capa__escudo--l" [src]="s" alt="" /> }
       @if (e.partido.estado !== 'programado') {
-        <b class="capa__tanteo"><sh-cifra [valor]="e.partido.local.marcador" [decimales]="0" /><i>–</i><sh-cifra [valor]="e.partido.visitante.marcador" [decimales]="0" /></b>
+        <!-- el luminoso: números de marcador de pabellón, el que pierde apagado, y arriba el estado con los ojos del sabueso -->
+        <div class="capa__tanteo" [class.capa__tanteo--vivo]="e.partido.estado === 'en_juego'">
+          <span class="capa__estado">{{ e.partido.estado === 'en_juego' ? 'En juego' : e.partido.estado === 'final' ? 'Final' : e.partido.estado === 'aplazado' ? 'Aplazado' : 'Cancelado' }}<span class="capa__ojos"><i></i><i></i></span></span>
+          <span class="capa__lado" [class.capa__lado--pierde]="pierdeLado(e.partido, 'local')"><sh-cifra [valor]="e.partido.local.marcador" [decimales]="0" /><small>{{ corto(e.partido.local.equipo) }}</small></span>
+          <span class="capa__lado" [class.capa__lado--pierde]="pierdeLado(e.partido, 'visitante')"><sh-cifra [valor]="e.partido.visitante.marcador" [decimales]="0" /><small>{{ corto(e.partido.visitante.equipo) }}</small></span>
+        </div>
       }
       @if (escudo(e.partido.visitante.equipo); as s) { <img class="capa__escudo capa__escudo--v" [src]="s" alt="" /> }
     </div>
