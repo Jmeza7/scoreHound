@@ -4,7 +4,8 @@ import { Calendario, DiaConPartidos } from './calendario';
 import { DatosStore } from '../datos/datos.store';
 import { FavoritosService } from '../datos/favoritos.service';
 import { dia, hora } from '../datos/formato';
-import { FichaEquipo, INFO_LIGA, Partido, PartidoCopa, ROLES_LOL, RolLol } from '../datos/tipos';
+import { FichaEquipo, INFO_LIGA, Partido, PartidoCopa, ROLES_LOL, RolLol, campeonDe } from '../datos/tipos';
+import { Corona } from './corona';
 
 export type Pestana = 'competiciones' | 'jugadores' | 'plantilla' | 'partidos';
 const PESTANAS: { id: Pestana; nombre: string }[] = [
@@ -21,7 +22,7 @@ const PESTANAS: { id: Pestana; nombre: string }[] = [
 @Component({
   selector: 'sh-ficha-equipo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Calendario],
+  imports: [Calendario, Corona],
   templateUrl: './ficha-equipo.html',
 })
 export class FichaEquipoPieza {
@@ -33,6 +34,8 @@ export class FichaEquipoPieza {
   readonly cerrar = output<void>();
 
   protected readonly info = INFO_LIGA;
+  /** Los títulos de la temporada pasada (la corona de la cabecera). */
+  protected readonly titulos = computed(() => { const e = this.equipo(); return e ? campeonDe(e.id) : []; });
   protected readonly dia = dia;
   protected readonly hora = hora;
   protected readonly roles = ROLES_LOL;

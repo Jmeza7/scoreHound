@@ -291,3 +291,22 @@ export interface DetallePartido {
   equipo: { clave: string; etiqueta: string; local: string | null; visitante: string | null }[];
   jugadores: { local: GrupoJugadores[]; visitante: GrupoJugadores[]; formacion: { local: string | null; visitante: string | null } };
 }
+
+/** Los campeones de la última temporada terminada, con su corona (a mano: cambiar al acabar cada temporada).
+ *  Solo si el campeón sigue en la liga: el Coventry ganó la Championship 2025-26 pero ya juega en la Premier. */
+export const CAMPEONES: Partial<Record<LigaSlug, { equipo: string; titulo: string }>> = {
+  laliga: { equipo: 'futbol:83', titulo: 'Campeón de LaLiga 2025-26' },
+  premier: { equipo: 'futbol:359', titulo: 'Campeón de la Premier League 2025-26' },
+  champions: { equipo: 'futbol:160', titulo: 'Campeón de la Champions League 2025-26' },
+  nba: { equipo: 'nba:18', titulo: 'Campeón de la NBA 2025-26' },
+  nfl: { equipo: 'nfl:26', titulo: 'Campeón de la Super Bowl LX' },
+  lolint: { equipo: 'lol:bilibili-gaming', titulo: 'Campeón del Mundial 2026' },
+  lck: { equipo: 'lol:gen-g', titulo: 'Campeón de la LCK 2026' },
+};
+
+/** Los títulos del equipo (en esa liga o en todas); vacío si no es campeón de nada. */
+export function campeonDe(equipo: string, liga?: LigaSlug): string[] {
+  return (Object.entries(CAMPEONES) as [LigaSlug, { equipo: string; titulo: string }][])
+    .filter(([l, c]) => c.equipo === equipo && (!liga || l === liga))
+    .map(([, c]) => c.titulo);
+}

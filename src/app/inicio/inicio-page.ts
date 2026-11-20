@@ -5,7 +5,8 @@ import { Router } from '@angular/router';
 import { DatosStore } from '../datos/datos.store';
 import { FavoritosService } from '../datos/favoritos.service';
 import { Reloj, dia, haceCuanto, hora } from '../datos/formato';
-import { DEPORTES, Deporte, Equipo, FilaClasificacion, INFO_LIGA, LigaSlug, Noticia, Partido, ROLES_LOL, RolLol } from '../datos/tipos';
+import { DEPORTES, Deporte, Equipo, FilaClasificacion, INFO_LIGA, LigaSlug, Noticia, Partido, ROLES_LOL, RolLol, campeonDe } from '../datos/tipos';
+import { Corona } from '../piezas/corona';
 import { Barra } from '../piezas/barra';
 import { Pie } from '../piezas/pie';
 import { FichaEquipoPieza } from '../piezas/ficha-equipo';
@@ -61,7 +62,7 @@ const plano = (t: string) => ` ${t.normalize('NFD').replace(/\p{Diacritic}/gu, '
   selector: 'main[sh-inicio]',
   host: { id: 'top', class: 'app' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, Barra, Pie, FichaEquipoPieza, CuadroPlayoffs, CuadroLol, FichaPartido, Calendario, Cifra, Sabueso],
+  imports: [NgTemplateOutlet, Barra, Pie, FichaEquipoPieza, CuadroPlayoffs, CuadroLol, FichaPartido, Calendario, Cifra, Sabueso, Corona],
   templateUrl: './inicio-page.html',
 })
 export class InicioPage {
@@ -69,6 +70,10 @@ export class InicioPage {
   protected readonly fav = inject(FavoritosService);
   private readonly reloj = inject(Reloj);
   protected readonly info = INFO_LIGA;
+  /** El título si el equipo es el campeón de la temporada pasada de la liga que se ve (la corona). */
+  protected campeon(equipo: string): string | null {
+    return campeonDe(equipo, this.liga())[0] ?? null;
+  }
   protected readonly dia = dia;
   protected readonly hora = hora;
   /** El zarpazo: cuatro garras en diagonal parten la escena que se va en cinco tiras (ver `zarpazo()`). */
