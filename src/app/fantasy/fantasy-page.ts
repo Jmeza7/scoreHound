@@ -76,6 +76,12 @@ export class FantasyPage {
   protected readonly sleeper = inject(SleeperService);
   private readonly reloj = inject(Reloj);
   protected readonly avatar = avatarSleeper;
+  /** El menú de tus ligas, bajo el título. */
+  protected readonly menuLigas = signal(false);
+  protected abrirLiga(id: string): void {
+    this.menuLigas.set(false);
+    if (id !== this.sleeper.ligaId()) void this.sleeper.elegirLiga(id);
+  }
   protected readonly jugadores = signal<Record<string, Jugador>>({});
   protected readonly noticias = signal<NoticiaFantasy[] | null>(null);
   protected readonly tendencias = signal<Tendencias | null>(null);
