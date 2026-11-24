@@ -65,7 +65,7 @@
       </div>
     }
     @if (saliente(); as s) {
-      <!-- el zarpazo: cuatro garras parten la escena que se va en cinco tiras que caen y dejan ver la nueva -->
+      <!-- el zarpazo: la escena que se va en cinco tiras que caen y dejan ver la nueva -->
       <div class="desgarro" aria-hidden="true">
         @for (t of zarpazo.tiras; track $index) {
           <div class="trozo" [style.--dx]="t.dx" [style.--dy]="t.dy" [style.--giro]="t.giro" [style.--espera]="t.espera">
@@ -74,11 +74,6 @@
             </div>
           </div>
         }
-        <svg class="garras" viewBox="0 0 100 100" preserveAspectRatio="none">
-          @for (g of zarpazo.garras; track $index) {
-            <path class="garra" [attr.d]="g.d" [style.--espera]="g.espera" />
-          }
-        </svg>
       </div>
     }
   </section>
@@ -214,7 +209,7 @@
               <tbody>
                 @for (f of g.filas; track f.equipo) {
                   <tr [attr.data-zona]="f.zona || null" [class.es-fav]="fav.es(f.equipo)">
-                    <td class="tabla__pos">{{ f.pos }}</td>
+                    <td class="tabla__pos">{{ f.pos }}@if (mov(liga(), f.equipo); as m) { @if (m.sube) { <span class="mov" [class.mov--baja]="m.sube < 0" [attr.title]="(m.sube > 0 ? 'Sube ' : 'Baja ') + abs(m.sube) + (abs(m.sube) === 1 ? ' puesto' : ' puestos') + ' con su último partido'"><span aria-hidden="true">{{ m.sube > 0 ? '▲' : '▼' }}</span>{{ abs(m.sube) }}<span class="sr-only"> {{ m.sube > 0 ? 'sube' : 'baja' }}</span></span> } }</td>
                     <th scope="row"><button type="button" class="tabla__eq" (click)="abrirEquipo(f.equipo)">@if (escudo(f.equipo); as e) { <img [src]="e" alt="" /> }<span class="largo">{{ nombreEquipo(store.equipo(f.equipo)) }}</span><span class="corto">{{ corto(f.equipo) }}</span>@if (campeon(f.equipo); as t) { <sh-corona [titulo]="t" /> }</button></th>
                     @for (col of c.columnas; track col.clave) { <td [class.tabla__clave]="col.clave === 'pts' || col.clave === 'pct'">{{ f.valores[col.clave] }}</td> }
                   </tr>
@@ -549,6 +544,11 @@
       <div class="tarjeta__eq">
         @if (escudo(p[lado].equipo); as e) { <img [src]="e" alt="" /> } @else { <span class="tarjeta__hueco"></span> }
         <button type="button" class="tarjeta__nombre" [class.pierde]="pierdeLado(p, lado)" (click)="abrirEquipo(p[lado].equipo)">{{ nombreEquipo(store.equipo(p[lado].equipo)) }}</button>
+        @if (p.estado === 'final' && mov(p.liga, p[lado].equipo); as m) {
+          @if (m.partido === p.id) {
+            <span class="mov mov--tarjeta" [class.mov--baja]="m.sube < 0" [class.mov--igual]="!m.sube" [attr.title]="'Así queda en la clasificación'">@if (m.sube) { <span aria-hidden="true">{{ m.sube > 0 ? '▲' : '▼' }}</span>{{ abs(m.sube) }}<span class="sr-only"> {{ m.sube > 0 ? 'sube' : 'baja' }},</span> }{{ m.pos }}.º</span>
+          }
+        }
         @if (p[lado].marcador !== null) { <sh-cifra class="tarjeta__m" [valor]="p[lado].marcador" [decimales]="0" /> } @else { <span class="tarjeta__m"></span> }
       </div>
     }

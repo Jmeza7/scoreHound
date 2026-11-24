@@ -3,6 +3,15 @@ import { demoActiva } from '../demo/demo-fantasy';
 
 const API = 'https://api.sleeper.app/v1';
 const CLAVE = 'sh-sleeper';
+const PRINCIPAL = 'sh-sleeper-principal';
+
+function leer(k: string): string | null {
+  try {
+    return localStorage.getItem(k);
+  } catch {
+    return null; // sin almacenamiento
+  }
+}
 
 export interface UsuarioSleeper {
   user_id: string;
@@ -81,6 +90,8 @@ export class SleeperService {
   readonly nfl = signal<EstadoNfl | null>(null);
   readonly ligas = signal<LigaSleeper[]>([]);
   readonly ligaId = signal<string | null>(null);
+  /** La liga que se abre al entrar, si tienes varias (se guarda en este navegador). */
+  readonly principal = signal<string | null>(leer(PRINCIPAL));
   readonly cargandoLiga = signal(false);
   private readonly rosters = signal<RosterSleeper[]>([]);
   private readonly miembros = signal<MiembroSleeper[]>([]);
@@ -176,7 +187,8 @@ export class SleeperService {
       const ligas = await pide<LigaSleeper[]>(`/user/${u.user_id}/leagues/nfl/${nfl.season}`);
       this.ligas.set(ligas ?? []);
       this.estado.set('listo');
-      if (ligas?.length) await this.elegirLiga(ligas[0].league_id);
+      const abre = ligas?.find((l) => l.league_id === this.principal()) ?? ligas?.[0];
+      if (abre) await this.elegirLiga(abre.league_id);
     } catch {
       this.estado.set('error');
       this.error.set('No se ha podido hablar con Sleeper. Prueba otra vez en un rato.');
@@ -194,6 +206,18 @@ export class SleeperService {
     this.estado.set('nada');
     try {
       localStorage.removeItem(CLAVE);
+    } catch {
+      /* sin almacenamiento */
+    }
+  }
+
+  /** Marca (o desmarca) una liga como la principal. */
+  hacerPrincipal(id: string): void {
+    const nueva = this.principal() === id ? null : id;
+    this.principal.set(nueva);
+    try {
+      if (nueva) localStorage.setItem(PRINCIPAL, nueva);
+      else localStorage.removeItem(PRINCIPAL);
     } catch {
       /* sin almacenamiento */
     }

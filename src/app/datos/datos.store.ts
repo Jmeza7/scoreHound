@@ -244,6 +244,48 @@ export class DatosStore {
     return [...g.values()].sort((a, b) => b.valor - a.valor || this.orden()(a.partido, b.partido));
   }
 
+  /**
+   * Cómo movió la clasificación el último partido de cada equipo (clave `liga + equipo`): la tabla se recalcula sin ese
+   * resultado y se comparan los puestos. `sube` > 0 es que subió. Solo partidos que la tabla ya cuenta (empezados 4 h
+   * antes de que se generara). Los empates se ordenan por el puesto actual, así que es una aproximación honesta.
+   */
+  readonly movimientos = computed(() => {
+    const out = new Map<string, { sube: number; pos: number; partido: string }>();
+    for (const liga of LIGAS) {
+      const c = this.clasificaciones()[liga];
+      if (!c || INFO_LIGA[liga].deporte === 'lol') continue;
+      const hasta = Date.parse(c.actualizadoEn) - 4 * 3_600_000;
+      const ultimo = new Map<string, Partido>();
+      for (const p of this.ultimos(liga)) {
+        if (Date.parse(p.inicio) > hasta || p.local.marcador === null || p.visitante.marcador === null) continue;
+        for (const e of [p.local.equipo, p.visitante.equipo]) if ((ultimo.get(e)?.inicio ?? '') < p.inicio) ultimo.set(e, p);
+      }
+      if (!ultimo.size) continue;
+      const futbol = INFO_LIGA[liga].deporte === 'futbol';
+      for (const g of c.grupos) {
+        const antes = g.filas.map((f, ahora) => {
+          const n = (k: string) => parseInt(String(f.valores[k] ?? 0), 10) || 0;
+          let [v, e, d, pts, dg] = [n('v'), n('e'), n('d'), n('pts'), n('dg')];
+          const p = ultimo.get(f.equipo);
+          if (p) {
+            const [mio, suyo] = p.local.equipo === f.equipo ? [p.local.marcador!, p.visitante.marcador!] : [p.visitante.marcador!, p.local.marcador!];
+            if (mio > suyo) (v--, (pts -= 3));
+            else if (mio < suyo) d--;
+            else (e--, (pts -= 1));
+            dg -= mio - suyo;
+          }
+          return { f, ahora, clave: futbol ? pts * 1000 + dg : (v + e / 2) / Math.max(1, v + e + d) };
+        });
+        antes.sort((a, b) => b.clave - a.clave || a.ahora - b.ahora);
+        antes.forEach((x, i) => {
+          const p = ultimo.get(x.f.equipo);
+          if (p) out.set(liga + x.f.equipo, { sube: i - x.ahora, pos: x.f.pos, partido: p.id });
+        });
+      }
+    }
+    return out;
+  });
+
   /** Cuándo se actualizó por última vez el dato más viejo que se está mostrando. */
   readonly actualizadoEn = computed(() => this.directo.actualizadoEn() ?? this.estado()?.generadoEn ?? null);
 

@@ -116,6 +116,27 @@ export class FichaEquipoPieza {
     const d = this.diaElegido();
     return (d ? this.porDia().get(d) : null) ?? [];
   });
+  /**
+   * «Jornada 13» o «Semana 12» de cada partido. NFL: la semana de ESPN. Fútbol: ESPN no da el número, así que se cuenta
+   * su orden en la temporada de liga entera de la ficha (sin aplazados ni cancelados); las copas, sin número.
+   */
+  protected readonly jornadas = computed(() => {
+    const m = new Map<string, string>();
+    const ps = [...this.suyos()].sort((a, b) => a.inicio.localeCompare(b.inicio));
+    if (this.equipo()?.deporte === 'nfl') {
+      for (const p of ps) if (p.jornada !== null) m.set(p.id, `Semana ${p.jornada}`);
+      return m;
+    }
+    if (this.equipo()?.deporte !== 'futbol') return m;
+    const conTemporada = new Set((this.ficha()?.partidos ?? []).map((p) => p.liga));
+    const n = new Map<string, number>();
+    for (const p of ps) {
+      if (!conTemporada.has(p.liga) || p.estado === 'aplazado' || p.estado === 'cancelado') continue;
+      n.set(p.liga, (n.get(p.liga) ?? 0) + 1);
+      m.set(p.id, `Jornada ${n.get(p.liga)}`);
+    }
+    return m;
+  });
   protected tituloDia(k: string): string {
     return tituloDia(k, this.equipo()?.deporte ?? 'futbol');
   }
