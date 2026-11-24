@@ -537,6 +537,10 @@ button.cal__dia:active { transform: scale(.95); }
 .cal__dia[aria-pressed="true"] { background: var(--sangre); color: var(--noche); }
 .cal__dia[aria-pressed="true"] i { color: var(--noche); }
 .cal__dia[aria-pressed="true"] i:empty::before { background: var(--noche); }
+/* ficha del equipo: verde si ganó, rojo si perdió, gris si empató; sin jugar, el punto de siempre */
+.cal__dia[data-r="v"] i:empty::before { background: oklch(.74 .17 150); }
+.cal__dia[data-r="d"] i:empty::before { background: oklch(.62 .22 25); }
+.cal__dia[data-r="e"] i:empty::before { background: var(--ceniza); }
 .cal__dia.es-hoy { box-shadow: inset 0 0 0 1px var(--foco); }
 .cal__dia--vivo i:empty::before, .cal__dia--vivo i { color: var(--sangre-txt); }
 .cal__dia--libre { background: none; color: var(--ceniza-2); font-weight: 400; }

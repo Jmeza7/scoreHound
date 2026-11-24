@@ -5,6 +5,8 @@ export interface DiaConPartidos {
   clave: string;
   n: number;
   vivo?: boolean;
+  /** En la ficha de un equipo: cómo le fue ese día (ganó, empató o perdió); sin jugar, sin valor. */
+  r?: 'v' | 'e' | 'd';
 }
 
 const fMes = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -42,7 +44,7 @@ export function claveHoy(desplazamientoH = 0): string {
             @if (c.fuera) {
               <span class="cal__hueco"></span>
             } @else if (c.n) {
-              <button type="button" class="cal__dia" [class.es-hoy]="c.clave === hoy()" [class.cal__dia--vivo]="c.vivo" [attr.aria-pressed]="c.clave === elegido()" [attr.aria-label]="c.largo + ', ' + c.n + (c.n === 1 ? ' partido' : ' partidos')" [attr.data-clave]="c.clave" (click)="elegir.emit(c.clave)">
+              <button type="button" class="cal__dia" [class.es-hoy]="c.clave === hoy()" [class.cal__dia--vivo]="c.vivo" [attr.data-r]="c.r" [attr.aria-pressed]="c.clave === elegido()" [attr.aria-label]="c.largo + ', ' + c.n + (c.n === 1 ? ' partido' : ' partidos')" [attr.data-clave]="c.clave" (click)="elegir.emit(c.clave)">
                 {{ c.num }}<i aria-hidden="true">@if (marcarNumero() && c.n > 1) { {{ c.n }} }</i>
               </button>
             } @else {
@@ -80,7 +82,7 @@ export class Calendario {
     const d1 = new Date(hasta);
     const lunes = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), 1);
     const domingo = Date.UTC(d1.getUTCFullYear(), d1.getUTCMonth() + 1, 0);
-    const out: { titulo: string; celdas: { clave: string; num: number; n: number; vivo: boolean; largo: string; fuera: boolean }[] }[] = [];
+    const out: { titulo: string; celdas: { clave: string; num: number; n: number; vivo: boolean; r?: 'v' | 'e' | 'd'; largo: string; fuera: boolean }[] }[] = [];
     for (let x = lunes; x <= domingo; x += 86_400_000) {
       const f = new Date(x);
       const titulo = fMes.format(f);
@@ -94,7 +96,7 @@ export class Calendario {
       }
       const clave = f.toISOString().slice(0, 10);
       const d = porClave.get(clave);
-      m.celdas.push({ clave, num: f.getUTCDate(), n: d?.n ?? 0, vivo: !!d?.vivo, largo: fLargo.format(f), fuera: false });
+      m.celdas.push({ clave, num: f.getUTCDate(), n: d?.n ?? 0, vivo: !!d?.vivo, r: d?.r, largo: fLargo.format(f), fuera: false });
     }
     return out;
   });
