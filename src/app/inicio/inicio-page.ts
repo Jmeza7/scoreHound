@@ -371,6 +371,13 @@ export class InicioPage {
       const d = this.d();
       if (d === 'futbol' || d === 'nba' || d === 'nfl' || d === 'lol') untracked(() => this.elegirDeporte(d));
     });
+    // Sin liga elegida, se abre la que tiene un partido en juego (Juan, 24 nov 2026); si no hay ninguno, la primera.
+    effect(() => {
+      const dep = this.deporte();
+      if (this.store.carga() !== 'listo' || untracked(this.ligaElegida)[dep]) return;
+      const l = DEPORTES[dep].ligas.find((x) => this.store.enJuego(x).length);
+      if (l) untracked(() => this.ligaElegida.update((m) => ({ ...m, [dep]: l })));
+    });
     // ?p=<id>: su deporte, su liga y, si está entre los destacados, su escena; si no, sus estadísticas.
     effect(() => {
       const id = this.p();
@@ -857,6 +864,11 @@ export class InicioPage {
   }
 
   // ---------------------------------------------------------------- ayudas de plantilla
+  protected readonly abs = Math.abs;
+  /** Puestos que subió (+) o bajó (−) un equipo con su último partido en esa liga (ver `DatosStore.movimientos`). */
+  protected mov(liga: LigaSlug, equipo: string) {
+    return this.store.movimientos().get(liga + equipo);
+  }
   protected corto(id: string): string {
     return this.store.equipo(id)?.corto ?? '?';
   }
@@ -931,17 +943,7 @@ function zarpazo() {
       espera: `${130 + (cortes.length - i) * 28}ms`,
     };
   });
-  // Cada tajo: el contorno de la herida, ancho en el centro (hasta 2,4 %) y en punta arriba y abajo.
-  const garras = ARRIBA.map((x0, i) => {
-    const borde = (signo: number) =>
-      Array.from({ length: 21 }, (_, k) => {
-        const t = 0.02 + (k / 20) * 0.96;
-        const ancho = 2.4 * Math.pow(Math.sin(Math.PI * t), 0.7) * (0.8 + 0.2 * Math.sin(i * 1.7 + t * 9));
-        return `${r(centro(x0, t) + signo * ancho / 2)} ${r(t * 100)}`;
-      });
-    return { d: `M${borde(-1).join(' L')} L${borde(1).reverse().join(' L')} Z`, espera: `${i * 24}ms` };
-  });
-  return { tiras, garras };
+  return { tiras };
 }
 
 /** El día de la semana («Mon», «Sun»…) de un instante en una zona horaria. */

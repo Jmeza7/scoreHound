@@ -14,15 +14,25 @@ const LIGAS = [
   ['nba', 'nba', 'basketball/nba'],
 ];
 
-async function liga([slug, deporte, ruta], equipos) {
-  const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${ruta}/scoreboard`, {
+async function marcador(ruta, q = '') {
+  const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${ruta}/scoreboard${q}`, {
     signal: AbortSignal.timeout(5000),
     headers: { accept: 'application/json' },
   });
   if (!r.ok) throw new Error(`ESPN ${r.status}`);
-  const j = await r.json();
+  return (await r.json()).events ?? [];
+}
+
+async function liga([slug, deporte, ruta], equipos) {
+  // ESPN da «hoy» con el día de EE. UU.: también se pide ayer, para cerrar los partidos que el sync guardó a medias
+  // (el BOS @ GS del domingo salía en el 3.er cuarto el lunes por la tarde).
+  const ayer = new Date(Date.now() - 864e5).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }).replaceAll('-', '');
+  const [hoy, antes] = await Promise.all([marcador(ruta), marcador(ruta, `?dates=${ayer}`).catch(() => [])]);
+  const vistos = new Set();
   const partidos = [];
-  for (const ev of j.events ?? []) {
+  for (const ev of [...antes, ...hoy]) {
+    if (vistos.has(ev.id)) continue;
+    vistos.add(ev.id);
     const p = partidoDesdeEspn(ev, slug, deporte);
     if (!p) continue;
     partidos.push(p);

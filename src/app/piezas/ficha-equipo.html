@@ -152,7 +152,7 @@
         @case ('partidos') {
           <sh-calendario [dias]="diasCalendario()" [elegido]="diaElegido()" [marcarNumero]="false" [desplazamiento]="desplazamiento()" [etiqueta]="'Días en que juega ' + e.nombre" (elegir)="diaElegido.set($event)" />
           @if (diaElegido(); as d) {
-            <h3>{{ tituloDia(d) }}</h3>
+            <h3>{{ tituloDia(d) }}@if (jornadas().get(partidosDelDia()[0]?.id ?? ''); as j) { <span class="ficha__jornada">· {{ j }}</span> }</h3>
             <ul class="ficha__lista">
               @for (p of partidosDelDia(); track p.id) {
                 <li>

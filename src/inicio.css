@@ -143,10 +143,9 @@
 .capa__accion:active { transform: scale(.97); }
 .capa--vacia { display: grid; place-items: center; color: var(--ceniza); }
 
-/* el zarpazo: cuatro garras cruzan la escena que se va en diagonal (un tajo que se dibuja en 140 ms, con brillo
-   del color del deporte) y la parten en cinco tiras de borde irregular que caen hacia fuera, girando, una detrás de
-   otra. El borde claro y la sombra salen de un drop-shadow en cada tira, que sigue su recorte. Las tiras solo mueven
-   transform y opacity; los tajos, el trazo de un SVG pequeño. */
+/* el zarpazo: la escena que se va se parte en diagonal en cinco tiras de borde irregular que caen hacia fuera,
+   girando, una detrás de otra (sin los tajos naranjas: Juan, 24 nov 2026). El borde claro y la sombra salen de un
+   drop-shadow en cada tira. Solo transform y opacity. */
 .desgarro { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
 .trozo { position: absolute; inset: 0; filter: drop-shadow(0 0 1px rgb(255 244 228 / .7)) drop-shadow(0 16px 26px rgb(0 0 0 / .75));
   animation: trozo-cae 560ms cubic-bezier(.55, 0, .3, 1) var(--espera, 0ms) both; }
@@ -155,15 +154,6 @@
   0% { transform: none; }
   14% { transform: translate(calc(var(--dx) * .08), .6%) rotate(calc(var(--giro) * .1)); }
   100% { transform: translate(var(--dx), var(--dy)) rotate(var(--giro)); opacity: 0; }
-}
-.garras { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 5px var(--sangre)) drop-shadow(0 6px 10px rgb(0 0 0 / .8)); }
-.garra { fill: #0a0a09; stroke: var(--sangre); stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke;
-  transform-box: fill-box; transform-origin: 50% 0; animation: garra 600ms cubic-bezier(.2, .8, .2, 1) var(--espera, 0ms) both; }
-@keyframes garra {
-  0% { transform: scaleY(0); opacity: 1; }
-  25% { transform: scaleY(1); opacity: 1; }
-  70% { opacity: 1; }
-  100% { transform: scaleY(1); opacity: 0; }
 }
 
 /* ---------------------------------------------------------------- escudos: la tabla en fila india */
@@ -200,6 +190,7 @@
 .ficha__cifras abbr { text-decoration: none; }
 .ficha__cifras dd { margin: 4px 0 0; font: 500 18px/1 var(--mono); font-variant-numeric: tabular-nums; }
 .ficha h3 { font: 500 12px/1 var(--sans); color: var(--ceniza); }
+.ficha__jornada { margin-left: .3em; color: var(--sangre); }
 .ficha__lista { display: grid; margin-top: -8px; }
 .ficha__lista li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hilo); }
 .ficha__lista li > span:last-child, .ficha__lista li > span:only-child { flex: 1; }
@@ -233,7 +224,7 @@
 @media (prefers-reduced-motion: reduce) {
   .trozo { animation: trozo-funde 200ms ease-out both; filter: none; }
   .trozo__papel { clip-path: none !important; }
-  .trozo:not(:first-child), .garras { display: none; }
+  .trozo:not(:first-child) { display: none; }
   @keyframes trozo-funde { to { opacity: 0; } }
   .ficha[open] { animation: none; }
   .partido:active, .escudo:active, .capa__accion:active { transform: none; }
@@ -281,7 +272,15 @@
 @keyframes tarjeta-entra { from { opacity: 0; transform: translateY(6px); } }
 .tarjeta.es-fav { box-shadow: inset 2px 0 0 var(--sangre); }
 .tarjeta__cuando { font-size: 12px; color: var(--ceniza); }
-.tarjeta__eq { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.tarjeta__eq { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; }
+/* cuántos puestos sube o baja un equipo con su último partido (tabla y resultados) */
+.mov { margin-left: 4px; font-size: 10px; font-weight: 600; letter-spacing: .02em; color: oklch(.78 .16 150); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mov--baja { color: var(--sangre); }
+.tarjeta__eq > .tarjeta__m { grid-column: 4; }
+.mov--tarjeta { margin: 0; font-size: 11px; color: var(--ceniza); }
+.mov--tarjeta > span[aria-hidden] { margin-right: 2px; }
+.mov--tarjeta:not(.mov--igual):not(.mov--baja) > span[aria-hidden] { color: oklch(.78 .16 150); }
+.mov--tarjeta.mov--baja > span[aria-hidden] { color: var(--sangre); }
 .tarjeta__eq img, .tarjeta__hueco { width: 24px; height: 24px; object-fit: contain; }
 .tarjeta__nombre { font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 32px; }
 .tarjeta__nombre:hover { text-decoration: underline; text-decoration-color: var(--sangre); text-underline-offset: 4px; }

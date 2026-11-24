@@ -334,7 +334,8 @@ export class SonidoService {
     gain.gain.setValueAtTime(vol, t + DURA_MUSICA - 2);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + DURA_MUSICA);
     src.connect(gain).connect(this.salida!);
-    src.start(t);
+    // La del menú arranca 0,4 s dentro: lo pidió Juan (24 nov 2026).
+    src.start(t, d === 'menu' ? 0.4 : 0);
     src.stop(t + DURA_MUSICA);
     // Al acabar no entra otra: la página se queda en silencio (la pista sigue apuntada para no repetirla).
     this.pista = { src, gain, deporte: d, inicio: t };

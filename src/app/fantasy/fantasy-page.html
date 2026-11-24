@@ -55,8 +55,13 @@
                 @if (sleeper.ligas().length > 1) {
                   <label class="sr-only" for="fx-ligas">Liga</label>
                   <select id="fx-ligas" class="fx__select" [value]="sleeper.ligaId()" (change)="cambiarLiga($event)">
-                    @for (l of sleeper.ligas(); track l.league_id) { <option [value]="l.league_id">{{ l.name }}</option> }
+                    @for (l of sleeper.ligas(); track l.league_id) { <option [value]="l.league_id">{{ l.name }}{{ l.league_id === sleeper.principal() ? ' ★' : '' }}</option> }
                   </select>
+                  @if (sleeper.ligaId(); as id) {
+                    <button type="button" class="fx__principal" [attr.aria-pressed]="id === sleeper.principal()" (click)="sleeper.hacerPrincipal(id)">
+                      <span aria-hidden="true">{{ id === sleeper.principal() ? '★' : '☆' }}</span>{{ id === sleeper.principal() ? 'Principal' : 'Hacer principal' }}
+                    </button>
+                  }
                 }
               </div>
               @if (sleeper.semanas().length > 1 && !sleeper.cargandoLiga()) {
