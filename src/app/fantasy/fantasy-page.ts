@@ -336,10 +336,6 @@ export class FantasyPage {
   protected leerNombre(e: Event): void {
     this.nombre.set((e.target as HTMLInputElement).value);
   }
-  protected cambiarLiga(e: Event): void {
-    void this.sleeper.elegirLiga((e.target as HTMLSelectElement).value);
-  }
-
   protected jugador(id: string): Jugador {
     return this.jugadores()[id] ?? { n: id.length <= 3 ? `Defensa ${id}` : 'Jugador desconocido', p: id.length <= 3 ? 'DEF' : '?', e: id.length <= 3 ? id : null, l: null };
   }

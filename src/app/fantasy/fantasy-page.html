@@ -50,19 +50,24 @@
             <p class="vacio">No tienes ligas de NFL en Sleeper esta temporada.</p>
           } @else if (sleeper.ligas().length) {
             <div class="fx__bloque">
+              @if (sleeper.ligas().length > 1) {
+                <!-- tus ligas, como tarjetas: tocar una la abre; la estrella la deja como la que se abre al entrar -->
+                <div class="fx__ligas" role="group" aria-label="Tus ligas">
+                  @for (l of sleeper.ligas(); track l.league_id) {
+                    <div class="fx__liga" [class.es-activa]="l.league_id === sleeper.ligaId()">
+                      <button type="button" class="fx__liga-abrir" [attr.aria-pressed]="l.league_id === sleeper.ligaId()" (click)="sleeper.elegirLiga(l.league_id)">
+                        @if (avatar(l.avatar); as a) { <img [src]="a" alt="" /> } @else { <span class="fx__inicial" aria-hidden="true">{{ l.name.charAt(0) }}</span> }
+                        <span><b>{{ l.name }}</b><small>{{ l.total_rosters }} equipos@if (l.league_id === sleeper.principal()) { · principal }</small></span>
+                      </button>
+                      <button type="button" class="fx__estrella" [attr.aria-pressed]="l.league_id === sleeper.principal()" [attr.aria-label]="(l.league_id === sleeper.principal() ? 'Quitar como principal: ' : 'Hacer principal: ') + l.name" [attr.title]="l.league_id === sleeper.principal() ? 'Es tu liga principal: se abre al entrar' : 'Hacer principal: se abrirá al entrar'" (click)="sleeper.hacerPrincipal(l.league_id)">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m8 1.8 1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z" /></svg>
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
               <div class="fx__liga-cab">
                 <h2 class="fx__h">{{ sleeper.liga()?.name }}</h2>
-                @if (sleeper.ligas().length > 1) {
-                  <label class="sr-only" for="fx-ligas">Liga</label>
-                  <select id="fx-ligas" class="fx__select" [value]="sleeper.ligaId()" (change)="cambiarLiga($event)">
-                    @for (l of sleeper.ligas(); track l.league_id) { <option [value]="l.league_id">{{ l.name }}{{ l.league_id === sleeper.principal() ? ' ★' : '' }}</option> }
-                  </select>
-                  @if (sleeper.ligaId(); as id) {
-                    <button type="button" class="fx__principal" [attr.aria-pressed]="id === sleeper.principal()" (click)="sleeper.hacerPrincipal(id)">
-                      <span aria-hidden="true">{{ id === sleeper.principal() ? '★' : '☆' }}</span>{{ id === sleeper.principal() ? 'Principal' : 'Hacer principal' }}
-                    </button>
-                  }
-                }
               </div>
               @if (sleeper.semanas().length > 1 && !sleeper.cargandoLiga()) {
                 <sh-paso-semana [semanas]="sleeper.semanas()" [elegida]="sleeper.semana()" [actual]="semana()" etiqueta="Semana de los matchups" (elegir)="sleeper.elegirSemana($event)" />

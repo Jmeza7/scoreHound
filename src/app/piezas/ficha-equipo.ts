@@ -102,7 +102,7 @@ export class FichaEquipoPieza {
     }
     return m;
   });
-  protected readonly diasCalendario = computed<DiaConPartidos[]>(() => [...this.porDia()].map(([clave, ps]) => ({ clave, n: ps.length, vivo: ps.some((p) => p.estado === 'en_juego') })));
+  protected readonly diasCalendario = computed<DiaConPartidos[]>(() => [...this.porDia()].map(([clave, ps]) => ({ clave, n: ps.length, vivo: ps.some((p) => p.estado === 'en_juego'), r: ps.filter((p) => p.estado === 'final').map((p) => this.resultado(p)).at(-1) })));
   /** Primero, su próximo partido; si no tiene, el último que jugó. */
   protected readonly diaElegido = linkedSignal<string, string | null>({
     source: () => this.id(),
