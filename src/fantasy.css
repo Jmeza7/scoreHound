@@ -445,6 +445,19 @@
 .hoy-pag__dia { cursor: grab; }
 .hoy-pag__dia.es-arrastre { cursor: grabbing; user-select: none; }
 .hoy-pag__dia.es-arrastre .hoy-pag__marca { pointer-events: none; }
+
+.hoy-pag__globo { position: fixed; z-index: 30; width: 210px; padding: 10px 12px; display: grid; gap: 6px; transform: translate(-50%, -100%); pointer-events: none;
+  background: var(--noche-1); border: 1px solid color-mix(in oklab, var(--tinte) 45%, var(--hilo-2)); border-radius: 12px; box-shadow: 0 14px 30px rgb(0 0 0 / .55);
+  animation: globo-entra 140ms var(--ease) both; }
+@keyframes globo-entra { from { opacity: 0; transform: translate(-50%, calc(-100% + 4px)); } }
+.hoy-pag__globo-cab { font-size: 11px; color: var(--ceniza); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hoy-pag__globo-cab img { display: inline-block; width: 12px; height: 12px; margin-right: 5px; object-fit: contain; vertical-align: -2px; }
+.hoy-pag__globo-eq { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
+.hoy-pag__globo-eq img { width: 18px; height: 18px; object-fit: contain; }
+.hoy-pag__globo-eq span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hoy-pag__globo-eq b { font: 500 14px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.hoy-pag__globo-eq.pierde { color: var(--ceniza); font-weight: 400; }
+@media (prefers-reduced-motion: reduce) { .hoy-pag__globo { animation: none; } }
 .hoy-pag__hora { position: absolute; bottom: 0; transform: translateX(-50%); font: 500 10px/1 var(--mono); color: var(--ceniza); }
 .hoy-pag__marca { position: absolute; top: calc(13px + var(--fila) * 12px); width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--tinte); box-shadow: 0 0 10px color-mix(in oklab, var(--tinte) 60%, transparent); transition: transform 160ms var(--ease); }
 .hoy-pag__marca:hover { transform: scale(1.5); }
