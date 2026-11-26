@@ -436,9 +436,15 @@
 .hoy-pag__punto { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--tinte); vertical-align: 1px; }
 .noche__filtro button small { margin-left: 6px; font: 500 11px/1 var(--mono); opacity: .7; }
 
-.hoy-pag__dia { padding: 30px 4px 6px; border-top: 1px solid var(--hilo); border-bottom: 1px solid var(--hilo); overflow: hidden; }
-.hoy-pag__pista { position: relative; height: calc(40px + var(--filas, 1) * 12px); margin: 0 18px; }
+.hoy-pag__dia { padding: 30px 0 6px; border-top: 1px solid var(--hilo); border-bottom: 1px solid var(--hilo); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--hilo-2) transparent;
+  /* los bordes se funden: se nota que sigue hacia los lados */
+  mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
+.hoy-pag__pista { --px-hora: 110px; position: relative; width: max(100%, calc(var(--horas, 6) * var(--px-hora))); height: calc(40px + var(--filas, 1) * 12px); margin: 0 40px; }
+@media (max-width: 639px) { .hoy-pag__pista { --px-hora: 72px; } }
 .hoy-pag__pista::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 1px; background: linear-gradient(90deg, transparent, var(--hilo-2) 6%, var(--hilo-2) 94%, transparent); }
+.hoy-pag__dia { cursor: grab; }
+.hoy-pag__dia.es-arrastre { cursor: grabbing; user-select: none; }
+.hoy-pag__dia.es-arrastre .hoy-pag__marca { pointer-events: none; }
 .hoy-pag__hora { position: absolute; bottom: 0; transform: translateX(-50%); font: 500 10px/1 var(--mono); color: var(--ceniza); }
 .hoy-pag__marca { position: absolute; top: calc(13px + var(--fila) * 12px); width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--tinte); box-shadow: 0 0 10px color-mix(in oklab, var(--tinte) 60%, transparent); transition: transform 160ms var(--ease); }
 .hoy-pag__marca:hover { transform: scale(1.5); }

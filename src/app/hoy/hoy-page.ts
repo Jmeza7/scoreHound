@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DatosStore } from '../datos/datos.store';
 import { DESPLAZAMIENTO, claveDia } from '../datos/agrupar';
@@ -36,11 +36,11 @@ const fHoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekd
       </header>
       @if (linea(); as ln) {
         <!-- el día de un vistazo: cada partido en su hora, del color de su deporte, y la raya de «ahora» -->
-        <div class="hoy-pag__dia" aria-hidden="true">
-          <div class="hoy-pag__pista" [style.--filas]="ln.filas">
+        <div class="hoy-pag__dia" #dia aria-hidden="true" [class.es-arrastre]="arrastrando()" (pointerdown)="empieza($event)" (pointermove)="mueve($event)" (pointerup)="suelta()" (pointerleave)="suelta()">
+          <div class="hoy-pag__pista" [style.--filas]="ln.filas" [style.--horas]="ln.horasTotal">
             @for (h of ln.horas; track h.x) { <span class="hoy-pag__hora" [style.left.%]="h.x">{{ h.txt }}</span> }
             @for (m of ln.marcas; track m.p.id) {
-              <a class="hoy-pag__marca" [attr.data-estado]="m.p.estado" [style.left.%]="m.x" [style.--fila]="m.fila" [style.--tinte]="tinte[deporte(m.p)]" [attr.title]="horaDe(m.p.inicio) + ' · ' + corto(m.p.local.equipo) + ' – ' + corto(m.p.visitante.equipo)" routerLink="/" [queryParams]="{ d: deporte(m.p), p: m.p.id }" tabindex="-1"></a>
+              <a class="hoy-pag__marca" draggable="false" [attr.data-estado]="m.p.estado" [style.left.%]="m.x" [style.--fila]="m.fila" [style.--tinte]="tinte[deporte(m.p)]" [attr.title]="horaDe(m.p.inicio) + ' · ' + corto(m.p.local.equipo) + ' – ' + corto(m.p.visitante.equipo)" routerLink="/" [queryParams]="{ d: deporte(m.p), p: m.p.id }" tabindex="-1"></a>
             }
             @if (ln.ahora !== null) { <span class="hoy-pag__ahora" [style.left.%]="ln.ahora"><b>Ahora</b></span> }
           </div>
@@ -174,19 +174,51 @@ export class HoyPage {
     const t0 = Math.floor(Math.min(...ts, ahora) / H) * H;
     const t1 = Math.max(Math.ceil(Math.max(...ts) / H) * H + 2 * H, t0 + 6 * H);
     const x = (t: number) => ((t - t0) / (t1 - t0)) * 100;
-    const paso = (t1 - t0) / H > 12 ? 3 : 2;
     const horas = [];
-    for (let t = t0; t <= t1; t += paso * H) horas.push({ x: x(t), txt: hora(new Date(t).toISOString()) });
+    for (let t = t0; t <= t1; t += H) horas.push({ x: x(t), txt: hora(new Date(t).toISOString()) });
     // Partidos a la misma hora (o casi): uno debajo de otro, hasta seis filas.
     const ocupadas: number[][] = [[], [], [], [], [], []];
     const marcas = ps.map((p, i) => {
       const xi = x(ts[i]);
-      const fila = Math.max(0, ocupadas.findIndex((f) => f.every((o) => Math.abs(o - xi) > 3.5)));
-      ocupadas[fila].push(xi);
+      // Con menos de 25 min entre dos, el segundo va debajo.
+      const fila = Math.max(0, ocupadas.findIndex((f) => f.every((o) => Math.abs(o - ts[i]) > 25 * 60_000)));
+      ocupadas[fila].push(ts[i]);
       return { p, x: xi, fila };
     });
-    return { horas, marcas, filas: Math.max(...marcas.map((m) => m.fila)) + 1, ahora: ahora >= t0 && ahora <= t1 ? x(ahora) : null };
+    return { horas, marcas, horasTotal: (t1 - t0) / H, filas: Math.max(...marcas.map((m) => m.fila)) + 1, ahora: ahora >= t0 && ahora <= t1 ? x(ahora) : null };
   });
+
+  /** La línea del día se desliza de lado: al cargar (y al cambiar de filtro), «ahora» queda a un tercio, con lo terminado a la izquierda. */
+  private readonly dia = viewChild<ElementRef<HTMLElement>>('dia');
+  private readonly centrar = effect(() => {
+    const el = this.dia()?.nativeElement;
+    const ln = this.linea();
+    this.filtro();
+    if (!el || !ln) return;
+    requestAnimationFrame(() => {
+      const pista = el.firstElementChild as HTMLElement;
+      // Sin «ahora» en la línea es que el día ya acabó: se ve el final.
+      const x = ((ln.ahora ?? 100) / 100) * pista.offsetWidth;
+      el.scrollLeft = Math.max(0, x - el.clientWidth / 3);
+    });
+  });
+
+  /** Con ratón, la línea también se arrastra; mientras se arrastra, los puntos no se pueden pulsar (no abre un partido sin querer). */
+  private arrastre: { x: number; s: number } | null = null;
+  protected readonly arrastrando = signal(false);
+  protected empieza(e: PointerEvent): void {
+    if (e.pointerType === 'mouse') this.arrastre = { x: e.clientX, s: (e.currentTarget as HTMLElement).scrollLeft };
+  }
+  protected mueve(e: PointerEvent): void {
+    if (!this.arrastre) return;
+    const dx = e.clientX - this.arrastre.x;
+    if (Math.abs(dx) > 4) this.arrastrando.set(true);
+    if (this.arrastrando()) (e.currentTarget as HTMLElement).scrollLeft = this.arrastre.s - dx;
+  }
+  protected suelta(): void {
+    this.arrastre = null;
+    setTimeout(() => this.arrastrando.set(false));
+  }
 
   /** «en 2 h 15 min», «en 20 min» o «empezando». */
   protected falta(p: Partido): string {
