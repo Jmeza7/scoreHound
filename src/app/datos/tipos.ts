@@ -112,6 +112,8 @@ export interface FilaClasificacion {
   equipo: string;
   valores: Record<string, string | number>;
   zona: '' | 'top' | 'mid' | 'conf' | 'rel';
+  /** El puesto que tenía antes de su último partido y ese partido (scripts/sync/movimientos.mjs). */
+  mov?: { antes: number; partido: string };
 }
 
 export interface Clasificacion {

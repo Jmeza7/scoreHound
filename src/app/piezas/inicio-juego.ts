@@ -71,6 +71,13 @@ const DURACION_SALIDA = 340;
             } @else {
               <h2 class="noche__h" id="noche-h">{{ n.titulo }}</h2>
             }
+            @if (n.deportes.length > 1) {
+              <div class="noche__filtro" role="group" aria-label="Filtrar por deporte">
+                @for (d of ['todos'].concat(n.deportes); track d) {
+                  <button type="button" [attr.aria-pressed]="n.filtro === d" [attr.data-deporte]="d" (click)="$event.stopPropagation(); filtro.set($any(d))">{{ nombreDeporte[d] }}</button>
+                }
+              </div>
+            }
             <small class="noche__n">{{ n.partidos.length }} {{ n.partidos.length === 1 ? 'resultado' : 'resultados' }} · {{ n.horas }}</small>
           </div>
           <ul class="noche__lista" role="list">
@@ -134,17 +141,23 @@ export class InicioJuego {
     if (!lista.length) return null;
     // Reparto por deportes: lo más importante de cada uno primero y luego el resto, por turnos, hasta 10. Así una
     // noche cargada de NBA no deja fuera la jornada de LaLiga ni el domingo de la NFL.
+    const deportes = (['futbol', 'nba', 'nfl', 'lol'] as const).filter((d) => lista.some((p) => INFO_LIGA[p.liga].deporte === d));
+    const filtro = deportes.includes(this.filtro() as never) ? this.filtro() : 'todos';
     const orden = (a: Partido, b: Partido) => (b.importancia?.puntos ?? 0) - (a.importancia?.puntos ?? 0) || b.inicio.localeCompare(a.inicio);
     const grupos = new Map<string, Partido[]>();
     for (const p of [...lista].sort(orden)) grupos.set(INFO_LIGA[p.liga].deporte, [...(grupos.get(INFO_LIGA[p.liga].deporte) ?? []), p]);
     const colas = [...grupos.values()].sort((x, y) => orden(x[0], y[0]));
     const repartido: Partido[] = [];
     while (repartido.length < 10 && colas.some((c) => c.length)) for (const c of colas) if (c.length && repartido.length < 10) repartido.push(c.shift()!);
-    lista = repartido;
+    // Con un deporte elegido en las pestañas, solo los suyos (también hasta 10).
+    lista = filtro === 'todos' ? repartido : lista.filter((p) => INFO_LIGA[p.liga].deporte === filtro).sort(orden).slice(0, 10);
     const h = Number(new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: 'numeric', hourCycle: 'h23' }).format(ahora));
     const noche = finales(14).length > 0;
-    return { titulo: h >= 5 && h < 14 && noche ? 'Mientras dormías' : 'Lo último', horas: noche ? 'últimas 14 h' : 'últimas 48 h', partidos: lista };
+    return { titulo: h >= 5 && h < 14 && noche ? 'Mientras dormías' : 'Lo último', horas: noche ? 'últimas 14 h' : 'últimas 48 h', partidos: lista, deportes, filtro };
   });
+  /** La pestaña elegida encima de «Lo último»: todos los deportes o uno. */
+  protected readonly filtro = signal<'todos' | 'futbol' | 'nba' | 'nfl' | 'lol'>('todos');
+  protected readonly nombreDeporte: Record<string, string> = { todos: 'Todos', futbol: 'Fútbol', nba: 'NBA', nfl: 'NFL', lol: 'LoL' };
   protected deporteDe(p: Partido): string {
     return INFO_LIGA[p.liga].deporte;
   }
