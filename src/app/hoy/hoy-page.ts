@@ -9,6 +9,7 @@ import { Pie } from '../piezas/pie';
 
 const DEPORTES_HOY = ['futbol', 'nba', 'nfl', 'lol'] as const;
 const NOMBRE: Record<string, string> = { todos: 'Todos', futbol: 'Fútbol', nba: 'NBA', nfl: 'NFL', lol: 'LoL' };
+const TINTE: Record<string, string> = { futbol: '#fd4610', nba: '#f0a019', nfl: '#ee4559', lol: '#c79b3b' };
 const fHoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long', day: 'numeric', month: 'long' });
 
 /**
@@ -24,10 +25,26 @@ const fHoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekd
   template: `
     <sh-barra />
     <section class="fx hoy-pag" aria-labelledby="hoy-h">
-      <div class="fx__bloque">
-        <h1 id="hoy-h" class="fx__titulo">Hoy</h1>
-        <p class="fx__nota hoy-pag__fecha">{{ fecha() }} · {{ todos().length }} {{ todos().length === 1 ? 'partido' : 'partidos' }}</p>
-      </div>
+      <header class="hoy-pag__cab">
+        <!-- la o de «Hoy» es un ojo del sabueso, como en «Lo último» del menú -->
+        <h1 id="hoy-h" class="hoy-pag__h"><span class="sr-only">Hoy</span><span aria-hidden="true">H<svg class="noche__o noche__o--d" viewBox="0 0 40 24"><path class="noche__o-iris" d="M38 3 L2 19 Q9 23.5 20 22 Q33 20 38 3 Z" /><path class="noche__o-pupila" d="M19 10 Q22.5 14.5 18.5 19" /></svg>y</span></h1>
+        <div class="hoy-pag__datos">
+          <p class="hoy-pag__fecha">{{ fecha() }}</p>
+          <p class="hoy-pag__frase">{{ frase() }}</p>
+        </div>
+      </header>
+      @if (linea(); as ln) {
+        <!-- el día de un vistazo: cada partido en su hora, del color de su deporte, y la raya de «ahora» -->
+        <div class="hoy-pag__dia" aria-hidden="true">
+          <div class="hoy-pag__pista">
+            @for (h of ln.horas; track h.x) { <span class="hoy-pag__hora" [style.left.%]="h.x">{{ h.txt }}</span> }
+            @for (m of ln.marcas; track m.p.id) {
+              <a class="hoy-pag__marca" [attr.data-estado]="m.p.estado" [style.left.%]="m.x" [style.--fila]="m.fila" [style.--tinte]="tinte[deporte(m.p)]" [attr.title]="hora(m.p.inicio) + ' · ' + corto(m.p.local.equipo) + ' – ' + corto(m.p.visitante.equipo)" routerLink="/" [queryParams]="{ d: deporte(m.p), p: m.p.id }" tabindex="-1"></a>
+            }
+            @if (ln.ahora !== null) { <span class="hoy-pag__ahora" [style.left.%]="ln.ahora"><b>Ahora</b></span> }
+          </div>
+        </div>
+      }
       @if (deportes().length > 1) {
         <div class="noche__filtro hoy-pag__filtro" role="group" aria-label="Filtrar por deporte">
           @for (d of ['todos'].concat(deportes()); track d) {
@@ -40,12 +57,12 @@ const fHoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekd
       }
       @for (b of bloques(); track b.titulo) {
         <section class="hoy-pag__bloque" [attr.aria-label]="b.titulo">
-          <h2 class="fx__h" [class.vivo]="b.vivo">{{ b.titulo }} <span>{{ b.partidos.length }}</span></h2>
+          <h2 class="fx__h hoy-pag__bh">{{ b.titulo }} <span>{{ b.partidos.length }} · {{ b.sub }}</span></h2>
           <ul class="tarjetas">
             @for (p of b.partidos; track p.id; let i = $index) {
-              <li class="tarjeta hoy-pag__tarjeta" [style.--i]="i">
+              <li class="tarjeta hoy-pag__tarjeta" [style.--i]="i" [style.--tinte]="tinte[deporte(p)]" [attr.data-estado]="p.estado" [class.es-proximo]="p.id === proximo()?.id">
                 <a class="hoy-pag__enlace" routerLink="/" [queryParams]="{ d: deporte(p), p: p.id }" [attr.aria-label]="resumen(p)">
-                  <p class="tarjeta__cuando" [class.vivo]="p.estado === 'en_juego'"><img [src]="info[p.liga].logo" alt="" />{{ info[p.liga].corto }} · {{ cuando(p) }}</p>
+                  <p class="tarjeta__cuando" [class.vivo]="p.estado === 'en_juego'"><img [src]="info[p.liga].logo" alt="" />{{ info[p.liga].corto }} · {{ cuando(p) }}@if (p.id === proximo()?.id) { <b class="hoy-pag__pronto">{{ falta(p) }}</b> }</p>
                   @for (l of lados; track l) {
                     <div class="tarjeta__eq">
                       @if (equipo(p[l].equipo)?.escudo; as e) { <img [src]="e" alt="" /> } @else { <span class="tarjeta__hueco"></span> }
@@ -59,7 +76,7 @@ const fHoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekd
           </ul>
         </section>
       } @empty {
-        @if (store.carga() === 'listo') { <p class="vacio">Hoy no se juega nada{{ filtro() === 'todos' ? '' : ' de ' + nombre[filtro()] }}. El sabueso descansa.</p> }
+        @if (store.carga() === 'listo') { <p class="vacio">Hoy no se juega nada{{ filtro() === 'todos' ? '' : ' de ' + nombre[filtro()] }}. El sabueso aprovecha para dormir la siesta.</p> }
       }
     </section>
     <sh-pie />
@@ -70,6 +87,8 @@ export class HoyPage {
   private readonly reloj = inject(Reloj);
   protected readonly info = INFO_LIGA;
   protected readonly nombre = NOMBRE;
+  protected readonly tinte = TINTE;
+  protected readonly hora = hora;
   protected readonly lados = ['local', 'visitante'] as const;
   protected readonly filtro = signal<'todos' | Deporte>('todos');
 
@@ -97,11 +116,62 @@ export class HoyPage {
     const f = this.filtro();
     const ps = this.todos().filter((p) => f === 'todos' || this.deporte(p) === f);
     return [
-      { titulo: 'En juego', vivo: true, partidos: ps.filter((p) => p.estado === 'en_juego') },
-      { titulo: 'Por jugar', vivo: false, partidos: ps.filter((p) => p.estado === 'programado') },
-      { titulo: 'Terminados', vivo: false, partidos: ps.filter((p) => p.estado === 'final').reverse() },
+      { titulo: 'En juego', sub: 'el sabueso no parpadea', partidos: ps.filter((p) => p.estado === 'en_juego') },
+      { titulo: 'Por jugar', sub: 'lo que viene', partidos: ps.filter((p) => p.estado === 'programado') },
+      { titulo: 'Terminados', sub: 'ya rastreados', partidos: ps.filter((p) => p.estado === 'final').reverse() },
     ].filter((b) => b.partidos.length);
   });
+  private readonly visibles = computed(() => this.todos().filter((p) => this.filtro() === 'todos' || this.deporte(p) === this.filtro()));
+  /** El siguiente que empieza (lleva «en 2 h 15 min»). */
+  protected readonly proximo = computed(() => this.visibles().find((p) => p.estado === 'programado') ?? null);
+
+  /** Una frase con lo que hay, con algo de humor (como el resto de scoreHound). */
+  protected readonly frase = computed(() => {
+    const ps = this.visibles();
+    const vivos = ps.filter((p) => p.estado === 'en_juego').length;
+    const quedan = ps.filter((p) => p.estado === 'programado').length;
+    const sig = this.proximo();
+    if (!ps.length) return 'Día de descanso: el sabueso no encuentra rastro de partidos.';
+    if (vivos) return `${vivos} ${vivos === 1 ? 'partido en juego' : 'partidos en juego'} ahora mismo${quedan ? ` y ${quedan} por llegar` : ''}. El sabueso no parpadea.`;
+    if (sig) return `${ps.length} ${ps.length === 1 ? 'partido' : 'partidos'} en el radar. El primero, ${this.corto(sig.local.equipo)} – ${this.corto(sig.visitante.equipo)}, ${this.falta(sig)}.`;
+    return `Todo terminado por hoy: ${ps.length} ${ps.length === 1 ? 'resultado rastreado' : 'resultados rastreados'}. El sabueso ya puede dormir.`;
+  });
+
+  /** La línea del día: de la primera hora con partido a la última (más lo que dura), al menos 6 h. */
+  protected readonly linea = computed(() => {
+    const ps = this.visibles();
+    if (!ps.length) return null;
+    const H = 3_600_000;
+    const ts = ps.map((p) => Date.parse(p.inicio));
+    const ahora = this.reloj.ahora();
+    // Si aún no ha empezado nada, la línea arranca ahora: se ve cuánto falta.
+    const t0 = Math.floor(Math.min(...ts, ahora) / H) * H;
+    const t1 = Math.max(Math.ceil(Math.max(...ts) / H) * H + 2 * H, t0 + 6 * H);
+    const x = (t: number) => ((t - t0) / (t1 - t0)) * 100;
+    const paso = (t1 - t0) / H > 12 ? 3 : 2;
+    const horas = [];
+    for (let t = t0; t <= t1; t += paso * H) horas.push({ x: x(t), txt: hora(new Date(t).toISOString()) });
+    // Partidos a la misma hora (o casi): uno debajo de otro, hasta tres filas.
+    const ocupadas: number[][] = [[], [], []];
+    const marcas = ps.map((p, i) => {
+      const xi = x(ts[i]);
+      const fila = Math.max(0, ocupadas.findIndex((f) => f.every((o) => Math.abs(o - xi) > 2.5)));
+      ocupadas[fila].push(xi);
+      return { p, x: xi, fila };
+    });
+    return { horas, marcas, ahora: ahora >= t0 && ahora <= t1 ? x(ahora) : null };
+  });
+
+  /** «en 2 h 15 min», «en 20 min» o «empezando». */
+  protected falta(p: Partido): string {
+    const min = Math.round((Date.parse(p.inicio) - this.reloj.ahora()) / 60_000);
+    if (min <= 0) return 'empezando';
+    const h = Math.floor(min / 60);
+    return `en ${h ? `${h} h ` : ''}${min % 60 ? `${min % 60} min` : ''}`.trim().replace(/ /g, ' ');
+  }
+  protected corto(id: string): string {
+    return this.equipo(id)?.corto ?? '?';
+  }
 
   protected deporte(p: Partido): Deporte {
     return INFO_LIGA[p.liga].deporte;
