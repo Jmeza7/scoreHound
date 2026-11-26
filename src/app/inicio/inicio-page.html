@@ -597,17 +597,18 @@
     }
     <div class="capa__tinte" aria-hidden="true"></div>
     <!-- escudo · marcador · escudo: el resultado en grande en el centro (el texto accesible va en .capa__marcador) -->
-    <div class="capa__escudos" aria-hidden="true">
-      @if (escudo(e.partido.local.equipo); as s) { <img class="capa__escudo capa__escudo--l" [src]="s" alt="" /> }
+    <!-- los escudos y los nombres abren la ficha de cada equipo (en el móvil no se notaba que se podía) -->
+    <div class="capa__escudos">
+      @if (escudo(e.partido.local.equipo); as s) { <img class="capa__escudo capa__escudo--l" [src]="s" [attr.alt]="copia ? '' : 'Ficha de ' + nombreEquipo(store.equipo(e.partido.local.equipo))" [attr.role]="copia ? null : 'button'" [attr.tabindex]="copia ? null : 0" (click)="abrirEquipo(e.partido.local.equipo)" (keydown.enter)="abrirEquipo(e.partido.local.equipo)" /> }
       @if (e.partido.estado !== 'programado') {
         <!-- el luminoso: números de marcador de pabellón, el que pierde apagado, y arriba el estado con los ojos del sabueso -->
-        <div class="capa__tanteo" [class.capa__tanteo--vivo]="e.partido.estado === 'en_juego'">
+        <div class="capa__tanteo" [class.capa__tanteo--vivo]="e.partido.estado === 'en_juego'" aria-hidden="true">
           <span class="capa__estado">{{ e.partido.estado === 'en_juego' ? 'En juego' : e.partido.estado === 'final' ? 'Final' : e.partido.estado === 'aplazado' ? 'Aplazado' : 'Cancelado' }}<span class="capa__ojos"><i></i><i></i></span></span>
-          <span class="capa__lado" [class.capa__lado--pierde]="pierdeLado(e.partido, 'local')"><sh-cifra [valor]="e.partido.local.marcador" [decimales]="0" /><small>{{ corto(e.partido.local.equipo) }}</small></span>
-          <span class="capa__lado" [class.capa__lado--pierde]="pierdeLado(e.partido, 'visitante')"><sh-cifra [valor]="e.partido.visitante.marcador" [decimales]="0" /><small>{{ corto(e.partido.visitante.equipo) }}</small></span>
+          <span class="capa__lado" [class.capa__lado--pierde]="pierdeLado(e.partido, 'local')"><sh-cifra [valor]="e.partido.local.marcador" [decimales]="0" /><small class="capa__nombre" (click)="abrirEquipo(e.partido.local.equipo)">{{ corto(e.partido.local.equipo) }}</small></span>
+          <span class="capa__lado" [class.capa__lado--pierde]="pierdeLado(e.partido, 'visitante')"><sh-cifra [valor]="e.partido.visitante.marcador" [decimales]="0" /><small class="capa__nombre" (click)="abrirEquipo(e.partido.visitante.equipo)">{{ corto(e.partido.visitante.equipo) }}</small></span>
         </div>
       }
-      @if (escudo(e.partido.visitante.equipo); as s) { <img class="capa__escudo capa__escudo--v" [src]="s" alt="" /> }
+      @if (escudo(e.partido.visitante.equipo); as s) { <img class="capa__escudo capa__escudo--v" [src]="s" [attr.alt]="copia ? '' : 'Ficha de ' + nombreEquipo(store.equipo(e.partido.visitante.equipo))" [attr.role]="copia ? null : 'button'" [attr.tabindex]="copia ? null : 0" (click)="abrirEquipo(e.partido.visitante.equipo)" (keydown.enter)="abrirEquipo(e.partido.visitante.equipo)" /> }
     </div>
     @if (e.credito && !copia) { <p class="capa__credito">{{ e.credito }}</p> }
     <div class="capa__luz" aria-hidden="true"></div>

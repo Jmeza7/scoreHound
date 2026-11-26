@@ -196,6 +196,7 @@
 .ficha__lista li > span:not(.forma) { flex: 1; min-width: 0; }
 .ficha__lista time { white-space: nowrap; text-align: right; }
 .ficha__lista time small { display: block; text-align: right; font-size: 11px; color: var(--ceniza); }
+.ficha__lado { justify-self: start; }
 .ficha .ficha__comps { justify-content: flex-start; margin: 0; }
 .ficha__comps img { display: inline-block; width: 14px; height: 14px; margin-right: 6px; object-fit: contain; vertical-align: -2px; }
 .ficha__jornada { margin-left: .3em; color: var(--sangre); }
@@ -990,6 +991,13 @@ html.vt-partido::view-transition-old(root), html.vt-partido::view-transition-new
 .capa--foto .capa__escudos:has(.capa__tanteo) img { width: clamp(64px, 6.5vw, 108px); }
 .capa__escudos:has(.capa__tanteo), .capa--foto .capa__escudos:has(.capa__tanteo) { gap: clamp(24px, 4vw, 72px); }
 .capa__lado { display: grid; justify-items: center; gap: .2em; transition: color 300ms var(--ease); }
+/* escudos y nombres del escenario: abren la ficha del equipo */
+.capa__escudo[role="button"] { cursor: pointer; transition: transform 200ms var(--ease), filter 200ms var(--ease); }
+.capa__escudo[role="button"]:hover { transform: scale(1.06); filter: drop-shadow(0 0 18px rgb(255 255 255 / .18)); }
+.capa__escudo[role="button"]:active { transform: scale(.96); }
+.capa__escudo[role="button"]:focus-visible { outline: 2px solid var(--foco); outline-offset: 6px; border-radius: 12px; }
+.capa__nombre { cursor: pointer; text-decoration: underline dotted rgb(255 255 255 / .35); text-underline-offset: 4px; }
+.capa__nombre:hover { color: var(--marfil); }
 .capa__lado small { font: 800 clamp(12px, 1.2vw, 20px)/1 "Big Shoulders Display", var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ceniza); text-shadow: 0 2px 10px rgb(0 0 0 / .8); }
 .capa__lado--pierde { color: rgb(236 233 226 / .38); }
 .capa__estado { grid-column: 1 / -1; justify-self: center; display: grid; justify-items: center; gap: 13px; margin-bottom: calc(var(--tanteo) * .36); font: 800 clamp(12px, 1.15vw, 19px)/1 "Big Shoulders Display", var(--sans); letter-spacing: .3em; text-indent: .3em; text-transform: uppercase; color: #ff783c; text-shadow: 0 2px 12px rgb(0 0 0 / .8); }
