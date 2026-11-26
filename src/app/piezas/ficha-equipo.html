@@ -150,23 +150,42 @@
           }
         }
         @case ('partidos') {
-          <sh-calendario [dias]="diasCalendario()" [elegido]="diaElegido()" [marcarNumero]="false" [desplazamiento]="desplazamiento()" [etiqueta]="'Días en que juega ' + e.nombre" (elegir)="diaElegido.set($event)" />
-          @if (diaElegido(); as d) {
-            <h3>{{ tituloDia(d) }}@if (jornadas().get(partidosDelDia()[0]?.id ?? ''); as j) { <span class="ficha__jornada">· {{ j }}</span> }</h3>
+          @if (pendientes().length > 1) {
+            <button type="button" class="ficha__todos" [attr.aria-pressed]="verTodos()" (click)="verTodos.set(!verTodos())">{{ verTodos() ? 'Volver al calendario' : 'Ver todos los que quedan (' + pendientes().length + ')' }}</button>
+          }
+          @if (verTodos()) {
+            <!-- todos los partidos que le quedan, en una lista: sin ir día a día por el calendario -->
+            <h3>Le quedan {{ pendientes().length }} partidos</h3>
             <ul class="ficha__lista">
-              @for (p of partidosDelDia(); track p.id) {
+              @for (p of pendientes(); track p.id) {
                 <li>
-                  @if (p.estado === 'final') { <span class="forma" [attr.data-r]="resultado(p)">{{ resultado(p) === 'v' ? 'G' : resultado(p) === 'd' ? 'P' : 'E' }}</span> }
                   <span>
-                    {{ corto(p.local.equipo) }}@if (p.estado === 'final' || p.estado === 'en_juego') { {{ ' ' + p.local.marcador }}-{{ p.visitante.marcador }} } @else { {{ ' contra ' }} }{{ corto(p.visitante.equipo) }}
-                    <small>{{ info[p.liga].nombre }}@if (p.sede) { , {{ p.sede }} }</small>
+                    {{ corto(p.local.equipo) }}{{ ' contra ' }}{{ corto(p.visitante.equipo) }}
+                    <small>{{ info[p.liga].nombre }}@if (jornadas().get(p.id); as j) { · {{ j }} }</small>
                   </span>
-                  <time [attr.datetime]="p.inicio">{{ p.estado === 'en_juego' ? (p.detalle ?? 'En juego') : hora(p.inicio) }}</time>
+                  <time [attr.datetime]="p.inicio">{{ dia(p.inicio) }}<small>{{ hora(p.inicio) }}</small></time>
                 </li>
               }
             </ul>
           } @else {
-            <p class="vacio">Sin partidos en estas semanas.</p>
+            <sh-calendario [dias]="diasCalendario()" [elegido]="diaElegido()" [marcarNumero]="false" [desplazamiento]="desplazamiento()" [etiqueta]="'Días en que juega ' + e.nombre" (elegir)="diaElegido.set($event)" />
+            @if (diaElegido(); as d) {
+              <h3>{{ tituloDia(d) }}@if (jornadas().get(partidosDelDia()[0]?.id ?? ''); as j) { <span class="ficha__jornada">· {{ j }}</span> }</h3>
+              <ul class="ficha__lista">
+                @for (p of partidosDelDia(); track p.id) {
+                  <li>
+                    @if (p.estado === 'final') { <span class="forma" [attr.data-r]="resultado(p)">{{ resultado(p) === 'v' ? 'G' : resultado(p) === 'd' ? 'P' : 'E' }}</span> }
+                    <span>
+                      {{ corto(p.local.equipo) }}@if (p.estado === 'final' || p.estado === 'en_juego') { {{ ' ' + p.local.marcador }}-{{ p.visitante.marcador }} } @else { {{ ' contra ' }} }{{ corto(p.visitante.equipo) }}
+                      <small>{{ info[p.liga].nombre }}@if (p.sede) { , {{ p.sede }} }</small>
+                    </span>
+                    <time [attr.datetime]="p.inicio">{{ p.estado === 'en_juego' ? (p.detalle ?? 'En juego') : hora(p.inicio) }}</time>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="vacio">Sin partidos en estas semanas.</p>
+            }
           }
           @if (recientes().length) {
             <h3>Forma</h3>
