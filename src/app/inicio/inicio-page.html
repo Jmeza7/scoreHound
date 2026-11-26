@@ -144,8 +144,8 @@
       <div class="partidos-dia__nav">
         @if (conJornadas()) {
           <div class="segmento" role="tablist" aria-label="Cómo ver los partidos" (keydown)="teclas($event, 2, modos.indexOf(modoLista()), irModo)">
-            <button type="button" role="tab" [attr.aria-selected]="modoLista() === 'dia'" [tabIndex]="modoLista() === 'dia' ? 0 : -1" aria-controls="lp-lista" (click)="modoLista.set('dia')">Por día</button>
-            <button type="button" role="tab" [attr.aria-selected]="modoLista() === 'jornada'" [tabIndex]="modoLista() === 'jornada' ? 0 : -1" aria-controls="lp-lista" (click)="modoLista.set('jornada')">{{ deporte() === 'nfl' || deporte() === 'lol' ? 'Por semana' : 'Por jornada' }}</button>
+            <button type="button" role="tab" [attr.aria-selected]="modoLista() === 'dia'" [tabIndex]="modoLista() === 'dia' ? 0 : -1" aria-controls="lp-lista" (click)="cambiarModo('dia')">Por día</button>
+            <button type="button" role="tab" [attr.aria-selected]="modoLista() === 'jornada'" [tabIndex]="modoLista() === 'jornada' ? 0 : -1" aria-controls="lp-lista" (click)="cambiarModo('jornada')">{{ deporte() === 'nfl' || deporte() === 'lol' ? 'Por semana' : 'Por jornada' }}</button>
           </div>
         }
         @if (modoLista() === 'jornada' && conJornadas()) {
