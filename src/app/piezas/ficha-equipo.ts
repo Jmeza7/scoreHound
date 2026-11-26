@@ -115,14 +115,27 @@ export class FichaEquipoPieza {
   /** Lo que le queda por jugar (con lo que está en juego), en orden: «Ver todos los que quedan». */
   protected readonly pendientes = computed(() => this.suyos().filter((p) => p.estado === 'programado' || p.estado === 'en_juego').sort((a, b) => a.inicio.localeCompare(b.inicio)));
   protected readonly verTodos = linkedSignal({ source: () => this.id(), computation: () => false });
-  /** Las competiciones que le quedan (en «Ver todos»), con cuántos partidos, y la elegida en sus pestañas. */
+  /** Lo ya jugado, lo último arriba. */
+  protected readonly jugados = computed(() => this.suyos().filter((p) => p.estado === 'final').sort((a, b) => b.inicio.localeCompare(a.inicio)));
+  /** «Ver todos»: lo que queda o lo jugado, y sus pestañas por competición (con cuántos partidos). */
+  protected readonly lado = linkedSignal<string, 'quedan' | 'jugados'>({ source: () => this.id(), computation: () => 'quedan' });
+  protected readonly listaTodos = computed(() => (this.lado() === 'quedan' ? this.pendientes() : this.jugados()));
   protected readonly competiciones = computed(() => {
     const n = new Map<LigaSlug, number>();
-    for (const p of this.pendientes()) n.set(p.liga, (n.get(p.liga) ?? 0) + 1);
-    return [...n].map(([liga, c]) => ({ liga, n: c }));
+    for (const p of this.listaTodos()) n.set(p.liga, (n.get(p.liga) ?? 0) + 1);
+    return [...n].map(([liga, c]) => ({ liga, n: c })).sort((a, b) => b.n - a.n);
   });
   protected readonly comp = linkedSignal<string, LigaSlug | 'todas'>({ source: () => this.id(), computation: () => 'todas' });
-  protected readonly pendientesVista = computed(() => (this.comp() === 'todas' ? this.pendientes() : this.pendientes().filter((p) => p.liga === this.comp())));
+  /** La competición elegida, si existe en la lista que se ve (al pasar a «Jugados» puede no estar). */
+  protected readonly compVista = computed(() => (this.competiciones().some((c) => c.liga === this.comp()) ? this.comp() : 'todas'));
+  protected readonly listaVista = computed(() => (this.compVista() === 'todas' ? this.listaTodos() : this.listaTodos().filter((p) => p.liga === this.compVista())));
+  protected readonly tituloTodos = computed(() => {
+    const n = this.listaVista().length;
+    const c = this.compVista();
+    const de = c === 'todas' ? '' : ` de ${INFO_LIGA[c].nombre}`;
+    if (this.lado() === 'jugados') return `${n === 1 ? 'Ha jugado 1 partido' : `Ha jugado ${n} partidos`}${de}`;
+    return `${n === 1 ? 'Le queda 1 partido' : `Le quedan ${n} partidos`}${de}`;
+  });
   protected readonly partidosDelDia = computed(() => {
     const d = this.diaElegido();
     return (d ? this.porDia().get(d) : null) ?? [];
