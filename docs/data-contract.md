@@ -76,7 +76,7 @@ Ventana: 14 días atrás y 21 adelante desde el día del sync.
 {
   "liga": "laliga", "temporada": "2026-27", "actualizadoEn": "…",
   "columnas": [ { "clave": "pj", "etiqueta": "PJ", "titulo": "Partidos jugados" } ],
-  "grupos": [ { "nombre": "", "filas": [ { "pos": 1, "equipo": "futbol:83", "valores": { "pj": 12, "pts": 33 }, "zona": "top" } ] } ],
+  "grupos": [ { "nombre": "", "filas": [ { "pos": 1, "equipo": "futbol:83", "valores": { "pj": 12, "pts": 33 }, "zona": "top", "mov": { "antes": 3, "partido": "futbol:740123" } } ] } ],
   "leyenda": [ { "zona": "top", "etiqueta": "Champions League" } ]
 }
 ```
@@ -90,6 +90,8 @@ Ventana: 14 días atrás y 21 adelante desde el día del sync.
 | NBA | v d pct dif | Conferencia Este / Oeste | 1-6 top, 7-10 mid |
 
 `pct`, `dg` y `dif` llegan como texto tal cual los da ESPN (`".889"`, `"+35"`, `"-"`); el resto, números. Un valor ausente es `null`.
+
+- `mov` (opcional, no en LoL): el puesto que tenía el equipo en el sync anterior a su último partido y el id de ese partido. Lo escribe `scripts/sync/movimientos.mjs` comparando con la tabla anterior: si le cambian los partidos jugados, se renueva; si no, se conserva.
 
 ## `public/data/ligas/<liga>/lideres.json`
 Los líderes de la temporada (`scripts/sync/lideres.mjs`). Es un extra: si ESPN falla, se conserva el archivo anterior y la liga no se marca como caída.

@@ -6,6 +6,7 @@
 // se conserva el último dato bueno y estado.json lo marca como desactualizado.
 //
 // Uso: node scripts/sync/index.mjs [--salida public/data]
+import { conMovimientos } from './movimientos.mjs';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -288,6 +289,7 @@ async function main() {
       } catch (e) {
         console.error(`aviso ${liga.slug}: sin vídeos (${e?.message ?? e})`);
       }
+      conMovimientos(clasificacion, await leeJson(join(SALIDA, 'ligas', liga.slug, 'clasificacion.json')), calendario.partidos);
       validaClasificacion(clasificacion);
       validaCalendario(calendario);
 

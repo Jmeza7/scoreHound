@@ -150,6 +150,11 @@ html:has(.juego[open]) { overflow: hidden; }
 .noche { width: min(1080px, 100%); display: grid; gap: 10px; z-index: 1; }
 .noche__cab { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: 14px; row-gap: 4px; }
 .noche__h { margin: 0; font: 400 clamp(30px, 4.4vw, 44px)/1 var(--serif); letter-spacing: -.01em; color: var(--marfil); }
+.noche__filtro { flex-basis: 100%; display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; margin: 6px 0 2px; }
+.noche__filtro button { height: 30px; padding: 0 12px; border-radius: 999px; font: 500 12px/1 var(--sans); color: var(--marfil-2); background: rgb(255 255 255 / .04); border: 1px solid var(--hilo); transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease); }
+.noche__filtro button:hover { color: var(--marfil); border-color: var(--hilo-2); }
+.noche__filtro button[aria-pressed="true"] { color: var(--noche); background: var(--foco); border-color: var(--foco); }
+.noche__filtro button:active { transform: scale(.96); }
 .noche__n { flex-basis: 100%; text-align: center; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ceniza); }
 /* «Lo último»: cada o es un ojo del logo: rasgado, con el borde de arriba recto como la ceja, naranja encendido
    y la pupila en rendija. Brillan como en la intro y parpadean de vez en cuando, los dos a la vez. */

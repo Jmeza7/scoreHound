@@ -30,6 +30,10 @@ const plano = (t: string) => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').t
       </div>
       <div class="barra__fin">
         <span class="barra__estado" role="status">{{ store.carga() === 'error' ? 'Sin conexión con los datos' : actualizado() }}</span>
+        <a class="barra__fantasy barra__hoy" routerLink="/hoy" routerLinkActive="es-activa" #hoy="routerLinkActive" [attr.aria-current]="hoy.isActive ? 'page' : null" aria-label="Hoy: todo lo que se juega hoy">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2.5" /><path d="M3 8.5h14M7 2.5v4M13 2.5v4" /></svg><span>Hoy</span>
+          @if (store.enJuego().length) { <i class="barra__vivo" aria-hidden="true"></i> }
+        </a>
         <a class="barra__fantasy" routerLink="/fantasy" routerLinkActive="es-activa" #fx="routerLinkActive" [attr.aria-current]="fx.isActive ? 'page' : null" aria-label="Fantasy">
           <img src="img/sleeper/robot.png" alt="" /><span>Fantasy</span>
         </a>
