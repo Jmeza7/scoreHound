@@ -1086,9 +1086,15 @@ sh-cuadro-lol { display: block; min-width: 0; max-width: 100%; }
 .partidos-dia__lado { margin-bottom: 8px; font: 600 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ceniza); }
 .partidos-dia__col--jugados .partidos-dia__lado { color: var(--sangre-txt); }
 .partidos-dia__col .jornada__h { font-size: 22px; }
+/* en el móvil, los resultados primero (Juan, 26 nov 2026): el selector de día o jornada, lo jugado, el calendario o
+   las jornadas, y lo que queda por jugar */
 @media (max-width: 1023px) {
-  .partidos-dia { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nav" "proximos" "jugados"; }
-  .partidos-dia__nav { position: static; }
+  .partidos-dia { display: flex; flex-direction: column; }
+  .partidos-dia__nav { display: contents; }
+  .partidos-dia__nav > .segmento { order: 0; align-self: flex-start; width: fit-content; }
+  .partidos-dia__col--jugados { order: 1; }
+  .partidos-dia__nav > :not(.segmento) { order: 2; }
+  .partidos-dia__col--proximos { order: 3; }
 }
 
 /* PRUEBA: las noticias de la liga en los laterales, solo si sobra sitio a los lados del contenido */

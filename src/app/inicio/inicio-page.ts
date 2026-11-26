@@ -59,6 +59,14 @@ interface Escena {
 /** Texto sin tildes ni mayúsculas, para comparar nombres de equipos con titulares. */
 const plano = (t: string) => ` ${t.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `;
 
+function leerModo(): string | null {
+  try {
+    return localStorage.getItem('sh-modo-partidos');
+  } catch {
+    return null;
+  }
+}
+
 @Component({
   selector: 'main[sh-inicio]',
   host: { id: 'top', class: 'app' },
@@ -678,9 +686,18 @@ export class InicioPage {
   // ---------------------------------------------------------------- por jornada (fútbol) o por semana (NFL)
   /** La NBA juega cada noche: no tiene jornadas, solo el calendario. */
   protected readonly conJornadas = computed(() => this.deporte() !== 'nba');
-  protected readonly modoLista = linkedSignal<string, 'dia' | 'jornada'>({ source: () => this.liga(), computation: () => 'dia' });
+  /** Por día o por jornada (o semana); se recuerda en este navegador. */
+  protected readonly modoLista = linkedSignal<string, 'dia' | 'jornada'>({ source: () => this.liga(), computation: () => (leerModo() === 'jornada' ? 'jornada' : 'dia') });
+  protected cambiarModo(m: 'dia' | 'jornada'): void {
+    this.modoLista.set(m);
+    try {
+      localStorage.setItem('sh-modo-partidos', m);
+    } catch {
+      /* sin almacenamiento */
+    }
+  }
   protected readonly modos = ['dia', 'jornada'] as const;
-  protected readonly irModo = (i: number) => this.modoLista.set(this.modos[i]);
+  protected readonly irModo = (i: number) => this.cambiarModo(this.modos[i]);
   /** Las jornadas (o semanas) de la ventana del sync, de la más antigua a la más nueva. */
   protected readonly bloquesLiga = computed(() => {
     const c = this.clasificacion();
