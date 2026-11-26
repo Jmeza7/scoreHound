@@ -20,7 +20,7 @@ const fHoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekd
  */
 @Component({
   selector: 'main[sh-hoy]',
-  host: { id: 'top', class: 'app fantasy' },
+  host: { id: 'top', class: 'app fantasy', '(window:scroll)': 'vista.set(null)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Barra, Pie, RouterLink],
   template: `
@@ -36,14 +36,26 @@ const fHoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekd
       </header>
       @if (linea(); as ln) {
         <!-- el día de un vistazo: cada partido en su hora, del color de su deporte, y la raya de «ahora» -->
-        <div class="hoy-pag__dia" #dia aria-hidden="true" [class.es-arrastre]="arrastrando()" (pointerdown)="empieza($event)" (pointermove)="mueve($event)" (pointerup)="suelta()" (pointerleave)="suelta()">
+        <div class="hoy-pag__dia" #dia aria-hidden="true" (scroll)="vista.set(null)" [class.es-arrastre]="arrastrando()" (pointerdown)="empieza($event)" (pointermove)="mueve($event)" (pointerup)="suelta()" (pointerleave)="suelta()">
           <div class="hoy-pag__pista" [style.--filas]="ln.filas" [style.--horas]="ln.horasTotal">
             @for (h of ln.horas; track h.x) { <span class="hoy-pag__hora" [style.left.%]="h.x">{{ h.txt }}</span> }
             @for (m of ln.marcas; track m.p.id) {
-              <a class="hoy-pag__marca" draggable="false" [attr.data-estado]="m.p.estado" [style.left.%]="m.x" [style.--fila]="m.fila" [style.--tinte]="tinte[deporte(m.p)]" [attr.title]="horaDe(m.p.inicio) + ' · ' + corto(m.p.local.equipo) + ' – ' + corto(m.p.visitante.equipo)" routerLink="/" [queryParams]="{ d: deporte(m.p), p: m.p.id }" tabindex="-1"></a>
+              <a class="hoy-pag__marca" draggable="false" [attr.data-estado]="m.p.estado" [style.left.%]="m.x" [style.--fila]="m.fila" [style.--tinte]="tinte[deporte(m.p)]" (pointerenter)="ver($event, m.p)" (pointerleave)="vista.set(null)" routerLink="/" [queryParams]="{ d: deporte(m.p), p: m.p.id }" tabindex="-1"></a>
             }
             @if (ln.ahora !== null) { <span class="hoy-pag__ahora" [style.left.%]="ln.ahora"><b>Ahora</b></span> }
           </div>
+        </div>
+      }
+      @if (vista(); as v) {
+        <!-- al pasar por un punto: su partido en pequeño (fuera de la línea, que recorta lo que sobresale) -->
+        <div class="hoy-pag__globo" aria-hidden="true" [style.left.px]="v.x" [style.top.px]="v.y" [style.--tinte]="tinte[deporte(v.p)]">
+          <p class="hoy-pag__globo-cab" [class.vivo]="v.p.estado === 'en_juego'"><img [src]="info[v.p.liga].logo" alt="" />{{ info[v.p.liga].corto }} · {{ cuando(v.p) }}</p>
+          @for (l of lados; track l) {
+            <p class="hoy-pag__globo-eq" [class.pierde]="pierde(v.p, l)">
+              @if (equipo(v.p[l].equipo)?.escudo; as e) { <img [src]="e" alt="" /> } @else { <span></span> }
+              <span>{{ corto(v.p[l].equipo) }}</span><b>{{ v.p[l].marcador ?? '' }}</b>
+            </p>
+          }
         </div>
       }
       @if (deportes().length > 1) {
@@ -202,6 +214,14 @@ export class HoyPage {
       el.scrollLeft = Math.max(0, x - el.clientWidth / 3);
     });
   });
+
+  /** El partido del punto bajo el ratón, y dónde pintar su tarjeta (encima del punto, sin salirse de la pantalla). */
+  protected readonly vista = signal<{ p: Partido; x: number; y: number } | null>(null);
+  protected ver(e: PointerEvent, p: Partido): void {
+    if (e.pointerType !== 'mouse' || this.arrastrando()) return;
+    const r = (e.target as HTMLElement).getBoundingClientRect();
+    this.vista.set({ p, x: Math.min(Math.max(r.left + r.width / 2, 120), innerWidth - 120), y: r.top - 10 });
+  }
 
   /** Con ratón, la línea también se arrastra; mientras se arrastra, los puntos no se pueden pulsar (no abre un partido sin querer). */
   private arrastre: { x: number; s: number } | null = null;
