@@ -278,9 +278,9 @@
 .mov--baja { color: var(--sangre); }
 .tarjeta__eq > .tarjeta__m { grid-column: 4; }
 .mov--tarjeta { margin: 0; font-size: 11px; color: var(--ceniza); }
-.mov--tarjeta > span[aria-hidden] { margin-right: 2px; }
-.mov--tarjeta:not(.mov--igual):not(.mov--baja) > span[aria-hidden] { color: oklch(.78 .16 150); }
-.mov--tarjeta.mov--baja > span[aria-hidden] { color: var(--sangre); }
+/* «33.º ▼3»: el puesto y, aparte, en su color, cuántos sube o baja */
+.mov__cambio { margin-left: 6px; padding: 1px 5px; border-radius: 6px; font-size: 10px; color: oklch(.78 .16 150); background: color-mix(in oklab, oklch(.78 .16 150) 14%, transparent); }
+.mov--baja .mov__cambio { color: var(--sangre); background: color-mix(in oklab, var(--sangre) 14%, transparent); }
 .tarjeta__eq img, .tarjeta__hueco { width: 24px; height: 24px; object-fit: contain; }
 .tarjeta__nombre { font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 32px; }
 .tarjeta__nombre:hover { text-decoration: underline; text-decoration-color: var(--sangre); text-underline-offset: 4px; }
