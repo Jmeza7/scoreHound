@@ -190,6 +190,12 @@
 .ficha__cifras abbr { text-decoration: none; }
 .ficha__cifras dd { margin: 4px 0 0; font: 500 18px/1 var(--mono); font-variant-numeric: tabular-nums; }
 .ficha h3 { font: 500 12px/1 var(--sans); color: var(--ceniza); }
+.ficha__todos { justify-self: start; height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--hilo-2); font: 500 13px var(--sans); color: var(--marfil-2); transition: border-color 160ms var(--ease), color 160ms var(--ease); }
+.ficha__todos:hover { color: var(--marfil); border-color: var(--sangre); }
+.ficha__todos[aria-pressed="true"] { color: var(--marfil); border-color: var(--sangre); }
+.ficha__lista li > span:not(.forma) { flex: 1; min-width: 0; }
+.ficha__lista time { white-space: nowrap; text-align: right; }
+.ficha__lista time small { display: block; text-align: right; font-size: 11px; color: var(--ceniza); }
 .ficha__jornada { margin-left: .3em; color: var(--sangre); }
 .ficha__lista { display: grid; margin-top: -8px; }
 .ficha__lista li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hilo); }

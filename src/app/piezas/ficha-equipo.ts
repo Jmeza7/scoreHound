@@ -112,6 +112,9 @@ export class FichaEquipoPieza {
       return p ? claveDia(p, dep) : null;
     },
   });
+  /** Lo que le queda por jugar (con lo que está en juego), en orden: «Ver todos los que quedan». */
+  protected readonly pendientes = computed(() => this.suyos().filter((p) => p.estado === 'programado' || p.estado === 'en_juego').sort((a, b) => a.inicio.localeCompare(b.inicio)));
+  protected readonly verTodos = linkedSignal({ source: () => this.id(), computation: () => false });
   protected readonly partidosDelDia = computed(() => {
     const d = this.diaElegido();
     return (d ? this.porDia().get(d) : null) ?? [];
