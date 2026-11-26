@@ -546,7 +546,7 @@
         <button type="button" class="tarjeta__nombre" [class.pierde]="pierdeLado(p, lado)" (click)="abrirEquipo(p[lado].equipo)">{{ nombreEquipo(store.equipo(p[lado].equipo)) }}</button>
         @if (p.estado === 'final' && mov(p.liga, p[lado].equipo); as m) {
           @if (m.partido === p.id) {
-            <span class="mov mov--tarjeta" [class.mov--baja]="m.sube < 0" [class.mov--igual]="!m.sube" [attr.title]="'Así queda en la clasificación'">@if (m.sube) { <span aria-hidden="true">{{ m.sube > 0 ? '▲' : '▼' }}</span>{{ abs(m.sube) }}<span class="sr-only"> {{ m.sube > 0 ? 'sube' : 'baja' }},</span> }{{ m.pos }}.º</span>
+            <span class="mov mov--tarjeta" [class.mov--baja]="m.sube < 0" [class.mov--igual]="!m.sube" [attr.title]="'Así queda en la clasificación'">{{ m.pos }}.º@if (m.sube) { <span class="mov__cambio">{{ m.sube > 0 ? '▲' : '▼' }}{{ abs(m.sube) }}<span class="sr-only">, {{ m.sube > 0 ? 'sube' : 'baja' }} {{ abs(m.sube) }}</span></span> }</span>
           }
         }
         @if (p[lado].marcador !== null) { <sh-cifra class="tarjeta__m" [valor]="p[lado].marcador" [decimales]="0" /> } @else { <span class="tarjeta__m"></span> }
