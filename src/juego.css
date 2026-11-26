@@ -216,6 +216,7 @@ html:has(.juego[open]) { overflow: hidden; }
 .juego--intro .noche__lista li { animation: j-ficha-noche 420ms cubic-bezier(.33, 1, .68, 1) calc(2550ms + var(--i) * 60ms) both; }
 .juego--menu .noche__cab { animation: j-aparece 240ms var(--ease) both; }
 .juego--menu .noche__lista li { animation: j-ficha-noche 320ms cubic-bezier(.33, 1, .68, 1) calc(var(--i) * 40ms) both; }
+.juego .noche--filtrada .noche__lista li { animation: j-ficha-noche 240ms cubic-bezier(.33, 1, .68, 1) calc(var(--i) * 30ms) both; }
 @keyframes j-ficha-noche { from { opacity: 0; transform: translateX(40px); } }
 @media (min-width: 900px) { .noche__lista { justify-content: center; flex-wrap: wrap; overflow: visible; margin: 0; padding: 4px 0 8px; } }
 @media (max-width: 899px) { .juego:has(.noche) .juego__marca { width: min(240px, 52vw); } .juego:has(.noche) { gap: 14px; } }

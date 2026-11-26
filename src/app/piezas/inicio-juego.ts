@@ -56,7 +56,7 @@ const DURACION_SALIDA = 340;
       @if (fase() === 'puerta') { <p class="juego__puerta">Toca para entrar</p> }
       @if (noche(); as n) {
         <!-- «Mientras dormías»: los resultados de la noche de todos los deportes, como el marcador final de un juego -->
-        <section class="noche" aria-labelledby="noche-h">
+        <section class="noche" [class.noche--filtrada]="filtrado()" aria-labelledby="noche-h">
           <div class="noche__cab">
             @if (n.titulo === 'Lo último') {
               <!-- «Lo último», en el bosque: las letras salen de la oscuridad entre pinos y niebla, y las dos oes son
@@ -74,7 +74,7 @@ const DURACION_SALIDA = 340;
             @if (n.deportes.length > 1) {
               <div class="noche__filtro" role="group" aria-label="Filtrar por deporte">
                 @for (d of ['todos'].concat(n.deportes); track d) {
-                  <button type="button" [attr.aria-pressed]="n.filtro === d" [attr.data-deporte]="d" (click)="$event.stopPropagation(); filtro.set($any(d))">{{ nombreDeporte[d] }}</button>
+                  <button type="button" [attr.aria-pressed]="n.filtro === d" [attr.data-deporte]="d" (click)="$event.stopPropagation(); filtro.set($any(d)); filtrado.set(true)">{{ nombreDeporte[d] }}</button>
                 }
               </div>
             }
@@ -157,6 +157,8 @@ export class InicioJuego {
   });
   /** La pestaña elegida encima de «Lo último»: todos los deportes o uno. */
   protected readonly filtro = signal<'todos' | 'futbol' | 'nba' | 'nfl' | 'lol'>('todos');
+  /** Tras tocar una pestaña, las fichas entran ya, sin esperar a la intro (si no, tardaban 2,5 s en salir). */
+  protected readonly filtrado = signal(false);
   protected readonly nombreDeporte: Record<string, string> = { todos: 'Todos', futbol: 'Fútbol', nba: 'NBA', nfl: 'NFL', lol: 'LoL' };
   protected deporteDe(p: Partido): string {
     return INFO_LIGA[p.liga].deporte;
