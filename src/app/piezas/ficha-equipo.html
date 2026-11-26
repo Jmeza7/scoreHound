@@ -155,9 +155,17 @@
           }
           @if (verTodos()) {
             <!-- todos los partidos que le quedan, en una lista: sin ir día a día por el calendario -->
-            <h3>Le quedan {{ pendientes().length }} partidos</h3>
+            @if (competiciones().length > 1) {
+              <div class="noche__filtro ficha__comps" role="group" aria-label="Competición">
+                <button type="button" [attr.aria-pressed]="comp() === 'todas'" (click)="comp.set('todas')">Todos<small>{{ pendientes().length }}</small></button>
+                @for (c of competiciones(); track c.liga) {
+                  <button type="button" [attr.aria-pressed]="comp() === c.liga" (click)="comp.set(c.liga)"><img [src]="info[c.liga].logo" alt="" />{{ info[c.liga].corto }}<small>{{ c.n }}</small></button>
+                }
+              </div>
+            }
+            <h3>{{ pendientesVista().length === 1 ? 'Le queda 1 partido' : 'Le quedan ' + pendientesVista().length + ' partidos' }}@if (comp(); as c) { @if (c !== 'todas') { de {{ info[c].nombre }} } }</h3>
             <ul class="ficha__lista">
-              @for (p of pendientes(); track p.id) {
+              @for (p of pendientesVista(); track p.id) {
                 <li>
                   <span>
                     {{ corto(p.local.equipo) }}{{ ' contra ' }}{{ corto(p.visitante.equipo) }}

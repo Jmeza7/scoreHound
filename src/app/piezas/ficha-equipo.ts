@@ -4,7 +4,7 @@ import { Calendario, DiaConPartidos } from './calendario';
 import { DatosStore } from '../datos/datos.store';
 import { FavoritosService } from '../datos/favoritos.service';
 import { dia, hora } from '../datos/formato';
-import { FichaEquipo, INFO_LIGA, Partido, PartidoCopa, ROLES_LOL, RolLol, campeonDe } from '../datos/tipos';
+import { FichaEquipo, INFO_LIGA, LigaSlug, Partido, PartidoCopa, ROLES_LOL, RolLol, campeonDe } from '../datos/tipos';
 import { Corona } from './corona';
 
 export type Pestana = 'competiciones' | 'jugadores' | 'plantilla' | 'partidos';
@@ -115,6 +115,14 @@ export class FichaEquipoPieza {
   /** Lo que le queda por jugar (con lo que está en juego), en orden: «Ver todos los que quedan». */
   protected readonly pendientes = computed(() => this.suyos().filter((p) => p.estado === 'programado' || p.estado === 'en_juego').sort((a, b) => a.inicio.localeCompare(b.inicio)));
   protected readonly verTodos = linkedSignal({ source: () => this.id(), computation: () => false });
+  /** Las competiciones que le quedan (en «Ver todos»), con cuántos partidos, y la elegida en sus pestañas. */
+  protected readonly competiciones = computed(() => {
+    const n = new Map<LigaSlug, number>();
+    for (const p of this.pendientes()) n.set(p.liga, (n.get(p.liga) ?? 0) + 1);
+    return [...n].map(([liga, c]) => ({ liga, n: c }));
+  });
+  protected readonly comp = linkedSignal<string, LigaSlug | 'todas'>({ source: () => this.id(), computation: () => 'todas' });
+  protected readonly pendientesVista = computed(() => (this.comp() === 'todas' ? this.pendientes() : this.pendientes().filter((p) => p.liga === this.comp())));
   protected readonly partidosDelDia = computed(() => {
     const d = this.diaElegido();
     return (d ? this.porDia().get(d) : null) ?? [];
