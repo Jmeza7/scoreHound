@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DatosStore } from '../datos/datos.store';
 import { DESPLAZAMIENTO, claveDia } from '../datos/agrupar';
@@ -9,7 +9,8 @@ import { Pie } from '../piezas/pie';
 
 const DEPORTES_HOY = ['futbol', 'nba', 'nfl', 'lol'] as const;
 const NOMBRE: Record<string, string> = { todos: 'Todos', futbol: 'Fútbol', nba: 'NBA', nfl: 'NFL', lol: 'LoL' };
-const TINTE: Record<string, string> = { futbol: '#fd4610', nba: '#f0a019', nfl: '#ee4559', lol: '#c79b3b' };
+// Colores bien distintos entre sí (los acentos de la portada son casi todos naranjas y aquí van juntos).
+const TINTE: Record<string, string> = { futbol: '#3ecf7a', nba: '#f0a019', nfl: '#5aa9ff', lol: '#c79b3b' };
 const fHoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long', day: 'numeric', month: 'long' });
 
 /**
@@ -36,10 +37,10 @@ const fHoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekd
       @if (linea(); as ln) {
         <!-- el día de un vistazo: cada partido en su hora, del color de su deporte, y la raya de «ahora» -->
         <div class="hoy-pag__dia" aria-hidden="true">
-          <div class="hoy-pag__pista">
+          <div class="hoy-pag__pista" [style.--filas]="ln.filas">
             @for (h of ln.horas; track h.x) { <span class="hoy-pag__hora" [style.left.%]="h.x">{{ h.txt }}</span> }
             @for (m of ln.marcas; track m.p.id) {
-              <a class="hoy-pag__marca" [attr.data-estado]="m.p.estado" [style.left.%]="m.x" [style.--fila]="m.fila" [style.--tinte]="tinte[deporte(m.p)]" [attr.title]="hora(m.p.inicio) + ' · ' + corto(m.p.local.equipo) + ' – ' + corto(m.p.visitante.equipo)" routerLink="/" [queryParams]="{ d: deporte(m.p), p: m.p.id }" tabindex="-1"></a>
+              <a class="hoy-pag__marca" [attr.data-estado]="m.p.estado" [style.left.%]="m.x" [style.--fila]="m.fila" [style.--tinte]="tinte[deporte(m.p)]" [attr.title]="horaDe(m.p.inicio) + ' · ' + corto(m.p.local.equipo) + ' – ' + corto(m.p.visitante.equipo)" routerLink="/" [queryParams]="{ d: deporte(m.p), p: m.p.id }" tabindex="-1"></a>
             }
             @if (ln.ahora !== null) { <span class="hoy-pag__ahora" [style.left.%]="ln.ahora"><b>Ahora</b></span> }
           </div>
@@ -48,7 +49,7 @@ const fHoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekd
       @if (deportes().length > 1) {
         <div class="noche__filtro hoy-pag__filtro" role="group" aria-label="Filtrar por deporte">
           @for (d of ['todos'].concat(deportes()); track d) {
-            <button type="button" [attr.aria-pressed]="filtro() === d" (click)="filtro.set($any(d))">{{ nombre[d] }}<small>{{ cuantos(d) }}</small></button>
+            <button type="button" [attr.aria-pressed]="filtro() === d" [style.--tinte]="tinte[d]" (click)="filtro.set($any(d))">@if (d !== 'todos') { <i class="hoy-pag__punto" aria-hidden="true"></i> }{{ nombre[d] }}<small>{{ cuantos(d) }}</small></button>
           }
         </div>
       }
@@ -85,25 +86,50 @@ const fHoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekd
 export class HoyPage {
   protected readonly store = inject(DatosStore);
   private readonly reloj = inject(Reloj);
+  /**
+   * ?demo=domingo: la página como estaba el domingo pasado a las 12:00 (o a la hora de ?hora=17:30), con sus partidos
+   * reales: lo que empezó antes de esa hora sale terminado o en juego (con el marcador final), y lo de después, por
+   * jugar. Solo para ver cómo queda un día cargado; no toca nada guardado.
+   */
+  readonly demo = input<string>();
+  readonly hora = input<string>();
+  private readonly ahora = computed(() => {
+    if (this.demo() !== 'domingo') return this.reloj.ahora();
+    const hoy = new Date(this.reloj.ahora());
+    const domingo = new Date(hoy.getTime() - (hoy.getDay() || 7) * 86_400_000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+    const [h, m] = (this.hora() ?? '12:00').split(':');
+    return Date.parse(`${domingo}T${h.padStart(2, '0')}:${(m ?? '00').padStart(2, '0')}:00+01:00`);
+  });
+  /** En la demo, el estado de cada partido según la hora simulada (lo que dura: fútbol 2 h, NBA 2,5 h y NFL 3,25 h). */
+  private enDemo(p: Partido): Partido {
+    if (this.demo() !== 'domingo') return p;
+    const t = Date.parse(p.inicio);
+    const dura = { futbol: 2, nba: 2.5, nfl: 3.25, lol: 1 }[this.deporte(p)] * 3_600_000;
+    const ahora = this.ahora();
+    if (t > ahora) return { ...p, estado: 'programado', detalle: null, local: { ...p.local, marcador: null }, visitante: { ...p.visitante, marcador: null } };
+    if (ahora - t < dura) return { ...p, estado: 'en_juego', detalle: 'En juego (demo)' };
+    return p;
+  }
   protected readonly info = INFO_LIGA;
   protected readonly nombre = NOMBRE;
   protected readonly tinte = TINTE;
-  protected readonly hora = hora;
+  protected readonly horaDe = hora;
   protected readonly lados = ['local', 'visitante'] as const;
   protected readonly filtro = signal<'todos' | Deporte>('todos');
 
   protected readonly fecha = computed(() => {
-    const t = fHoy.format(this.reloj.ahora());
+    const t = fHoy.format(this.ahora()) + (this.demo() === 'domingo' ? ' (demo)' : '');
     return t.charAt(0).toUpperCase() + t.slice(1);
   });
 
   /** Los partidos de hoy de todos los deportes (cancelados y aplazados fuera), por hora. */
   protected readonly todos = computed(() => {
-    const ahora = this.reloj.ahora();
+    const ahora = this.ahora();
     const hoy = (d: Deporte) => new Date(ahora - DESPLAZAMIENTO[d] * 3_600_000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
     return this.store
       .todos()
       .filter((p) => p.estado !== 'cancelado' && p.estado !== 'aplazado' && claveDia(p, this.deporte(p)) === hoy(this.deporte(p)))
+      .map((p) => this.enDemo(p))
       .sort((a, b) => a.inicio.localeCompare(b.inicio));
   });
   protected readonly deportes = computed(() => DEPORTES_HOY.filter((d) => this.todos().some((p) => this.deporte(p) === d)));
@@ -143,7 +169,7 @@ export class HoyPage {
     if (!ps.length) return null;
     const H = 3_600_000;
     const ts = ps.map((p) => Date.parse(p.inicio));
-    const ahora = this.reloj.ahora();
+    const ahora = this.ahora();
     // Si aún no ha empezado nada, la línea arranca ahora: se ve cuánto falta.
     const t0 = Math.floor(Math.min(...ts, ahora) / H) * H;
     const t1 = Math.max(Math.ceil(Math.max(...ts) / H) * H + 2 * H, t0 + 6 * H);
@@ -151,20 +177,20 @@ export class HoyPage {
     const paso = (t1 - t0) / H > 12 ? 3 : 2;
     const horas = [];
     for (let t = t0; t <= t1; t += paso * H) horas.push({ x: x(t), txt: hora(new Date(t).toISOString()) });
-    // Partidos a la misma hora (o casi): uno debajo de otro, hasta tres filas.
-    const ocupadas: number[][] = [[], [], []];
+    // Partidos a la misma hora (o casi): uno debajo de otro, hasta seis filas.
+    const ocupadas: number[][] = [[], [], [], [], [], []];
     const marcas = ps.map((p, i) => {
       const xi = x(ts[i]);
-      const fila = Math.max(0, ocupadas.findIndex((f) => f.every((o) => Math.abs(o - xi) > 2.5)));
+      const fila = Math.max(0, ocupadas.findIndex((f) => f.every((o) => Math.abs(o - xi) > 3.5)));
       ocupadas[fila].push(xi);
       return { p, x: xi, fila };
     });
-    return { horas, marcas, ahora: ahora >= t0 && ahora <= t1 ? x(ahora) : null };
+    return { horas, marcas, filas: Math.max(...marcas.map((m) => m.fila)) + 1, ahora: ahora >= t0 && ahora <= t1 ? x(ahora) : null };
   });
 
   /** «en 2 h 15 min», «en 20 min» o «empezando». */
   protected falta(p: Partido): string {
-    const min = Math.round((Date.parse(p.inicio) - this.reloj.ahora()) / 60_000);
+    const min = Math.round((Date.parse(p.inicio) - this.ahora()) / 60_000);
     if (min <= 0) return 'empezando';
     const h = Math.floor(min / 60);
     return `en ${h ? `${h} h ` : ''}${min % 60 ? `${min % 60} min` : ''}`.trim().replace(/ /g, ' ');

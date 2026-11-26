@@ -433,10 +433,11 @@
 .hoy-pag__fecha { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--foco); }
 .hoy-pag__frase { font-size: 15px; line-height: 1.45; color: var(--marfil-2); text-wrap: pretty; }
 .hoy-pag__filtro { justify-content: flex-start; margin: 0; }
+.hoy-pag__punto { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--tinte); vertical-align: 1px; }
 .noche__filtro button small { margin-left: 6px; font: 500 11px/1 var(--mono); opacity: .7; }
 
 .hoy-pag__dia { padding: 30px 4px 6px; border-top: 1px solid var(--hilo); border-bottom: 1px solid var(--hilo); overflow: hidden; }
-.hoy-pag__pista { position: relative; height: 64px; margin: 0 18px; }
+.hoy-pag__pista { position: relative; height: calc(40px + var(--filas, 1) * 12px); margin: 0 18px; }
 .hoy-pag__pista::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 1px; background: linear-gradient(90deg, transparent, var(--hilo-2) 6%, var(--hilo-2) 94%, transparent); }
 .hoy-pag__hora { position: absolute; bottom: 0; transform: translateX(-50%); font: 500 10px/1 var(--mono); color: var(--ceniza); }
 .hoy-pag__marca { position: absolute; top: calc(13px + var(--fila) * 12px); width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--tinte); box-shadow: 0 0 10px color-mix(in oklab, var(--tinte) 60%, transparent); transition: transform 160ms var(--ease); }
