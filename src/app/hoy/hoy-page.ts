@@ -20,7 +20,7 @@ const fHoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekd
  */
 @Component({
   selector: 'main[sh-hoy]',
-  host: { id: 'top', class: 'app fantasy', '(window:scroll)': 'vista.set(null)' },
+  host: { id: 'top', class: 'app fantasy', '(window:scroll)': 'vista.set(null)', '(document:click)': 'vista.set(null)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Barra, Pie, RouterLink],
   template: `
@@ -40,7 +40,7 @@ const fHoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekd
           <div class="hoy-pag__pista" [style.--filas]="ln.filas" [style.--horas]="ln.horasTotal">
             @for (h of ln.horas; track h.x) { <span class="hoy-pag__hora" [style.left.%]="h.x">{{ h.txt }}</span> }
             @for (m of ln.marcas; track m.p.id) {
-              <a class="hoy-pag__marca" draggable="false" [attr.data-estado]="m.p.estado" [style.left.%]="m.x" [style.--fila]="m.fila" [style.--tinte]="tinte[deporte(m.p)]" (pointerenter)="ver($event, m.p)" (pointerleave)="vista.set(null)" routerLink="/" [queryParams]="{ d: deporte(m.p), p: m.p.id }" tabindex="-1"></a>
+              <button type="button" class="hoy-pag__marca" [attr.data-estado]="m.p.estado" [style.left.%]="m.x" [style.--fila]="m.fila" [style.--tinte]="tinte[deporte(m.p)]" (pointerenter)="ver($event, m.p)" (pointerleave)="$event.pointerType === 'mouse' && vista.set(null)" (click)="fijar($event, m.p)" tabindex="-1"></button>
             }
             @if (ln.ahora !== null) { <span class="hoy-pag__ahora" [style.left.%]="ln.ahora"><b>Ahora</b></span> }
           </div>
@@ -218,8 +218,15 @@ export class HoyPage {
   /** El partido del punto bajo el ratón, y dónde pintar su tarjeta (encima del punto, sin salirse de la pantalla). */
   protected readonly vista = signal<{ p: Partido; x: number; y: number } | null>(null);
   protected ver(e: PointerEvent, p: Partido): void {
-    if (e.pointerType !== 'mouse' || this.arrastrando()) return;
-    const r = (e.target as HTMLElement).getBoundingClientRect();
+    if (e.pointerType === 'mouse' && !this.arrastrando()) this.mostrar(e.target as HTMLElement, p);
+  }
+  /** Al tocar un punto (también en el móvil, que no tiene hover): su tarjeta, sin salir de la página. Tocar fuera la cierra. */
+  protected fijar(e: MouseEvent, p: Partido): void {
+    e.stopPropagation();
+    this.mostrar(e.currentTarget as HTMLElement, p);
+  }
+  private mostrar(el: HTMLElement, p: Partido): void {
+    const r = el.getBoundingClientRect();
     this.vista.set({ p, x: Math.min(Math.max(r.left + r.width / 2, 120), innerWidth - 120), y: r.top - 10 });
   }
 

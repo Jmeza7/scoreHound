@@ -459,7 +459,7 @@
 .hoy-pag__globo-eq.pierde { color: var(--ceniza); font-weight: 400; }
 @media (prefers-reduced-motion: reduce) { .hoy-pag__globo { animation: none; } }
 .hoy-pag__hora { position: absolute; bottom: 0; transform: translateX(-50%); font: 500 10px/1 var(--mono); color: var(--ceniza); }
-.hoy-pag__marca { position: absolute; top: calc(13px + var(--fila) * 12px); width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--tinte); box-shadow: 0 0 10px color-mix(in oklab, var(--tinte) 60%, transparent); transition: transform 160ms var(--ease); }
+.hoy-pag__marca { padding: 0; border: 0; cursor: pointer; position: absolute; top: calc(13px + var(--fila) * 12px); width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--tinte); box-shadow: 0 0 10px color-mix(in oklab, var(--tinte) 60%, transparent); transition: transform 160ms var(--ease); }
 .hoy-pag__marca:hover { transform: scale(1.5); }
 .hoy-pag__marca[data-estado="programado"] { background: var(--noche); border: 2px solid var(--tinte); box-shadow: none; }
 .hoy-pag__marca[data-estado="final"] { opacity: .45; box-shadow: none; }
