@@ -10,6 +10,14 @@
 const API = 'https://lol.fandom.com/api.php';
 const UA = { 'user-agent': 'scorehound-sync/1.0 (resultados para un grupo de amigos; no comercial)' };
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+// Tiempo máximo para todo LoL en un sync: Leaguepedia frena mucho a los servidores de GitHub («ratelimited») y llegó a
+// tardar 6 min, con lo que el sync entero pasaba de su límite y no se guardaba nada (dic 2026). Si se acaba, LoL se
+// queda con lo anterior (como cuando falla) y el resto del sync sigue.
+const PLAZO_LOL = 4 * 60_000;
+let limite = Infinity;
+const sinTiempo = (ms = 0) => {
+  if (Date.now() + ms > limite) throw new Error('Leaguepedia va lenta: sin tiempo en este sync, se queda lo anterior');
+};
 
 /** Los países de los jugadores, en español (Leaguepedia los da en inglés). */
 const PAISES = {
@@ -37,10 +45,12 @@ async function api(params) {
   const u = new URL(API);
   for (const [k, v] of Object.entries({ format: 'json', ...params })) u.searchParams.set(k, v);
   for (let intento = 0; ; intento++) {
+    sinTiempo();
     const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30_000) });
     const j = r.ok ? await r.json().catch(() => null) : null;
     // Leaguepedia pide calma con un error «ratelimited»: se espera y se reintenta.
     if ((j?.error?.code === 'ratelimited' || /rate ?limit/i.test(j?.error?.info ?? '')) && intento < 4) {
+      sinTiempo(20_000 * (intento + 1));
       await espera(20_000 * (intento + 1));
       continue;
     }
@@ -194,6 +204,7 @@ function rondasSuizas(partidos) {
 }
 
 export async function datosLol(ahora) {
+  limite = Date.now() + PLAZO_LOL;
   const ahoraSql = ahora.slice(0, 19).replace('T', ' ');
   const anio = Number(ahora.slice(0, 4));
   // 1) Los torneos principales de este año, el anterior y el siguiente (sin clasificatorias ni promociones).

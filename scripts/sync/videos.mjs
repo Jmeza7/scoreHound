@@ -172,7 +172,9 @@ export async function videosFutbolYoutube(liga, calendario, nombres) {
     return p.estado === 'final' && !p.video && ahora - t > 3 * 3_600_000 && ahora - t < 15 * 86_400_000;
   }).slice(-30); // como mucho 30 búsquedas por liga y sync, las más recientes
   let puestos = 0;
+  let fallos = 0; // seguidos: si YouTube no contesta tres veces, no se insiste (cada fallo costaba ~7 s, dic 2026)
   for (const p of pendientes) {
+    if (fallos >= 3) break;
     const [ln, lc] = nombres(p.local.equipo) ?? [];
     const [vn, vc] = nombres(p.visitante.equipo) ?? [];
     if (!ln || !vn) continue;
@@ -181,6 +183,7 @@ export async function videosFutbolYoutube(liga, calendario, nombres) {
     const sale = (t, a, b) => [a, b].filter(Boolean).some((n) => t.includes(plano(n)) || palabras(n).some((w) => t.includes(` ${w} `)));
     try {
       const res = await buscaEnYoutube(reglas.consulta(lc ?? ln, vc ?? vn));
+      fallos = 0;
       const hit = res.find((x) => {
         const t = plano(x.titulo);
         const c = plano(x.canal);
@@ -198,7 +201,8 @@ export async function videosFutbolYoutube(liga, calendario, nombres) {
       p.video = { titulo: hit.titulo, mp4: null, youtube: hit.id, fuente: reglas.fuente === 'club' ? hit.canal : hit.canal, incrustable: reglas.incrustable, poster: `https://i.ytimg.com/vi/${hit.id}/hqdefault.jpg`, web: `https://www.youtube.com/watch?v=${hit.id}`, duracion: null };
       puestos++;
     } catch (e) {
-      console.error(`aviso vídeo ${p.id}: ${e?.message ?? e}`); // YouTube no respondió: se queda con su búsqueda
+      fallos++;
+      console.error(`aviso vídeo ${p.id}: ${e?.message ?? e}${fallos >= 3 ? ' (YouTube no contesta: se deja para el próximo sync)' : ''}`); // se queda con su búsqueda
     }
     await new Promise((ok) => setTimeout(ok, 1500)); // con calma: YouTube corta si se le pregunta muy seguido
   }
