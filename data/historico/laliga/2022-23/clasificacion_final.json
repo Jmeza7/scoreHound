@@ -2,7 +2,8 @@
  "liga": "laliga",
  "temporada": "2022-23",
  "fuente": {
-  "clasificacion": "ESPN (clasificación final publicada)",
+  "posiciones": "Puesto final oficial de cada equipo (dato público de la competición)",
+  "valores": "Calculados desde partidos.json",
   "partidos": "openfootball/football.json (dominio público, CC0)"
  },
  "grupos": [
