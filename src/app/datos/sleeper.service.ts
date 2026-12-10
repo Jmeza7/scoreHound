@@ -2,7 +2,7 @@ import { Injectable, computed, signal } from '@angular/core';
 import { demoActiva } from '../demo/demo-fantasy';
 
 const API = 'https://api.sleeper.app/v1';
-const CLAVE = 'sh-sleeper';
+const ALMACEN = 'sh-sleeper';
 const PRINCIPAL = 'sh-sleeper-principal';
 
 function leer(k: string): string | null {
@@ -156,7 +156,7 @@ export class SleeperService {
   constructor() {
     let guardado: string | null = null;
     try {
-      guardado = localStorage.getItem(CLAVE);
+      guardado = localStorage.getItem(ALMACEN);
     } catch {
       /* sin almacenamiento */
     }
@@ -180,7 +180,7 @@ export class SleeperService {
       this.usuario.set(u);
       this.nfl.set(nfl);
       try {
-        if (guardar) localStorage.setItem(CLAVE, u.username ?? limpio);
+        if (guardar) localStorage.setItem(ALMACEN, u.username ?? limpio);
       } catch {
         /* sin almacenamiento */
       }
@@ -205,7 +205,7 @@ export class SleeperService {
     this.semana.set(null);
     this.estado.set('nada');
     try {
-      localStorage.removeItem(CLAVE);
+      localStorage.removeItem(ALMACEN);
     } catch {
       /* sin almacenamiento */
     }

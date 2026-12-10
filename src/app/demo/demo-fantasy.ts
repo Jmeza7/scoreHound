@@ -4,7 +4,7 @@
 // intercepciones y el reloj de los partidos. La interfaz lo dice en una franja arriba (CLAUDE.md: cero datos
 // inventados fuera de este modo). No toca el usuario de Sleeper guardado.
 
-const CLAVE = 'sh-demo';
+const ALMACEN = 'sh-demo';
 export const PASO_MS = 6_000;
 const PASOS = 48; // 4 cuartos de 12 pasos: unos 5 minutos de partido
 
@@ -12,9 +12,9 @@ const PASOS = 48; // 4 cuartos de 12 pasos: unos 5 minutos de partido
 export function demoActiva(): boolean {
   try {
     const q = new URLSearchParams(location.search).get('demo');
-    if (q === 'fantasy') sessionStorage.setItem(CLAVE, String(Date.now()));
-    if (q === 'off') sessionStorage.removeItem(CLAVE);
-    return !!sessionStorage.getItem(CLAVE);
+    if (q === 'fantasy') sessionStorage.setItem(ALMACEN, String(Date.now()));
+    if (q === 'off') sessionStorage.removeItem(ALMACEN);
+    return !!sessionStorage.getItem(ALMACEN);
   } catch {
     return false;
   }
@@ -22,7 +22,7 @@ export function demoActiva(): boolean {
 
 /** Cuándo empezó la demostración (el paso 0). */
 function inicio(): number {
-  return Number(sessionStorage.getItem(CLAVE)) || Date.now();
+  return Number(sessionStorage.getItem(ALMACEN)) || Date.now();
 }
 const pasoActual = () => Math.min(PASOS, Math.floor((Date.now() - inicio()) / PASO_MS));
 

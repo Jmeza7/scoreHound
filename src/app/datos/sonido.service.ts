@@ -2,8 +2,8 @@ import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
 import { InicioJuegoService } from './inicio-juego.service';
 import { Deporte } from './tipos';
 
-const CLAVE = 'sh-sonido';
-const CLAVE_VOL = 'sh-volumen';
+const ALMACEN = 'sh-sonido';
+const ALMACEN_VOL = 'sh-volumen';
 /** La salida general a volumen 100 %. */
 const SALIDA = 0.8;
 const VOL_MUSICA = 0.16; // de fondo: que el efecto de un gol se oiga por encima
@@ -118,7 +118,7 @@ export class SonidoService {
     const v = !this.activo();
     this.activo.set(v);
     try {
-      localStorage.setItem(CLAVE, v ? 'si' : 'no');
+      localStorage.setItem(ALMACEN, v ? 'si' : 'no');
     } catch {
       /* sin almacenamiento: la preferencia dura lo que dure la pestaña */
     }
@@ -132,7 +132,7 @@ export class SonidoService {
   ponerVolumen(v: number): void {
     this.volumen.set(v);
     try {
-      localStorage.setItem(CLAVE_VOL, String(v));
+      localStorage.setItem(ALMACEN_VOL, String(v));
     } catch {
       /* sin almacenamiento: dura lo que dure la pestaña */
     }
@@ -426,7 +426,7 @@ export class SonidoService {
 
 function leerVolumen(): number {
   try {
-    const v = Number(localStorage.getItem(CLAVE_VOL) ?? 1);
+    const v = Number(localStorage.getItem(ALMACEN_VOL) ?? 1);
     return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 1;
   } catch {
     return 1;
@@ -435,7 +435,7 @@ function leerVolumen(): number {
 
 function leer(): boolean {
   try {
-    return localStorage.getItem(CLAVE) !== 'no';
+    return localStorage.getItem(ALMACEN) !== 'no';
   } catch {
     return true;
   }

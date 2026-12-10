@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 
-const CLAVE = 'sh-intro-vista';
+const ALMACEN = 'sh-intro-vista';
 
 /**
  * El inicio tipo videojuego: «intro» es la secuencia completa (ojos, logo, la tragaperras de ligas y las
@@ -32,7 +32,7 @@ export class InicioJuegoService {
 
 function leer(): boolean {
   try {
-    return sessionStorage.getItem(CLAVE) === 'si';
+    return sessionStorage.getItem(ALMACEN) === 'si';
   } catch {
     return false;
   }
@@ -40,7 +40,7 @@ function leer(): boolean {
 
 function guardar(): void {
   try {
-    sessionStorage.setItem(CLAVE, 'si');
+    sessionStorage.setItem(ALMACEN, 'si');
   } catch {
     /* sin almacenamiento: la intro saldrá en cada carga, que tampoco es grave */
   }

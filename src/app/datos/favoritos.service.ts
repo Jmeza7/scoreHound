@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 
-const CLAVE = 'sh-favoritos';
+const ALMACEN = 'sh-favoritos';
 
 /** Equipos favoritos, solo en este navegador (localStorage, sin cuentas). */
 @Injectable({ providedIn: 'root' })
@@ -17,7 +17,7 @@ export class FavoritosService {
     else s.add(id);
     this.ids.set(s);
     try {
-      localStorage.setItem(CLAVE, JSON.stringify([...s]));
+      localStorage.setItem(ALMACEN, JSON.stringify([...s]));
     } catch {
       /* sin almacenamiento: los favoritos duran lo que la visita */
     }
@@ -25,7 +25,7 @@ export class FavoritosService {
 
   private leer(): ReadonlySet<string> {
     try {
-      return new Set(JSON.parse(localStorage.getItem(CLAVE) ?? '[]') as string[]);
+      return new Set(JSON.parse(localStorage.getItem(ALMACEN) ?? '[]') as string[]);
     } catch {
       return new Set();
     }
