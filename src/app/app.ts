@@ -10,7 +10,6 @@ import { DemoDirectoService } from './datos/demo-directo.service';
 import { InicioJuego } from './piezas/inicio-juego';
 import { InicioJuegoService } from './datos/inicio-juego.service';
 import { demoActiva } from './demo/demo-fantasy';
-import { ApuestasService } from './datos/apuestas.service';
 
 
 @Component({
@@ -31,8 +30,6 @@ export class App {
   constructor() {
     // El directo de fantasy vive en todas las páginas (sus avisos también).
     inject(FantasyEnVivoService);
-    // Tus apuestas se siguen en todas las páginas (y sus avisos salen con los del directo).
-    inject(ApuestasService);
     // ?demo=directo: la demostración del directo, en cualquier página (sus avisos también).
     inject(DemoDirectoService);
     // El sonido acompaña al paso de página (portada, Fantasy, Créditos).

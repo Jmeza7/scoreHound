@@ -85,7 +85,7 @@ Crítica hecha con Design Critique. Skills: design-critique, frontend-design, im
 ---
 
 ## Ideas para después
-- **Apuestas** — HECHO (v1, 19 nov 2026) en `/apuestas`: Winamax no tiene API y no se piden contraseñas, así que cada uno sube la captura de «Mis apuestas» de su casa, scoreHound la lee en el navegador (OCR con tesseract.js, la imagen no sale del dispositivo) y la revisa antes de seguirla (ganador/1X2, doble oportunidad, más/menos, ambos marcan, hándicap; simples o combinadas; importe y cuota opcionales) y scoreHound las sigue con los marcadores y avisa cuando cambian de rumbo o se deciden. Solo en el navegador de cada uno. Queda para después: compartirlas con los amigos (necesitaría servidor) y apuestas a jugadores.
+- **Apuestas** — DESCARTADO (10 dic 2026): se quita la página y su código.
 - **Avisos de fantasy con la web cerrada** (notificaciones push en el móvil): hace falta un service worker y un servidor que mande las notificaciones; hoy los avisos solo salen con scoreHound abierto y visible.
 
 ## Decisiones tomadas

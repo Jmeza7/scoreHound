@@ -12,8 +12,6 @@ export interface AvisoDirecto {
   /** El autor y el minuto, si se saben. */
   quien: string | null;
   lado: 'local' | 'visitante' | null;
-  /** Un aviso de tus apuestas (sale en todas las páginas, también en la portada). */
-  apuesta?: 'gana' | 'pierde' | 'neutro';
 }
 
 /** Un tanto en directo: quién marca (el lado, para su color) y, si se sabe, el grito y el autor («Simeone · 10'»). */
@@ -190,12 +188,6 @@ export class DirectoService {
   /** Un aviso nuevo (como mucho 3 a la vista), que se va solo a los 7 s. */
   private avisar(p: Partido, t: Tanto | null, titulo?: string): void {
     const a: AvisoDirecto = { clave: `${p.id}-${Date.now()}`, partido: p, titulo: titulo ?? t?.grito ?? '', quien: t?.quien ?? null, lado: t?.lado ?? null };
-    this.avisos.update((x) => [a, ...x].slice(0, 3));
-    setTimeout(() => this.quitarAviso(a.clave), 7_000);
-  }
-  /** Un aviso de tus apuestas: «¡Apuesta ganada!», «Tu apuesta se tuerce»… */
-  avisarApuesta(p: Partido, titulo: string, quien: string, tono: 'gana' | 'pierde' | 'neutro'): void {
-    const a: AvisoDirecto = { clave: `apuesta-${p.id}-${Date.now()}`, partido: p, titulo, quien, lado: null, apuesta: tono };
     this.avisos.update((x) => [a, ...x].slice(0, 3));
     setTimeout(() => this.quitarAviso(a.clave), 7_000);
   }

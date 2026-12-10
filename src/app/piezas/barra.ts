@@ -12,7 +12,7 @@ const plano = (t: string) => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').t
 
 /**
  * La barra de scoreHound, la misma en todas las páginas: el logotipo, los tres deportes, cuándo se
- * actualizó, Fantasy, Apuestas (bloqueada: dice «Próximamente»), el sonido y el buscador de equipos. En la portada los deportes cambian el tablero;
+ * actualizó, Fantasy, el sonido y el buscador de equipos. En la portada los deportes cambian el tablero;
  * fuera de ella llevan a la portada con ese deporte (?d=). El buscador abre la ficha del equipo en la
  * portada (?equipo=).
  */
@@ -37,10 +37,6 @@ const plano = (t: string) => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').t
         <a class="barra__fantasy" routerLink="/fantasy" routerLinkActive="es-activa" #fx="routerLinkActive" [attr.aria-current]="fx.isActive ? 'page' : null" aria-label="Fantasy">
           <img src="img/sleeper/robot.png" alt="" /><span>Fantasy</span>
         </a>
-        <button type="button" class="barra__fantasy barra__apuestas" aria-disabled="true" aria-label="Apuestas: próximamente" (click)="avisarPronto()">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v15M14 5.5c-.6-1-2-1.7-4-1.7-2.4 0-4 1.1-4 2.9 0 4 8 2.3 8 6.4 0 1.8-1.7 3-4 3-2.1 0-3.6-.8-4.2-2" /></svg>
-          @if (pronto()) { <b class="barra__pronto" role="status">Próximamente</b> }
-        </button>
         <sh-boton-sonido />
         <button type="button" class="barra__buscar" aria-label="Buscar un equipo" (click)="abrirBuscador()">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4 4" /></svg>
@@ -91,13 +87,6 @@ export class Barra {
     return en ? `Actualizado ${haceCuanto(en, this.reloj.ahora())}` : '';
   });
 
-  protected readonly pronto = signal(false);
-  private plazo = 0;
-  protected avisarPronto(): void {
-    this.pronto.set(true);
-    clearTimeout(this.plazo);
-    this.plazo = window.setTimeout(() => this.pronto.set(false), 2000);
-  }
 
   protected ir(d: Deporte): void {
     if (this.enPortada()) this.elegir.emit(d);

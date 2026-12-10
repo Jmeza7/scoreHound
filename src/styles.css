@@ -187,7 +187,3 @@ html[data-deporte="nba"], html[data-deporte="nfl"] { --zona-top: #3ecf7a; --zona
 @keyframes avd-entra { from { opacity: 0; transform: translateY(-24px) scale(.96); } }
 @keyframes avd-sale { to { opacity: 0; transform: translateY(-12px) scale(.97); } }
 @media (prefers-reduced-motion: reduce) { @keyframes avd-entra { from { opacity: 0; } } @keyframes avd-sale { to { opacity: 0; } } }
-/* los avisos de tus apuestas: verde si va bien, rojo si se tuerce */
-.avd__aviso[data-apuesta="gana"] { --tc: #3ecf7a; }
-.avd__aviso[data-apuesta="pierde"] { --tc: #ff7686; }
-.avd__aviso[data-apuesta="neutro"] { --tc: #a7a39a; }
