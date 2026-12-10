@@ -1,0 +1,215 @@
+{
+ "liga": "nba",
+ "equipos": [
+  {
+   "id": "nba:1",
+   "nombre": "Atlanta Hawks",
+   "abrev": "ATL",
+   "conferencia": "Este",
+   "division": "Sudeste"
+  },
+  {
+   "id": "nba:2",
+   "nombre": "Boston Celtics",
+   "abrev": "BOS",
+   "conferencia": "Este",
+   "division": "Atlántico"
+  },
+  {
+   "id": "nba:3",
+   "nombre": "New Orleans Pelicans",
+   "abrev": "NO",
+   "conferencia": "Oeste",
+   "division": "Suroeste"
+  },
+  {
+   "id": "nba:4",
+   "nombre": "Chicago Bulls",
+   "abrev": "CHI",
+   "conferencia": "Este",
+   "division": "Central"
+  },
+  {
+   "id": "nba:5",
+   "nombre": "Cleveland Cavaliers",
+   "abrev": "CLE",
+   "conferencia": "Este",
+   "division": "Central"
+  },
+  {
+   "id": "nba:6",
+   "nombre": "Dallas Mavericks",
+   "abrev": "DAL",
+   "conferencia": "Oeste",
+   "division": "Suroeste"
+  },
+  {
+   "id": "nba:7",
+   "nombre": "Denver Nuggets",
+   "abrev": "DEN",
+   "conferencia": "Oeste",
+   "division": "Noroeste"
+  },
+  {
+   "id": "nba:8",
+   "nombre": "Detroit Pistons",
+   "abrev": "DET",
+   "conferencia": "Este",
+   "division": "Central"
+  },
+  {
+   "id": "nba:9",
+   "nombre": "Golden State Warriors",
+   "abrev": "GS",
+   "conferencia": "Oeste",
+   "division": "Pacífico"
+  },
+  {
+   "id": "nba:10",
+   "nombre": "Houston Rockets",
+   "abrev": "HOU",
+   "conferencia": "Oeste",
+   "division": "Suroeste"
+  },
+  {
+   "id": "nba:11",
+   "nombre": "Indiana Pacers",
+   "abrev": "IND",
+   "conferencia": "Este",
+   "division": "Central"
+  },
+  {
+   "id": "nba:12",
+   "nombre": "LA Clippers",
+   "abrev": "LAC",
+   "conferencia": "Oeste",
+   "division": "Pacífico"
+  },
+  {
+   "id": "nba:13",
+   "nombre": "Los Angeles Lakers",
+   "abrev": "LAL",
+   "conferencia": "Oeste",
+   "division": "Pacífico"
+  },
+  {
+   "id": "nba:14",
+   "nombre": "Miami Heat",
+   "abrev": "MIA",
+   "conferencia": "Este",
+   "division": "Sudeste"
+  },
+  {
+   "id": "nba:15",
+   "nombre": "Milwaukee Bucks",
+   "abrev": "MIL",
+   "conferencia": "Este",
+   "division": "Central"
+  },
+  {
+   "id": "nba:16",
+   "nombre": "Minnesota Timberwolves",
+   "abrev": "MIN",
+   "conferencia": "Oeste",
+   "division": "Noroeste"
+  },
+  {
+   "id": "nba:17",
+   "nombre": "Brooklyn Nets",
+   "abrev": "BKN",
+   "conferencia": "Este",
+   "division": "Atlántico"
+  },
+  {
+   "id": "nba:18",
+   "nombre": "New York Knicks",
+   "abrev": "NY",
+   "conferencia": "Este",
+   "division": "Atlántico"
+  },
+  {
+   "id": "nba:19",
+   "nombre": "Orlando Magic",
+   "abrev": "ORL",
+   "conferencia": "Este",
+   "division": "Sudeste"
+  },
+  {
+   "id": "nba:20",
+   "nombre": "Philadelphia 76ers",
+   "abrev": "PHI",
+   "conferencia": "Este",
+   "division": "Atlántico"
+  },
+  {
+   "id": "nba:21",
+   "nombre": "Phoenix Suns",
+   "abrev": "PHX",
+   "conferencia": "Oeste",
+   "division": "Pacífico"
+  },
+  {
+   "id": "nba:22",
+   "nombre": "Portland Trail Blazers",
+   "abrev": "POR",
+   "conferencia": "Oeste",
+   "division": "Noroeste"
+  },
+  {
+   "id": "nba:23",
+   "nombre": "Sacramento Kings",
+   "abrev": "SAC",
+   "conferencia": "Oeste",
+   "division": "Pacífico"
+  },
+  {
+   "id": "nba:24",
+   "nombre": "San Antonio Spurs",
+   "abrev": "SA",
+   "conferencia": "Oeste",
+   "division": "Suroeste"
+  },
+  {
+   "id": "nba:25",
+   "nombre": "Oklahoma City Thunder",
+   "abrev": "OKC",
+   "conferencia": "Oeste",
+   "division": "Noroeste"
+  },
+  {
+   "id": "nba:26",
+   "nombre": "Utah Jazz",
+   "abrev": "UTAH",
+   "conferencia": "Oeste",
+   "division": "Noroeste"
+  },
+  {
+   "id": "nba:27",
+   "nombre": "Washington Wizards",
+   "abrev": "WSH",
+   "conferencia": "Este",
+   "division": "Sudeste"
+  },
+  {
+   "id": "nba:28",
+   "nombre": "Toronto Raptors",
+   "abrev": "TOR",
+   "conferencia": "Este",
+   "division": "Atlántico"
+  },
+  {
+   "id": "nba:29",
+   "nombre": "Memphis Grizzlies",
+   "abrev": "MEM",
+   "conferencia": "Oeste",
+   "division": "Suroeste"
+  },
+  {
+   "id": "nba:30",
+   "nombre": "Charlotte Hornets",
+   "abrev": "CHA",
+   "conferencia": "Este",
+   "division": "Sudeste"
+  }
+ ]
+}

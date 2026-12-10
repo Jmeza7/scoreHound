@@ -1,0 +1,149 @@
+{
+ "liga": "champions",
+ "equipos": [
+  {
+   "id": "futbol:103",
+   "nombre": "AC Milan"
+  },
+  {
+   "id": "futbol:174",
+   "nombre": "AS Monaco"
+  },
+  {
+   "id": "futbol:359",
+   "nombre": "Arsenal"
+  },
+  {
+   "id": "futbol:362",
+   "nombre": "Aston Villa"
+  },
+  {
+   "id": "futbol:105",
+   "nombre": "Atalanta"
+  },
+  {
+   "id": "futbol:1068",
+   "nombre": "Atlético Madrid"
+  },
+  {
+   "id": "futbol:83",
+   "nombre": "Barcelona"
+  },
+  {
+   "id": "futbol:131",
+   "nombre": "Bayer Leverkusen"
+  },
+  {
+   "id": "futbol:132",
+   "nombre": "Bayern Munich"
+  },
+  {
+   "id": "futbol:1929",
+   "nombre": "Benfica"
+  },
+  {
+   "id": "futbol:107",
+   "nombre": "Bologna"
+  },
+  {
+   "id": "futbol:124",
+   "nombre": "Borussia Dortmund"
+  },
+  {
+   "id": "futbol:6997",
+   "nombre": "Brest"
+  },
+  {
+   "id": "futbol:256",
+   "nombre": "Celtic"
+  },
+  {
+   "id": "futbol:570",
+   "nombre": "Club Brugge"
+  },
+  {
+   "id": "futbol:597",
+   "nombre": "Dinamo Zagreb"
+  },
+  {
+   "id": "futbol:142",
+   "nombre": "Feyenoord Rotterdam"
+  },
+  {
+   "id": "futbol:9812",
+   "nombre": "Girona"
+  },
+  {
+   "id": "futbol:110",
+   "nombre": "Internazionale"
+  },
+  {
+   "id": "futbol:111",
+   "nombre": "Juventus"
+  },
+  {
+   "id": "futbol:166",
+   "nombre": "Lille"
+  },
+  {
+   "id": "futbol:364",
+   "nombre": "Liverpool"
+  },
+  {
+   "id": "futbol:382",
+   "nombre": "Manchester City"
+  },
+  {
+   "id": "futbol:148",
+   "nombre": "PSV Eindhoven"
+  },
+  {
+   "id": "futbol:160",
+   "nombre": "Paris Saint-Germain"
+  },
+  {
+   "id": "futbol:11420",
+   "nombre": "RB Leipzig"
+  },
+  {
+   "id": "futbol:2790",
+   "nombre": "RB Salzburg"
+  },
+  {
+   "id": "futbol:86",
+   "nombre": "Real Madrid"
+  },
+  {
+   "id": "futbol:2290",
+   "nombre": "Red Star Belgrade"
+  },
+  {
+   "id": "futbol:3746",
+   "nombre": "SK Sturm Graz"
+  },
+  {
+   "id": "futbol:493",
+   "nombre": "Shakhtar Donetsk"
+  },
+  {
+   "id": "futbol:521",
+   "nombre": "Slovan Bratislava"
+  },
+  {
+   "id": "futbol:433",
+   "nombre": "Sparta Prague"
+  },
+  {
+   "id": "futbol:2250",
+   "nombre": "Sporting CP"
+  },
+  {
+   "id": "futbol:134",
+   "nombre": "VfB Stuttgart"
+  },
+  {
+   "id": "futbol:2722",
+   "nombre": "Young Boys"
+  }
+ ]
+}

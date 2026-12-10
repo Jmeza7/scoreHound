@@ -1,0 +1,6087 @@
+{
+ "liga": "laliga",
+ "temporada": "2023-24",
+ "fuente": "openfootball/football.json (dominio público, CC0)",
+ "partidos": [
+  {
+   "id": "futbol:h-laliga-2023-24-001",
+   "liga": "laliga",
+   "inicio": "2023-08-11T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 2
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-002",
+   "liga": "laliga",
+   "inicio": "2023-08-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 2
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-003",
+   "liga": "laliga",
+   "inicio": "2023-08-12T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 1
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-004",
+   "liga": "laliga",
+   "inicio": "2023-08-12T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-005",
+   "liga": "laliga",
+   "inicio": "2023-08-12T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 2
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-006",
+   "liga": "laliga",
+   "inicio": "2023-08-13T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 2
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-007",
+   "liga": "laliga",
+   "inicio": "2023-08-13T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 2
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-008",
+   "liga": "laliga",
+   "inicio": "2023-08-13T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 0
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-009",
+   "liga": "laliga",
+   "inicio": "2023-08-14T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-010",
+   "liga": "laliga",
+   "inicio": "2023-08-14T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 1
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-011",
+   "liga": "laliga",
+   "inicio": "2023-08-18T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-012",
+   "liga": "laliga",
+   "inicio": "2023-08-18T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-013",
+   "liga": "laliga",
+   "inicio": "2023-08-19T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 1
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-014",
+   "liga": "laliga",
+   "inicio": "2023-08-19T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 3
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-015",
+   "liga": "laliga",
+   "inicio": "2023-08-19T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 2
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-016",
+   "liga": "laliga",
+   "inicio": "2023-08-20T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-017",
+   "liga": "laliga",
+   "inicio": "2023-08-20T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-018",
+   "liga": "laliga",
+   "inicio": "2023-08-20T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 0
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-019",
+   "liga": "laliga",
+   "inicio": "2023-08-21T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 3
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-020",
+   "liga": "laliga",
+   "inicio": "2023-08-21T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 2
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-021",
+   "liga": "laliga",
+   "inicio": "2023-08-25T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 0
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-022",
+   "liga": "laliga",
+   "inicio": "2023-08-25T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 1
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-023",
+   "liga": "laliga",
+   "inicio": "2023-08-26T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 1
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-024",
+   "liga": "laliga",
+   "inicio": "2023-08-26T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 2
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-025",
+   "liga": "laliga",
+   "inicio": "2023-08-26T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 2
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-026",
+   "liga": "laliga",
+   "inicio": "2023-08-27T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 4
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-027",
+   "liga": "laliga",
+   "inicio": "2023-08-27T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 2
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-028",
+   "liga": "laliga",
+   "inicio": "2023-08-27T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 2
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-029",
+   "liga": "laliga",
+   "inicio": "2023-08-28T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-030",
+   "liga": "laliga",
+   "inicio": "2023-08-28T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 7
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-031",
+   "liga": "laliga",
+   "inicio": "2023-09-01T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-032",
+   "liga": "laliga",
+   "inicio": "2023-09-01T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 3
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-033",
+   "liga": "laliga",
+   "inicio": "2023-09-02T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 3
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-034",
+   "liga": "laliga",
+   "inicio": "2023-09-02T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 1
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-035",
+   "liga": "laliga",
+   "inicio": "2023-09-02T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 0
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-036",
+   "liga": "laliga",
+   "inicio": "2023-09-02T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-037",
+   "liga": "laliga",
+   "inicio": "2023-09-03T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-038",
+   "liga": "laliga",
+   "inicio": "2023-09-03T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 0
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-039",
+   "liga": "laliga",
+   "inicio": "2023-09-03T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 2
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-040",
+   "liga": "laliga",
+   "inicio": "2023-09-15T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-041",
+   "liga": "laliga",
+   "inicio": "2023-09-16T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-042",
+   "liga": "laliga",
+   "inicio": "2023-09-16T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 0
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-043",
+   "liga": "laliga",
+   "inicio": "2023-09-16T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-044",
+   "liga": "laliga",
+   "inicio": "2023-09-16T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 0
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-045",
+   "liga": "laliga",
+   "inicio": "2023-09-17T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 2
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-046",
+   "liga": "laliga",
+   "inicio": "2023-09-17T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 1
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-047",
+   "liga": "laliga",
+   "inicio": "2023-09-17T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-048",
+   "liga": "laliga",
+   "inicio": "2023-09-17T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 1
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-049",
+   "liga": "laliga",
+   "inicio": "2023-09-18T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 4
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-050",
+   "liga": "laliga",
+   "inicio": "2023-09-22T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 2
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-051",
+   "liga": "laliga",
+   "inicio": "2023-09-23T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 3
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-052",
+   "liga": "laliga",
+   "inicio": "2023-09-23T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 0
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-053",
+   "liga": "laliga",
+   "inicio": "2023-09-23T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 2
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-054",
+   "liga": "laliga",
+   "inicio": "2023-09-23T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 2
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-055",
+   "liga": "laliga",
+   "inicio": "2023-09-24T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 3
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-056",
+   "liga": "laliga",
+   "inicio": "2023-09-24T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-057",
+   "liga": "laliga",
+   "inicio": "2023-09-24T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-058",
+   "liga": "laliga",
+   "inicio": "2023-09-24T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-059",
+   "liga": "laliga",
+   "inicio": "2023-09-24T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 1
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-060",
+   "liga": "laliga",
+   "inicio": "2023-09-26T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 1
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-061",
+   "liga": "laliga",
+   "inicio": "2023-09-26T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 2
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-062",
+   "liga": "laliga",
+   "inicio": "2023-09-27T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 2
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-063",
+   "liga": "laliga",
+   "inicio": "2023-09-27T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 2
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-064",
+   "liga": "laliga",
+   "inicio": "2023-09-27T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-065",
+   "liga": "laliga",
+   "inicio": "2023-09-27T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-066",
+   "liga": "laliga",
+   "inicio": "2023-09-27T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 1
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-067",
+   "liga": "laliga",
+   "inicio": "2023-09-28T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-068",
+   "liga": "laliga",
+   "inicio": "2023-09-28T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-069",
+   "liga": "laliga",
+   "inicio": "2023-09-28T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 2
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-070",
+   "liga": "laliga",
+   "inicio": "2023-09-29T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 0
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-071",
+   "liga": "laliga",
+   "inicio": "2023-09-30T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 0
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-072",
+   "liga": "laliga",
+   "inicio": "2023-09-30T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 2
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-073",
+   "liga": "laliga",
+   "inicio": "2023-09-30T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 3
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-074",
+   "liga": "laliga",
+   "inicio": "2023-09-30T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 0
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-075",
+   "liga": "laliga",
+   "inicio": "2023-10-01T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 3
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-076",
+   "liga": "laliga",
+   "inicio": "2023-10-01T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 2
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-077",
+   "liga": "laliga",
+   "inicio": "2023-10-01T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 2
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-078",
+   "liga": "laliga",
+   "inicio": "2023-10-01T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 0
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-079",
+   "liga": "laliga",
+   "inicio": "2023-10-02T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 1
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-080",
+   "liga": "laliga",
+   "inicio": "2023-10-06T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 0
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-081",
+   "liga": "laliga",
+   "inicio": "2023-10-07T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 1
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-082",
+   "liga": "laliga",
+   "inicio": "2023-10-07T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 0
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-083",
+   "liga": "laliga",
+   "inicio": "2023-10-07T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 1
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-084",
+   "liga": "laliga",
+   "inicio": "2023-10-07T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 2
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-085",
+   "liga": "laliga",
+   "inicio": "2023-10-08T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 2
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-086",
+   "liga": "laliga",
+   "inicio": "2023-10-08T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 1
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-087",
+   "liga": "laliga",
+   "inicio": "2023-10-08T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 2
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-088",
+   "liga": "laliga",
+   "inicio": "2023-10-08T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-089",
+   "liga": "laliga",
+   "inicio": "2023-10-08T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 2
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-090",
+   "liga": "laliga",
+   "inicio": "2023-10-20T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-091",
+   "liga": "laliga",
+   "inicio": "2023-10-21T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-092",
+   "liga": "laliga",
+   "inicio": "2023-10-21T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-093",
+   "liga": "laliga",
+   "inicio": "2023-10-21T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 1
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-094",
+   "liga": "laliga",
+   "inicio": "2023-10-21T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 3
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-095",
+   "liga": "laliga",
+   "inicio": "2023-10-22T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 1
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-096",
+   "liga": "laliga",
+   "inicio": "2023-10-22T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 2
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-097",
+   "liga": "laliga",
+   "inicio": "2023-10-22T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-098",
+   "liga": "laliga",
+   "inicio": "2023-10-22T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 0
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-099",
+   "liga": "laliga",
+   "inicio": "2023-10-23T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-100",
+   "liga": "laliga",
+   "inicio": "2023-10-27T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 0
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-101",
+   "liga": "laliga",
+   "inicio": "2023-10-28T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 2
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-102",
+   "liga": "laliga",
+   "inicio": "2023-10-28T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 2
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-103",
+   "liga": "laliga",
+   "inicio": "2023-10-28T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-104",
+   "liga": "laliga",
+   "inicio": "2023-10-28T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 2
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-105",
+   "liga": "laliga",
+   "inicio": "2023-10-29T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-106",
+   "liga": "laliga",
+   "inicio": "2023-10-29T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 2
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-107",
+   "liga": "laliga",
+   "inicio": "2023-10-29T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 2
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-108",
+   "liga": "laliga",
+   "inicio": "2023-10-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-109",
+   "liga": "laliga",
+   "inicio": "2023-10-30T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 3
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-110",
+   "liga": "laliga",
+   "inicio": "2023-11-03T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 1
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-111",
+   "liga": "laliga",
+   "inicio": "2023-11-04T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 4
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-112",
+   "liga": "laliga",
+   "inicio": "2023-11-04T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-113",
+   "liga": "laliga",
+   "inicio": "2023-11-04T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-114",
+   "liga": "laliga",
+   "inicio": "2023-11-04T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 1
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-115",
+   "liga": "laliga",
+   "inicio": "2023-11-05T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 0
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-116",
+   "liga": "laliga",
+   "inicio": "2023-11-05T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-117",
+   "liga": "laliga",
+   "inicio": "2023-11-05T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 3
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-118",
+   "liga": "laliga",
+   "inicio": "2023-11-05T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-119",
+   "liga": "laliga",
+   "inicio": "2023-11-06T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-120",
+   "liga": "laliga",
+   "inicio": "2023-11-10T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 3
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-121",
+   "liga": "laliga",
+   "inicio": "2023-11-11T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 2
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-122",
+   "liga": "laliga",
+   "inicio": "2023-11-11T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 3
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-123",
+   "liga": "laliga",
+   "inicio": "2023-11-11T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 1
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-124",
+   "liga": "laliga",
+   "inicio": "2023-11-11T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 1
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-125",
+   "liga": "laliga",
+   "inicio": "2023-11-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 1
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-126",
+   "liga": "laliga",
+   "inicio": "2023-11-12T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-127",
+   "liga": "laliga",
+   "inicio": "2023-11-12T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-128",
+   "liga": "laliga",
+   "inicio": "2023-11-12T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-129",
+   "liga": "laliga",
+   "inicio": "2023-11-24T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 1
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-130",
+   "liga": "laliga",
+   "inicio": "2023-11-25T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 1
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-131",
+   "liga": "laliga",
+   "inicio": "2023-11-25T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 0
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-132",
+   "liga": "laliga",
+   "inicio": "2023-11-25T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 1
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-133",
+   "liga": "laliga",
+   "inicio": "2023-11-25T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-134",
+   "liga": "laliga",
+   "inicio": "2023-11-26T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-135",
+   "liga": "laliga",
+   "inicio": "2023-11-26T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-136",
+   "liga": "laliga",
+   "inicio": "2023-11-26T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 3
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-137",
+   "liga": "laliga",
+   "inicio": "2023-11-26T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-138",
+   "liga": "laliga",
+   "inicio": "2023-11-27T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 1
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-139",
+   "liga": "laliga",
+   "inicio": "2023-11-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-140",
+   "liga": "laliga",
+   "inicio": "2023-12-01T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-141",
+   "liga": "laliga",
+   "inicio": "2023-12-02T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 1
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-142",
+   "liga": "laliga",
+   "inicio": "2023-12-02T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-143",
+   "liga": "laliga",
+   "inicio": "2023-12-02T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-144",
+   "liga": "laliga",
+   "inicio": "2023-12-02T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 1
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-145",
+   "liga": "laliga",
+   "inicio": "2023-12-03T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-146",
+   "liga": "laliga",
+   "inicio": "2023-12-03T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 0
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-147",
+   "liga": "laliga",
+   "inicio": "2023-12-03T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-148",
+   "liga": "laliga",
+   "inicio": "2023-12-03T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 0
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-149",
+   "liga": "laliga",
+   "inicio": "2023-12-04T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-150",
+   "liga": "laliga",
+   "inicio": "2023-12-08T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 0
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-151",
+   "liga": "laliga",
+   "inicio": "2023-12-09T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 1
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-152",
+   "liga": "laliga",
+   "inicio": "2023-12-09T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 1
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-153",
+   "liga": "laliga",
+   "inicio": "2023-12-09T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 3
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-154",
+   "liga": "laliga",
+   "inicio": "2023-12-09T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 0
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-155",
+   "liga": "laliga",
+   "inicio": "2023-12-10T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 1
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-156",
+   "liga": "laliga",
+   "inicio": "2023-12-10T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-157",
+   "liga": "laliga",
+   "inicio": "2023-12-10T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 4
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-158",
+   "liga": "laliga",
+   "inicio": "2023-12-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 1
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-159",
+   "liga": "laliga",
+   "inicio": "2023-12-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 0
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-160",
+   "liga": "laliga",
+   "inicio": "2023-12-15T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-161",
+   "liga": "laliga",
+   "inicio": "2023-12-16T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-162",
+   "liga": "laliga",
+   "inicio": "2023-12-16T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 0
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-163",
+   "liga": "laliga",
+   "inicio": "2023-12-16T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 3
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-164",
+   "liga": "laliga",
+   "inicio": "2023-12-16T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 1
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-165",
+   "liga": "laliga",
+   "inicio": "2023-12-17T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-166",
+   "liga": "laliga",
+   "inicio": "2023-12-17T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 0
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-167",
+   "liga": "laliga",
+   "inicio": "2023-12-17T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-168",
+   "liga": "laliga",
+   "inicio": "2023-12-17T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-169",
+   "liga": "laliga",
+   "inicio": "2023-12-18T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-170",
+   "liga": "laliga",
+   "inicio": "2023-12-19T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 1
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-171",
+   "liga": "laliga",
+   "inicio": "2023-12-19T20:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 3
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-172",
+   "liga": "laliga",
+   "inicio": "2023-12-19T20:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 3
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-173",
+   "liga": "laliga",
+   "inicio": "2023-12-20T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 2
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-174",
+   "liga": "laliga",
+   "inicio": "2023-12-20T20:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-175",
+   "liga": "laliga",
+   "inicio": "2023-12-20T20:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 2
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-176",
+   "liga": "laliga",
+   "inicio": "2023-12-21T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 1
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-177",
+   "liga": "laliga",
+   "inicio": "2023-12-21T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 0
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-178",
+   "liga": "laliga",
+   "inicio": "2023-12-21T20:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 1
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-179",
+   "liga": "laliga",
+   "inicio": "2023-12-21T20:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 2
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-180",
+   "liga": "laliga",
+   "inicio": "2023-12-23T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 0
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-181",
+   "liga": "laliga",
+   "inicio": "2024-01-02T16:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 2
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-182",
+   "liga": "laliga",
+   "inicio": "2024-01-02T18:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-183",
+   "liga": "laliga",
+   "inicio": "2024-01-02T20:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-184",
+   "liga": "laliga",
+   "inicio": "2024-01-03T16:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-185",
+   "liga": "laliga",
+   "inicio": "2024-01-03T18:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-186",
+   "liga": "laliga",
+   "inicio": "2024-01-03T18:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-187",
+   "liga": "laliga",
+   "inicio": "2024-01-03T20:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 3
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-188",
+   "liga": "laliga",
+   "inicio": "2024-01-04T16:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 0
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-189",
+   "liga": "laliga",
+   "inicio": "2024-01-04T18:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 2
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-190",
+   "liga": "laliga",
+   "inicio": "2024-01-04T20:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 2
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-191",
+   "liga": "laliga",
+   "inicio": "2024-01-12T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 3
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-192",
+   "liga": "laliga",
+   "inicio": "2024-01-13T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 0
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-193",
+   "liga": "laliga",
+   "inicio": "2024-01-13T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 1
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-194",
+   "liga": "laliga",
+   "inicio": "2024-01-13T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 1
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-195",
+   "liga": "laliga",
+   "inicio": "2024-01-13T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-196",
+   "liga": "laliga",
+   "inicio": "2024-01-14T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 0
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-197",
+   "liga": "laliga",
+   "inicio": "2024-01-14T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 4
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-198",
+   "liga": "laliga",
+   "inicio": "2024-01-19T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-199",
+   "liga": "laliga",
+   "inicio": "2024-01-20T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 2
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-200",
+   "liga": "laliga",
+   "inicio": "2024-01-20T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-201",
+   "liga": "laliga",
+   "inicio": "2024-01-20T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 0
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-202",
+   "liga": "laliga",
+   "inicio": "2024-01-20T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 1
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-203",
+   "liga": "laliga",
+   "inicio": "2024-01-21T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 2
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-204",
+   "liga": "laliga",
+   "inicio": "2024-01-21T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 2
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-205",
+   "liga": "laliga",
+   "inicio": "2024-01-21T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 4
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-206",
+   "liga": "laliga",
+   "inicio": "2024-01-21T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-207",
+   "liga": "laliga",
+   "inicio": "2024-01-22T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 1
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-208",
+   "liga": "laliga",
+   "inicio": "2024-01-26T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 3
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-209",
+   "liga": "laliga",
+   "inicio": "2024-01-27T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-210",
+   "liga": "laliga",
+   "inicio": "2024-01-27T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 2
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-211",
+   "liga": "laliga",
+   "inicio": "2024-01-27T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 5
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-212",
+   "liga": "laliga",
+   "inicio": "2024-01-27T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-213",
+   "liga": "laliga",
+   "inicio": "2024-01-28T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 1
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-214",
+   "liga": "laliga",
+   "inicio": "2024-01-28T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 0
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-215",
+   "liga": "laliga",
+   "inicio": "2024-01-28T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-216",
+   "liga": "laliga",
+   "inicio": "2024-01-28T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 0
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-217",
+   "liga": "laliga",
+   "inicio": "2024-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-218",
+   "liga": "laliga",
+   "inicio": "2024-01-31T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 0
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-219",
+   "liga": "laliga",
+   "inicio": "2024-01-31T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 1
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-220",
+   "liga": "laliga",
+   "inicio": "2024-02-01T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 2
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-221",
+   "liga": "laliga",
+   "inicio": "2024-02-02T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-222",
+   "liga": "laliga",
+   "inicio": "2024-02-03T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 1
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-223",
+   "liga": "laliga",
+   "inicio": "2024-02-03T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 1
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-224",
+   "liga": "laliga",
+   "inicio": "2024-02-03T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 3
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-225",
+   "liga": "laliga",
+   "inicio": "2024-02-03T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 0
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-226",
+   "liga": "laliga",
+   "inicio": "2024-02-04T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-227",
+   "liga": "laliga",
+   "inicio": "2024-02-04T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 3
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-228",
+   "liga": "laliga",
+   "inicio": "2024-02-04T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 1
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-229",
+   "liga": "laliga",
+   "inicio": "2024-02-04T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 1
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-230",
+   "liga": "laliga",
+   "inicio": "2024-02-05T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 2
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-231",
+   "liga": "laliga",
+   "inicio": "2024-02-09T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 2
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-232",
+   "liga": "laliga",
+   "inicio": "2024-02-10T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-233",
+   "liga": "laliga",
+   "inicio": "2024-02-10T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-234",
+   "liga": "laliga",
+   "inicio": "2024-02-10T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 0
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-235",
+   "liga": "laliga",
+   "inicio": "2024-02-10T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 0
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-236",
+   "liga": "laliga",
+   "inicio": "2024-02-11T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 2
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-237",
+   "liga": "laliga",
+   "inicio": "2024-02-11T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 1
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-238",
+   "liga": "laliga",
+   "inicio": "2024-02-11T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 0
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-239",
+   "liga": "laliga",
+   "inicio": "2024-02-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 3
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-240",
+   "liga": "laliga",
+   "inicio": "2024-02-12T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 0
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-241",
+   "liga": "laliga",
+   "inicio": "2024-02-16T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 1
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-242",
+   "liga": "laliga",
+   "inicio": "2024-02-17T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-243",
+   "liga": "laliga",
+   "inicio": "2024-02-17T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-244",
+   "liga": "laliga",
+   "inicio": "2024-02-17T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 2
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-245",
+   "liga": "laliga",
+   "inicio": "2024-02-17T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 0
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-246",
+   "liga": "laliga",
+   "inicio": "2024-02-18T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 1
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-247",
+   "liga": "laliga",
+   "inicio": "2024-02-18T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 1
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-248",
+   "liga": "laliga",
+   "inicio": "2024-02-18T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 2
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-249",
+   "liga": "laliga",
+   "inicio": "2024-02-18T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-250",
+   "liga": "laliga",
+   "inicio": "2024-02-19T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 2
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-251",
+   "liga": "laliga",
+   "inicio": "2024-02-23T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 3
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-252",
+   "liga": "laliga",
+   "inicio": "2024-02-24T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-253",
+   "liga": "laliga",
+   "inicio": "2024-02-24T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-254",
+   "liga": "laliga",
+   "inicio": "2024-02-24T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 2
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-255",
+   "liga": "laliga",
+   "inicio": "2024-02-25T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 2
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-256",
+   "liga": "laliga",
+   "inicio": "2024-02-25T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 1
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-257",
+   "liga": "laliga",
+   "inicio": "2024-02-25T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-258",
+   "liga": "laliga",
+   "inicio": "2024-02-25T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 0
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-259",
+   "liga": "laliga",
+   "inicio": "2024-02-26T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-260",
+   "liga": "laliga",
+   "inicio": "2024-03-01T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 0
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-261",
+   "liga": "laliga",
+   "inicio": "2024-03-02T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 2
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-262",
+   "liga": "laliga",
+   "inicio": "2024-03-02T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-263",
+   "liga": "laliga",
+   "inicio": "2024-03-02T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 3
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-264",
+   "liga": "laliga",
+   "inicio": "2024-03-02T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 2
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-265",
+   "liga": "laliga",
+   "inicio": "2024-03-03T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 1
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-266",
+   "liga": "laliga",
+   "inicio": "2024-03-03T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-267",
+   "liga": "laliga",
+   "inicio": "2024-03-03T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 0
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-268",
+   "liga": "laliga",
+   "inicio": "2024-03-03T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 0
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-269",
+   "liga": "laliga",
+   "inicio": "2024-03-04T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-270",
+   "liga": "laliga",
+   "inicio": "2024-03-08T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-271",
+   "liga": "laliga",
+   "inicio": "2024-03-09T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-272",
+   "liga": "laliga",
+   "inicio": "2024-03-09T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 0
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-273",
+   "liga": "laliga",
+   "inicio": "2024-03-09T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 3
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-274",
+   "liga": "laliga",
+   "inicio": "2024-03-09T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 0
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-275",
+   "liga": "laliga",
+   "inicio": "2024-03-10T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-276",
+   "liga": "laliga",
+   "inicio": "2024-03-10T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 2
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-277",
+   "liga": "laliga",
+   "inicio": "2024-03-10T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 0
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-278",
+   "liga": "laliga",
+   "inicio": "2024-03-10T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 3
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-279",
+   "liga": "laliga",
+   "inicio": "2024-03-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 2
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-280",
+   "liga": "laliga",
+   "inicio": "2024-03-15T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-281",
+   "liga": "laliga",
+   "inicio": "2024-03-16T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-282",
+   "liga": "laliga",
+   "inicio": "2024-03-16T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 4
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-283",
+   "liga": "laliga",
+   "inicio": "2024-03-16T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 0
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-284",
+   "liga": "laliga",
+   "inicio": "2024-03-16T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-285",
+   "liga": "laliga",
+   "inicio": "2024-03-17T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 2
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-286",
+   "liga": "laliga",
+   "inicio": "2024-03-17T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 0
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-287",
+   "liga": "laliga",
+   "inicio": "2024-03-17T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 1
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-288",
+   "liga": "laliga",
+   "inicio": "2024-03-17T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 0
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-289",
+   "liga": "laliga",
+   "inicio": "2024-03-17T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 3
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-290",
+   "liga": "laliga",
+   "inicio": "2024-03-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-291",
+   "liga": "laliga",
+   "inicio": "2024-03-30T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-292",
+   "liga": "laliga",
+   "inicio": "2024-03-30T15:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 3
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-293",
+   "liga": "laliga",
+   "inicio": "2024-03-30T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-294",
+   "liga": "laliga",
+   "inicio": "2024-03-30T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-295",
+   "liga": "laliga",
+   "inicio": "2024-03-31T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-296",
+   "liga": "laliga",
+   "inicio": "2024-03-31T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 2
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-297",
+   "liga": "laliga",
+   "inicio": "2024-03-31T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 1
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-298",
+   "liga": "laliga",
+   "inicio": "2024-03-31T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 0
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-299",
+   "liga": "laliga",
+   "inicio": "2024-04-01T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 2
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-300",
+   "liga": "laliga",
+   "inicio": "2024-04-04T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 1
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-301",
+   "liga": "laliga",
+   "inicio": "2024-04-12T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 1
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-302",
+   "liga": "laliga",
+   "inicio": "2024-04-13T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 1
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-303",
+   "liga": "laliga",
+   "inicio": "2024-04-13T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-304",
+   "liga": "laliga",
+   "inicio": "2024-04-13T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 1
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-305",
+   "liga": "laliga",
+   "inicio": "2024-04-13T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 1
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-306",
+   "liga": "laliga",
+   "inicio": "2024-04-14T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 2
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-307",
+   "liga": "laliga",
+   "inicio": "2024-04-14T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-308",
+   "liga": "laliga",
+   "inicio": "2024-04-14T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-309",
+   "liga": "laliga",
+   "inicio": "2024-04-14T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 2
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-310",
+   "liga": "laliga",
+   "inicio": "2024-04-15T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 1
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-311",
+   "liga": "laliga",
+   "inicio": "2024-04-19T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 1
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-312",
+   "liga": "laliga",
+   "inicio": "2024-04-20T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 1
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-313",
+   "liga": "laliga",
+   "inicio": "2024-04-20T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-314",
+   "liga": "laliga",
+   "inicio": "2024-04-20T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 2
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-315",
+   "liga": "laliga",
+   "inicio": "2024-04-20T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-316",
+   "liga": "laliga",
+   "inicio": "2024-04-21T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 1
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-317",
+   "liga": "laliga",
+   "inicio": "2024-04-21T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 2
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-318",
+   "liga": "laliga",
+   "inicio": "2024-04-21T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 0
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-319",
+   "liga": "laliga",
+   "inicio": "2024-04-21T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 2
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-320",
+   "liga": "laliga",
+   "inicio": "2024-04-22T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-321",
+   "liga": "laliga",
+   "inicio": "2024-04-26T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 1
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-322",
+   "liga": "laliga",
+   "inicio": "2024-04-27T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 2
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-323",
+   "liga": "laliga",
+   "inicio": "2024-04-27T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 3
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-324",
+   "liga": "laliga",
+   "inicio": "2024-04-27T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 0
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-325",
+   "liga": "laliga",
+   "inicio": "2024-04-27T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 1
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-326",
+   "liga": "laliga",
+   "inicio": "2024-04-28T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-327",
+   "liga": "laliga",
+   "inicio": "2024-04-28T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 0
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-328",
+   "liga": "laliga",
+   "inicio": "2024-04-28T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-329",
+   "liga": "laliga",
+   "inicio": "2024-04-28T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-330",
+   "liga": "laliga",
+   "inicio": "2024-04-29T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 2
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-331",
+   "liga": "laliga",
+   "inicio": "2024-05-03T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 2
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-332",
+   "liga": "laliga",
+   "inicio": "2024-05-04T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-333",
+   "liga": "laliga",
+   "inicio": "2024-05-04T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-334",
+   "liga": "laliga",
+   "inicio": "2024-05-04T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 2
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-335",
+   "liga": "laliga",
+   "inicio": "2024-05-04T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 1
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-336",
+   "liga": "laliga",
+   "inicio": "2024-05-05T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 2
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-337",
+   "liga": "laliga",
+   "inicio": "2024-05-05T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 2
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-338",
+   "liga": "laliga",
+   "inicio": "2024-05-05T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-339",
+   "liga": "laliga",
+   "inicio": "2024-05-05T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-340",
+   "liga": "laliga",
+   "inicio": "2024-05-05T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 1
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-341",
+   "liga": "laliga",
+   "inicio": "2024-05-10T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 2
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-342",
+   "liga": "laliga",
+   "inicio": "2024-05-11T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-343",
+   "liga": "laliga",
+   "inicio": "2024-05-11T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 2
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-344",
+   "liga": "laliga",
+   "inicio": "2024-05-11T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 4
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-345",
+   "liga": "laliga",
+   "inicio": "2024-05-11T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 2
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-346",
+   "liga": "laliga",
+   "inicio": "2024-05-12T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-347",
+   "liga": "laliga",
+   "inicio": "2024-05-12T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 0
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-348",
+   "liga": "laliga",
+   "inicio": "2024-05-12T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-349",
+   "liga": "laliga",
+   "inicio": "2024-05-12T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 2
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-350",
+   "liga": "laliga",
+   "inicio": "2024-05-13T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 0
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-351",
+   "liga": "laliga",
+   "inicio": "2024-05-14T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 1
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-352",
+   "liga": "laliga",
+   "inicio": "2024-05-14T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 0
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-353",
+   "liga": "laliga",
+   "inicio": "2024-05-14T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-354",
+   "liga": "laliga",
+   "inicio": "2024-05-15T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-355",
+   "liga": "laliga",
+   "inicio": "2024-05-15T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 1
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-356",
+   "liga": "laliga",
+   "inicio": "2024-05-15T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 1
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-357",
+   "liga": "laliga",
+   "inicio": "2024-05-15T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 3
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-358",
+   "liga": "laliga",
+   "inicio": "2024-05-16T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 2
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-359",
+   "liga": "laliga",
+   "inicio": "2024-05-16T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 2
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-360",
+   "liga": "laliga",
+   "inicio": "2024-05-16T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 0
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-361",
+   "liga": "laliga",
+   "inicio": "2024-05-18T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:2922",
+    "marcador": 0
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-362",
+   "liga": "laliga",
+   "inicio": "2024-05-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:93",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:243",
+    "marcador": 0
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-363",
+   "liga": "laliga",
+   "inicio": "2024-05-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:97",
+    "marcador": 4
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-364",
+   "liga": "laliga",
+   "inicio": "2024-05-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:244",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:89",
+    "marcador": 2
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-365",
+   "liga": "laliga",
+   "inicio": "2024-05-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-366",
+   "liga": "laliga",
+   "inicio": "2024-05-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3842",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:98",
+    "marcador": 0
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-367",
+   "liga": "laliga",
+   "inicio": "2024-05-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3747",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:85",
+    "marcador": 2
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-368",
+   "liga": "laliga",
+   "inicio": "2024-05-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:94",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 3
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-369",
+   "liga": "laliga",
+   "inicio": "2024-05-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:102",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 4
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-370",
+   "liga": "laliga",
+   "inicio": "2024-05-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:84",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:6832",
+    "marcador": 2
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-371",
+   "liga": "laliga",
+   "inicio": "2024-05-24T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "futbol:3747",
+    "marcador": 0
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-372",
+   "liga": "laliga",
+   "inicio": "2024-05-25T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:97",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:102",
+    "marcador": 1
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-373",
+   "liga": "laliga",
+   "inicio": "2024-05-25T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:89",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 2
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-374",
+   "liga": "laliga",
+   "inicio": "2024-05-25T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:101",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:93",
+    "marcador": 1
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-375",
+   "liga": "laliga",
+   "inicio": "2024-05-25T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6832",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "futbol:3842",
+    "marcador": 1
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-376",
+   "liga": "laliga",
+   "inicio": "2024-05-25T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:244",
+    "marcador": 0
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-377",
+   "liga": "laliga",
+   "inicio": "2024-05-26T12:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2922",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:84",
+    "marcador": 2
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-378",
+   "liga": "laliga",
+   "inicio": "2024-05-26T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:85",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:94",
+    "marcador": 2
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-379",
+   "liga": "laliga",
+   "inicio": "2024-05-26T14:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:98",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:96",
+    "marcador": 1
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-laliga-2023-24-380",
+   "liga": "laliga",
+   "inicio": "2024-05-26T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:243",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 2
+   },
+   "jornada": 38
+  }
+ ]
+}

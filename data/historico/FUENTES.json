@@ -1,0 +1,43 @@
+{
+ "generado": "2026-12-10",
+ "formato": "Mismo estilo que public/data/ligas: ids 'futbol:<id ESPN>', 'nba:<id ESPN>', 'nfl:<id ESPN>'; fechas en UTC (ISO 8601).",
+ "fuentes": [
+  {
+   "datos": "LaLiga y Premier 2021-22 a 2025-26, Champions 2024-25 (partidos)",
+   "origen": "https://github.com/openfootball/football.json",
+   "licencia": "Dominio público (CC0 1.0)"
+  },
+  {
+   "datos": "LaLiga 2024-25, jornada 38 (10 partidos que faltaban en openfootball)",
+   "origen": "ESPN site API (scoreboard)",
+   "licencia": "Sin licencia abierta (datos de ESPN, la misma fuente que ya usa la web)"
+  },
+  {
+   "datos": "NBA 2021-22 a 2025-26 (partidos)",
+   "origen": "https://github.com/sportsdataverse/hoopR-nba-data",
+   "licencia": "MIT (repositorio); los datos vienen de ESPN"
+  },
+  {
+   "datos": "NFL 2021 a 2025 (partidos, puestos de división y semillas)",
+   "origen": "https://github.com/nflverse/nfldata (games.csv, standings.csv)",
+   "licencia": "No declarada en el repositorio"
+  },
+  {
+   "datos": "Clasificaciones finales de fútbol y NBA",
+   "origen": "ESPN site API (standings)",
+   "licencia": "Sin licencia abierta (datos de ESPN)"
+  }
+ ],
+ "comprobaciones": [
+  "Fútbol: victorias, empates, derrotas y goles calculados desde los partidos coinciden con ESPN para los 100 equipos-temporada de liga y los 36 de la Champions.",
+  "Premier 2023-24: Everton -8 y Nottingham Forest -4 puntos de sanción (campo 'sanciones').",
+  "NBA: 1.230 partidos por temporada; victorias y derrotas coinciden con ESPN.",
+  "NFL: récords coinciden con standings.csv; semillas 1-7 coinciden con ESPN las 5 temporadas.",
+  "NFL 2022: Bills-Bengals de la semana 17 suspendido (271 partidos)."
+ ],
+ "excluido": [
+  "Cuotas y líneas de apuestas de games.csv",
+  "All-Star y final de la NBA Cup",
+  "Playoffs de NBA y NFL"
+ ]
+}
