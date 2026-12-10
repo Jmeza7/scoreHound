@@ -1,0 +1,4904 @@
+{
+ "liga": "nfl",
+ "temporada": "2024",
+ "fuente": "nflverse/nfldata games.csv (Lee Sharpe; sin licencia declarada, ver FUENTES.json)",
+ "nota": "Temporada regular (17 partidos por equipo). Sin cuotas ni datos de apuestas.",
+ "partidos": [
+  {
+   "id": "nfl:401671789",
+   "liga": "nfl",
+   "inicio": "2024-09-06T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 20
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671805",
+   "liga": "nfl",
+   "inicio": "2024-09-07T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 29
+   },
+   "jornada": 1,
+   "neutral": true,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671617",
+   "liga": "nfl",
+   "inicio": "2024-09-08T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 28
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671628",
+   "liga": "nfl",
+   "inicio": "2024-09-08T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 16
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671712",
+   "liga": "nfl",
+   "inicio": "2024-09-08T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 28
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671719",
+   "liga": "nfl",
+   "inicio": "2024-09-08T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 17
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671734",
+   "liga": "nfl",
+   "inicio": "2024-09-08T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 47
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 10
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671744",
+   "liga": "nfl",
+   "inicio": "2024-09-08T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 18
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671849",
+   "liga": "nfl",
+   "inicio": "2024-09-08T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 17
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671861",
+   "liga": "nfl",
+   "inicio": "2024-09-08T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 29
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671659",
+   "liga": "nfl",
+   "inicio": "2024-09-08T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 10
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671664",
+   "liga": "nfl",
+   "inicio": "2024-09-08T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 20
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671761",
+   "liga": "nfl",
+   "inicio": "2024-09-08T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 33
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671770",
+   "liga": "nfl",
+   "inicio": "2024-09-08T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 37
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 20
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671792",
+   "liga": "nfl",
+   "inicio": "2024-09-09T00:20Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 20
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671696",
+   "liga": "nfl",
+   "inicio": "2024-09-10T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 32
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 19
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671807",
+   "liga": "nfl",
+   "inicio": "2024-09-13T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 31
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671624",
+   "liga": "nfl",
+   "inicio": "2024-09-15T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 26
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671635",
+   "liga": "nfl",
+   "inicio": "2024-09-15T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 18
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671636",
+   "liga": "nfl",
+   "inicio": "2024-09-15T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 24
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671645",
+   "liga": "nfl",
+   "inicio": "2024-09-15T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 17
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671652",
+   "liga": "nfl",
+   "inicio": "2024-09-15T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 26
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671702",
+   "liga": "nfl",
+   "inicio": "2024-09-15T17:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 23
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671709",
+   "liga": "nfl",
+   "inicio": "2024-09-15T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 44
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671716",
+   "liga": "nfl",
+   "inicio": "2024-09-15T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 18
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671721",
+   "liga": "nfl",
+   "inicio": "2024-09-15T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 20
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671723",
+   "liga": "nfl",
+   "inicio": "2024-09-15T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 10
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671754",
+   "liga": "nfl",
+   "inicio": "2024-09-15T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 41
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 10
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671668",
+   "liga": "nfl",
+   "inicio": "2024-09-15T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 13
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671670",
+   "liga": "nfl",
+   "inicio": "2024-09-15T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 25
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671786",
+   "liga": "nfl",
+   "inicio": "2024-09-16T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 13
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671691",
+   "liga": "nfl",
+   "inicio": "2024-09-17T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 22
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671808",
+   "liga": "nfl",
+   "inicio": "2024-09-20T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 3
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671632",
+   "liga": "nfl",
+   "inicio": "2024-09-22T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 10
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671646",
+   "liga": "nfl",
+   "inicio": "2024-09-22T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 7
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671736",
+   "liga": "nfl",
+   "inicio": "2024-09-22T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 12
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 15
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671741",
+   "liga": "nfl",
+   "inicio": "2024-09-22T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 26
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671823",
+   "liga": "nfl",
+   "inicio": "2024-09-22T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 30
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671855",
+   "liga": "nfl",
+   "inicio": "2024-09-22T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 15
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 21
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671865",
+   "liga": "nfl",
+   "inicio": "2024-09-22T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 16
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671658",
+   "liga": "nfl",
+   "inicio": "2024-09-22T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 36
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671662",
+   "liga": "nfl",
+   "inicio": "2024-09-22T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 3
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671763",
+   "liga": "nfl",
+   "inicio": "2024-09-22T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 25
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 28
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671771",
+   "liga": "nfl",
+   "inicio": "2024-09-22T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 20
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671772",
+   "liga": "nfl",
+   "inicio": "2024-09-22T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 24
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671793",
+   "liga": "nfl",
+   "inicio": "2024-09-23T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 22
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671682",
+   "liga": "nfl",
+   "inicio": "2024-09-23T23:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 47
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 10
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671490",
+   "liga": "nfl",
+   "inicio": "2024-09-24T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 33
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 38
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671812",
+   "liga": "nfl",
+   "inicio": "2024-09-27T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 15
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 20
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671622",
+   "liga": "nfl",
+   "inicio": "2024-09-29T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 9
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 10
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671643",
+   "liga": "nfl",
+   "inicio": "2024-09-29T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 31
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671727",
+   "liga": "nfl",
+   "inicio": "2024-09-29T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 24
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671740",
+   "liga": "nfl",
+   "inicio": "2024-09-29T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 33
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 16
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671745",
+   "liga": "nfl",
+   "inicio": "2024-09-29T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 34
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671857",
+   "liga": "nfl",
+   "inicio": "2024-09-29T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 20
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671867",
+   "liga": "nfl",
+   "inicio": "2024-09-29T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 24
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671871",
+   "liga": "nfl",
+   "inicio": "2024-09-29T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 18
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671755",
+   "liga": "nfl",
+   "inicio": "2024-09-29T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 42
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671758",
+   "liga": "nfl",
+   "inicio": "2024-09-29T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 13
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671672",
+   "liga": "nfl",
+   "inicio": "2024-09-29T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 16
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671674",
+   "liga": "nfl",
+   "inicio": "2024-09-29T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 17
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671783",
+   "liga": "nfl",
+   "inicio": "2024-09-30T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 35
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 10
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671683",
+   "liga": "nfl",
+   "inicio": "2024-09-30T23:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 12
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 31
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671491",
+   "liga": "nfl",
+   "inicio": "2024-10-01T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 42
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 29
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671815",
+   "liga": "nfl",
+   "inicio": "2024-10-04T00:15Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 36
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 30
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671804",
+   "liga": "nfl",
+   "inicio": "2024-10-06T13:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 17
+   },
+   "jornada": 5,
+   "neutral": true,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671626",
+   "liga": "nfl",
+   "inicio": "2024-10-06T17:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 41
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671633",
+   "liga": "nfl",
+   "inicio": "2024-10-06T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 37
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 34
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671700",
+   "liga": "nfl",
+   "inicio": "2024-10-06T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 15
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671718",
+   "liga": "nfl",
+   "inicio": "2024-10-06T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 13
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671859",
+   "liga": "nfl",
+   "inicio": "2024-10-06T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 20
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671872",
+   "liga": "nfl",
+   "inicio": "2024-10-06T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 36
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 10
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671747",
+   "liga": "nfl",
+   "inicio": "2024-10-06T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 18
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671756",
+   "liga": "nfl",
+   "inicio": "2024-10-06T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 24
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671679",
+   "liga": "nfl",
+   "inicio": "2024-10-06T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 24
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671680",
+   "liga": "nfl",
+   "inicio": "2024-10-06T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 29
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671784",
+   "liga": "nfl",
+   "inicio": "2024-10-07T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 20
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671687",
+   "liga": "nfl",
+   "inicio": "2024-10-08T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 13
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671819",
+   "liga": "nfl",
+   "inicio": "2024-10-11T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 36
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671802",
+   "liga": "nfl",
+   "inicio": "2024-10-13T13:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 35
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 16
+   },
+   "jornada": 6,
+   "neutral": true,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671619",
+   "liga": "nfl",
+   "inicio": "2024-10-13T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 41
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671625",
+   "liga": "nfl",
+   "inicio": "2024-10-13T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 23
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671714",
+   "liga": "nfl",
+   "inicio": "2024-10-13T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 16
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671722",
+   "liga": "nfl",
+   "inicio": "2024-10-13T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 13
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671735",
+   "liga": "nfl",
+   "inicio": "2024-10-13T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 51
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671820",
+   "liga": "nfl",
+   "inicio": "2024-10-13T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 20
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671655",
+   "liga": "nfl",
+   "inicio": "2024-10-13T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 23
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671657",
+   "liga": "nfl",
+   "inicio": "2024-10-13T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 32
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671764",
+   "liga": "nfl",
+   "inicio": "2024-10-13T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 9
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 47
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671769",
+   "liga": "nfl",
+   "inicio": "2024-10-13T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 38
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671791",
+   "liga": "nfl",
+   "inicio": "2024-10-14T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 17
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671684",
+   "liga": "nfl",
+   "inicio": "2024-10-15T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 23
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671816",
+   "liga": "nfl",
+   "inicio": "2024-10-18T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 33
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671801",
+   "liga": "nfl",
+   "inicio": "2024-10-20T13:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 32
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 16
+   },
+   "jornada": 7,
+   "neutral": true,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671616",
+   "liga": "nfl",
+   "inicio": "2024-10-20T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 10
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671644",
+   "liga": "nfl",
+   "inicio": "2024-10-20T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 22
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671710",
+   "liga": "nfl",
+   "inicio": "2024-10-20T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 28
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671724",
+   "liga": "nfl",
+   "inicio": "2024-10-20T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 31
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671730",
+   "liga": "nfl",
+   "inicio": "2024-10-20T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 34
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671853",
+   "liga": "nfl",
+   "inicio": "2024-10-20T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 21
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671864",
+   "liga": "nfl",
+   "inicio": "2024-10-20T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 10
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671640",
+   "liga": "nfl",
+   "inicio": "2024-10-20T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 40
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 7
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671663",
+   "liga": "nfl",
+   "inicio": "2024-10-20T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 15
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671777",
+   "liga": "nfl",
+   "inicio": "2024-10-20T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 18
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 28
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671785",
+   "liga": "nfl",
+   "inicio": "2024-10-21T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 37
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 15
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671695",
+   "liga": "nfl",
+   "inicio": "2024-10-22T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 41
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671699",
+   "liga": "nfl",
+   "inicio": "2024-10-22T01:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 15
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671817",
+   "liga": "nfl",
+   "inicio": "2024-10-25T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 20
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671618",
+   "liga": "nfl",
+   "inicio": "2024-10-27T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 25
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 22
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671667",
+   "liga": "nfl",
+   "inicio": "2024-10-27T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 37
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671707",
+   "liga": "nfl",
+   "inicio": "2024-10-27T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 30
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671720",
+   "liga": "nfl",
+   "inicio": "2024-10-27T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 52
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 14
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671739",
+   "liga": "nfl",
+   "inicio": "2024-10-27T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 31
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671850",
+   "liga": "nfl",
+   "inicio": "2024-10-27T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 28
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671852",
+   "liga": "nfl",
+   "inicio": "2024-10-27T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 24
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671856",
+   "liga": "nfl",
+   "inicio": "2024-10-27T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 20
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671750",
+   "liga": "nfl",
+   "inicio": "2024-10-27T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 8
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671760",
+   "liga": "nfl",
+   "inicio": "2024-10-27T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 31
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671599",
+   "liga": "nfl",
+   "inicio": "2024-10-27T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 18
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 15
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671600",
+   "liga": "nfl",
+   "inicio": "2024-10-27T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 14
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671671",
+   "liga": "nfl",
+   "inicio": "2024-10-27T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 27
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671795",
+   "liga": "nfl",
+   "inicio": "2024-10-28T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 24
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671685",
+   "liga": "nfl",
+   "inicio": "2024-10-29T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 18
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671809",
+   "liga": "nfl",
+   "inicio": "2024-11-01T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 13
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671493",
+   "liga": "nfl",
+   "inicio": "2024-11-03T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 27
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671623",
+   "liga": "nfl",
+   "inicio": "2024-11-03T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 41
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 10
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671629",
+   "liga": "nfl",
+   "inicio": "2024-11-03T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 27
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671650",
+   "liga": "nfl",
+   "inicio": "2024-11-03T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 22
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671704",
+   "liga": "nfl",
+   "inicio": "2024-11-03T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 41
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 24
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671711",
+   "liga": "nfl",
+   "inicio": "2024-11-03T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 27
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671728",
+   "liga": "nfl",
+   "inicio": "2024-11-03T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 21
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671822",
+   "liga": "nfl",
+   "inicio": "2024-11-03T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 17
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671661",
+   "liga": "nfl",
+   "inicio": "2024-11-03T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 9
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671797",
+   "liga": "nfl",
+   "inicio": "2024-11-03T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 23
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671767",
+   "liga": "nfl",
+   "inicio": "2024-11-03T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 24
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671776",
+   "liga": "nfl",
+   "inicio": "2024-11-03T21:25Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 26
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671647",
+   "liga": "nfl",
+   "inicio": "2024-11-04T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 13
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671688",
+   "liga": "nfl",
+   "inicio": "2024-11-05T01:15Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 24
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671810",
+   "liga": "nfl",
+   "inicio": "2024-11-08T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 35
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 34
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671803",
+   "liga": "nfl",
+   "inicio": "2024-11-10T14:30Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 17
+   },
+   "jornada": 10,
+   "neutral": true,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671637",
+   "liga": "nfl",
+   "inicio": "2024-11-10T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 14
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671641",
+   "liga": "nfl",
+   "inicio": "2024-11-10T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 28
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671708",
+   "liga": "nfl",
+   "inicio": "2024-11-10T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 12
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671733",
+   "liga": "nfl",
+   "inicio": "2024-11-10T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 17
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671742",
+   "liga": "nfl",
+   "inicio": "2024-11-10T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 23
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671863",
+   "liga": "nfl",
+   "inicio": "2024-11-10T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 30
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671873",
+   "liga": "nfl",
+   "inicio": "2024-11-10T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 19
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671751",
+   "liga": "nfl",
+   "inicio": "2024-11-10T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 17
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671676",
+   "liga": "nfl",
+   "inicio": "2024-11-10T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 34
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671678",
+   "liga": "nfl",
+   "inicio": "2024-11-10T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 6
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671787",
+   "liga": "nfl",
+   "inicio": "2024-11-11T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 26
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671693",
+   "liga": "nfl",
+   "inicio": "2024-11-12T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 15
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 23
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671813",
+   "liga": "nfl",
+   "inicio": "2024-11-15T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 18
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671630",
+   "liga": "nfl",
+   "inicio": "2024-11-17T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 18
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 16
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671642",
+   "liga": "nfl",
+   "inicio": "2024-11-17T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 52
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 6
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671701",
+   "liga": "nfl",
+   "inicio": "2024-11-17T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 28
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671746",
+   "liga": "nfl",
+   "inicio": "2024-11-17T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 35
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 14
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671782",
+   "liga": "nfl",
+   "inicio": "2024-11-17T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 28
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671824",
+   "liga": "nfl",
+   "inicio": "2024-11-17T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 23
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671851",
+   "liga": "nfl",
+   "inicio": "2024-11-17T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 19
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671869",
+   "liga": "nfl",
+   "inicio": "2024-11-17T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 20
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671748",
+   "liga": "nfl",
+   "inicio": "2024-11-17T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 6
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671757",
+   "liga": "nfl",
+   "inicio": "2024-11-17T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 20
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671665",
+   "liga": "nfl",
+   "inicio": "2024-11-17T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 21
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671675",
+   "liga": "nfl",
+   "inicio": "2024-11-18T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 27
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671694",
+   "liga": "nfl",
+   "inicio": "2024-11-19T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 34
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671875",
+   "liga": "nfl",
+   "inicio": "2024-11-22T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 19
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671638",
+   "liga": "nfl",
+   "inicio": "2024-11-24T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 30
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671651",
+   "liga": "nfl",
+   "inicio": "2024-11-24T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 30
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671715",
+   "liga": "nfl",
+   "inicio": "2024-11-24T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 34
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671847",
+   "liga": "nfl",
+   "inicio": "2024-11-24T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 15
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671858",
+   "liga": "nfl",
+   "inicio": "2024-11-24T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 32
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671866",
+   "liga": "nfl",
+   "inicio": "2024-11-24T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 24
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671870",
+   "liga": "nfl",
+   "inicio": "2024-11-24T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 30
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671656",
+   "liga": "nfl",
+   "inicio": "2024-11-24T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 29
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671768",
+   "liga": "nfl",
+   "inicio": "2024-11-24T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 10
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671775",
+   "liga": "nfl",
+   "inicio": "2024-11-24T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 6
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671794",
+   "liga": "nfl",
+   "inicio": "2024-11-25T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 37
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671689",
+   "liga": "nfl",
+   "inicio": "2024-11-26T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 30
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671492",
+   "liga": "nfl",
+   "inicio": "2024-11-28T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 20
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671779",
+   "liga": "nfl",
+   "inicio": "2024-11-28T21:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 20
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671798",
+   "liga": "nfl",
+   "inicio": "2024-11-29T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 17
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671806",
+   "liga": "nfl",
+   "inicio": "2024-11-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 17
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671620",
+   "liga": "nfl",
+   "inicio": "2024-12-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 25
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671627",
+   "liga": "nfl",
+   "inicio": "2024-12-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 44
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671649",
+   "liga": "nfl",
+   "inicio": "2024-12-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 17
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671703",
+   "liga": "nfl",
+   "inicio": "2024-12-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 26
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671705",
+   "liga": "nfl",
+   "inicio": "2024-12-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 23
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671726",
+   "liga": "nfl",
+   "inicio": "2024-12-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 22
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671743",
+   "liga": "nfl",
+   "inicio": "2024-12-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 42
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 19
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671752",
+   "liga": "nfl",
+   "inicio": "2024-12-01T21:05Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 26
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671753",
+   "liga": "nfl",
+   "inicio": "2024-12-01T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 21
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671666",
+   "liga": "nfl",
+   "inicio": "2024-12-01T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 24
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671781",
+   "liga": "nfl",
+   "inicio": "2024-12-02T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 35
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 10
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671686",
+   "liga": "nfl",
+   "inicio": "2024-12-03T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 41
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 32
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671814",
+   "liga": "nfl",
+   "inicio": "2024-12-06T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 31
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671601",
+   "liga": "nfl",
+   "inicio": "2024-12-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 11
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 14
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671631",
+   "liga": "nfl",
+   "inicio": "2024-12-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 14
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671648",
+   "liga": "nfl",
+   "inicio": "2024-12-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 42
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 21
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671654",
+   "liga": "nfl",
+   "inicio": "2024-12-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 13
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671713",
+   "liga": "nfl",
+   "inicio": "2024-12-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 16
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671821",
+   "liga": "nfl",
+   "inicio": "2024-12-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 10
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671848",
+   "liga": "nfl",
+   "inicio": "2024-12-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 32
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 26
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671660",
+   "liga": "nfl",
+   "inicio": "2024-12-08T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 18
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 30
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671773",
+   "liga": "nfl",
+   "inicio": "2024-12-08T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 44
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 42
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671774",
+   "liga": "nfl",
+   "inicio": "2024-12-08T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 13
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671788",
+   "liga": "nfl",
+   "inicio": "2024-12-09T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 17
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671690",
+   "liga": "nfl",
+   "inicio": "2024-12-10T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 27
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671818",
+   "liga": "nfl",
+   "inicio": "2024-12-13T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 12
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671639",
+   "liga": "nfl",
+   "inicio": "2024-12-15T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 35
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671706",
+   "liga": "nfl",
+   "inicio": "2024-12-15T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 25
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 32
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671731",
+   "liga": "nfl",
+   "inicio": "2024-12-15T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 30
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671737",
+   "liga": "nfl",
+   "inicio": "2024-12-15T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 20
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671825",
+   "liga": "nfl",
+   "inicio": "2024-12-15T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 37
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671854",
+   "liga": "nfl",
+   "inicio": "2024-12-15T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 21
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671860",
+   "liga": "nfl",
+   "inicio": "2024-12-15T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 12
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671669",
+   "liga": "nfl",
+   "inicio": "2024-12-15T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 13
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671677",
+   "liga": "nfl",
+   "inicio": "2024-12-15T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 17
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671681",
+   "liga": "nfl",
+   "inicio": "2024-12-15T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 42
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 48
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671762",
+   "liga": "nfl",
+   "inicio": "2024-12-15T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 40
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671766",
+   "liga": "nfl",
+   "inicio": "2024-12-15T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 13
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671796",
+   "liga": "nfl",
+   "inicio": "2024-12-16T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 30
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671489",
+   "liga": "nfl",
+   "inicio": "2024-12-17T01:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 12
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671697",
+   "liga": "nfl",
+   "inicio": "2024-12-17T01:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 9
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 15
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671749",
+   "liga": "nfl",
+   "inicio": "2024-12-20T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 27
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671780",
+   "liga": "nfl",
+   "inicio": "2024-12-21T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 19
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671778",
+   "liga": "nfl",
+   "inicio": "2024-12-21T21:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 17
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671621",
+   "liga": "nfl",
+   "inicio": "2024-12-22T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 9
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 19
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671717",
+   "liga": "nfl",
+   "inicio": "2024-12-22T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 36
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 33
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671729",
+   "liga": "nfl",
+   "inicio": "2024-12-22T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 7
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671732",
+   "liga": "nfl",
+   "inicio": "2024-12-22T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 36
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 30
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671811",
+   "liga": "nfl",
+   "inicio": "2024-12-22T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 6
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671862",
+   "liga": "nfl",
+   "inicio": "2024-12-22T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 30
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671868",
+   "liga": "nfl",
+   "inicio": "2024-12-22T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 34
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671759",
+   "liga": "nfl",
+   "inicio": "2024-12-22T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 27
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671494",
+   "liga": "nfl",
+   "inicio": "2024-12-22T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 21
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671673",
+   "liga": "nfl",
+   "inicio": "2024-12-22T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 14
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671874",
+   "liga": "nfl",
+   "inicio": "2024-12-22T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 17
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671790",
+   "liga": "nfl",
+   "inicio": "2024-12-23T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 24
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671692",
+   "liga": "nfl",
+   "inicio": "2024-12-24T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 0
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671799",
+   "liga": "nfl",
+   "inicio": "2024-12-25T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 29
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671800",
+   "liga": "nfl",
+   "inicio": "2024-12-25T21:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 31
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671876",
+   "liga": "nfl",
+   "inicio": "2024-12-27T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 6
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671832",
+   "liga": "nfl",
+   "inicio": "2024-12-28T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 40
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671835",
+   "liga": "nfl",
+   "inicio": "2024-12-28T21:30Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 24
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671829",
+   "liga": "nfl",
+   "inicio": "2024-12-29T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 9
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671495",
+   "liga": "nfl",
+   "inicio": "2024-12-29T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 40
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 14
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671634",
+   "liga": "nfl",
+   "inicio": "2024-12-29T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 13
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671653",
+   "liga": "nfl",
+   "inicio": "2024-12-29T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 48
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 14
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671738",
+   "liga": "nfl",
+   "inicio": "2024-12-29T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 25
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671765",
+   "liga": "nfl",
+   "inicio": "2024-12-29T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 41
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 7
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671846",
+   "liga": "nfl",
+   "inicio": "2024-12-29T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 45
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 33
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671877",
+   "liga": "nfl",
+   "inicio": "2024-12-29T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 20
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671725",
+   "liga": "nfl",
+   "inicio": "2024-12-29T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 25
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671842",
+   "liga": "nfl",
+   "inicio": "2024-12-30T01:20Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 24
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671698",
+   "liga": "nfl",
+   "inicio": "2024-12-31T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 40
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401671834",
+   "liga": "nfl",
+   "inicio": "2025-01-04T21:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 35
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 10
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671836",
+   "liga": "nfl",
+   "inicio": "2025-01-05T01:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 19
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671826",
+   "liga": "nfl",
+   "inicio": "2025-01-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 23
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671827",
+   "liga": "nfl",
+   "inicio": "2025-01-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 44
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671828",
+   "liga": "nfl",
+   "inicio": "2025-01-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 19
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671831",
+   "liga": "nfl",
+   "inicio": "2025-01-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 16
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671837",
+   "liga": "nfl",
+   "inicio": "2025-01-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 23
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671840",
+   "liga": "nfl",
+   "inicio": "2025-01-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 23
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671841",
+   "liga": "nfl",
+   "inicio": "2025-01-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 13
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671844",
+   "liga": "nfl",
+   "inicio": "2025-01-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 24
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671830",
+   "liga": "nfl",
+   "inicio": "2025-01-05T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 25
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 30
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671833",
+   "liga": "nfl",
+   "inicio": "2025-01-05T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 32
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 20
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671838",
+   "liga": "nfl",
+   "inicio": "2025-01-05T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 0
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671839",
+   "liga": "nfl",
+   "inicio": "2025-01-05T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 34
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671845",
+   "liga": "nfl",
+   "inicio": "2025-01-05T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 47
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 24
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401671843",
+   "liga": "nfl",
+   "inicio": "2025-01-06T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 9
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  }
+ ]
+}

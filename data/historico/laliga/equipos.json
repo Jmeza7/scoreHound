@@ -1,0 +1,109 @@
+{
+ "liga": "laliga",
+ "equipos": [
+  {
+   "id": "futbol:96",
+   "nombre": "Alavés"
+  },
+  {
+   "id": "futbol:6832",
+   "nombre": "Almería"
+  },
+  {
+   "id": "futbol:93",
+   "nombre": "Athletic Club"
+  },
+  {
+   "id": "futbol:1068",
+   "nombre": "Atlético Madrid"
+  },
+  {
+   "id": "futbol:83",
+   "nombre": "Barcelona"
+  },
+  {
+   "id": "futbol:85",
+   "nombre": "Celta Vigo"
+  },
+  {
+   "id": "futbol:3842",
+   "nombre": "Cádiz"
+  },
+  {
+   "id": "futbol:3751",
+   "nombre": "Elche"
+  },
+  {
+   "id": "futbol:88",
+   "nombre": "Espanyol"
+  },
+  {
+   "id": "futbol:2922",
+   "nombre": "Getafe"
+  },
+  {
+   "id": "futbol:9812",
+   "nombre": "Girona"
+  },
+  {
+   "id": "futbol:3747",
+   "nombre": "Granada"
+  },
+  {
+   "id": "futbol:98",
+   "nombre": "Las Palmas"
+  },
+  {
+   "id": "futbol:17534",
+   "nombre": "Leganés"
+  },
+  {
+   "id": "futbol:1538",
+   "nombre": "Levante"
+  },
+  {
+   "id": "futbol:84",
+   "nombre": "Mallorca"
+  },
+  {
+   "id": "futbol:97",
+   "nombre": "Osasuna"
+  },
+  {
+   "id": "futbol:101",
+   "nombre": "Rayo Vallecano"
+  },
+  {
+   "id": "futbol:244",
+   "nombre": "Real Betis"
+  },
+  {
+   "id": "futbol:86",
+   "nombre": "Real Madrid"
+  },
+  {
+   "id": "futbol:92",
+   "nombre": "Real Oviedo"
+  },
+  {
+   "id": "futbol:89",
+   "nombre": "Real Sociedad"
+  },
+  {
+   "id": "futbol:95",
+   "nombre": "Real Valladolid"
+  },
+  {
+   "id": "futbol:243",
+   "nombre": "Sevilla"
+  },
+  {
+   "id": "futbol:94",
+   "nombre": "Valencia"
+  },
+  {
+   "id": "futbol:102",
+   "nombre": "Villarreal"
+  }
+ ]
+}

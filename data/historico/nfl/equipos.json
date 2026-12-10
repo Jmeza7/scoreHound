@@ -1,0 +1,229 @@
+{
+ "liga": "nfl",
+ "equipos": [
+  {
+   "id": "nfl:22",
+   "nombre": "Arizona Cardinals",
+   "abrev": "ARI",
+   "conferencia": "NFC",
+   "division": "NFC West"
+  },
+  {
+   "id": "nfl:1",
+   "nombre": "Atlanta Falcons",
+   "abrev": "ATL",
+   "conferencia": "NFC",
+   "division": "NFC South"
+  },
+  {
+   "id": "nfl:33",
+   "nombre": "Baltimore Ravens",
+   "abrev": "BAL",
+   "conferencia": "AFC",
+   "division": "AFC North"
+  },
+  {
+   "id": "nfl:2",
+   "nombre": "Buffalo Bills",
+   "abrev": "BUF",
+   "conferencia": "AFC",
+   "division": "AFC East"
+  },
+  {
+   "id": "nfl:29",
+   "nombre": "Carolina Panthers",
+   "abrev": "CAR",
+   "conferencia": "NFC",
+   "division": "NFC South"
+  },
+  {
+   "id": "nfl:3",
+   "nombre": "Chicago Bears",
+   "abrev": "CHI",
+   "conferencia": "NFC",
+   "division": "NFC North"
+  },
+  {
+   "id": "nfl:4",
+   "nombre": "Cincinnati Bengals",
+   "abrev": "CIN",
+   "conferencia": "AFC",
+   "division": "AFC North"
+  },
+  {
+   "id": "nfl:5",
+   "nombre": "Cleveland Browns",
+   "abrev": "CLE",
+   "conferencia": "AFC",
+   "division": "AFC North"
+  },
+  {
+   "id": "nfl:6",
+   "nombre": "Dallas Cowboys",
+   "abrev": "DAL",
+   "conferencia": "NFC",
+   "division": "NFC East"
+  },
+  {
+   "id": "nfl:7",
+   "nombre": "Denver Broncos",
+   "abrev": "DEN",
+   "conferencia": "AFC",
+   "division": "AFC West"
+  },
+  {
+   "id": "nfl:8",
+   "nombre": "Detroit Lions",
+   "abrev": "DET",
+   "conferencia": "NFC",
+   "division": "NFC North"
+  },
+  {
+   "id": "nfl:9",
+   "nombre": "Green Bay Packers",
+   "abrev": "GB",
+   "conferencia": "NFC",
+   "division": "NFC North"
+  },
+  {
+   "id": "nfl:34",
+   "nombre": "Houston Texans",
+   "abrev": "HOU",
+   "conferencia": "AFC",
+   "division": "AFC South"
+  },
+  {
+   "id": "nfl:11",
+   "nombre": "Indianapolis Colts",
+   "abrev": "IND",
+   "conferencia": "AFC",
+   "division": "AFC South"
+  },
+  {
+   "id": "nfl:30",
+   "nombre": "Jacksonville Jaguars",
+   "abrev": "JAX",
+   "conferencia": "AFC",
+   "division": "AFC South"
+  },
+  {
+   "id": "nfl:12",
+   "nombre": "Kansas City Chiefs",
+   "abrev": "KC",
+   "conferencia": "AFC",
+   "division": "AFC West"
+  },
+  {
+   "id": "nfl:13",
+   "nombre": "Las Vegas Raiders",
+   "abrev": "LV",
+   "conferencia": "AFC",
+   "division": "AFC West"
+  },
+  {
+   "id": "nfl:24",
+   "nombre": "Los Angeles Chargers",
+   "abrev": "LAC",
+   "conferencia": "AFC",
+   "division": "AFC West"
+  },
+  {
+   "id": "nfl:14",
+   "nombre": "Los Angeles Rams",
+   "abrev": "LAR",
+   "conferencia": "NFC",
+   "division": "NFC West"
+  },
+  {
+   "id": "nfl:15",
+   "nombre": "Miami Dolphins",
+   "abrev": "MIA",
+   "conferencia": "AFC",
+   "division": "AFC East"
+  },
+  {
+   "id": "nfl:16",
+   "nombre": "Minnesota Vikings",
+   "abrev": "MIN",
+   "conferencia": "NFC",
+   "division": "NFC North"
+  },
+  {
+   "id": "nfl:17",
+   "nombre": "New England Patriots",
+   "abrev": "NE",
+   "conferencia": "AFC",
+   "division": "AFC East"
+  },
+  {
+   "id": "nfl:18",
+   "nombre": "New Orleans Saints",
+   "abrev": "NO",
+   "conferencia": "NFC",
+   "division": "NFC South"
+  },
+  {
+   "id": "nfl:19",
+   "nombre": "New York Giants",
+   "abrev": "NYG",
+   "conferencia": "NFC",
+   "division": "NFC East"
+  },
+  {
+   "id": "nfl:20",
+   "nombre": "New York Jets",
+   "abrev": "NYJ",
+   "conferencia": "AFC",
+   "division": "AFC East"
+  },
+  {
+   "id": "nfl:21",
+   "nombre": "Philadelphia Eagles",
+   "abrev": "PHI",
+   "conferencia": "NFC",
+   "division": "NFC East"
+  },
+  {
+   "id": "nfl:23",
+   "nombre": "Pittsburgh Steelers",
+   "abrev": "PIT",
+   "conferencia": "AFC",
+   "division": "AFC North"
+  },
+  {
+   "id": "nfl:25",
+   "nombre": "San Francisco 49ers",
+   "abrev": "SF",
+   "conferencia": "NFC",
+   "division": "NFC West"
+  },
+  {
+   "id": "nfl:26",
+   "nombre": "Seattle Seahawks",
+   "abrev": "SEA",
+   "conferencia": "NFC",
+   "division": "NFC West"
+  },
+  {
+   "id": "nfl:27",
+   "nombre": "Tampa Bay Buccaneers",
+   "abrev": "TB",
+   "conferencia": "NFC",
+   "division": "NFC South"
+  },
+  {
+   "id": "nfl:10",
+   "nombre": "Tennessee Titans",
+   "abrev": "TEN",
+   "conferencia": "AFC",
+   "division": "AFC South"
+  },
+  {
+   "id": "nfl:28",
+   "nombre": "Washington Commanders",
+   "abrev": "WSH",
+   "conferencia": "NFC",
+   "division": "NFC East"
+  }
+ ]
+}

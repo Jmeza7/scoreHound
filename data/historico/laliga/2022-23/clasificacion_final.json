@@ -1,0 +1,295 @@
+{
+ "liga": "laliga",
+ "temporada": "2022-23",
+ "fuente": {
+  "clasificacion": "ESPN (clasificación final publicada)",
+  "partidos": "openfootball/football.json (dominio público, CC0)"
+ },
+ "grupos": [
+  {
+   "nombre": "",
+   "filas": [
+    {
+     "pos": 1,
+     "equipo": "futbol:83",
+     "valores": {
+      "pj": 38,
+      "v": 28,
+      "e": 4,
+      "d": 6,
+      "gf": 70,
+      "gc": 20,
+      "dg": 50,
+      "pts": 88
+     }
+    },
+    {
+     "pos": 2,
+     "equipo": "futbol:86",
+     "valores": {
+      "pj": 38,
+      "v": 24,
+      "e": 6,
+      "d": 8,
+      "gf": 75,
+      "gc": 36,
+      "dg": 39,
+      "pts": 78
+     }
+    },
+    {
+     "pos": 3,
+     "equipo": "futbol:1068",
+     "valores": {
+      "pj": 38,
+      "v": 23,
+      "e": 8,
+      "d": 7,
+      "gf": 70,
+      "gc": 33,
+      "dg": 37,
+      "pts": 77
+     }
+    },
+    {
+     "pos": 4,
+     "equipo": "futbol:89",
+     "valores": {
+      "pj": 38,
+      "v": 21,
+      "e": 8,
+      "d": 9,
+      "gf": 51,
+      "gc": 35,
+      "dg": 16,
+      "pts": 71
+     }
+    },
+    {
+     "pos": 5,
+     "equipo": "futbol:102",
+     "valores": {
+      "pj": 38,
+      "v": 19,
+      "e": 7,
+      "d": 12,
+      "gf": 59,
+      "gc": 40,
+      "dg": 19,
+      "pts": 64
+     }
+    },
+    {
+     "pos": 6,
+     "equipo": "futbol:244",
+     "valores": {
+      "pj": 38,
+      "v": 17,
+      "e": 9,
+      "d": 12,
+      "gf": 46,
+      "gc": 41,
+      "dg": 5,
+      "pts": 60
+     }
+    },
+    {
+     "pos": 7,
+     "equipo": "futbol:97",
+     "valores": {
+      "pj": 38,
+      "v": 15,
+      "e": 8,
+      "d": 15,
+      "gf": 37,
+      "gc": 42,
+      "dg": -5,
+      "pts": 53
+     }
+    },
+    {
+     "pos": 8,
+     "equipo": "futbol:93",
+     "valores": {
+      "pj": 38,
+      "v": 14,
+      "e": 9,
+      "d": 15,
+      "gf": 47,
+      "gc": 43,
+      "dg": 4,
+      "pts": 51
+     }
+    },
+    {
+     "pos": 9,
+     "equipo": "futbol:84",
+     "valores": {
+      "pj": 38,
+      "v": 14,
+      "e": 8,
+      "d": 16,
+      "gf": 37,
+      "gc": 43,
+      "dg": -6,
+      "pts": 50
+     }
+    },
+    {
+     "pos": 10,
+     "equipo": "futbol:9812",
+     "valores": {
+      "pj": 38,
+      "v": 13,
+      "e": 10,
+      "d": 15,
+      "gf": 58,
+      "gc": 55,
+      "dg": 3,
+      "pts": 49
+     }
+    },
+    {
+     "pos": 11,
+     "equipo": "futbol:101",
+     "valores": {
+      "pj": 38,
+      "v": 13,
+      "e": 10,
+      "d": 15,
+      "gf": 45,
+      "gc": 53,
+      "dg": -8,
+      "pts": 49
+     }
+    },
+    {
+     "pos": 12,
+     "equipo": "futbol:243",
+     "valores": {
+      "pj": 38,
+      "v": 13,
+      "e": 10,
+      "d": 15,
+      "gf": 47,
+      "gc": 54,
+      "dg": -7,
+      "pts": 49
+     }
+    },
+    {
+     "pos": 13,
+     "equipo": "futbol:85",
+     "valores": {
+      "pj": 38,
+      "v": 11,
+      "e": 10,
+      "d": 17,
+      "gf": 43,
+      "gc": 53,
+      "dg": -10,
+      "pts": 43
+     }
+    },
+    {
+     "pos": 14,
+     "equipo": "futbol:3842",
+     "valores": {
+      "pj": 38,
+      "v": 10,
+      "e": 12,
+      "d": 16,
+      "gf": 30,
+      "gc": 53,
+      "dg": -23,
+      "pts": 42
+     }
+    },
+    {
+     "pos": 15,
+     "equipo": "futbol:2922",
+     "valores": {
+      "pj": 38,
+      "v": 10,
+      "e": 12,
+      "d": 16,
+      "gf": 34,
+      "gc": 45,
+      "dg": -11,
+      "pts": 42
+     }
+    },
+    {
+     "pos": 16,
+     "equipo": "futbol:94",
+     "valores": {
+      "pj": 38,
+      "v": 11,
+      "e": 9,
+      "d": 18,
+      "gf": 42,
+      "gc": 45,
+      "dg": -3,
+      "pts": 42
+     }
+    },
+    {
+     "pos": 17,
+     "equipo": "futbol:6832",
+     "valores": {
+      "pj": 38,
+      "v": 11,
+      "e": 8,
+      "d": 19,
+      "gf": 49,
+      "gc": 65,
+      "dg": -16,
+      "pts": 41
+     }
+    },
+    {
+     "pos": 18,
+     "equipo": "futbol:95",
+     "valores": {
+      "pj": 38,
+      "v": 11,
+      "e": 7,
+      "d": 20,
+      "gf": 33,
+      "gc": 63,
+      "dg": -30,
+      "pts": 40
+     }
+    },
+    {
+     "pos": 19,
+     "equipo": "futbol:88",
+     "valores": {
+      "pj": 38,
+      "v": 8,
+      "e": 13,
+      "d": 17,
+      "gf": 52,
+      "gc": 69,
+      "dg": -17,
+      "pts": 37
+     }
+    },
+    {
+     "pos": 20,
+     "equipo": "futbol:3751",
+     "valores": {
+      "pj": 38,
+      "v": 5,
+      "e": 10,
+      "d": 23,
+      "gf": 30,
+      "gc": 67,
+      "dg": -37,
+      "pts": 25
+     }
+    }
+   ]
+  }
+ ]
+}

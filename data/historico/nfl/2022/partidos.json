@@ -1,0 +1,4886 @@
+{
+ "liga": "nfl",
+ "temporada": "2022",
+ "fuente": "nflverse/nfldata games.csv (Lee Sharpe; sin licencia declarada, ver FUENTES.json)",
+ "nota": "Temporada regular (17 partidos por equipo). Sin cuotas ni datos de apuestas. El Bills-Bengals de la semana 17 se suspendió y no se jugó: Buffalo y Cincinnati jugaron 16 partidos, por eso la NFL ordenó por porcentaje de victorias.",
+ "partidos": [
+  {
+   "id": "nfl:401437654",
+   "liga": "nfl",
+   "inicio": "2022-09-09T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 31
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437630",
+   "liga": "nfl",
+   "inicio": "2022-09-11T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 7
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437632",
+   "liga": "nfl",
+   "inicio": "2022-09-11T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 9
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 24
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437634",
+   "liga": "nfl",
+   "inicio": "2022-09-11T17:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 23
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437637",
+   "liga": "nfl",
+   "inicio": "2022-09-11T17:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 20
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437646",
+   "liga": "nfl",
+   "inicio": "2022-09-11T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 22
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437647",
+   "liga": "nfl",
+   "inicio": "2022-09-11T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 10
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437648",
+   "liga": "nfl",
+   "inicio": "2022-09-11T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 35
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 38
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437650",
+   "liga": "nfl",
+   "inicio": "2022-09-11T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 27
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437651",
+   "liga": "nfl",
+   "inicio": "2022-09-11T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 26
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437640",
+   "liga": "nfl",
+   "inicio": "2022-09-11T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 21
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437643",
+   "liga": "nfl",
+   "inicio": "2022-09-11T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 19
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437649",
+   "liga": "nfl",
+   "inicio": "2022-09-11T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 7
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437653",
+   "liga": "nfl",
+   "inicio": "2022-09-11T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 44
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437644",
+   "liga": "nfl",
+   "inicio": "2022-09-12T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 19
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437655",
+   "liga": "nfl",
+   "inicio": "2022-09-13T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 16
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401434030",
+   "liga": "nfl",
+   "inicio": "2022-09-16T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 24
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437633",
+   "liga": "nfl",
+   "inicio": "2022-09-18T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 42
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437635",
+   "liga": "nfl",
+   "inicio": "2022-09-18T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 31
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437636",
+   "liga": "nfl",
+   "inicio": "2022-09-18T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 17
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437639",
+   "liga": "nfl",
+   "inicio": "2022-09-18T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 0
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437645",
+   "liga": "nfl",
+   "inicio": "2022-09-18T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 16
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437652",
+   "liga": "nfl",
+   "inicio": "2022-09-18T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 20
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437732",
+   "liga": "nfl",
+   "inicio": "2022-09-18T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 36
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 27
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437605",
+   "liga": "nfl",
+   "inicio": "2022-09-18T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 7
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437733",
+   "liga": "nfl",
+   "inicio": "2022-09-18T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 27
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437641",
+   "liga": "nfl",
+   "inicio": "2022-09-18T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 9
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437642",
+   "liga": "nfl",
+   "inicio": "2022-09-18T20:25Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 29
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437734",
+   "liga": "nfl",
+   "inicio": "2022-09-18T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 17
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437606",
+   "liga": "nfl",
+   "inicio": "2022-09-19T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 10
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401436831",
+   "liga": "nfl",
+   "inicio": "2022-09-19T23:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 41
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 7
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401436832",
+   "liga": "nfl",
+   "inicio": "2022-09-20T00:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 7
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437735",
+   "liga": "nfl",
+   "inicio": "2022-09-23T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 17
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437631",
+   "liga": "nfl",
+   "inicio": "2022-09-25T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 37
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437638",
+   "liga": "nfl",
+   "inicio": "2022-09-25T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 17
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437736",
+   "liga": "nfl",
+   "inicio": "2022-09-25T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 14
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437737",
+   "liga": "nfl",
+   "inicio": "2022-09-25T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 20
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437738",
+   "liga": "nfl",
+   "inicio": "2022-09-25T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 19
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437739",
+   "liga": "nfl",
+   "inicio": "2022-09-25T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 24
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437740",
+   "liga": "nfl",
+   "inicio": "2022-09-25T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 12
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 27
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437741",
+   "liga": "nfl",
+   "inicio": "2022-09-25T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 22
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437742",
+   "liga": "nfl",
+   "inicio": "2022-09-25T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 8
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 24
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437743",
+   "liga": "nfl",
+   "inicio": "2022-09-25T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 38
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437607",
+   "liga": "nfl",
+   "inicio": "2022-09-25T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 12
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 14
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437744",
+   "liga": "nfl",
+   "inicio": "2022-09-25T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 12
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 20
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437745",
+   "liga": "nfl",
+   "inicio": "2022-09-25T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 27
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437746",
+   "liga": "nfl",
+   "inicio": "2022-09-26T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 11
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 10
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437747",
+   "liga": "nfl",
+   "inicio": "2022-09-27T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 23
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437748",
+   "liga": "nfl",
+   "inicio": "2022-09-30T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 15
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401435639",
+   "liga": "nfl",
+   "inicio": "2022-10-02T13:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 25
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 28
+   },
+   "jornada": 4,
+   "neutral": true,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437749",
+   "liga": "nfl",
+   "inicio": "2022-10-02T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 20
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437750",
+   "liga": "nfl",
+   "inicio": "2022-10-02T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 23
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437751",
+   "liga": "nfl",
+   "inicio": "2022-10-02T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 25
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 10
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437752",
+   "liga": "nfl",
+   "inicio": "2022-10-02T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 45
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 48
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437753",
+   "liga": "nfl",
+   "inicio": "2022-10-02T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 34
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437754",
+   "liga": "nfl",
+   "inicio": "2022-10-02T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 24
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437755",
+   "liga": "nfl",
+   "inicio": "2022-10-02T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 12
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437756",
+   "liga": "nfl",
+   "inicio": "2022-10-02T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 21
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437757",
+   "liga": "nfl",
+   "inicio": "2022-10-02T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 24
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437758",
+   "liga": "nfl",
+   "inicio": "2022-10-02T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 26
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437759",
+   "liga": "nfl",
+   "inicio": "2022-10-02T20:25Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 24
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437760",
+   "liga": "nfl",
+   "inicio": "2022-10-02T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 32
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 23
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437470",
+   "liga": "nfl",
+   "inicio": "2022-10-03T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 41
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437761",
+   "liga": "nfl",
+   "inicio": "2022-10-04T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 9
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437762",
+   "liga": "nfl",
+   "inicio": "2022-10-07T00:15Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 9
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 12
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401435640",
+   "liga": "nfl",
+   "inicio": "2022-10-09T13:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 27
+   },
+   "jornada": 5,
+   "neutral": true,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437763",
+   "liga": "nfl",
+   "inicio": "2022-10-09T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 3
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437764",
+   "liga": "nfl",
+   "inicio": "2022-10-09T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 30
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437765",
+   "liga": "nfl",
+   "inicio": "2022-10-09T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 13
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437766",
+   "liga": "nfl",
+   "inicio": "2022-10-09T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 22
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437767",
+   "liga": "nfl",
+   "inicio": "2022-10-09T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 0
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437768",
+   "liga": "nfl",
+   "inicio": "2022-10-09T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 39
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 32
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437769",
+   "liga": "nfl",
+   "inicio": "2022-10-09T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 40
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 17
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437770",
+   "liga": "nfl",
+   "inicio": "2022-10-09T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 15
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437771",
+   "liga": "nfl",
+   "inicio": "2022-10-09T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 21
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437772",
+   "liga": "nfl",
+   "inicio": "2022-10-09T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 15
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 37
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437773",
+   "liga": "nfl",
+   "inicio": "2022-10-09T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 20
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437774",
+   "liga": "nfl",
+   "inicio": "2022-10-09T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 22
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437775",
+   "liga": "nfl",
+   "inicio": "2022-10-10T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 17
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437776",
+   "liga": "nfl",
+   "inicio": "2022-10-11T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 29
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437777",
+   "liga": "nfl",
+   "inicio": "2022-10-14T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 12
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437778",
+   "liga": "nfl",
+   "inicio": "2022-10-16T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 14
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437779",
+   "liga": "nfl",
+   "inicio": "2022-10-16T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 15
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 38
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437780",
+   "liga": "nfl",
+   "inicio": "2022-10-16T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 27
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437781",
+   "liga": "nfl",
+   "inicio": "2022-10-16T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 27
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437782",
+   "liga": "nfl",
+   "inicio": "2022-10-16T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 24
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437783",
+   "liga": "nfl",
+   "inicio": "2022-10-16T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 30
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437784",
+   "liga": "nfl",
+   "inicio": "2022-10-16T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 20
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437785",
+   "liga": "nfl",
+   "inicio": "2022-10-16T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 18
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437786",
+   "liga": "nfl",
+   "inicio": "2022-10-16T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 10
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437787",
+   "liga": "nfl",
+   "inicio": "2022-10-16T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 9
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437788",
+   "liga": "nfl",
+   "inicio": "2022-10-16T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 24
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437789",
+   "liga": "nfl",
+   "inicio": "2022-10-17T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 17
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437790",
+   "liga": "nfl",
+   "inicio": "2022-10-18T00:15Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 16
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437791",
+   "liga": "nfl",
+   "inicio": "2022-10-21T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 42
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 34
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437792",
+   "liga": "nfl",
+   "inicio": "2022-10-23T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 20
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437793",
+   "liga": "nfl",
+   "inicio": "2022-10-23T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 3
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437794",
+   "liga": "nfl",
+   "inicio": "2022-10-23T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 35
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 17
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437795",
+   "liga": "nfl",
+   "inicio": "2022-10-23T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 6
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437796",
+   "liga": "nfl",
+   "inicio": "2022-10-23T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 23
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437797",
+   "liga": "nfl",
+   "inicio": "2022-10-23T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 10
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437798",
+   "liga": "nfl",
+   "inicio": "2022-10-23T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 21
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437799",
+   "liga": "nfl",
+   "inicio": "2022-10-23T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 9
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 16
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437800",
+   "liga": "nfl",
+   "inicio": "2022-10-23T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 20
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437801",
+   "liga": "nfl",
+   "inicio": "2022-10-23T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 37
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437802",
+   "liga": "nfl",
+   "inicio": "2022-10-23T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 44
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437803",
+   "liga": "nfl",
+   "inicio": "2022-10-24T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 10
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437804",
+   "liga": "nfl",
+   "inicio": "2022-10-25T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 33
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437805",
+   "liga": "nfl",
+   "inicio": "2022-10-28T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 27
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401435641",
+   "liga": "nfl",
+   "inicio": "2022-10-30T13:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 21
+   },
+   "jornada": 8,
+   "neutral": true,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437806",
+   "liga": "nfl",
+   "inicio": "2022-10-30T17:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 37
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 34
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437807",
+   "liga": "nfl",
+   "inicio": "2022-10-30T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 49
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 29
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437808",
+   "liga": "nfl",
+   "inicio": "2022-10-30T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 31
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437809",
+   "liga": "nfl",
+   "inicio": "2022-10-30T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 26
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437810",
+   "liga": "nfl",
+   "inicio": "2022-10-30T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 0
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437811",
+   "liga": "nfl",
+   "inicio": "2022-10-30T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 22
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437812",
+   "liga": "nfl",
+   "inicio": "2022-10-30T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 35
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 13
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437813",
+   "liga": "nfl",
+   "inicio": "2022-10-30T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 17
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437814",
+   "liga": "nfl",
+   "inicio": "2022-10-30T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 17
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437815",
+   "liga": "nfl",
+   "inicio": "2022-10-30T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 31
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437816",
+   "liga": "nfl",
+   "inicio": "2022-10-30T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 13
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437817",
+   "liga": "nfl",
+   "inicio": "2022-10-31T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 17
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437818",
+   "liga": "nfl",
+   "inicio": "2022-11-01T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 32
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 13
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437819",
+   "liga": "nfl",
+   "inicio": "2022-11-04T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 29
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437820",
+   "liga": "nfl",
+   "inicio": "2022-11-06T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 20
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437821",
+   "liga": "nfl",
+   "inicio": "2022-11-06T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 32
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 35
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437822",
+   "liga": "nfl",
+   "inicio": "2022-11-06T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 42
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 21
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437823",
+   "liga": "nfl",
+   "inicio": "2022-11-06T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 15
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 9
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437824",
+   "liga": "nfl",
+   "inicio": "2022-11-06T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 20
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437825",
+   "liga": "nfl",
+   "inicio": "2022-11-06T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 3
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437826",
+   "liga": "nfl",
+   "inicio": "2022-11-06T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 17
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437827",
+   "liga": "nfl",
+   "inicio": "2022-11-06T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 20
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437828",
+   "liga": "nfl",
+   "inicio": "2022-11-06T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 31
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437829",
+   "liga": "nfl",
+   "inicio": "2022-11-06T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 13
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437830",
+   "liga": "nfl",
+   "inicio": "2022-11-07T01:20Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 17
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437831",
+   "liga": "nfl",
+   "inicio": "2022-11-08T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 27
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437832",
+   "liga": "nfl",
+   "inicio": "2022-11-11T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 25
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 15
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401435638",
+   "liga": "nfl",
+   "inicio": "2022-11-13T14:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 16
+   },
+   "jornada": 10,
+   "neutral": true,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437833",
+   "liga": "nfl",
+   "inicio": "2022-11-13T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 33
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437834",
+   "liga": "nfl",
+   "inicio": "2022-11-13T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 31
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437835",
+   "liga": "nfl",
+   "inicio": "2022-11-13T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 17
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437836",
+   "liga": "nfl",
+   "inicio": "2022-11-13T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 39
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 17
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437837",
+   "liga": "nfl",
+   "inicio": "2022-11-13T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 16
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437838",
+   "liga": "nfl",
+   "inicio": "2022-11-13T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 10
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437839",
+   "liga": "nfl",
+   "inicio": "2022-11-13T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 10
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437840",
+   "liga": "nfl",
+   "inicio": "2022-11-13T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 25
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437131",
+   "liga": "nfl",
+   "inicio": "2022-11-13T21:25Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 28
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437841",
+   "liga": "nfl",
+   "inicio": "2022-11-13T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 27
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437842",
+   "liga": "nfl",
+   "inicio": "2022-11-14T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 16
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437843",
+   "liga": "nfl",
+   "inicio": "2022-11-15T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 32
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437844",
+   "liga": "nfl",
+   "inicio": "2022-11-18T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 27
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437845",
+   "liga": "nfl",
+   "inicio": "2022-11-20T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 24
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437846",
+   "liga": "nfl",
+   "inicio": "2022-11-20T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 3
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437847",
+   "liga": "nfl",
+   "inicio": "2022-11-20T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 23
+   },
+   "jornada": 11,
+   "neutral": true,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437848",
+   "liga": "nfl",
+   "inicio": "2022-11-20T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 23
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437849",
+   "liga": "nfl",
+   "inicio": "2022-11-20T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 17
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437850",
+   "liga": "nfl",
+   "inicio": "2022-11-20T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 3
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437851",
+   "liga": "nfl",
+   "inicio": "2022-11-20T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 20
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437852",
+   "liga": "nfl",
+   "inicio": "2022-11-20T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 18
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 31
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437853",
+   "liga": "nfl",
+   "inicio": "2022-11-20T21:05Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 22
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437855",
+   "liga": "nfl",
+   "inicio": "2022-11-20T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 40
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437856",
+   "liga": "nfl",
+   "inicio": "2022-11-20T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 37
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437854",
+   "liga": "nfl",
+   "inicio": "2022-11-21T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 30
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401435642",
+   "liga": "nfl",
+   "inicio": "2022-11-22T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 38
+   },
+   "jornada": 11,
+   "neutral": true,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437857",
+   "liga": "nfl",
+   "inicio": "2022-11-24T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 25
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 28
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437858",
+   "liga": "nfl",
+   "inicio": "2022-11-24T21:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 20
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437859",
+   "liga": "nfl",
+   "inicio": "2022-11-25T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 33
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 26
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437860",
+   "liga": "nfl",
+   "inicio": "2022-11-27T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 10
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437861",
+   "liga": "nfl",
+   "inicio": "2022-11-27T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 17
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437862",
+   "liga": "nfl",
+   "inicio": "2022-11-27T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 27
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437863",
+   "liga": "nfl",
+   "inicio": "2022-11-27T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 15
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437864",
+   "liga": "nfl",
+   "inicio": "2022-11-27T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 10
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437865",
+   "liga": "nfl",
+   "inicio": "2022-11-27T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 20
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437866",
+   "liga": "nfl",
+   "inicio": "2022-11-27T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 13
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437867",
+   "liga": "nfl",
+   "inicio": "2022-11-27T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 25
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437868",
+   "liga": "nfl",
+   "inicio": "2022-11-27T21:05Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 40
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437869",
+   "liga": "nfl",
+   "inicio": "2022-11-27T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 10
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437870",
+   "liga": "nfl",
+   "inicio": "2022-11-27T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 0
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437871",
+   "liga": "nfl",
+   "inicio": "2022-11-28T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 40
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 33
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437872",
+   "liga": "nfl",
+   "inicio": "2022-11-29T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 24
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437873",
+   "liga": "nfl",
+   "inicio": "2022-12-02T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 24
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437874",
+   "liga": "nfl",
+   "inicio": "2022-12-04T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 19
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437875",
+   "liga": "nfl",
+   "inicio": "2022-12-04T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 9
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437876",
+   "liga": "nfl",
+   "inicio": "2022-12-04T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 28
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437877",
+   "liga": "nfl",
+   "inicio": "2022-12-04T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 40
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 14
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437878",
+   "liga": "nfl",
+   "inicio": "2022-12-04T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 27
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437879",
+   "liga": "nfl",
+   "inicio": "2022-12-04T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 22
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437880",
+   "liga": "nfl",
+   "inicio": "2022-12-04T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 20
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437881",
+   "liga": "nfl",
+   "inicio": "2022-12-04T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 35
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 10
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437882",
+   "liga": "nfl",
+   "inicio": "2022-12-04T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 27
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437883",
+   "liga": "nfl",
+   "inicio": "2022-12-04T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 33
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 17
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437884",
+   "liga": "nfl",
+   "inicio": "2022-12-04T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 24
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437885",
+   "liga": "nfl",
+   "inicio": "2022-12-04T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 20
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437886",
+   "liga": "nfl",
+   "inicio": "2022-12-05T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 54
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 19
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437887",
+   "liga": "nfl",
+   "inicio": "2022-12-06T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 16
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437888",
+   "liga": "nfl",
+   "inicio": "2022-12-09T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 16
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437889",
+   "liga": "nfl",
+   "inicio": "2022-12-11T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 12
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437890",
+   "liga": "nfl",
+   "inicio": "2022-12-11T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 10
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437891",
+   "liga": "nfl",
+   "inicio": "2022-12-11T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 23
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437892",
+   "liga": "nfl",
+   "inicio": "2022-12-11T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 23
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437893",
+   "liga": "nfl",
+   "inicio": "2022-12-11T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 48
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437894",
+   "liga": "nfl",
+   "inicio": "2022-12-11T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 16
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437895",
+   "liga": "nfl",
+   "inicio": "2022-12-11T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 36
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437899",
+   "liga": "nfl",
+   "inicio": "2022-12-11T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 34
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437897",
+   "liga": "nfl",
+   "inicio": "2022-12-11T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 35
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 7
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437898",
+   "liga": "nfl",
+   "inicio": "2022-12-11T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 30
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437896",
+   "liga": "nfl",
+   "inicio": "2022-12-12T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 17
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437900",
+   "liga": "nfl",
+   "inicio": "2022-12-13T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 27
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437901",
+   "liga": "nfl",
+   "inicio": "2022-12-16T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 21
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437904",
+   "liga": "nfl",
+   "inicio": "2022-12-17T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 39
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 36
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437903",
+   "liga": "nfl",
+   "inicio": "2022-12-17T21:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 3
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437902",
+   "liga": "nfl",
+   "inicio": "2022-12-18T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 32
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 29
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437905",
+   "liga": "nfl",
+   "inicio": "2022-12-18T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 18
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437907",
+   "liga": "nfl",
+   "inicio": "2022-12-18T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 24
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437908",
+   "liga": "nfl",
+   "inicio": "2022-12-18T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 25
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437909",
+   "liga": "nfl",
+   "inicio": "2022-12-18T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 30
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437910",
+   "liga": "nfl",
+   "inicio": "2022-12-18T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 40
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 34
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437911",
+   "liga": "nfl",
+   "inicio": "2022-12-18T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 20
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437912",
+   "liga": "nfl",
+   "inicio": "2022-12-18T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 15
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437915",
+   "liga": "nfl",
+   "inicio": "2022-12-18T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 24
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437913",
+   "liga": "nfl",
+   "inicio": "2022-12-18T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 14
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437914",
+   "liga": "nfl",
+   "inicio": "2022-12-18T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 34
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437906",
+   "liga": "nfl",
+   "inicio": "2022-12-19T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 12
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 20
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437916",
+   "liga": "nfl",
+   "inicio": "2022-12-20T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 12
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437917",
+   "liga": "nfl",
+   "inicio": "2022-12-23T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 19
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437918",
+   "liga": "nfl",
+   "inicio": "2022-12-24T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 9
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437919",
+   "liga": "nfl",
+   "inicio": "2022-12-24T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 37
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 23
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437920",
+   "liga": "nfl",
+   "inicio": "2022-12-24T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 35
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437921",
+   "liga": "nfl",
+   "inicio": "2022-12-24T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 17
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437922",
+   "liga": "nfl",
+   "inicio": "2022-12-24T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 10
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437923",
+   "liga": "nfl",
+   "inicio": "2022-12-24T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 24
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437924",
+   "liga": "nfl",
+   "inicio": "2022-12-24T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 18
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 22
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437925",
+   "liga": "nfl",
+   "inicio": "2022-12-24T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 19
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437926",
+   "liga": "nfl",
+   "inicio": "2022-12-24T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 37
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 20
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437927",
+   "liga": "nfl",
+   "inicio": "2022-12-24T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 40
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 34
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437928",
+   "liga": "nfl",
+   "inicio": "2022-12-25T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 10
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437929",
+   "liga": "nfl",
+   "inicio": "2022-12-25T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 26
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401436983",
+   "liga": "nfl",
+   "inicio": "2022-12-25T21:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 51
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 14
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437930",
+   "liga": "nfl",
+   "inicio": "2022-12-26T01:20Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 19
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437931",
+   "liga": "nfl",
+   "inicio": "2022-12-27T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 20
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437932",
+   "liga": "nfl",
+   "inicio": "2022-12-30T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 27
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437933",
+   "liga": "nfl",
+   "inicio": "2023-01-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 19
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437935",
+   "liga": "nfl",
+   "inicio": "2023-01-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 41
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 10
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437936",
+   "liga": "nfl",
+   "inicio": "2023-01-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 31
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437937",
+   "liga": "nfl",
+   "inicio": "2023-01-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 24
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437938",
+   "liga": "nfl",
+   "inicio": "2023-01-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 21
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437939",
+   "liga": "nfl",
+   "inicio": "2023-01-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 10
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437940",
+   "liga": "nfl",
+   "inicio": "2023-01-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 20
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437941",
+   "liga": "nfl",
+   "inicio": "2023-01-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 24
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437942",
+   "liga": "nfl",
+   "inicio": "2023-01-01T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 24
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437943",
+   "liga": "nfl",
+   "inicio": "2023-01-01T21:05Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 37
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437944",
+   "liga": "nfl",
+   "inicio": "2023-01-01T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 6
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437945",
+   "liga": "nfl",
+   "inicio": "2023-01-01T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 41
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 17
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437946",
+   "liga": "nfl",
+   "inicio": "2023-01-01T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 10
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401437934",
+   "liga": "nfl",
+   "inicio": "2023-01-02T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 16
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437961",
+   "liga": "nfl",
+   "inicio": "2023-01-07T21:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 31
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437954",
+   "liga": "nfl",
+   "inicio": "2023-01-08T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 16
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437948",
+   "liga": "nfl",
+   "inicio": "2023-01-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 17
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437949",
+   "liga": "nfl",
+   "inicio": "2023-01-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 35
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 23
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437950",
+   "liga": "nfl",
+   "inicio": "2023-01-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 29
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437951",
+   "liga": "nfl",
+   "inicio": "2023-01-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 16
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437953",
+   "liga": "nfl",
+   "inicio": "2023-01-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 32
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437955",
+   "liga": "nfl",
+   "inicio": "2023-01-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 11
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 6
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437956",
+   "liga": "nfl",
+   "inicio": "2023-01-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 10
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437958",
+   "liga": "nfl",
+   "inicio": "2023-01-08T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 14
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437957",
+   "liga": "nfl",
+   "inicio": "2023-01-08T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 16
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437959",
+   "liga": "nfl",
+   "inicio": "2023-01-08T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 6
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437960",
+   "liga": "nfl",
+   "inicio": "2023-01-08T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 28
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437962",
+   "liga": "nfl",
+   "inicio": "2023-01-08T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 13
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437963",
+   "liga": "nfl",
+   "inicio": "2023-01-08T21:25Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 16
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401437952",
+   "liga": "nfl",
+   "inicio": "2023-01-09T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 20
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  }
+ ]
+}

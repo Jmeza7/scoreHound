@@ -1,0 +1,290 @@
+{
+ "liga": "nba",
+ "temporada": "2024-25",
+ "fuente": {
+  "clasificacion": "ESPN (semilla final de conferencia, 1-15)",
+  "partidos": "sportsdataverse/hoopR-nba-data (licencia MIT del repositorio; datos originales de ESPN)"
+ },
+ "grupos": [
+  {
+   "nombre": "Conferencia Este",
+   "filas": [
+    {
+     "pos": 1,
+     "equipo": "nba:5",
+     "valores": {
+      "v": 64,
+      "d": 18,
+      "pct": 0.78
+     }
+    },
+    {
+     "pos": 2,
+     "equipo": "nba:2",
+     "valores": {
+      "v": 61,
+      "d": 21,
+      "pct": 0.744
+     }
+    },
+    {
+     "pos": 3,
+     "equipo": "nba:18",
+     "valores": {
+      "v": 51,
+      "d": 31,
+      "pct": 0.622
+     }
+    },
+    {
+     "pos": 4,
+     "equipo": "nba:11",
+     "valores": {
+      "v": 50,
+      "d": 32,
+      "pct": 0.61
+     }
+    },
+    {
+     "pos": 5,
+     "equipo": "nba:15",
+     "valores": {
+      "v": 48,
+      "d": 34,
+      "pct": 0.585
+     }
+    },
+    {
+     "pos": 6,
+     "equipo": "nba:8",
+     "valores": {
+      "v": 44,
+      "d": 38,
+      "pct": 0.537
+     }
+    },
+    {
+     "pos": 7,
+     "equipo": "nba:19",
+     "valores": {
+      "v": 41,
+      "d": 41,
+      "pct": 0.5
+     }
+    },
+    {
+     "pos": 8,
+     "equipo": "nba:14",
+     "valores": {
+      "v": 37,
+      "d": 45,
+      "pct": 0.451
+     }
+    },
+    {
+     "pos": 9,
+     "equipo": "nba:1",
+     "valores": {
+      "v": 40,
+      "d": 42,
+      "pct": 0.488
+     }
+    },
+    {
+     "pos": 10,
+     "equipo": "nba:4",
+     "valores": {
+      "v": 39,
+      "d": 43,
+      "pct": 0.476
+     }
+    },
+    {
+     "pos": 11,
+     "equipo": "nba:28",
+     "valores": {
+      "v": 30,
+      "d": 52,
+      "pct": 0.366
+     }
+    },
+    {
+     "pos": 12,
+     "equipo": "nba:17",
+     "valores": {
+      "v": 26,
+      "d": 56,
+      "pct": 0.317
+     }
+    },
+    {
+     "pos": 13,
+     "equipo": "nba:20",
+     "valores": {
+      "v": 24,
+      "d": 58,
+      "pct": 0.293
+     }
+    },
+    {
+     "pos": 14,
+     "equipo": "nba:30",
+     "valores": {
+      "v": 19,
+      "d": 63,
+      "pct": 0.232
+     }
+    },
+    {
+     "pos": 15,
+     "equipo": "nba:27",
+     "valores": {
+      "v": 18,
+      "d": 64,
+      "pct": 0.22
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Conferencia Oeste",
+   "filas": [
+    {
+     "pos": 1,
+     "equipo": "nba:25",
+     "valores": {
+      "v": 68,
+      "d": 14,
+      "pct": 0.829
+     }
+    },
+    {
+     "pos": 2,
+     "equipo": "nba:10",
+     "valores": {
+      "v": 52,
+      "d": 30,
+      "pct": 0.634
+     }
+    },
+    {
+     "pos": 3,
+     "equipo": "nba:13",
+     "valores": {
+      "v": 50,
+      "d": 32,
+      "pct": 0.61
+     }
+    },
+    {
+     "pos": 4,
+     "equipo": "nba:7",
+     "valores": {
+      "v": 50,
+      "d": 32,
+      "pct": 0.61
+     }
+    },
+    {
+     "pos": 5,
+     "equipo": "nba:12",
+     "valores": {
+      "v": 50,
+      "d": 32,
+      "pct": 0.61
+     }
+    },
+    {
+     "pos": 6,
+     "equipo": "nba:16",
+     "valores": {
+      "v": 49,
+      "d": 33,
+      "pct": 0.598
+     }
+    },
+    {
+     "pos": 7,
+     "equipo": "nba:9",
+     "valores": {
+      "v": 48,
+      "d": 34,
+      "pct": 0.585
+     }
+    },
+    {
+     "pos": 8,
+     "equipo": "nba:29",
+     "valores": {
+      "v": 48,
+      "d": 34,
+      "pct": 0.585
+     }
+    },
+    {
+     "pos": 9,
+     "equipo": "nba:23",
+     "valores": {
+      "v": 40,
+      "d": 42,
+      "pct": 0.488
+     }
+    },
+    {
+     "pos": 10,
+     "equipo": "nba:6",
+     "valores": {
+      "v": 39,
+      "d": 43,
+      "pct": 0.476
+     }
+    },
+    {
+     "pos": 11,
+     "equipo": "nba:21",
+     "valores": {
+      "v": 36,
+      "d": 46,
+      "pct": 0.439
+     }
+    },
+    {
+     "pos": 12,
+     "equipo": "nba:22",
+     "valores": {
+      "v": 36,
+      "d": 46,
+      "pct": 0.439
+     }
+    },
+    {
+     "pos": 13,
+     "equipo": "nba:24",
+     "valores": {
+      "v": 34,
+      "d": 48,
+      "pct": 0.415
+     }
+    },
+    {
+     "pos": 14,
+     "equipo": "nba:3",
+     "valores": {
+      "v": 21,
+      "d": 61,
+      "pct": 0.256
+     }
+    },
+    {
+     "pos": 15,
+     "equipo": "nba:26",
+     "valores": {
+      "v": 17,
+      "d": 65,
+      "pct": 0.207
+     }
+    }
+   ]
+  }
+ ]
+}

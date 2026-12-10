@@ -1,0 +1,4904 @@
+{
+ "liga": "nfl",
+ "temporada": "2021",
+ "fuente": "nflverse/nfldata games.csv (Lee Sharpe; sin licencia declarada, ver FUENTES.json)",
+ "nota": "Temporada regular (17 partidos por equipo). Sin cuotas ni datos de apuestas.",
+ "partidos": [
+  {
+   "id": "nfl:401326322",
+   "liga": "nfl",
+   "inicio": "2021-09-10T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 29
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326308",
+   "liga": "nfl",
+   "inicio": "2021-09-12T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 23
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326309",
+   "liga": "nfl",
+   "inicio": "2021-09-12T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 14
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326310",
+   "liga": "nfl",
+   "inicio": "2021-09-12T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 37
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 21
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326311",
+   "liga": "nfl",
+   "inicio": "2021-09-12T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 38
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326312",
+   "liga": "nfl",
+   "inicio": "2021-09-12T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 20
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326315",
+   "liga": "nfl",
+   "inicio": "2021-09-12T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 32
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326316",
+   "liga": "nfl",
+   "inicio": "2021-09-12T17:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 24
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326317",
+   "liga": "nfl",
+   "inicio": "2021-09-12T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 33
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 41
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326318",
+   "liga": "nfl",
+   "inicio": "2021-09-12T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 28
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326313",
+   "liga": "nfl",
+   "inicio": "2021-09-12T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 17
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326314",
+   "liga": "nfl",
+   "inicio": "2021-09-12T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 33
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 29
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326319",
+   "liga": "nfl",
+   "inicio": "2021-09-12T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 3
+   },
+   "jornada": 1,
+   "neutral": true,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326320",
+   "liga": "nfl",
+   "inicio": "2021-09-12T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 27
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326323",
+   "liga": "nfl",
+   "inicio": "2021-09-13T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 14
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326321",
+   "liga": "nfl",
+   "inicio": "2021-09-14T00:15Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 33
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 27
+   },
+   "jornada": 1,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326127",
+   "liga": "nfl",
+   "inicio": "2021-09-17T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 29
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326128",
+   "liga": "nfl",
+   "inicio": "2021-09-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 7
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326129",
+   "liga": "nfl",
+   "inicio": "2021-09-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 17
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326130",
+   "liga": "nfl",
+   "inicio": "2021-09-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 21
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326131",
+   "liga": "nfl",
+   "inicio": "2021-09-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 27
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326132",
+   "liga": "nfl",
+   "inicio": "2021-09-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 23
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326353",
+   "liga": "nfl",
+   "inicio": "2021-09-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 35
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326354",
+   "liga": "nfl",
+   "inicio": "2021-09-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 25
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326355",
+   "liga": "nfl",
+   "inicio": "2021-09-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 11
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 17
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326356",
+   "liga": "nfl",
+   "inicio": "2021-09-19T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 26
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326357",
+   "liga": "nfl",
+   "inicio": "2021-09-19T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 33
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326358",
+   "liga": "nfl",
+   "inicio": "2021-09-19T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 48
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 25
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326359",
+   "liga": "nfl",
+   "inicio": "2021-09-19T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 20
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326360",
+   "liga": "nfl",
+   "inicio": "2021-09-19T20:25Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 33
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326361",
+   "liga": "nfl",
+   "inicio": "2021-09-20T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 36
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 35
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326362",
+   "liga": "nfl",
+   "inicio": "2021-09-21T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 35
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 17
+   },
+   "jornada": 2,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326363",
+   "liga": "nfl",
+   "inicio": "2021-09-24T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 9
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 24
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326364",
+   "liga": "nfl",
+   "inicio": "2021-09-26T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 43
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 21
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326365",
+   "liga": "nfl",
+   "inicio": "2021-09-26T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 6
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326366",
+   "liga": "nfl",
+   "inicio": "2021-09-26T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 19
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326367",
+   "liga": "nfl",
+   "inicio": "2021-09-26T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 31
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326368",
+   "liga": "nfl",
+   "inicio": "2021-09-26T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 30
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326369",
+   "liga": "nfl",
+   "inicio": "2021-09-26T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 28
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326370",
+   "liga": "nfl",
+   "inicio": "2021-09-26T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 17
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326371",
+   "liga": "nfl",
+   "inicio": "2021-09-26T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 24
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326372",
+   "liga": "nfl",
+   "inicio": "2021-09-26T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 25
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 16
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326373",
+   "liga": "nfl",
+   "inicio": "2021-09-26T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 0
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326374",
+   "liga": "nfl",
+   "inicio": "2021-09-26T20:05Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 28
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326375",
+   "liga": "nfl",
+   "inicio": "2021-09-26T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 24
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326376",
+   "liga": "nfl",
+   "inicio": "2021-09-26T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 17
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326377",
+   "liga": "nfl",
+   "inicio": "2021-09-27T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 30
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326378",
+   "liga": "nfl",
+   "inicio": "2021-09-28T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 41
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 21
+   },
+   "jornada": 3,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326379",
+   "liga": "nfl",
+   "inicio": "2021-10-01T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 21
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326380",
+   "liga": "nfl",
+   "inicio": "2021-10-03T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 34
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326381",
+   "liga": "nfl",
+   "inicio": "2021-10-03T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 40
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 0
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326382",
+   "liga": "nfl",
+   "inicio": "2021-10-03T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 14
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326383",
+   "liga": "nfl",
+   "inicio": "2021-10-03T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 36
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 28
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326384",
+   "liga": "nfl",
+   "inicio": "2021-10-03T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 27
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326385",
+   "liga": "nfl",
+   "inicio": "2021-10-03T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 14
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326386",
+   "liga": "nfl",
+   "inicio": "2021-10-03T17:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 27
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326387",
+   "liga": "nfl",
+   "inicio": "2021-10-03T17:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 24
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326388",
+   "liga": "nfl",
+   "inicio": "2021-10-03T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 42
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326389",
+   "liga": "nfl",
+   "inicio": "2021-10-03T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 37
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326390",
+   "liga": "nfl",
+   "inicio": "2021-10-03T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 28
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326391",
+   "liga": "nfl",
+   "inicio": "2021-10-03T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 23
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326392",
+   "liga": "nfl",
+   "inicio": "2021-10-03T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 17
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326393",
+   "liga": "nfl",
+   "inicio": "2021-10-04T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 19
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326394",
+   "liga": "nfl",
+   "inicio": "2021-10-05T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 14
+   },
+   "jornada": 4,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326395",
+   "liga": "nfl",
+   "inicio": "2021-10-08T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 26
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326324",
+   "liga": "nfl",
+   "inicio": "2021-10-10T13:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 20
+   },
+   "jornada": 5,
+   "neutral": true,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326396",
+   "liga": "nfl",
+   "inicio": "2021-10-10T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 18
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 21
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326397",
+   "liga": "nfl",
+   "inicio": "2021-10-10T17:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 25
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326398",
+   "liga": "nfl",
+   "inicio": "2021-10-10T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 25
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326399",
+   "liga": "nfl",
+   "inicio": "2021-10-10T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 37
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326400",
+   "liga": "nfl",
+   "inicio": "2021-10-10T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 17
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326401",
+   "liga": "nfl",
+   "inicio": "2021-10-10T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 19
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326402",
+   "liga": "nfl",
+   "inicio": "2021-10-10T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 45
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 17
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326403",
+   "liga": "nfl",
+   "inicio": "2021-10-10T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 33
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326404",
+   "liga": "nfl",
+   "inicio": "2021-10-10T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 47
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 42
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326405",
+   "liga": "nfl",
+   "inicio": "2021-10-10T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 9
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 20
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326406",
+   "liga": "nfl",
+   "inicio": "2021-10-10T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 10
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326407",
+   "liga": "nfl",
+   "inicio": "2021-10-10T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 44
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 20
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326408",
+   "liga": "nfl",
+   "inicio": "2021-10-11T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 38
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326409",
+   "liga": "nfl",
+   "inicio": "2021-10-12T00:15Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 25
+   },
+   "jornada": 5,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326410",
+   "liga": "nfl",
+   "inicio": "2021-10-15T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 28
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326325",
+   "liga": "nfl",
+   "inicio": "2021-10-17T13:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 20
+   },
+   "jornada": 6,
+   "neutral": true,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326411",
+   "liga": "nfl",
+   "inicio": "2021-10-17T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 6
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326412",
+   "liga": "nfl",
+   "inicio": "2021-10-17T17:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 34
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326413",
+   "liga": "nfl",
+   "inicio": "2021-10-17T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 24
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326414",
+   "liga": "nfl",
+   "inicio": "2021-10-17T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 11
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 34
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326415",
+   "liga": "nfl",
+   "inicio": "2021-10-17T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 3
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326416",
+   "liga": "nfl",
+   "inicio": "2021-10-17T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 11
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 38
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326417",
+   "liga": "nfl",
+   "inicio": "2021-10-17T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 31
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326418",
+   "liga": "nfl",
+   "inicio": "2021-10-17T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 37
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326419",
+   "liga": "nfl",
+   "inicio": "2021-10-17T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 34
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326420",
+   "liga": "nfl",
+   "inicio": "2021-10-17T20:25Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 35
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326421",
+   "liga": "nfl",
+   "inicio": "2021-10-18T00:20Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 20
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326422",
+   "liga": "nfl",
+   "inicio": "2021-10-19T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 31
+   },
+   "jornada": 6,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326423",
+   "liga": "nfl",
+   "inicio": "2021-10-22T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 14
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326424",
+   "liga": "nfl",
+   "inicio": "2021-10-24T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 41
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326425",
+   "liga": "nfl",
+   "inicio": "2021-10-24T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 10
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326426",
+   "liga": "nfl",
+   "inicio": "2021-10-24T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 30
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326427",
+   "liga": "nfl",
+   "inicio": "2021-10-24T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 54
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 13
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326428",
+   "liga": "nfl",
+   "inicio": "2021-10-24T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 25
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 3
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326429",
+   "liga": "nfl",
+   "inicio": "2021-10-24T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 3
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326430",
+   "liga": "nfl",
+   "inicio": "2021-10-24T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 19
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326431",
+   "liga": "nfl",
+   "inicio": "2021-10-24T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 33
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 22
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326432",
+   "liga": "nfl",
+   "inicio": "2021-10-24T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 5
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326433",
+   "liga": "nfl",
+   "inicio": "2021-10-24T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 3
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326434",
+   "liga": "nfl",
+   "inicio": "2021-10-25T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 18
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 30
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326435",
+   "liga": "nfl",
+   "inicio": "2021-10-26T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 13
+   },
+   "jornada": 7,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326436",
+   "liga": "nfl",
+   "inicio": "2021-10-29T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 24
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326437",
+   "liga": "nfl",
+   "inicio": "2021-10-31T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 19
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326438",
+   "liga": "nfl",
+   "inicio": "2021-10-31T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 11
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326439",
+   "liga": "nfl",
+   "inicio": "2021-10-31T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 33
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326440",
+   "liga": "nfl",
+   "inicio": "2021-10-31T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 15
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326441",
+   "liga": "nfl",
+   "inicio": "2021-10-31T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 44
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326442",
+   "liga": "nfl",
+   "inicio": "2021-10-31T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 38
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326443",
+   "liga": "nfl",
+   "inicio": "2021-10-31T17:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 34
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326444",
+   "liga": "nfl",
+   "inicio": "2021-10-31T17:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 31
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326445",
+   "liga": "nfl",
+   "inicio": "2021-10-31T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 27
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326446",
+   "liga": "nfl",
+   "inicio": "2021-10-31T20:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 7
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326447",
+   "liga": "nfl",
+   "inicio": "2021-10-31T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 10
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326448",
+   "liga": "nfl",
+   "inicio": "2021-10-31T20:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 36
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 27
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326449",
+   "liga": "nfl",
+   "inicio": "2021-11-01T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 20
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326450",
+   "liga": "nfl",
+   "inicio": "2021-11-02T00:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 17
+   },
+   "jornada": 8,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326451",
+   "liga": "nfl",
+   "inicio": "2021-11-05T00:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 45
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 30
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326452",
+   "liga": "nfl",
+   "inicio": "2021-11-07T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 31
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326453",
+   "liga": "nfl",
+   "inicio": "2021-11-07T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 24
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326454",
+   "liga": "nfl",
+   "inicio": "2021-11-07T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 41
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326455",
+   "liga": "nfl",
+   "inicio": "2021-11-07T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 30
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326456",
+   "liga": "nfl",
+   "inicio": "2021-11-07T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 9
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 6
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326457",
+   "liga": "nfl",
+   "inicio": "2021-11-07T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 9
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326458",
+   "liga": "nfl",
+   "inicio": "2021-11-07T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 25
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 27
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326459",
+   "liga": "nfl",
+   "inicio": "2021-11-07T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 16
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326460",
+   "liga": "nfl",
+   "inicio": "2021-11-07T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 27
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326461",
+   "liga": "nfl",
+   "inicio": "2021-11-07T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 7
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326462",
+   "liga": "nfl",
+   "inicio": "2021-11-07T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 31
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326463",
+   "liga": "nfl",
+   "inicio": "2021-11-08T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 28
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326464",
+   "liga": "nfl",
+   "inicio": "2021-11-09T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 27
+   },
+   "jornada": 9,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326465",
+   "liga": "nfl",
+   "inicio": "2021-11-12T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 10
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326466",
+   "liga": "nfl",
+   "inicio": "2021-11-14T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 43
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 3
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326467",
+   "liga": "nfl",
+   "inicio": "2021-11-14T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 17
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326468",
+   "liga": "nfl",
+   "inicio": "2021-11-14T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 45
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 7
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326469",
+   "liga": "nfl",
+   "inicio": "2021-11-14T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 45
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326470",
+   "liga": "nfl",
+   "inicio": "2021-11-14T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 16
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326471",
+   "liga": "nfl",
+   "inicio": "2021-11-14T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 21
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326472",
+   "liga": "nfl",
+   "inicio": "2021-11-14T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 19
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326473",
+   "liga": "nfl",
+   "inicio": "2021-11-14T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 34
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326474",
+   "liga": "nfl",
+   "inicio": "2021-11-14T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 27
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326475",
+   "liga": "nfl",
+   "inicio": "2021-11-14T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 30
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326476",
+   "liga": "nfl",
+   "inicio": "2021-11-14T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 0
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326477",
+   "liga": "nfl",
+   "inicio": "2021-11-15T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 41
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326478",
+   "liga": "nfl",
+   "inicio": "2021-11-16T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 10
+   },
+   "jornada": 10,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326479",
+   "liga": "nfl",
+   "inicio": "2021-11-19T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 25
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326480",
+   "liga": "nfl",
+   "inicio": "2021-11-21T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 15
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 41
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326481",
+   "liga": "nfl",
+   "inicio": "2021-11-21T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 27
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326482",
+   "liga": "nfl",
+   "inicio": "2021-11-21T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 16
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326483",
+   "liga": "nfl",
+   "inicio": "2021-11-21T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 10
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326484",
+   "liga": "nfl",
+   "inicio": "2021-11-21T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 30
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326485",
+   "liga": "nfl",
+   "inicio": "2021-11-21T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 31
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326486",
+   "liga": "nfl",
+   "inicio": "2021-11-21T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 24
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326487",
+   "liga": "nfl",
+   "inicio": "2021-11-21T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 40
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 29
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326488",
+   "liga": "nfl",
+   "inicio": "2021-11-21T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 22
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326489",
+   "liga": "nfl",
+   "inicio": "2021-11-21T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 32
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326490",
+   "liga": "nfl",
+   "inicio": "2021-11-21T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 9
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326491",
+   "liga": "nfl",
+   "inicio": "2021-11-21T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 23
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326492",
+   "liga": "nfl",
+   "inicio": "2021-11-22T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 41
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 37
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326493",
+   "liga": "nfl",
+   "inicio": "2021-11-23T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 10
+   },
+   "jornada": 11,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326494",
+   "liga": "nfl",
+   "inicio": "2021-11-25T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 16
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326495",
+   "liga": "nfl",
+   "inicio": "2021-11-25T21:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 33
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 36
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326496",
+   "liga": "nfl",
+   "inicio": "2021-11-26T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 31
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326497",
+   "liga": "nfl",
+   "inicio": "2021-11-28T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 41
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 10
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326498",
+   "liga": "nfl",
+   "inicio": "2021-11-28T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 21
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326499",
+   "liga": "nfl",
+   "inicio": "2021-11-28T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 38
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326500",
+   "liga": "nfl",
+   "inicio": "2021-11-28T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 21
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326501",
+   "liga": "nfl",
+   "inicio": "2021-11-28T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 33
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 10
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326502",
+   "liga": "nfl",
+   "inicio": "2021-11-28T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 36
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 13
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326503",
+   "liga": "nfl",
+   "inicio": "2021-11-28T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 7
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326504",
+   "liga": "nfl",
+   "inicio": "2021-11-28T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 13
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326505",
+   "liga": "nfl",
+   "inicio": "2021-11-28T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 36
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 28
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326506",
+   "liga": "nfl",
+   "inicio": "2021-11-28T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 26
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326507",
+   "liga": "nfl",
+   "inicio": "2021-11-29T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 10
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326508",
+   "liga": "nfl",
+   "inicio": "2021-11-30T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 15
+   },
+   "jornada": 12,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326509",
+   "liga": "nfl",
+   "inicio": "2021-12-03T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 27
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326510",
+   "liga": "nfl",
+   "inicio": "2021-12-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 30
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326511",
+   "liga": "nfl",
+   "inicio": "2021-12-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 33
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326512",
+   "liga": "nfl",
+   "inicio": "2021-12-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 41
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326513",
+   "liga": "nfl",
+   "inicio": "2021-12-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 27
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326514",
+   "liga": "nfl",
+   "inicio": "2021-12-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 31
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326516",
+   "liga": "nfl",
+   "inicio": "2021-12-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 9
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326517",
+   "liga": "nfl",
+   "inicio": "2021-12-05T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 18
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 33
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326518",
+   "liga": "nfl",
+   "inicio": "2021-12-05T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 15
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 17
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326519",
+   "liga": "nfl",
+   "inicio": "2021-12-05T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 37
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 7
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326520",
+   "liga": "nfl",
+   "inicio": "2021-12-05T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 19
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326521",
+   "liga": "nfl",
+   "inicio": "2021-12-05T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 23
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326515",
+   "liga": "nfl",
+   "inicio": "2021-12-06T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 9
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326522",
+   "liga": "nfl",
+   "inicio": "2021-12-07T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 14
+   },
+   "jornada": 13,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326523",
+   "liga": "nfl",
+   "inicio": "2021-12-10T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 36
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 28
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326524",
+   "liga": "nfl",
+   "inicio": "2021-12-12T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 29
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326526",
+   "liga": "nfl",
+   "inicio": "2021-12-12T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 22
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326527",
+   "liga": "nfl",
+   "inicio": "2021-12-12T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 33
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326528",
+   "liga": "nfl",
+   "inicio": "2021-12-12T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 48
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 9
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326529",
+   "liga": "nfl",
+   "inicio": "2021-12-12T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 9
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 30
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326530",
+   "liga": "nfl",
+   "inicio": "2021-12-12T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 0
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326531",
+   "liga": "nfl",
+   "inicio": "2021-12-12T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 27
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326532",
+   "liga": "nfl",
+   "inicio": "2021-12-12T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 38
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 10
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326533",
+   "liga": "nfl",
+   "inicio": "2021-12-12T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 37
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 21
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326525",
+   "liga": "nfl",
+   "inicio": "2021-12-12T21:25Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 26
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326534",
+   "liga": "nfl",
+   "inicio": "2021-12-12T21:25Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 33
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 27
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326535",
+   "liga": "nfl",
+   "inicio": "2021-12-13T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 45
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 30
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326536",
+   "liga": "nfl",
+   "inicio": "2021-12-14T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 30
+   },
+   "jornada": 14,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326537",
+   "liga": "nfl",
+   "inicio": "2021-12-17T01:20Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 28
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 34
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326540",
+   "liga": "nfl",
+   "inicio": "2021-12-19T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 17
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326538",
+   "liga": "nfl",
+   "inicio": "2021-12-19T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 14
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326541",
+   "liga": "nfl",
+   "inicio": "2021-12-19T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 24
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326544",
+   "liga": "nfl",
+   "inicio": "2021-12-19T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 12
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326545",
+   "liga": "nfl",
+   "inicio": "2021-12-19T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 30
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326546",
+   "liga": "nfl",
+   "inicio": "2021-12-19T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 21
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326547",
+   "liga": "nfl",
+   "inicio": "2021-12-19T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 13
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326548",
+   "liga": "nfl",
+   "inicio": "2021-12-19T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 10
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 15
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326549",
+   "liga": "nfl",
+   "inicio": "2021-12-19T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 13
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326543",
+   "liga": "nfl",
+   "inicio": "2021-12-19T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 31
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326551",
+   "liga": "nfl",
+   "inicio": "2021-12-20T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 9
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326539",
+   "liga": "nfl",
+   "inicio": "2021-12-20T22:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 14
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 16
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326552",
+   "liga": "nfl",
+   "inicio": "2021-12-21T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 9
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 17
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326542",
+   "liga": "nfl",
+   "inicio": "2021-12-22T00:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 17
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326550",
+   "liga": "nfl",
+   "inicio": "2021-12-22T00:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 10
+   },
+   "jornada": 15,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326553",
+   "liga": "nfl",
+   "inicio": "2021-12-24T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 17
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326554",
+   "liga": "nfl",
+   "inicio": "2021-12-25T21:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 22
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326555",
+   "liga": "nfl",
+   "inicio": "2021-12-26T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 22
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326556",
+   "liga": "nfl",
+   "inicio": "2021-12-26T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 16
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326557",
+   "liga": "nfl",
+   "inicio": "2021-12-26T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:29",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 32
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326558",
+   "liga": "nfl",
+   "inicio": "2021-12-26T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 41
+   },
+   "visitante": {
+    "equipo": "nfl:33",
+    "marcador": 21
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326559",
+   "liga": "nfl",
+   "inicio": "2021-12-26T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 41
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 29
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326560",
+   "liga": "nfl",
+   "inicio": "2021-12-26T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 30
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326561",
+   "liga": "nfl",
+   "inicio": "2021-12-26T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:2",
+    "marcador": 33
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326562",
+   "liga": "nfl",
+   "inicio": "2021-12-26T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 21
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326563",
+   "liga": "nfl",
+   "inicio": "2021-12-26T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 10
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326564",
+   "liga": "nfl",
+   "inicio": "2021-12-26T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 25
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326565",
+   "liga": "nfl",
+   "inicio": "2021-12-26T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:12",
+    "marcador": 36
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 10
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326566",
+   "liga": "nfl",
+   "inicio": "2021-12-26T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 17
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 13
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326567",
+   "liga": "nfl",
+   "inicio": "2021-12-27T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 56
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 14
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326568",
+   "liga": "nfl",
+   "inicio": "2021-12-28T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 20
+   },
+   "jornada": 16,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326569",
+   "liga": "nfl",
+   "inicio": "2022-01-02T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:1",
+    "marcador": 15
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326570",
+   "liga": "nfl",
+   "inicio": "2022-01-02T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:3",
+    "marcador": 29
+   },
+   "visitante": {
+    "equipo": "nfl:19",
+    "marcador": 3
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326571",
+   "liga": "nfl",
+   "inicio": "2022-01-02T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:4",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 31
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326573",
+   "liga": "nfl",
+   "inicio": "2022-01-02T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:11",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:13",
+    "marcador": 23
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326574",
+   "liga": "nfl",
+   "inicio": "2022-01-02T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:17",
+    "marcador": 50
+   },
+   "visitante": {
+    "equipo": "nfl:30",
+    "marcador": 10
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326576",
+   "liga": "nfl",
+   "inicio": "2022-01-02T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:20",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:27",
+    "marcador": 28
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326577",
+   "liga": "nfl",
+   "inicio": "2022-01-02T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:10",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:15",
+    "marcador": 3
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326578",
+   "liga": "nfl",
+   "inicio": "2022-01-02T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:28",
+    "marcador": 16
+   },
+   "visitante": {
+    "equipo": "nfl:21",
+    "marcador": 20
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326581",
+   "liga": "nfl",
+   "inicio": "2022-01-02T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 19
+   },
+   "visitante": {
+    "equipo": "nfl:14",
+    "marcador": 20
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326579",
+   "liga": "nfl",
+   "inicio": "2022-01-02T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:24",
+    "marcador": 34
+   },
+   "visitante": {
+    "equipo": "nfl:7",
+    "marcador": 13
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326580",
+   "liga": "nfl",
+   "inicio": "2022-01-02T21:05Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:25",
+    "marcador": 23
+   },
+   "visitante": {
+    "equipo": "nfl:34",
+    "marcador": 7
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326572",
+   "liga": "nfl",
+   "inicio": "2022-01-02T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:6",
+    "marcador": 22
+   },
+   "visitante": {
+    "equipo": "nfl:22",
+    "marcador": 25
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326575",
+   "liga": "nfl",
+   "inicio": "2022-01-02T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:18",
+    "marcador": 18
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 10
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326582",
+   "liga": "nfl",
+   "inicio": "2022-01-02T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:26",
+    "marcador": 51
+   },
+   "visitante": {
+    "equipo": "nfl:8",
+    "marcador": 29
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": false
+  },
+  {
+   "id": "nfl:401326583",
+   "liga": "nfl",
+   "inicio": "2022-01-03T01:20Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:9",
+    "marcador": 37
+   },
+   "visitante": {
+    "equipo": "nfl:16",
+    "marcador": 10
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326584",
+   "liga": "nfl",
+   "inicio": "2022-01-04T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:23",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:5",
+    "marcador": 14
+   },
+   "jornada": 17,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326598",
+   "liga": "nfl",
+   "inicio": "2022-01-08T21:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:7",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:12",
+    "marcador": 28
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326595",
+   "liga": "nfl",
+   "inicio": "2022-01-09T01:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:21",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:6",
+    "marcador": 51
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326586",
+   "liga": "nfl",
+   "inicio": "2022-01-09T18:00Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:33",
+    "marcador": 13
+   },
+   "visitante": {
+    "equipo": "nfl:23",
+    "marcador": 16
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326588",
+   "liga": "nfl",
+   "inicio": "2022-01-09T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:5",
+    "marcador": 21
+   },
+   "visitante": {
+    "equipo": "nfl:4",
+    "marcador": 16
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326589",
+   "liga": "nfl",
+   "inicio": "2022-01-09T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:8",
+    "marcador": 37
+   },
+   "visitante": {
+    "equipo": "nfl:9",
+    "marcador": 30
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326590",
+   "liga": "nfl",
+   "inicio": "2022-01-09T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:34",
+    "marcador": 25
+   },
+   "visitante": {
+    "equipo": "nfl:10",
+    "marcador": 28
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326591",
+   "liga": "nfl",
+   "inicio": "2022-01-09T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:30",
+    "marcador": 26
+   },
+   "visitante": {
+    "equipo": "nfl:11",
+    "marcador": 11
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326593",
+   "liga": "nfl",
+   "inicio": "2022-01-09T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:16",
+    "marcador": 31
+   },
+   "visitante": {
+    "equipo": "nfl:3",
+    "marcador": 17
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326594",
+   "liga": "nfl",
+   "inicio": "2022-01-09T18:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:19",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "nfl:28",
+    "marcador": 22
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326585",
+   "liga": "nfl",
+   "inicio": "2022-01-09T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:1",
+    "marcador": 20
+   },
+   "visitante": {
+    "equipo": "nfl:18",
+    "marcador": 30
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326587",
+   "liga": "nfl",
+   "inicio": "2022-01-09T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:2",
+    "marcador": 27
+   },
+   "visitante": {
+    "equipo": "nfl:20",
+    "marcador": 10
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326592",
+   "liga": "nfl",
+   "inicio": "2022-01-09T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:15",
+    "marcador": 33
+   },
+   "visitante": {
+    "equipo": "nfl:17",
+    "marcador": 24
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326596",
+   "liga": "nfl",
+   "inicio": "2022-01-09T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:27",
+    "marcador": 41
+   },
+   "visitante": {
+    "equipo": "nfl:29",
+    "marcador": 17
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326597",
+   "liga": "nfl",
+   "inicio": "2022-01-09T21:25Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "nfl:22",
+    "marcador": 30
+   },
+   "visitante": {
+    "equipo": "nfl:26",
+    "marcador": 38
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326599",
+   "liga": "nfl",
+   "inicio": "2022-01-09T21:25Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:14",
+    "marcador": 24
+   },
+   "visitante": {
+    "equipo": "nfl:25",
+    "marcador": 27
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  },
+  {
+   "id": "nfl:401326600",
+   "liga": "nfl",
+   "inicio": "2022-01-10T01:20Z",
+   "estado": "final",
+   "detalle": "Final/Pró",
+   "local": {
+    "equipo": "nfl:13",
+    "marcador": 35
+   },
+   "visitante": {
+    "equipo": "nfl:24",
+    "marcador": 32
+   },
+   "jornada": 18,
+   "neutral": false,
+   "divisional": true
+  }
+ ]
+}

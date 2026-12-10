@@ -1,0 +1,113 @@
+{
+ "liga": "premier",
+ "equipos": [
+  {
+   "id": "futbol:349",
+   "nombre": "AFC Bournemouth"
+  },
+  {
+   "id": "futbol:359",
+   "nombre": "Arsenal"
+  },
+  {
+   "id": "futbol:362",
+   "nombre": "Aston Villa"
+  },
+  {
+   "id": "futbol:337",
+   "nombre": "Brentford"
+  },
+  {
+   "id": "futbol:331",
+   "nombre": "Brighton & Hove Albion"
+  },
+  {
+   "id": "futbol:379",
+   "nombre": "Burnley"
+  },
+  {
+   "id": "futbol:363",
+   "nombre": "Chelsea"
+  },
+  {
+   "id": "futbol:384",
+   "nombre": "Crystal Palace"
+  },
+  {
+   "id": "futbol:368",
+   "nombre": "Everton"
+  },
+  {
+   "id": "futbol:370",
+   "nombre": "Fulham"
+  },
+  {
+   "id": "futbol:373",
+   "nombre": "Ipswich Town"
+  },
+  {
+   "id": "futbol:357",
+   "nombre": "Leeds United"
+  },
+  {
+   "id": "futbol:375",
+   "nombre": "Leicester City"
+  },
+  {
+   "id": "futbol:364",
+   "nombre": "Liverpool"
+  },
+  {
+   "id": "futbol:301",
+   "nombre": "Luton Town"
+  },
+  {
+   "id": "futbol:382",
+   "nombre": "Manchester City"
+  },
+  {
+   "id": "futbol:360",
+   "nombre": "Manchester United"
+  },
+  {
+   "id": "futbol:361",
+   "nombre": "Newcastle United"
+  },
+  {
+   "id": "futbol:381",
+   "nombre": "Norwich City"
+  },
+  {
+   "id": "futbol:393",
+   "nombre": "Nottingham Forest"
+  },
+  {
+   "id": "futbol:398",
+   "nombre": "Sheffield United"
+  },
+  {
+   "id": "futbol:376",
+   "nombre": "Southampton"
+  },
+  {
+   "id": "futbol:366",
+   "nombre": "Sunderland"
+  },
+  {
+   "id": "futbol:367",
+   "nombre": "Tottenham Hotspur"
+  },
+  {
+   "id": "futbol:395",
+   "nombre": "Watford"
+  },
+  {
+   "id": "futbol:371",
+   "nombre": "West Ham United"
+  },
+  {
+   "id": "futbol:380",
+   "nombre": "Wolverhampton Wanderers"
+  }
+ ]
+}

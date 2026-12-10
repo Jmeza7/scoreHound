@@ -1,0 +1,6087 @@
+{
+ "liga": "premier",
+ "temporada": "2024-25",
+ "fuente": "openfootball/football.json (dominio público, CC0)",
+ "partidos": [
+  {
+   "id": "futbol:h-premier-2024-25-001",
+   "liga": "premier",
+   "inicio": "2024-08-16T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 0
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-premier-2024-25-002",
+   "liga": "premier",
+   "inicio": "2024-08-17T11:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-premier-2024-25-003",
+   "liga": "premier",
+   "inicio": "2024-08-17T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 0
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-premier-2024-25-004",
+   "liga": "premier",
+   "inicio": "2024-08-17T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 3
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-premier-2024-25-005",
+   "liga": "premier",
+   "inicio": "2024-08-17T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-premier-2024-25-006",
+   "liga": "premier",
+   "inicio": "2024-08-17T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 1
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-premier-2024-25-007",
+   "liga": "premier",
+   "inicio": "2024-08-17T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 2
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-premier-2024-25-008",
+   "liga": "premier",
+   "inicio": "2024-08-18T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 1
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-premier-2024-25-009",
+   "liga": "premier",
+   "inicio": "2024-08-18T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 2
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-premier-2024-25-010",
+   "liga": "premier",
+   "inicio": "2024-08-19T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 1
+   },
+   "jornada": 1
+  },
+  {
+   "id": "futbol:h-premier-2024-25-011",
+   "liga": "premier",
+   "inicio": "2024-08-24T11:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 1
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-premier-2024-25-012",
+   "liga": "premier",
+   "inicio": "2024-08-24T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 2
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-premier-2024-25-013",
+   "liga": "premier",
+   "inicio": "2024-08-24T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 1
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-premier-2024-25-014",
+   "liga": "premier",
+   "inicio": "2024-08-24T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 1
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-premier-2024-25-015",
+   "liga": "premier",
+   "inicio": "2024-08-24T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-premier-2024-25-016",
+   "liga": "premier",
+   "inicio": "2024-08-24T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-premier-2024-25-017",
+   "liga": "premier",
+   "inicio": "2024-08-24T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-premier-2024-25-018",
+   "liga": "premier",
+   "inicio": "2024-08-25T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 1
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-premier-2024-25-019",
+   "liga": "premier",
+   "inicio": "2024-08-25T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 6
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-premier-2024-25-020",
+   "liga": "premier",
+   "inicio": "2024-08-25T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 0
+   },
+   "jornada": 2
+  },
+  {
+   "id": "futbol:h-premier-2024-25-021",
+   "liga": "premier",
+   "inicio": "2024-08-31T11:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 1
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-premier-2024-25-022",
+   "liga": "premier",
+   "inicio": "2024-08-31T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-premier-2024-25-023",
+   "liga": "premier",
+   "inicio": "2024-08-31T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 3
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-premier-2024-25-024",
+   "liga": "premier",
+   "inicio": "2024-08-31T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 1
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-premier-2024-25-025",
+   "liga": "premier",
+   "inicio": "2024-08-31T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 2
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-premier-2024-25-026",
+   "liga": "premier",
+   "inicio": "2024-08-31T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-premier-2024-25-027",
+   "liga": "premier",
+   "inicio": "2024-08-31T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 3
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-premier-2024-25-028",
+   "liga": "premier",
+   "inicio": "2024-09-01T12:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 1
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-premier-2024-25-029",
+   "liga": "premier",
+   "inicio": "2024-09-01T12:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 1
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-premier-2024-25-030",
+   "liga": "premier",
+   "inicio": "2024-09-01T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 3
+   },
+   "jornada": 3
+  },
+  {
+   "id": "futbol:h-premier-2024-25-031",
+   "liga": "premier",
+   "inicio": "2024-09-14T11:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 3
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-premier-2024-25-032",
+   "liga": "premier",
+   "inicio": "2024-09-14T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 0
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-premier-2024-25-033",
+   "liga": "premier",
+   "inicio": "2024-09-14T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 2
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-premier-2024-25-034",
+   "liga": "premier",
+   "inicio": "2024-09-14T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-premier-2024-25-035",
+   "liga": "premier",
+   "inicio": "2024-09-14T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-premier-2024-25-036",
+   "liga": "premier",
+   "inicio": "2024-09-14T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 1
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-premier-2024-25-037",
+   "liga": "premier",
+   "inicio": "2024-09-14T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 2
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-premier-2024-25-038",
+   "liga": "premier",
+   "inicio": "2024-09-14T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-premier-2024-25-039",
+   "liga": "premier",
+   "inicio": "2024-09-15T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-premier-2024-25-040",
+   "liga": "premier",
+   "inicio": "2024-09-15T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 2
+   },
+   "jornada": 4
+  },
+  {
+   "id": "futbol:h-premier-2024-25-041",
+   "liga": "premier",
+   "inicio": "2024-09-21T11:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 3
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-premier-2024-25-042",
+   "liga": "premier",
+   "inicio": "2024-09-21T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-premier-2024-25-043",
+   "liga": "premier",
+   "inicio": "2024-09-21T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 1
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-premier-2024-25-044",
+   "liga": "premier",
+   "inicio": "2024-09-21T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 1
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-premier-2024-25-045",
+   "liga": "premier",
+   "inicio": "2024-09-21T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 0
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-premier-2024-25-046",
+   "liga": "premier",
+   "inicio": "2024-09-21T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 1
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-premier-2024-25-047",
+   "liga": "premier",
+   "inicio": "2024-09-21T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 1
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-premier-2024-25-048",
+   "liga": "premier",
+   "inicio": "2024-09-21T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-premier-2024-25-049",
+   "liga": "premier",
+   "inicio": "2024-09-22T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 2
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-premier-2024-25-050",
+   "liga": "premier",
+   "inicio": "2024-09-22T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "jornada": 5
+  },
+  {
+   "id": "futbol:h-premier-2024-25-051",
+   "liga": "premier",
+   "inicio": "2024-09-28T11:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 1
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-premier-2024-25-052",
+   "liga": "premier",
+   "inicio": "2024-09-28T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 2
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-premier-2024-25-053",
+   "liga": "premier",
+   "inicio": "2024-09-28T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-premier-2024-25-054",
+   "liga": "premier",
+   "inicio": "2024-09-28T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-premier-2024-25-055",
+   "liga": "premier",
+   "inicio": "2024-09-28T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 1
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-premier-2024-25-056",
+   "liga": "premier",
+   "inicio": "2024-09-28T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 1
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-premier-2024-25-057",
+   "liga": "premier",
+   "inicio": "2024-09-28T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-premier-2024-25-058",
+   "liga": "premier",
+   "inicio": "2024-09-29T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 2
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-premier-2024-25-059",
+   "liga": "premier",
+   "inicio": "2024-09-29T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 3
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-premier-2024-25-060",
+   "liga": "premier",
+   "inicio": "2024-09-30T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "jornada": 6
+  },
+  {
+   "id": "futbol:h-premier-2024-25-061",
+   "liga": "premier",
+   "inicio": "2024-10-05T11:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 1
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-premier-2024-25-062",
+   "liga": "premier",
+   "inicio": "2024-10-05T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-premier-2024-25-063",
+   "liga": "premier",
+   "inicio": "2024-10-05T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 3
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-premier-2024-25-064",
+   "liga": "premier",
+   "inicio": "2024-10-05T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 0
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-premier-2024-25-065",
+   "liga": "premier",
+   "inicio": "2024-10-05T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-premier-2024-25-066",
+   "liga": "premier",
+   "inicio": "2024-10-05T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 1
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-premier-2024-25-067",
+   "liga": "premier",
+   "inicio": "2024-10-05T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 0
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-premier-2024-25-068",
+   "liga": "premier",
+   "inicio": "2024-10-06T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-premier-2024-25-069",
+   "liga": "premier",
+   "inicio": "2024-10-06T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-premier-2024-25-070",
+   "liga": "premier",
+   "inicio": "2024-10-06T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 2
+   },
+   "jornada": 7
+  },
+  {
+   "id": "futbol:h-premier-2024-25-071",
+   "liga": "premier",
+   "inicio": "2024-10-19T11:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-premier-2024-25-072",
+   "liga": "premier",
+   "inicio": "2024-10-19T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 3
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-premier-2024-25-073",
+   "liga": "premier",
+   "inicio": "2024-10-19T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 2
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-premier-2024-25-074",
+   "liga": "premier",
+   "inicio": "2024-10-19T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 1
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-premier-2024-25-075",
+   "liga": "premier",
+   "inicio": "2024-10-19T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 1
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-premier-2024-25-076",
+   "liga": "premier",
+   "inicio": "2024-10-19T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 3
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-premier-2024-25-077",
+   "liga": "premier",
+   "inicio": "2024-10-19T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 0
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-premier-2024-25-078",
+   "liga": "premier",
+   "inicio": "2024-10-20T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 2
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-premier-2024-25-079",
+   "liga": "premier",
+   "inicio": "2024-10-20T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-premier-2024-25-080",
+   "liga": "premier",
+   "inicio": "2024-10-21T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 0
+   },
+   "jornada": 8
+  },
+  {
+   "id": "futbol:h-premier-2024-25-081",
+   "liga": "premier",
+   "inicio": "2024-10-25T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 3
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-premier-2024-25-082",
+   "liga": "premier",
+   "inicio": "2024-10-26T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 1
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-premier-2024-25-083",
+   "liga": "premier",
+   "inicio": "2024-10-26T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 3
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-premier-2024-25-084",
+   "liga": "premier",
+   "inicio": "2024-10-26T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 2
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-premier-2024-25-085",
+   "liga": "premier",
+   "inicio": "2024-10-26T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-premier-2024-25-086",
+   "liga": "premier",
+   "inicio": "2024-10-26T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 1
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-premier-2024-25-087",
+   "liga": "premier",
+   "inicio": "2024-10-27T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 1
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-premier-2024-25-088",
+   "liga": "premier",
+   "inicio": "2024-10-27T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 0
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-premier-2024-25-089",
+   "liga": "premier",
+   "inicio": "2024-10-27T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 1
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-premier-2024-25-090",
+   "liga": "premier",
+   "inicio": "2024-10-27T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "jornada": 9
+  },
+  {
+   "id": "futbol:h-premier-2024-25-091",
+   "liga": "premier",
+   "inicio": "2024-11-02T12:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 0
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-premier-2024-25-092",
+   "liga": "premier",
+   "inicio": "2024-11-02T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 1
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-premier-2024-25-093",
+   "liga": "premier",
+   "inicio": "2024-11-02T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 1
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-premier-2024-25-094",
+   "liga": "premier",
+   "inicio": "2024-11-02T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 1
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-premier-2024-25-095",
+   "liga": "premier",
+   "inicio": "2024-11-02T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 0
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-premier-2024-25-096",
+   "liga": "premier",
+   "inicio": "2024-11-02T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-premier-2024-25-097",
+   "liga": "premier",
+   "inicio": "2024-11-02T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 2
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-premier-2024-25-098",
+   "liga": "premier",
+   "inicio": "2024-11-03T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 1
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-premier-2024-25-099",
+   "liga": "premier",
+   "inicio": "2024-11-03T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-premier-2024-25-100",
+   "liga": "premier",
+   "inicio": "2024-11-04T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 1
+   },
+   "jornada": 10
+  },
+  {
+   "id": "futbol:h-premier-2024-25-101",
+   "liga": "premier",
+   "inicio": "2024-11-09T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 2
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-premier-2024-25-102",
+   "liga": "premier",
+   "inicio": "2024-11-09T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-premier-2024-25-103",
+   "liga": "premier",
+   "inicio": "2024-11-09T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-premier-2024-25-104",
+   "liga": "premier",
+   "inicio": "2024-11-09T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-premier-2024-25-105",
+   "liga": "premier",
+   "inicio": "2024-11-09T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 1
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-premier-2024-25-106",
+   "liga": "premier",
+   "inicio": "2024-11-09T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 0
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-premier-2024-25-107",
+   "liga": "premier",
+   "inicio": "2024-11-10T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-premier-2024-25-108",
+   "liga": "premier",
+   "inicio": "2024-11-10T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 3
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-premier-2024-25-109",
+   "liga": "premier",
+   "inicio": "2024-11-10T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 2
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-premier-2024-25-110",
+   "liga": "premier",
+   "inicio": "2024-11-10T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "jornada": 11
+  },
+  {
+   "id": "futbol:h-premier-2024-25-111",
+   "liga": "premier",
+   "inicio": "2024-11-23T12:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 2
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-premier-2024-25-112",
+   "liga": "premier",
+   "inicio": "2024-11-23T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-premier-2024-25-113",
+   "liga": "premier",
+   "inicio": "2024-11-23T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 0
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-premier-2024-25-114",
+   "liga": "premier",
+   "inicio": "2024-11-23T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 2
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-premier-2024-25-115",
+   "liga": "premier",
+   "inicio": "2024-11-23T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 0
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-premier-2024-25-116",
+   "liga": "premier",
+   "inicio": "2024-11-23T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 4
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-premier-2024-25-117",
+   "liga": "premier",
+   "inicio": "2024-11-23T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 4
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-premier-2024-25-118",
+   "liga": "premier",
+   "inicio": "2024-11-24T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 3
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-premier-2024-25-119",
+   "liga": "premier",
+   "inicio": "2024-11-24T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 1
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-premier-2024-25-120",
+   "liga": "premier",
+   "inicio": "2024-11-25T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 2
+   },
+   "jornada": 12
+  },
+  {
+   "id": "futbol:h-premier-2024-25-121",
+   "liga": "premier",
+   "inicio": "2024-11-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-premier-2024-25-122",
+   "liga": "premier",
+   "inicio": "2024-11-30T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 1
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-premier-2024-25-123",
+   "liga": "premier",
+   "inicio": "2024-11-30T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 1
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-premier-2024-25-124",
+   "liga": "premier",
+   "inicio": "2024-11-30T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 0
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-premier-2024-25-125",
+   "liga": "premier",
+   "inicio": "2024-11-30T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 4
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-premier-2024-25-126",
+   "liga": "premier",
+   "inicio": "2024-11-30T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 5
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-premier-2024-25-127",
+   "liga": "premier",
+   "inicio": "2024-12-01T13:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 0
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-premier-2024-25-128",
+   "liga": "premier",
+   "inicio": "2024-12-01T13:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-premier-2024-25-129",
+   "liga": "premier",
+   "inicio": "2024-12-01T13:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 1
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-premier-2024-25-130",
+   "liga": "premier",
+   "inicio": "2024-12-01T16:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 0
+   },
+   "jornada": 13
+  },
+  {
+   "id": "futbol:h-premier-2024-25-131",
+   "liga": "premier",
+   "inicio": "2024-12-03T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 1
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-premier-2024-25-132",
+   "liga": "premier",
+   "inicio": "2024-12-03T20:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-premier-2024-25-133",
+   "liga": "premier",
+   "inicio": "2024-12-04T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 0
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-premier-2024-25-134",
+   "liga": "premier",
+   "inicio": "2024-12-04T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 0
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-premier-2024-25-135",
+   "liga": "premier",
+   "inicio": "2024-12-04T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 3
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-premier-2024-25-136",
+   "liga": "premier",
+   "inicio": "2024-12-04T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 5
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-premier-2024-25-137",
+   "liga": "premier",
+   "inicio": "2024-12-04T20:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-premier-2024-25-138",
+   "liga": "premier",
+   "inicio": "2024-12-04T20:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 1
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-premier-2024-25-139",
+   "liga": "premier",
+   "inicio": "2024-12-05T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 1
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-premier-2024-25-140",
+   "liga": "premier",
+   "inicio": "2024-12-05T20:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 0
+   },
+   "jornada": 14
+  },
+  {
+   "id": "futbol:h-premier-2024-25-141",
+   "liga": "premier",
+   "inicio": "2024-12-07T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-premier-2024-25-142",
+   "liga": "premier",
+   "inicio": "2024-12-07T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 2
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-premier-2024-25-143",
+   "liga": "premier",
+   "inicio": "2024-12-07T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 2
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-premier-2024-25-144",
+   "liga": "premier",
+   "inicio": "2024-12-07T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 3
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-premier-2024-25-145",
+   "liga": "premier",
+   "inicio": "2024-12-08T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-premier-2024-25-146",
+   "liga": "premier",
+   "inicio": "2024-12-08T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 2
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-premier-2024-25-147",
+   "liga": "premier",
+   "inicio": "2024-12-08T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-premier-2024-25-148",
+   "liga": "premier",
+   "inicio": "2024-12-08T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 4
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-premier-2024-25-149",
+   "liga": "premier",
+   "inicio": "2024-12-09T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-premier-2024-25-150",
+   "liga": "premier",
+   "inicio": "2024-12-14T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-premier-2024-25-151",
+   "liga": "premier",
+   "inicio": "2024-12-14T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-premier-2024-25-152",
+   "liga": "premier",
+   "inicio": "2024-12-14T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-premier-2024-25-153",
+   "liga": "premier",
+   "inicio": "2024-12-14T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 2
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-premier-2024-25-154",
+   "liga": "premier",
+   "inicio": "2024-12-14T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 1
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-premier-2024-25-155",
+   "liga": "premier",
+   "inicio": "2024-12-15T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 3
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-premier-2024-25-156",
+   "liga": "premier",
+   "inicio": "2024-12-15T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 2
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-premier-2024-25-157",
+   "liga": "premier",
+   "inicio": "2024-12-15T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 1
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-premier-2024-25-158",
+   "liga": "premier",
+   "inicio": "2024-12-15T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 5
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-premier-2024-25-159",
+   "liga": "premier",
+   "inicio": "2024-12-16T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "jornada": 16
+  },
+  {
+   "id": "futbol:h-premier-2024-25-160",
+   "liga": "premier",
+   "inicio": "2024-12-21T12:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 1
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-premier-2024-25-161",
+   "liga": "premier",
+   "inicio": "2024-12-21T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 2
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-premier-2024-25-162",
+   "liga": "premier",
+   "inicio": "2024-12-21T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 4
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-premier-2024-25-163",
+   "liga": "premier",
+   "inicio": "2024-12-21T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 1
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-premier-2024-25-164",
+   "liga": "premier",
+   "inicio": "2024-12-21T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 5
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-premier-2024-25-165",
+   "liga": "premier",
+   "inicio": "2024-12-22T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 0
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-premier-2024-25-166",
+   "liga": "premier",
+   "inicio": "2024-12-22T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-premier-2024-25-167",
+   "liga": "premier",
+   "inicio": "2024-12-22T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 3
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-premier-2024-25-168",
+   "liga": "premier",
+   "inicio": "2024-12-22T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 3
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-premier-2024-25-169",
+   "liga": "premier",
+   "inicio": "2024-12-22T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 6
+   },
+   "jornada": 17
+  },
+  {
+   "id": "futbol:h-premier-2024-25-170",
+   "liga": "premier",
+   "inicio": "2024-12-26T12:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 1
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-premier-2024-25-171",
+   "liga": "premier",
+   "inicio": "2024-12-26T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 0
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-premier-2024-25-172",
+   "liga": "premier",
+   "inicio": "2024-12-26T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-premier-2024-25-173",
+   "liga": "premier",
+   "inicio": "2024-12-26T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 0
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-premier-2024-25-174",
+   "liga": "premier",
+   "inicio": "2024-12-26T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 0
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-premier-2024-25-175",
+   "liga": "premier",
+   "inicio": "2024-12-26T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-premier-2024-25-176",
+   "liga": "premier",
+   "inicio": "2024-12-26T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-premier-2024-25-177",
+   "liga": "premier",
+   "inicio": "2024-12-26T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 1
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-premier-2024-25-178",
+   "liga": "premier",
+   "inicio": "2024-12-27T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 0
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-premier-2024-25-179",
+   "liga": "premier",
+   "inicio": "2024-12-27T20:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 0
+   },
+   "jornada": 18
+  },
+  {
+   "id": "futbol:h-premier-2024-25-180",
+   "liga": "premier",
+   "inicio": "2024-12-29T14:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 2
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-premier-2024-25-181",
+   "liga": "premier",
+   "inicio": "2024-12-29T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-premier-2024-25-182",
+   "liga": "premier",
+   "inicio": "2024-12-29T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 2
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-premier-2024-25-183",
+   "liga": "premier",
+   "inicio": "2024-12-29T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 2
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-premier-2024-25-184",
+   "liga": "premier",
+   "inicio": "2024-12-29T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 2
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-premier-2024-25-185",
+   "liga": "premier",
+   "inicio": "2024-12-29T17:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 5
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-premier-2024-25-186",
+   "liga": "premier",
+   "inicio": "2024-12-30T19:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-premier-2024-25-187",
+   "liga": "premier",
+   "inicio": "2024-12-30T19:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 0
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-premier-2024-25-188",
+   "liga": "premier",
+   "inicio": "2024-12-30T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 2
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-premier-2024-25-189",
+   "liga": "premier",
+   "inicio": "2025-01-01T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 3
+   },
+   "jornada": 19
+  },
+  {
+   "id": "futbol:h-premier-2024-25-190",
+   "liga": "premier",
+   "inicio": "2025-01-04T12:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 2
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-premier-2024-25-191",
+   "liga": "premier",
+   "inicio": "2025-01-04T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 5
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-premier-2024-25-192",
+   "liga": "premier",
+   "inicio": "2025-01-04T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-premier-2024-25-193",
+   "liga": "premier",
+   "inicio": "2025-01-04T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-premier-2024-25-194",
+   "liga": "premier",
+   "inicio": "2025-01-04T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 1
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-premier-2024-25-195",
+   "liga": "premier",
+   "inicio": "2025-01-04T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-premier-2024-25-196",
+   "liga": "premier",
+   "inicio": "2025-01-04T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-premier-2024-25-197",
+   "liga": "premier",
+   "inicio": "2025-01-05T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 2
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-premier-2024-25-198",
+   "liga": "premier",
+   "inicio": "2025-01-05T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 2
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-premier-2024-25-199",
+   "liga": "premier",
+   "inicio": "2025-01-06T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 3
+   },
+   "jornada": 20
+  },
+  {
+   "id": "futbol:h-premier-2024-25-200",
+   "liga": "premier",
+   "inicio": "2025-01-14T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-premier-2024-25-201",
+   "liga": "premier",
+   "inicio": "2025-01-14T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 2
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-premier-2024-25-202",
+   "liga": "premier",
+   "inicio": "2025-01-14T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 2
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-premier-2024-25-203",
+   "liga": "premier",
+   "inicio": "2025-01-14T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 1
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-premier-2024-25-204",
+   "liga": "premier",
+   "inicio": "2025-01-15T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 1
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-premier-2024-25-205",
+   "liga": "premier",
+   "inicio": "2025-01-15T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 2
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-premier-2024-25-206",
+   "liga": "premier",
+   "inicio": "2025-01-15T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 0
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-premier-2024-25-207",
+   "liga": "premier",
+   "inicio": "2025-01-15T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 1
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-premier-2024-25-208",
+   "liga": "premier",
+   "inicio": "2025-01-16T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-premier-2024-25-209",
+   "liga": "premier",
+   "inicio": "2025-01-16T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "jornada": 21
+  },
+  {
+   "id": "futbol:h-premier-2024-25-210",
+   "liga": "premier",
+   "inicio": "2025-01-18T12:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 4
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-premier-2024-25-211",
+   "liga": "premier",
+   "inicio": "2025-01-18T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 2
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-premier-2024-25-212",
+   "liga": "premier",
+   "inicio": "2025-01-18T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-premier-2024-25-213",
+   "liga": "premier",
+   "inicio": "2025-01-18T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-premier-2024-25-214",
+   "liga": "premier",
+   "inicio": "2025-01-18T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 2
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-premier-2024-25-215",
+   "liga": "premier",
+   "inicio": "2025-01-19T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 3
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-premier-2024-25-216",
+   "liga": "premier",
+   "inicio": "2025-01-19T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 2
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-premier-2024-25-217",
+   "liga": "premier",
+   "inicio": "2025-01-19T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 2
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-premier-2024-25-218",
+   "liga": "premier",
+   "inicio": "2025-01-19T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 6
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-premier-2024-25-219",
+   "liga": "premier",
+   "inicio": "2025-01-20T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "jornada": 22
+  },
+  {
+   "id": "futbol:h-premier-2024-25-220",
+   "liga": "premier",
+   "inicio": "2025-01-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 1
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-premier-2024-25-221",
+   "liga": "premier",
+   "inicio": "2025-01-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-premier-2024-25-222",
+   "liga": "premier",
+   "inicio": "2025-01-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 1
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-premier-2024-25-223",
+   "liga": "premier",
+   "inicio": "2025-01-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 3
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-premier-2024-25-224",
+   "liga": "premier",
+   "inicio": "2025-01-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 0
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-premier-2024-25-225",
+   "liga": "premier",
+   "inicio": "2025-01-25T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-premier-2024-25-226",
+   "liga": "premier",
+   "inicio": "2025-01-26T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 2
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-premier-2024-25-227",
+   "liga": "premier",
+   "inicio": "2025-01-26T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 2
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-premier-2024-25-228",
+   "liga": "premier",
+   "inicio": "2025-01-26T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-premier-2024-25-229",
+   "liga": "premier",
+   "inicio": "2025-01-26T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 1
+   },
+   "jornada": 23
+  },
+  {
+   "id": "futbol:h-premier-2024-25-230",
+   "liga": "premier",
+   "inicio": "2025-02-01T12:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 0
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-premier-2024-25-231",
+   "liga": "premier",
+   "inicio": "2025-02-01T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-premier-2024-25-232",
+   "liga": "premier",
+   "inicio": "2025-02-01T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-premier-2024-25-233",
+   "liga": "premier",
+   "inicio": "2025-02-01T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-premier-2024-25-234",
+   "liga": "premier",
+   "inicio": "2025-02-01T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 2
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-premier-2024-25-235",
+   "liga": "premier",
+   "inicio": "2025-02-01T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 0
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-premier-2024-25-236",
+   "liga": "premier",
+   "inicio": "2025-02-02T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 2
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-premier-2024-25-237",
+   "liga": "premier",
+   "inicio": "2025-02-02T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 2
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-premier-2024-25-238",
+   "liga": "premier",
+   "inicio": "2025-02-02T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 1
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-premier-2024-25-239",
+   "liga": "premier",
+   "inicio": "2025-02-03T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "jornada": 24
+  },
+  {
+   "id": "futbol:h-premier-2024-25-240",
+   "liga": "premier",
+   "inicio": "2025-02-12T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "jornada": 15
+  },
+  {
+   "id": "futbol:h-premier-2024-25-241",
+   "liga": "premier",
+   "inicio": "2025-02-14T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 0
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-premier-2024-25-242",
+   "liga": "premier",
+   "inicio": "2025-02-15T12:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-premier-2024-25-243",
+   "liga": "premier",
+   "inicio": "2025-02-15T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 3
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-premier-2024-25-244",
+   "liga": "premier",
+   "inicio": "2025-02-15T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 1
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-premier-2024-25-245",
+   "liga": "premier",
+   "inicio": "2025-02-15T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 1
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-premier-2024-25-246",
+   "liga": "premier",
+   "inicio": "2025-02-15T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 0
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-premier-2024-25-247",
+   "liga": "premier",
+   "inicio": "2025-02-15T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-premier-2024-25-248",
+   "liga": "premier",
+   "inicio": "2025-02-15T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 2
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-premier-2024-25-249",
+   "liga": "premier",
+   "inicio": "2025-02-16T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-premier-2024-25-250",
+   "liga": "premier",
+   "inicio": "2025-02-16T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "jornada": 25
+  },
+  {
+   "id": "futbol:h-premier-2024-25-251",
+   "liga": "premier",
+   "inicio": "2025-02-19T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-premier-2024-25-252",
+   "liga": "premier",
+   "inicio": "2025-02-21T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 4
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-premier-2024-25-253",
+   "liga": "premier",
+   "inicio": "2025-02-22T12:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 2
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-premier-2024-25-254",
+   "liga": "premier",
+   "inicio": "2025-02-22T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 4
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-premier-2024-25-255",
+   "liga": "premier",
+   "inicio": "2025-02-22T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 2
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-premier-2024-25-256",
+   "liga": "premier",
+   "inicio": "2025-02-22T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-premier-2024-25-257",
+   "liga": "premier",
+   "inicio": "2025-02-22T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-premier-2024-25-258",
+   "liga": "premier",
+   "inicio": "2025-02-22T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 4
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-premier-2024-25-259",
+   "liga": "premier",
+   "inicio": "2025-02-22T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-premier-2024-25-260",
+   "liga": "premier",
+   "inicio": "2025-02-23T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 3
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-premier-2024-25-261",
+   "liga": "premier",
+   "inicio": "2025-02-23T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "jornada": 26
+  },
+  {
+   "id": "futbol:h-premier-2024-25-262",
+   "liga": "premier",
+   "inicio": "2025-02-25T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 1
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-premier-2024-25-263",
+   "liga": "premier",
+   "inicio": "2025-02-25T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 1
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-premier-2024-25-264",
+   "liga": "premier",
+   "inicio": "2025-02-25T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-premier-2024-25-265",
+   "liga": "premier",
+   "inicio": "2025-02-25T20:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-premier-2024-25-266",
+   "liga": "premier",
+   "inicio": "2025-02-26T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 0
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-premier-2024-25-267",
+   "liga": "premier",
+   "inicio": "2025-02-26T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 1
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-premier-2024-25-268",
+   "liga": "premier",
+   "inicio": "2025-02-26T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 1
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-premier-2024-25-269",
+   "liga": "premier",
+   "inicio": "2025-02-26T19:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 2
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-premier-2024-25-270",
+   "liga": "premier",
+   "inicio": "2025-02-26T20:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 0
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-premier-2024-25-271",
+   "liga": "premier",
+   "inicio": "2025-02-27T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "jornada": 27
+  },
+  {
+   "id": "futbol:h-premier-2024-25-272",
+   "liga": "premier",
+   "inicio": "2025-03-08T12:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 0
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-premier-2024-25-273",
+   "liga": "premier",
+   "inicio": "2025-03-08T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 1
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-premier-2024-25-274",
+   "liga": "premier",
+   "inicio": "2025-03-08T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 0
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-premier-2024-25-275",
+   "liga": "premier",
+   "inicio": "2025-03-08T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-premier-2024-25-276",
+   "liga": "premier",
+   "inicio": "2025-03-08T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 1
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-premier-2024-25-277",
+   "liga": "premier",
+   "inicio": "2025-03-08T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 1
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-premier-2024-25-278",
+   "liga": "premier",
+   "inicio": "2025-03-09T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 2
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-premier-2024-25-279",
+   "liga": "premier",
+   "inicio": "2025-03-09T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-premier-2024-25-280",
+   "liga": "premier",
+   "inicio": "2025-03-09T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-premier-2024-25-281",
+   "liga": "premier",
+   "inicio": "2025-03-10T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 1
+   },
+   "jornada": 28
+  },
+  {
+   "id": "futbol:h-premier-2024-25-282",
+   "liga": "premier",
+   "inicio": "2025-03-15T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-premier-2024-25-283",
+   "liga": "premier",
+   "inicio": "2025-03-15T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 4
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-premier-2024-25-284",
+   "liga": "premier",
+   "inicio": "2025-03-15T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-premier-2024-25-285",
+   "liga": "premier",
+   "inicio": "2025-03-15T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 2
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-premier-2024-25-286",
+   "liga": "premier",
+   "inicio": "2025-03-15T17:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 2
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-premier-2024-25-287",
+   "liga": "premier",
+   "inicio": "2025-03-16T13:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 0
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-premier-2024-25-288",
+   "liga": "premier",
+   "inicio": "2025-03-16T13:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 0
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-premier-2024-25-289",
+   "liga": "premier",
+   "inicio": "2025-03-16T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 3
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-premier-2024-25-290",
+   "liga": "premier",
+   "inicio": "2025-04-01T18:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 1
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-premier-2024-25-291",
+   "liga": "premier",
+   "inicio": "2025-04-01T18:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 0
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-premier-2024-25-292",
+   "liga": "premier",
+   "inicio": "2025-04-01T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-premier-2024-25-293",
+   "liga": "premier",
+   "inicio": "2025-04-02T18:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 2
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-premier-2024-25-294",
+   "liga": "premier",
+   "inicio": "2025-04-02T18:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 3
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-premier-2024-25-295",
+   "liga": "premier",
+   "inicio": "2025-04-02T18:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-premier-2024-25-296",
+   "liga": "premier",
+   "inicio": "2025-04-02T18:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 1
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-premier-2024-25-297",
+   "liga": "premier",
+   "inicio": "2025-04-02T18:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 1
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-premier-2024-25-298",
+   "liga": "premier",
+   "inicio": "2025-04-02T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-premier-2024-25-299",
+   "liga": "premier",
+   "inicio": "2025-04-03T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 0
+   },
+   "jornada": 30
+  },
+  {
+   "id": "futbol:h-premier-2024-25-300",
+   "liga": "premier",
+   "inicio": "2025-04-05T11:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-premier-2024-25-301",
+   "liga": "premier",
+   "inicio": "2025-04-05T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 1
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-premier-2024-25-302",
+   "liga": "premier",
+   "inicio": "2025-04-05T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 2
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-premier-2024-25-303",
+   "liga": "premier",
+   "inicio": "2025-04-05T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 2
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-premier-2024-25-304",
+   "liga": "premier",
+   "inicio": "2025-04-05T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-premier-2024-25-305",
+   "liga": "premier",
+   "inicio": "2025-04-06T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 0
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-premier-2024-25-306",
+   "liga": "premier",
+   "inicio": "2025-04-06T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-premier-2024-25-307",
+   "liga": "premier",
+   "inicio": "2025-04-06T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-premier-2024-25-308",
+   "liga": "premier",
+   "inicio": "2025-04-06T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 0
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-premier-2024-25-309",
+   "liga": "premier",
+   "inicio": "2025-04-07T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 3
+   },
+   "jornada": 31
+  },
+  {
+   "id": "futbol:h-premier-2024-25-310",
+   "liga": "premier",
+   "inicio": "2025-04-12T11:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 2
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-premier-2024-25-311",
+   "liga": "premier",
+   "inicio": "2025-04-12T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 2
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-premier-2024-25-312",
+   "liga": "premier",
+   "inicio": "2025-04-12T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 1
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-premier-2024-25-313",
+   "liga": "premier",
+   "inicio": "2025-04-12T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 3
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-premier-2024-25-314",
+   "liga": "premier",
+   "inicio": "2025-04-12T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 1
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-premier-2024-25-315",
+   "liga": "premier",
+   "inicio": "2025-04-13T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 2
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-premier-2024-25-316",
+   "liga": "premier",
+   "inicio": "2025-04-13T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-premier-2024-25-317",
+   "liga": "premier",
+   "inicio": "2025-04-13T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 2
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-premier-2024-25-318",
+   "liga": "premier",
+   "inicio": "2025-04-13T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 1
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-premier-2024-25-319",
+   "liga": "premier",
+   "inicio": "2025-04-14T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 0
+   },
+   "jornada": 32
+  },
+  {
+   "id": "futbol:h-premier-2024-25-320",
+   "liga": "premier",
+   "inicio": "2025-04-16T18:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 0
+   },
+   "jornada": 29
+  },
+  {
+   "id": "futbol:h-premier-2024-25-321",
+   "liga": "premier",
+   "inicio": "2025-04-19T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-premier-2024-25-322",
+   "liga": "premier",
+   "inicio": "2025-04-19T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 0
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-premier-2024-25-323",
+   "liga": "premier",
+   "inicio": "2025-04-19T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 2
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-premier-2024-25-324",
+   "liga": "premier",
+   "inicio": "2025-04-19T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-premier-2024-25-325",
+   "liga": "premier",
+   "inicio": "2025-04-19T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 1
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-premier-2024-25-326",
+   "liga": "premier",
+   "inicio": "2025-04-20T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 2
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-premier-2024-25-327",
+   "liga": "premier",
+   "inicio": "2025-04-20T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 4
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-premier-2024-25-328",
+   "liga": "premier",
+   "inicio": "2025-04-20T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-premier-2024-25-329",
+   "liga": "premier",
+   "inicio": "2025-04-20T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 1
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-premier-2024-25-330",
+   "liga": "premier",
+   "inicio": "2025-04-21T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 2
+   },
+   "jornada": 33
+  },
+  {
+   "id": "futbol:h-premier-2024-25-331",
+   "liga": "premier",
+   "inicio": "2025-04-22T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 1
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-premier-2024-25-332",
+   "liga": "premier",
+   "inicio": "2025-04-23T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 2
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-premier-2024-25-333",
+   "liga": "premier",
+   "inicio": "2025-04-26T11:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 0
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-premier-2024-25-334",
+   "liga": "premier",
+   "inicio": "2025-04-26T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 2
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-premier-2024-25-335",
+   "liga": "premier",
+   "inicio": "2025-04-26T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 0
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-premier-2024-25-336",
+   "liga": "premier",
+   "inicio": "2025-04-26T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 2
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-premier-2024-25-337",
+   "liga": "premier",
+   "inicio": "2025-04-26T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-premier-2024-25-338",
+   "liga": "premier",
+   "inicio": "2025-04-27T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 1
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-premier-2024-25-339",
+   "liga": "premier",
+   "inicio": "2025-04-27T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 1
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-premier-2024-25-340",
+   "liga": "premier",
+   "inicio": "2025-05-01T18:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 2
+   },
+   "jornada": 34
+  },
+  {
+   "id": "futbol:h-premier-2024-25-341",
+   "liga": "premier",
+   "inicio": "2025-05-02T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 0
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-premier-2024-25-342",
+   "liga": "premier",
+   "inicio": "2025-05-03T11:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 0
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-premier-2024-25-343",
+   "liga": "premier",
+   "inicio": "2025-05-03T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 2
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-premier-2024-25-344",
+   "liga": "premier",
+   "inicio": "2025-05-03T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-premier-2024-25-345",
+   "liga": "premier",
+   "inicio": "2025-05-03T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 2
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-premier-2024-25-346",
+   "liga": "premier",
+   "inicio": "2025-05-04T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 3
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-premier-2024-25-347",
+   "liga": "premier",
+   "inicio": "2025-05-04T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 1
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-premier-2024-25-348",
+   "liga": "premier",
+   "inicio": "2025-05-04T13:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 1
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-premier-2024-25-349",
+   "liga": "premier",
+   "inicio": "2025-05-04T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 1
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-premier-2024-25-350",
+   "liga": "premier",
+   "inicio": "2025-05-05T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 1
+   },
+   "jornada": 35
+  },
+  {
+   "id": "futbol:h-premier-2024-25-351",
+   "liga": "premier",
+   "inicio": "2025-05-10T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 3
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-premier-2024-25-352",
+   "liga": "premier",
+   "inicio": "2025-05-10T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 1
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-premier-2024-25-353",
+   "liga": "premier",
+   "inicio": "2025-05-10T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 0
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-premier-2024-25-354",
+   "liga": "premier",
+   "inicio": "2025-05-10T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 2
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-premier-2024-25-355",
+   "liga": "premier",
+   "inicio": "2025-05-10T16:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 1
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-premier-2024-25-356",
+   "liga": "premier",
+   "inicio": "2025-05-11T11:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 0
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-premier-2024-25-357",
+   "liga": "premier",
+   "inicio": "2025-05-11T13:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 2
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-premier-2024-25-358",
+   "liga": "premier",
+   "inicio": "2025-05-11T13:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 2
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-premier-2024-25-359",
+   "liga": "premier",
+   "inicio": "2025-05-11T13:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 2
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-premier-2024-25-360",
+   "liga": "premier",
+   "inicio": "2025-05-11T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "jornada": 36
+  },
+  {
+   "id": "futbol:h-premier-2024-25-361",
+   "liga": "premier",
+   "inicio": "2025-05-16T18:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:367",
+    "marcador": 0
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-premier-2024-25-362",
+   "liga": "premier",
+   "inicio": "2025-05-16T19:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:360",
+    "marcador": 0
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-premier-2024-25-363",
+   "liga": "premier",
+   "inicio": "2025-05-18T11:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:368",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:376",
+    "marcador": 0
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-premier-2024-25-364",
+   "liga": "premier",
+   "inicio": "2025-05-18T13:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:371",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:393",
+    "marcador": 2
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-premier-2024-25-365",
+   "liga": "premier",
+   "inicio": "2025-05-18T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:337",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:370",
+    "marcador": 3
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-premier-2024-25-366",
+   "liga": "premier",
+   "inicio": "2025-05-18T14:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:375",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:373",
+    "marcador": 0
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-premier-2024-25-367",
+   "liga": "premier",
+   "inicio": "2025-05-18T15:30Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:361",
+    "marcador": 0
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-premier-2024-25-368",
+   "liga": "premier",
+   "inicio": "2025-05-19T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:331",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-premier-2024-25-369",
+   "liga": "premier",
+   "inicio": "2025-05-20T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:384",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:380",
+    "marcador": 2
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-premier-2024-25-370",
+   "liga": "premier",
+   "inicio": "2025-05-20T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:349",
+    "marcador": 1
+   },
+   "jornada": 37
+  },
+  {
+   "id": "futbol:h-premier-2024-25-371",
+   "liga": "premier",
+   "inicio": "2025-05-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:349",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:375",
+    "marcador": 0
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-premier-2024-25-372",
+   "liga": "premier",
+   "inicio": "2025-05-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:370",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 2
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-premier-2024-25-373",
+   "liga": "premier",
+   "inicio": "2025-05-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:373",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:371",
+    "marcador": 3
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-premier-2024-25-374",
+   "liga": "premier",
+   "inicio": "2025-05-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:384",
+    "marcador": 1
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-premier-2024-25-375",
+   "liga": "premier",
+   "inicio": "2025-05-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:360",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 0
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-premier-2024-25-376",
+   "liga": "premier",
+   "inicio": "2025-05-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:361",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:368",
+    "marcador": 1
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-premier-2024-25-377",
+   "liga": "premier",
+   "inicio": "2025-05-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:393",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:363",
+    "marcador": 1
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-premier-2024-25-378",
+   "liga": "premier",
+   "inicio": "2025-05-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:376",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-premier-2024-25-379",
+   "liga": "premier",
+   "inicio": "2025-05-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:367",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:331",
+    "marcador": 4
+   },
+   "jornada": 38
+  },
+  {
+   "id": "futbol:h-premier-2024-25-380",
+   "liga": "premier",
+   "inicio": "2025-05-25T15:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:380",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:337",
+    "marcador": 1
+   },
+   "jornada": 38
+  }
+ ]
+}

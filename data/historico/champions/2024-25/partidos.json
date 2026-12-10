@@ -1,0 +1,3410 @@
+{
+ "liga": "champions",
+ "temporada": "2024-25",
+ "fuente": "openfootball/football.json (dominio público, CC0)",
+ "nota": "La clasificación final es solo de la fase de liga (36 equipos, 8 jornadas).",
+ "partidos": [
+  {
+   "id": "futbol:h-champions-2024-25-001",
+   "liga": "champions",
+   "inicio": "2024-09-17T16:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2722",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 3
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-002",
+   "liga": "champions",
+   "inicio": "2024-09-17T16:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:111",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:148",
+    "marcador": 1
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-003",
+   "liga": "champions",
+   "inicio": "2024-09-17T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2250",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:166",
+    "marcador": 0
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-004",
+   "liga": "champions",
+   "inicio": "2024-09-17T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:132",
+    "marcador": 9
+   },
+   "visitante": {
+    "equipo": "futbol:597",
+    "marcador": 2
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-005",
+   "liga": "champions",
+   "inicio": "2024-09-17T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:134",
+    "marcador": 1
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-006",
+   "liga": "champions",
+   "inicio": "2024-09-17T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:103",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 3
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-007",
+   "liga": "champions",
+   "inicio": "2024-09-18T16:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:107",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:493",
+    "marcador": 0
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-008",
+   "liga": "champions",
+   "inicio": "2024-09-18T16:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:433",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:2790",
+    "marcador": 0
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-009",
+   "liga": "champions",
+   "inicio": "2024-09-18T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:110",
+    "marcador": 0
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-010",
+   "liga": "champions",
+   "inicio": "2024-09-18T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:160",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 0
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-011",
+   "liga": "champions",
+   "inicio": "2024-09-18T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:570",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:124",
+    "marcador": 3
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-012",
+   "liga": "champions",
+   "inicio": "2024-09-18T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:256",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:521",
+    "marcador": 1
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-013",
+   "liga": "champions",
+   "inicio": "2024-09-19T16:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:142",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:131",
+    "marcador": 4
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-014",
+   "liga": "champions",
+   "inicio": "2024-09-19T16:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2290",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:1929",
+    "marcador": 2
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-015",
+   "liga": "champions",
+   "inicio": "2024-09-19T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:174",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 1
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-016",
+   "liga": "champions",
+   "inicio": "2024-09-19T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6997",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:3746",
+    "marcador": 1
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-017",
+   "liga": "champions",
+   "inicio": "2024-09-19T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:105",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 0
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-018",
+   "liga": "champions",
+   "inicio": "2024-09-19T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:11420",
+    "marcador": 1
+   },
+   "jornada": 1,
+   "fase": "liga",
+   "ronda": "League, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-019",
+   "liga": "champions",
+   "inicio": "2024-10-01T16:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:134",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:433",
+    "marcador": 1
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-020",
+   "liga": "champions",
+   "inicio": "2024-10-01T16:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2790",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:6997",
+    "marcador": 4
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-021",
+   "liga": "champions",
+   "inicio": "2024-10-01T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:521",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 4
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-022",
+   "liga": "champions",
+   "inicio": "2024-10-01T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:124",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "futbol:256",
+    "marcador": 1
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-023",
+   "liga": "champions",
+   "inicio": "2024-10-01T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:2722",
+    "marcador": 0
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-024",
+   "liga": "champions",
+   "inicio": "2024-10-01T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:110",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:2290",
+    "marcador": 0
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-025",
+   "liga": "champions",
+   "inicio": "2024-10-01T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:131",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:103",
+    "marcador": 0
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-026",
+   "liga": "champions",
+   "inicio": "2024-10-01T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:160",
+    "marcador": 0
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-027",
+   "liga": "champions",
+   "inicio": "2024-10-01T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:148",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:2250",
+    "marcador": 1
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-028",
+   "liga": "champions",
+   "inicio": "2024-10-02T16:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:142",
+    "marcador": 3
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-029",
+   "liga": "champions",
+   "inicio": "2024-10-02T16:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:493",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:105",
+    "marcador": 3
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-030",
+   "liga": "champions",
+   "inicio": "2024-10-02T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:132",
+    "marcador": 0
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-031",
+   "liga": "champions",
+   "inicio": "2024-10-02T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3746",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:570",
+    "marcador": 1
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-032",
+   "liga": "champions",
+   "inicio": "2024-10-02T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:107",
+    "marcador": 0
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-033",
+   "liga": "champions",
+   "inicio": "2024-10-02T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:11420",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:111",
+    "marcador": 3
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-034",
+   "liga": "champions",
+   "inicio": "2024-10-02T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1929",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 0
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-035",
+   "liga": "champions",
+   "inicio": "2024-10-02T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:597",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:174",
+    "marcador": 2
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-036",
+   "liga": "champions",
+   "inicio": "2024-10-02T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:166",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 0
+   },
+   "jornada": 2,
+   "fase": "liga",
+   "ronda": "League, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-037",
+   "liga": "champions",
+   "inicio": "2024-10-22T16:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:174",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:2290",
+    "marcador": 1
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-038",
+   "liga": "champions",
+   "inicio": "2024-10-22T16:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:103",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:570",
+    "marcador": 1
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-039",
+   "liga": "champions",
+   "inicio": "2024-10-22T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:107",
+    "marcador": 0
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-040",
+   "liga": "champions",
+   "inicio": "2024-10-22T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:521",
+    "marcador": 0
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-041",
+   "liga": "champions",
+   "inicio": "2024-10-22T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3746",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:2250",
+    "marcador": 2
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-042",
+   "liga": "champions",
+   "inicio": "2024-10-22T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:160",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:148",
+    "marcador": 1
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-043",
+   "liga": "champions",
+   "inicio": "2024-10-22T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:124",
+    "marcador": 2
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-044",
+   "liga": "champions",
+   "inicio": "2024-10-22T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:493",
+    "marcador": 0
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-045",
+   "liga": "champions",
+   "inicio": "2024-10-22T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:111",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:134",
+    "marcador": 1
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-046",
+   "liga": "champions",
+   "inicio": "2024-10-23T16:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6997",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:131",
+    "marcador": 1
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-047",
+   "liga": "champions",
+   "inicio": "2024-10-23T16:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:105",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:256",
+    "marcador": 0
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-048",
+   "liga": "champions",
+   "inicio": "2024-10-23T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2722",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:110",
+    "marcador": 1
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-049",
+   "liga": "champions",
+   "inicio": "2024-10-23T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:132",
+    "marcador": 1
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-050",
+   "liga": "champions",
+   "inicio": "2024-10-23T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:433",
+    "marcador": 0
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-051",
+   "liga": "champions",
+   "inicio": "2024-10-23T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:11420",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 1
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-052",
+   "liga": "champions",
+   "inicio": "2024-10-23T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:166",
+    "marcador": 3
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-053",
+   "liga": "champions",
+   "inicio": "2024-10-23T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1929",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:142",
+    "marcador": 3
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-054",
+   "liga": "champions",
+   "inicio": "2024-10-23T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2790",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:597",
+    "marcador": 2
+   },
+   "jornada": 3,
+   "fase": "liga",
+   "ronda": "League, Matchday 3"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-055",
+   "liga": "champions",
+   "inicio": "2024-11-05T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:521",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:597",
+    "marcador": 4
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-056",
+   "liga": "champions",
+   "inicio": "2024-11-05T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:148",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 0
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-057",
+   "liga": "champions",
+   "inicio": "2024-11-05T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2250",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 1
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-058",
+   "liga": "champions",
+   "inicio": "2024-11-05T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:107",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:174",
+    "marcador": 1
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-059",
+   "liga": "champions",
+   "inicio": "2024-11-05T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:124",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:3746",
+    "marcador": 0
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-060",
+   "liga": "champions",
+   "inicio": "2024-11-05T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:131",
+    "marcador": 0
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-061",
+   "liga": "champions",
+   "inicio": "2024-11-05T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:103",
+    "marcador": 3
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-062",
+   "liga": "champions",
+   "inicio": "2024-11-05T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:256",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:11420",
+    "marcador": 1
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-063",
+   "liga": "champions",
+   "inicio": "2024-11-05T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:166",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:111",
+    "marcador": 1
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-064",
+   "liga": "champions",
+   "inicio": "2024-11-06T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:570",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 0
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-065",
+   "liga": "champions",
+   "inicio": "2024-11-06T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:493",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:2722",
+    "marcador": 1
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-066",
+   "liga": "champions",
+   "inicio": "2024-11-06T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:433",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:6997",
+    "marcador": 2
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-067",
+   "liga": "champions",
+   "inicio": "2024-11-06T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:134",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:105",
+    "marcador": 2
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-068",
+   "liga": "champions",
+   "inicio": "2024-11-06T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:110",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 0
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-069",
+   "liga": "champions",
+   "inicio": "2024-11-06T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:160",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 2
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-070",
+   "liga": "champions",
+   "inicio": "2024-11-06T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:142",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:2790",
+    "marcador": 3
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-071",
+   "liga": "champions",
+   "inicio": "2024-11-06T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2290",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 5
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-072",
+   "liga": "champions",
+   "inicio": "2024-11-06T20:15Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:132",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:1929",
+    "marcador": 0
+   },
+   "jornada": 4,
+   "fase": "liga",
+   "ronda": "League, Matchday 4"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-073",
+   "liga": "champions",
+   "inicio": "2024-11-26T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:521",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:103",
+    "marcador": 3
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-074",
+   "liga": "champions",
+   "inicio": "2024-11-26T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:433",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 6
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-075",
+   "liga": "champions",
+   "inicio": "2024-11-26T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2250",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 5
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-076",
+   "liga": "champions",
+   "inicio": "2024-11-26T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2722",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:105",
+    "marcador": 6
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-077",
+   "liga": "champions",
+   "inicio": "2024-11-26T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:132",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:160",
+    "marcador": 0
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-078",
+   "liga": "champions",
+   "inicio": "2024-11-26T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:6997",
+    "marcador": 0
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-079",
+   "liga": "champions",
+   "inicio": "2024-11-26T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:110",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:11420",
+    "marcador": 0
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-080",
+   "liga": "champions",
+   "inicio": "2024-11-26T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:142",
+    "marcador": 3
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-081",
+   "liga": "champions",
+   "inicio": "2024-11-26T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:131",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:2790",
+    "marcador": 0
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-082",
+   "liga": "champions",
+   "inicio": "2024-11-27T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3746",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 0
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-083",
+   "liga": "champions",
+   "inicio": "2024-11-27T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2290",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:134",
+    "marcador": 1
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-084",
+   "liga": "champions",
+   "inicio": "2024-11-27T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:174",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:1929",
+    "marcador": 3
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-085",
+   "liga": "champions",
+   "inicio": "2024-11-27T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:111",
+    "marcador": 0
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-086",
+   "liga": "champions",
+   "inicio": "2024-11-27T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:107",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:166",
+    "marcador": 2
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-087",
+   "liga": "champions",
+   "inicio": "2024-11-27T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 0
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-088",
+   "liga": "champions",
+   "inicio": "2024-11-27T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:256",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:570",
+    "marcador": 1
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-089",
+   "liga": "champions",
+   "inicio": "2024-11-27T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:597",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:124",
+    "marcador": 3
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-090",
+   "liga": "champions",
+   "inicio": "2024-11-27T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:148",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:493",
+    "marcador": 2
+   },
+   "jornada": 5,
+   "fase": "liga",
+   "ronda": "League, Matchday 5"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-091",
+   "liga": "champions",
+   "inicio": "2024-12-10T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 1
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-092",
+   "liga": "champions",
+   "inicio": "2024-12-10T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:597",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:256",
+    "marcador": 0
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-093",
+   "liga": "champions",
+   "inicio": "2024-12-10T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6997",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:148",
+    "marcador": 0
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-094",
+   "liga": "champions",
+   "inicio": "2024-12-10T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:11420",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 3
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-095",
+   "liga": "champions",
+   "inicio": "2024-12-10T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:105",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 3
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-096",
+   "liga": "champions",
+   "inicio": "2024-12-10T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:131",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:110",
+    "marcador": 0
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-097",
+   "liga": "champions",
+   "inicio": "2024-12-10T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:570",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:2250",
+    "marcador": 1
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-098",
+   "liga": "champions",
+   "inicio": "2024-12-10T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:493",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:132",
+    "marcador": 5
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-099",
+   "liga": "champions",
+   "inicio": "2024-12-10T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2790",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:160",
+    "marcador": 3
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-100",
+   "liga": "champions",
+   "inicio": "2024-12-11T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:521",
+    "marcador": 1
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-101",
+   "liga": "champions",
+   "inicio": "2024-12-11T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:166",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:3746",
+    "marcador": 2
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-102",
+   "liga": "champions",
+   "inicio": "2024-12-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:134",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:2722",
+    "marcador": 1
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-103",
+   "liga": "champions",
+   "inicio": "2024-12-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:124",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 3
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-104",
+   "liga": "champions",
+   "inicio": "2024-12-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:103",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:2290",
+    "marcador": 1
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-105",
+   "liga": "champions",
+   "inicio": "2024-12-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1929",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:107",
+    "marcador": 0
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-106",
+   "liga": "champions",
+   "inicio": "2024-12-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:174",
+    "marcador": 0
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-107",
+   "liga": "champions",
+   "inicio": "2024-12-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:111",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 0
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-108",
+   "liga": "champions",
+   "inicio": "2024-12-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:142",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:433",
+    "marcador": 2
+   },
+   "jornada": 6,
+   "fase": "liga",
+   "ronda": "League, Matchday 6"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-109",
+   "liga": "champions",
+   "inicio": "2025-01-21T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:174",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 0
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-110",
+   "liga": "champions",
+   "inicio": "2025-01-21T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:105",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:3746",
+    "marcador": 0
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-111",
+   "liga": "champions",
+   "inicio": "2025-01-21T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:107",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:124",
+    "marcador": 1
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-112",
+   "liga": "champions",
+   "inicio": "2025-01-21T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:521",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:134",
+    "marcador": 3
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-113",
+   "liga": "champions",
+   "inicio": "2025-01-21T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:166",
+    "marcador": 1
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-114",
+   "liga": "champions",
+   "inicio": "2025-01-21T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:131",
+    "marcador": 1
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-115",
+   "liga": "champions",
+   "inicio": "2025-01-21T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1929",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 5
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-116",
+   "liga": "champions",
+   "inicio": "2025-01-21T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:570",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:111",
+    "marcador": 0
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-117",
+   "liga": "champions",
+   "inicio": "2025-01-21T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2290",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:148",
+    "marcador": 3
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-118",
+   "liga": "champions",
+   "inicio": "2025-01-22T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:11420",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:2250",
+    "marcador": 1
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-119",
+   "liga": "champions",
+   "inicio": "2025-01-22T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:493",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:6997",
+    "marcador": 0
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-120",
+   "liga": "champions",
+   "inicio": "2025-01-22T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:433",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:110",
+    "marcador": 1
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-121",
+   "liga": "champions",
+   "inicio": "2025-01-22T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:160",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 2
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-122",
+   "liga": "champions",
+   "inicio": "2025-01-22T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 5
+   },
+   "visitante": {
+    "equipo": "futbol:2790",
+    "marcador": 1
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-123",
+   "liga": "champions",
+   "inicio": "2025-01-22T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:103",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:9812",
+    "marcador": 0
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-124",
+   "liga": "champions",
+   "inicio": "2025-01-22T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:597",
+    "marcador": 0
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-125",
+   "liga": "champions",
+   "inicio": "2025-01-22T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:256",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:2722",
+    "marcador": 0
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-126",
+   "liga": "champions",
+   "inicio": "2025-01-22T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:142",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:132",
+    "marcador": 0
+   },
+   "jornada": 7,
+   "fase": "liga",
+   "ronda": "League, Matchday 7"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-127",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2250",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:107",
+    "marcador": 1
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-128",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2722",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:2290",
+    "marcador": 1
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-129",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:256",
+    "marcador": 2
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-130",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:9812",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-131",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6997",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 3
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-132",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:3746",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:11420",
+    "marcador": 0
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-133",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:134",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:160",
+    "marcador": 4
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-134",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:132",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:521",
+    "marcador": 1
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-135",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:124",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:493",
+    "marcador": 1
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-136",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:105",
+    "marcador": 2
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-137",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:110",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:174",
+    "marcador": 0
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-138",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:570",
+    "marcador": 1
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-139",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:131",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:433",
+    "marcador": 0
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-140",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:111",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:1929",
+    "marcador": 2
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-141",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:597",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:103",
+    "marcador": 1
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-142",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:166",
+    "marcador": 6
+   },
+   "visitante": {
+    "equipo": "futbol:142",
+    "marcador": 1
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-143",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:148",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 2
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-144",
+   "liga": "champions",
+   "inicio": "2025-01-29T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2790",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 4
+   },
+   "jornada": 8,
+   "fase": "liga",
+   "ronda": "League, Matchday 8"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-145",
+   "liga": "champions",
+   "inicio": "2025-02-11T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:6997",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:160",
+    "marcador": 3
+   },
+   "jornada": 1,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-146",
+   "liga": "champions",
+   "inicio": "2025-02-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:382",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 3
+   },
+   "jornada": 1,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-147",
+   "liga": "champions",
+   "inicio": "2025-02-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:111",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:148",
+    "marcador": 1
+   },
+   "jornada": 1,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-148",
+   "liga": "champions",
+   "inicio": "2025-02-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:2250",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:124",
+    "marcador": 3
+   },
+   "jornada": 1,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-149",
+   "liga": "champions",
+   "inicio": "2025-02-12T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:570",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:105",
+    "marcador": 1
+   },
+   "jornada": 1,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-150",
+   "liga": "champions",
+   "inicio": "2025-02-12T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:174",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:1929",
+    "marcador": 1
+   },
+   "jornada": 1,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-151",
+   "liga": "champions",
+   "inicio": "2025-02-12T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:256",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:132",
+    "marcador": 2
+   },
+   "jornada": 1,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-152",
+   "liga": "champions",
+   "inicio": "2025-02-12T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:142",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:103",
+    "marcador": 0
+   },
+   "jornada": 1,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 1"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-153",
+   "liga": "champions",
+   "inicio": "2025-02-18T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:103",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:142",
+    "marcador": 1
+   },
+   "jornada": 2,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-154",
+   "liga": "champions",
+   "inicio": "2025-02-18T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1929",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:174",
+    "marcador": 3
+   },
+   "jornada": 2,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-155",
+   "liga": "champions",
+   "inicio": "2025-02-18T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:132",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:256",
+    "marcador": 1
+   },
+   "jornada": 2,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-156",
+   "liga": "champions",
+   "inicio": "2025-02-18T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:105",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:570",
+    "marcador": 3
+   },
+   "jornada": 2,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-157",
+   "liga": "champions",
+   "inicio": "2025-02-19T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:124",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:2250",
+    "marcador": 0
+   },
+   "jornada": 2,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-158",
+   "liga": "champions",
+   "inicio": "2025-02-19T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:160",
+    "marcador": 7
+   },
+   "visitante": {
+    "equipo": "futbol:6997",
+    "marcador": 0
+   },
+   "jornada": 2,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-159",
+   "liga": "champions",
+   "inicio": "2025-02-19T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:382",
+    "marcador": 1
+   },
+   "jornada": 2,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-160",
+   "liga": "champions",
+   "inicio": "2025-02-19T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:148",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:111",
+    "marcador": 1
+   },
+   "jornada": 2,
+   "fase": "playoff",
+   "ronda": "Playoffs, Matchday 2"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-161",
+   "liga": "champions",
+   "inicio": "2025-03-04T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:570",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 3
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-162",
+   "liga": "champions",
+   "inicio": "2025-03-04T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:1068",
+    "marcador": 1
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-163",
+   "liga": "champions",
+   "inicio": "2025-03-04T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:148",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 7
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-164",
+   "liga": "champions",
+   "inicio": "2025-03-04T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:124",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:166",
+    "marcador": 1
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-165",
+   "liga": "champions",
+   "inicio": "2025-03-05T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:142",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:110",
+    "marcador": 2
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-166",
+   "liga": "champions",
+   "inicio": "2025-03-05T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:160",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:364",
+    "marcador": 1
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-167",
+   "liga": "champions",
+   "inicio": "2025-03-05T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:132",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:131",
+    "marcador": 0
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-168",
+   "liga": "champions",
+   "inicio": "2025-03-05T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1929",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 1
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-169",
+   "liga": "champions",
+   "inicio": "2025-03-11T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:1929",
+    "marcador": 1
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-170",
+   "liga": "champions",
+   "inicio": "2025-03-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:364",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:160",
+    "marcador": 1
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-171",
+   "liga": "champions",
+   "inicio": "2025-03-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:110",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:142",
+    "marcador": 1
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-172",
+   "liga": "champions",
+   "inicio": "2025-03-11T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:131",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:132",
+    "marcador": 2
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-173",
+   "liga": "champions",
+   "inicio": "2025-03-12T17:45Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:166",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:124",
+    "marcador": 2
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-174",
+   "liga": "champions",
+   "inicio": "2025-03-12T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:570",
+    "marcador": 0
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-175",
+   "liga": "champions",
+   "inicio": "2025-03-12T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:1068",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 0
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-176",
+   "liga": "champions",
+   "inicio": "2025-03-12T20:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:148",
+    "marcador": 2
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Round of 16"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-177",
+   "liga": "champions",
+   "inicio": "2025-04-08T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:86",
+    "marcador": 0
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Quarterfinals"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-178",
+   "liga": "champions",
+   "inicio": "2025-04-08T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:132",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:110",
+    "marcador": 2
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Quarterfinals"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-179",
+   "liga": "champions",
+   "inicio": "2025-04-09T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:160",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:362",
+    "marcador": 1
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Quarterfinals"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-180",
+   "liga": "champions",
+   "inicio": "2025-04-09T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:124",
+    "marcador": 0
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Quarterfinals"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-181",
+   "liga": "champions",
+   "inicio": "2025-04-15T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:362",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:160",
+    "marcador": 2
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Quarterfinals"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-182",
+   "liga": "champions",
+   "inicio": "2025-04-15T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:124",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 1
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Quarterfinals"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-183",
+   "liga": "champions",
+   "inicio": "2025-04-16T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:86",
+    "marcador": 1
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 2
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Quarterfinals"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-184",
+   "liga": "champions",
+   "inicio": "2025-04-16T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:110",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:132",
+    "marcador": 2
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Quarterfinals"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-185",
+   "liga": "champions",
+   "inicio": "2025-04-29T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:359",
+    "marcador": 0
+   },
+   "visitante": {
+    "equipo": "futbol:160",
+    "marcador": 1
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Semifinals"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-186",
+   "liga": "champions",
+   "inicio": "2025-04-30T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:83",
+    "marcador": 3
+   },
+   "visitante": {
+    "equipo": "futbol:110",
+    "marcador": 3
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Semifinals"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-187",
+   "liga": "champions",
+   "inicio": "2025-05-06T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:110",
+    "marcador": 4
+   },
+   "visitante": {
+    "equipo": "futbol:83",
+    "marcador": 3
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Semifinals"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-188",
+   "liga": "champions",
+   "inicio": "2025-05-07T19:00Z",
+   "estado": "final",
+   "detalle": "Final",
+   "local": {
+    "equipo": "futbol:160",
+    "marcador": 2
+   },
+   "visitante": {
+    "equipo": "futbol:359",
+    "marcador": 1
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Semifinals"
+  },
+  {
+   "id": "futbol:h-champions-2024-25-189",
+   "liga": "champions",
+   "inicio": "2025-05-31T19:00Z",
+   "estado": "sin_dato",
+   "detalle": "Sin resultado en la fuente",
+   "local": {
+    "equipo": "futbol:160",
+    "marcador": null
+   },
+   "visitante": {
+    "equipo": "futbol:110",
+    "marcador": null
+   },
+   "jornada": null,
+   "fase": "eliminatoria",
+   "ronda": "Finals, Final"
+  }
+ ]
+}

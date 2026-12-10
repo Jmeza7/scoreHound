@@ -1,0 +1,466 @@
+{
+ "liga": "nfl",
+ "temporada": "2023",
+ "fuente": {
+  "clasificacion": "nflverse/nfldata standings.csv (puesto de división y semilla 1-7), contrastado con ESPN",
+  "partidos": "nflverse/nfldata games.csv (Lee Sharpe; sin licencia declarada, ver FUENTES.json)"
+ },
+ "grupos": [
+  {
+   "nombre": "AFC East",
+   "filas": [
+    {
+     "pos": 1,
+     "equipo": "nfl:2",
+     "valores": {
+      "v": 11,
+      "d": 6,
+      "e": 0,
+      "pct": 0.647,
+      "pf": 451,
+      "pc": 311,
+      "semilla": 2
+     }
+    },
+    {
+     "pos": 2,
+     "equipo": "nfl:15",
+     "valores": {
+      "v": 11,
+      "d": 6,
+      "e": 0,
+      "pct": 0.647,
+      "pf": 496,
+      "pc": 391,
+      "semilla": 6
+     }
+    },
+    {
+     "pos": 3,
+     "equipo": "nfl:20",
+     "valores": {
+      "v": 7,
+      "d": 10,
+      "e": 0,
+      "pct": 0.412,
+      "pf": 268,
+      "pc": 355,
+      "semilla": null
+     }
+    },
+    {
+     "pos": 4,
+     "equipo": "nfl:17",
+     "valores": {
+      "v": 4,
+      "d": 13,
+      "e": 0,
+      "pct": 0.235,
+      "pf": 236,
+      "pc": 366,
+      "semilla": null
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "AFC North",
+   "filas": [
+    {
+     "pos": 1,
+     "equipo": "nfl:33",
+     "valores": {
+      "v": 13,
+      "d": 4,
+      "e": 0,
+      "pct": 0.765,
+      "pf": 483,
+      "pc": 280,
+      "semilla": 1
+     }
+    },
+    {
+     "pos": 2,
+     "equipo": "nfl:5",
+     "valores": {
+      "v": 11,
+      "d": 6,
+      "e": 0,
+      "pct": 0.647,
+      "pf": 396,
+      "pc": 362,
+      "semilla": 5
+     }
+    },
+    {
+     "pos": 3,
+     "equipo": "nfl:23",
+     "valores": {
+      "v": 10,
+      "d": 7,
+      "e": 0,
+      "pct": 0.588,
+      "pf": 304,
+      "pc": 324,
+      "semilla": 7
+     }
+    },
+    {
+     "pos": 4,
+     "equipo": "nfl:4",
+     "valores": {
+      "v": 9,
+      "d": 8,
+      "e": 0,
+      "pct": 0.529,
+      "pf": 366,
+      "pc": 384,
+      "semilla": null
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "AFC South",
+   "filas": [
+    {
+     "pos": 1,
+     "equipo": "nfl:34",
+     "valores": {
+      "v": 10,
+      "d": 7,
+      "e": 0,
+      "pct": 0.588,
+      "pf": 377,
+      "pc": 353,
+      "semilla": 4
+     }
+    },
+    {
+     "pos": 2,
+     "equipo": "nfl:30",
+     "valores": {
+      "v": 9,
+      "d": 8,
+      "e": 0,
+      "pct": 0.529,
+      "pf": 377,
+      "pc": 371,
+      "semilla": null
+     }
+    },
+    {
+     "pos": 3,
+     "equipo": "nfl:11",
+     "valores": {
+      "v": 9,
+      "d": 8,
+      "e": 0,
+      "pct": 0.529,
+      "pf": 396,
+      "pc": 415,
+      "semilla": null
+     }
+    },
+    {
+     "pos": 4,
+     "equipo": "nfl:10",
+     "valores": {
+      "v": 6,
+      "d": 11,
+      "e": 0,
+      "pct": 0.353,
+      "pf": 305,
+      "pc": 367,
+      "semilla": null
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "AFC West",
+   "filas": [
+    {
+     "pos": 1,
+     "equipo": "nfl:12",
+     "valores": {
+      "v": 11,
+      "d": 6,
+      "e": 0,
+      "pct": 0.647,
+      "pf": 371,
+      "pc": 294,
+      "semilla": 3
+     }
+    },
+    {
+     "pos": 2,
+     "equipo": "nfl:13",
+     "valores": {
+      "v": 8,
+      "d": 9,
+      "e": 0,
+      "pct": 0.471,
+      "pf": 332,
+      "pc": 331,
+      "semilla": null
+     }
+    },
+    {
+     "pos": 3,
+     "equipo": "nfl:7",
+     "valores": {
+      "v": 8,
+      "d": 9,
+      "e": 0,
+      "pct": 0.471,
+      "pf": 357,
+      "pc": 413,
+      "semilla": null
+     }
+    },
+    {
+     "pos": 4,
+     "equipo": "nfl:24",
+     "valores": {
+      "v": 5,
+      "d": 12,
+      "e": 0,
+      "pct": 0.294,
+      "pf": 346,
+      "pc": 398,
+      "semilla": null
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "NFC East",
+   "filas": [
+    {
+     "pos": 1,
+     "equipo": "nfl:6",
+     "valores": {
+      "v": 12,
+      "d": 5,
+      "e": 0,
+      "pct": 0.706,
+      "pf": 509,
+      "pc": 315,
+      "semilla": 2
+     }
+    },
+    {
+     "pos": 2,
+     "equipo": "nfl:21",
+     "valores": {
+      "v": 11,
+      "d": 6,
+      "e": 0,
+      "pct": 0.647,
+      "pf": 433,
+      "pc": 428,
+      "semilla": 5
+     }
+    },
+    {
+     "pos": 3,
+     "equipo": "nfl:19",
+     "valores": {
+      "v": 6,
+      "d": 11,
+      "e": 0,
+      "pct": 0.353,
+      "pf": 266,
+      "pc": 407,
+      "semilla": null
+     }
+    },
+    {
+     "pos": 4,
+     "equipo": "nfl:28",
+     "valores": {
+      "v": 4,
+      "d": 13,
+      "e": 0,
+      "pct": 0.235,
+      "pf": 329,
+      "pc": 518,
+      "semilla": null
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "NFC North",
+   "filas": [
+    {
+     "pos": 1,
+     "equipo": "nfl:8",
+     "valores": {
+      "v": 12,
+      "d": 5,
+      "e": 0,
+      "pct": 0.706,
+      "pf": 461,
+      "pc": 395,
+      "semilla": 3
+     }
+    },
+    {
+     "pos": 2,
+     "equipo": "nfl:9",
+     "valores": {
+      "v": 9,
+      "d": 8,
+      "e": 0,
+      "pct": 0.529,
+      "pf": 383,
+      "pc": 350,
+      "semilla": 7
+     }
+    },
+    {
+     "pos": 3,
+     "equipo": "nfl:16",
+     "valores": {
+      "v": 7,
+      "d": 10,
+      "e": 0,
+      "pct": 0.412,
+      "pf": 344,
+      "pc": 362,
+      "semilla": null
+     }
+    },
+    {
+     "pos": 4,
+     "equipo": "nfl:3",
+     "valores": {
+      "v": 7,
+      "d": 10,
+      "e": 0,
+      "pct": 0.412,
+      "pf": 360,
+      "pc": 379,
+      "semilla": null
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "NFC South",
+   "filas": [
+    {
+     "pos": 1,
+     "equipo": "nfl:27",
+     "valores": {
+      "v": 9,
+      "d": 8,
+      "e": 0,
+      "pct": 0.529,
+      "pf": 348,
+      "pc": 325,
+      "semilla": 4
+     }
+    },
+    {
+     "pos": 2,
+     "equipo": "nfl:18",
+     "valores": {
+      "v": 9,
+      "d": 8,
+      "e": 0,
+      "pct": 0.529,
+      "pf": 402,
+      "pc": 327,
+      "semilla": null
+     }
+    },
+    {
+     "pos": 3,
+     "equipo": "nfl:1",
+     "valores": {
+      "v": 7,
+      "d": 10,
+      "e": 0,
+      "pct": 0.412,
+      "pf": 321,
+      "pc": 373,
+      "semilla": null
+     }
+    },
+    {
+     "pos": 4,
+     "equipo": "nfl:29",
+     "valores": {
+      "v": 2,
+      "d": 15,
+      "e": 0,
+      "pct": 0.118,
+      "pf": 236,
+      "pc": 416,
+      "semilla": null
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "NFC West",
+   "filas": [
+    {
+     "pos": 1,
+     "equipo": "nfl:25",
+     "valores": {
+      "v": 12,
+      "d": 5,
+      "e": 0,
+      "pct": 0.706,
+      "pf": 491,
+      "pc": 298,
+      "semilla": 1
+     }
+    },
+    {
+     "pos": 2,
+     "equipo": "nfl:14",
+     "valores": {
+      "v": 10,
+      "d": 7,
+      "e": 0,
+      "pct": 0.588,
+      "pf": 404,
+      "pc": 377,
+      "semilla": 6
+     }
+    },
+    {
+     "pos": 3,
+     "equipo": "nfl:26",
+     "valores": {
+      "v": 9,
+      "d": 8,
+      "e": 0,
+      "pct": 0.529,
+      "pf": 364,
+      "pc": 402,
+      "semilla": null
+     }
+    },
+    {
+     "pos": 4,
+     "equipo": "nfl:22",
+     "valores": {
+      "v": 4,
+      "d": 13,
+      "e": 0,
+      "pct": 0.235,
+      "pf": 330,
+      "pc": 455,
+      "semilla": null
+     }
+    }
+   ]
+  }
+ ]
+}

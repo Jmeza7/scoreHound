@@ -1,0 +1,519 @@
+{
+ "liga": "champions",
+ "temporada": "2024-25",
+ "fuente": {
+  "clasificacion": "ESPN (clasificación final publicada)",
+  "partidos": "openfootball/football.json (dominio público, CC0)"
+ },
+ "grupos": [
+  {
+   "nombre": "",
+   "filas": [
+    {
+     "pos": 1,
+     "equipo": "futbol:364",
+     "valores": {
+      "pj": 8,
+      "v": 7,
+      "e": 0,
+      "d": 1,
+      "gf": 17,
+      "gc": 5,
+      "dg": 12,
+      "pts": 21
+     }
+    },
+    {
+     "pos": 2,
+     "equipo": "futbol:83",
+     "valores": {
+      "pj": 8,
+      "v": 6,
+      "e": 1,
+      "d": 1,
+      "gf": 28,
+      "gc": 13,
+      "dg": 15,
+      "pts": 19
+     }
+    },
+    {
+     "pos": 3,
+     "equipo": "futbol:359",
+     "valores": {
+      "pj": 8,
+      "v": 6,
+      "e": 1,
+      "d": 1,
+      "gf": 16,
+      "gc": 3,
+      "dg": 13,
+      "pts": 19
+     }
+    },
+    {
+     "pos": 4,
+     "equipo": "futbol:110",
+     "valores": {
+      "pj": 8,
+      "v": 6,
+      "e": 1,
+      "d": 1,
+      "gf": 11,
+      "gc": 1,
+      "dg": 10,
+      "pts": 19
+     }
+    },
+    {
+     "pos": 5,
+     "equipo": "futbol:1068",
+     "valores": {
+      "pj": 8,
+      "v": 6,
+      "e": 0,
+      "d": 2,
+      "gf": 20,
+      "gc": 12,
+      "dg": 8,
+      "pts": 18
+     }
+    },
+    {
+     "pos": 6,
+     "equipo": "futbol:131",
+     "valores": {
+      "pj": 8,
+      "v": 5,
+      "e": 1,
+      "d": 2,
+      "gf": 15,
+      "gc": 7,
+      "dg": 8,
+      "pts": 16
+     }
+    },
+    {
+     "pos": 7,
+     "equipo": "futbol:166",
+     "valores": {
+      "pj": 8,
+      "v": 5,
+      "e": 1,
+      "d": 2,
+      "gf": 17,
+      "gc": 10,
+      "dg": 7,
+      "pts": 16
+     }
+    },
+    {
+     "pos": 8,
+     "equipo": "futbol:362",
+     "valores": {
+      "pj": 8,
+      "v": 5,
+      "e": 1,
+      "d": 2,
+      "gf": 13,
+      "gc": 6,
+      "dg": 7,
+      "pts": 16
+     }
+    },
+    {
+     "pos": 9,
+     "equipo": "futbol:105",
+     "valores": {
+      "pj": 8,
+      "v": 4,
+      "e": 3,
+      "d": 1,
+      "gf": 20,
+      "gc": 6,
+      "dg": 14,
+      "pts": 15
+     }
+    },
+    {
+     "pos": 10,
+     "equipo": "futbol:124",
+     "valores": {
+      "pj": 8,
+      "v": 5,
+      "e": 0,
+      "d": 3,
+      "gf": 22,
+      "gc": 12,
+      "dg": 10,
+      "pts": 15
+     }
+    },
+    {
+     "pos": 11,
+     "equipo": "futbol:86",
+     "valores": {
+      "pj": 8,
+      "v": 5,
+      "e": 0,
+      "d": 3,
+      "gf": 20,
+      "gc": 12,
+      "dg": 8,
+      "pts": 15
+     }
+    },
+    {
+     "pos": 12,
+     "equipo": "futbol:132",
+     "valores": {
+      "pj": 8,
+      "v": 5,
+      "e": 0,
+      "d": 3,
+      "gf": 20,
+      "gc": 12,
+      "dg": 8,
+      "pts": 15
+     }
+    },
+    {
+     "pos": 13,
+     "equipo": "futbol:103",
+     "valores": {
+      "pj": 8,
+      "v": 5,
+      "e": 0,
+      "d": 3,
+      "gf": 14,
+      "gc": 11,
+      "dg": 3,
+      "pts": 15
+     }
+    },
+    {
+     "pos": 14,
+     "equipo": "futbol:148",
+     "valores": {
+      "pj": 8,
+      "v": 4,
+      "e": 2,
+      "d": 2,
+      "gf": 16,
+      "gc": 12,
+      "dg": 4,
+      "pts": 14
+     }
+    },
+    {
+     "pos": 15,
+     "equipo": "futbol:160",
+     "valores": {
+      "pj": 8,
+      "v": 4,
+      "e": 1,
+      "d": 3,
+      "gf": 14,
+      "gc": 9,
+      "dg": 5,
+      "pts": 13
+     }
+    },
+    {
+     "pos": 16,
+     "equipo": "futbol:1929",
+     "valores": {
+      "pj": 8,
+      "v": 4,
+      "e": 1,
+      "d": 3,
+      "gf": 16,
+      "gc": 12,
+      "dg": 4,
+      "pts": 13
+     }
+    },
+    {
+     "pos": 17,
+     "equipo": "futbol:174",
+     "valores": {
+      "pj": 8,
+      "v": 4,
+      "e": 1,
+      "d": 3,
+      "gf": 13,
+      "gc": 13,
+      "dg": 0,
+      "pts": 13
+     }
+    },
+    {
+     "pos": 18,
+     "equipo": "futbol:6997",
+     "valores": {
+      "pj": 8,
+      "v": 4,
+      "e": 1,
+      "d": 3,
+      "gf": 10,
+      "gc": 11,
+      "dg": -1,
+      "pts": 13
+     }
+    },
+    {
+     "pos": 19,
+     "equipo": "futbol:142",
+     "valores": {
+      "pj": 8,
+      "v": 4,
+      "e": 1,
+      "d": 3,
+      "gf": 18,
+      "gc": 21,
+      "dg": -3,
+      "pts": 13
+     }
+    },
+    {
+     "pos": 20,
+     "equipo": "futbol:111",
+     "valores": {
+      "pj": 8,
+      "v": 3,
+      "e": 3,
+      "d": 2,
+      "gf": 9,
+      "gc": 7,
+      "dg": 2,
+      "pts": 12
+     }
+    },
+    {
+     "pos": 21,
+     "equipo": "futbol:256",
+     "valores": {
+      "pj": 8,
+      "v": 3,
+      "e": 3,
+      "d": 2,
+      "gf": 13,
+      "gc": 14,
+      "dg": -1,
+      "pts": 12
+     }
+    },
+    {
+     "pos": 22,
+     "equipo": "futbol:382",
+     "valores": {
+      "pj": 8,
+      "v": 3,
+      "e": 2,
+      "d": 3,
+      "gf": 18,
+      "gc": 14,
+      "dg": 4,
+      "pts": 11
+     }
+    },
+    {
+     "pos": 23,
+     "equipo": "futbol:2250",
+     "valores": {
+      "pj": 8,
+      "v": 3,
+      "e": 2,
+      "d": 3,
+      "gf": 13,
+      "gc": 12,
+      "dg": 1,
+      "pts": 11
+     }
+    },
+    {
+     "pos": 24,
+     "equipo": "futbol:570",
+     "valores": {
+      "pj": 8,
+      "v": 3,
+      "e": 2,
+      "d": 3,
+      "gf": 7,
+      "gc": 11,
+      "dg": -4,
+      "pts": 11
+     }
+    },
+    {
+     "pos": 25,
+     "equipo": "futbol:597",
+     "valores": {
+      "pj": 8,
+      "v": 3,
+      "e": 2,
+      "d": 3,
+      "gf": 12,
+      "gc": 19,
+      "dg": -7,
+      "pts": 11
+     }
+    },
+    {
+     "pos": 26,
+     "equipo": "futbol:134",
+     "valores": {
+      "pj": 8,
+      "v": 3,
+      "e": 1,
+      "d": 4,
+      "gf": 13,
+      "gc": 17,
+      "dg": -4,
+      "pts": 10
+     }
+    },
+    {
+     "pos": 27,
+     "equipo": "futbol:493",
+     "valores": {
+      "pj": 8,
+      "v": 2,
+      "e": 1,
+      "d": 5,
+      "gf": 8,
+      "gc": 16,
+      "dg": -8,
+      "pts": 7
+     }
+    },
+    {
+     "pos": 28,
+     "equipo": "futbol:107",
+     "valores": {
+      "pj": 8,
+      "v": 1,
+      "e": 3,
+      "d": 4,
+      "gf": 4,
+      "gc": 9,
+      "dg": -5,
+      "pts": 6
+     }
+    },
+    {
+     "pos": 29,
+     "equipo": "futbol:2290",
+     "valores": {
+      "pj": 8,
+      "v": 2,
+      "e": 0,
+      "d": 6,
+      "gf": 13,
+      "gc": 22,
+      "dg": -9,
+      "pts": 6
+     }
+    },
+    {
+     "pos": 30,
+     "equipo": "futbol:3746",
+     "valores": {
+      "pj": 8,
+      "v": 2,
+      "e": 0,
+      "d": 6,
+      "gf": 5,
+      "gc": 14,
+      "dg": -9,
+      "pts": 6
+     }
+    },
+    {
+     "pos": 31,
+     "equipo": "futbol:433",
+     "valores": {
+      "pj": 8,
+      "v": 1,
+      "e": 1,
+      "d": 6,
+      "gf": 7,
+      "gc": 21,
+      "dg": -14,
+      "pts": 4
+     }
+    },
+    {
+     "pos": 32,
+     "equipo": "futbol:11420",
+     "valores": {
+      "pj": 8,
+      "v": 1,
+      "e": 0,
+      "d": 7,
+      "gf": 8,
+      "gc": 15,
+      "dg": -7,
+      "pts": 3
+     }
+    },
+    {
+     "pos": 33,
+     "equipo": "futbol:9812",
+     "valores": {
+      "pj": 8,
+      "v": 1,
+      "e": 0,
+      "d": 7,
+      "gf": 5,
+      "gc": 13,
+      "dg": -8,
+      "pts": 3
+     }
+    },
+    {
+     "pos": 34,
+     "equipo": "futbol:2790",
+     "valores": {
+      "pj": 8,
+      "v": 1,
+      "e": 0,
+      "d": 7,
+      "gf": 5,
+      "gc": 27,
+      "dg": -22,
+      "pts": 3
+     }
+    },
+    {
+     "pos": 35,
+     "equipo": "futbol:521",
+     "valores": {
+      "pj": 8,
+      "v": 0,
+      "e": 0,
+      "d": 8,
+      "gf": 7,
+      "gc": 27,
+      "dg": -20,
+      "pts": 0
+     }
+    },
+    {
+     "pos": 36,
+     "equipo": "futbol:2722",
+     "valores": {
+      "pj": 8,
+      "v": 0,
+      "e": 0,
+      "d": 8,
+      "gf": 3,
+      "gc": 24,
+      "dg": -21,
+      "pts": 0
+     }
+    }
+   ]
+  }
+ ]
+}
