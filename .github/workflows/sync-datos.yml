@@ -35,7 +35,7 @@ jobs:
       - name: Commit si hay cambios
         run: |
           git config user.name "Jmeza7"
-          git config user.email "jmeza2096@gmail.com"
+          git config user.email "22847454+Jmeza7@users.noreply.github.com"
           git add public/data
           if git diff --cached --quiet; then
             echo "Sin cambios en los datos."

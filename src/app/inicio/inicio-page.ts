@@ -379,7 +379,7 @@ export class InicioPage {
       const d = this.d();
       if (d === 'futbol' || d === 'nba' || d === 'nfl' || d === 'lol') untracked(() => this.elegirDeporte(d));
     });
-    // Sin liga elegida, se abre la que tiene un partido en juego (Juan, 24 nov 2026); si no hay ninguno, la primera.
+    // Sin liga elegida, se abre la que tiene un partido en juego; si no hay ninguno, la primera.
     effect(() => {
       const dep = this.deporte();
       if (this.store.carga() !== 'listo' || untracked(this.ligaElegida)[dep]) return;

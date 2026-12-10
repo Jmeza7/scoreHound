@@ -11,7 +11,7 @@ const FUNDIDO = 0.8;
 /** La música suena 30 s al llegar a un deporte, sin bucle, y se apaga con un fundido de 2 s. */
 const DURA_MUSICA = 30;
 /**
- * Volumen de cada sonido del 1 al 10, como lo nota el oído (lo ajusta Juan a oído): 10 = −14 LUFS y cada punto, 3 dB.
+ * Volumen de cada sonido del 1 al 10, como lo nota el oído (ajustado a oído): 10 = −14 LUFS y cada punto, 3 dB.
  * «menu» es la música del menú de inicio y «fantasy», la misma pista en Fantasy.
  */
 const NIVEL = {
@@ -334,7 +334,7 @@ export class SonidoService {
     gain.gain.setValueAtTime(vol, t + DURA_MUSICA - 2);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + DURA_MUSICA);
     src.connect(gain).connect(this.salida!);
-    // La del menú arranca 0,4 s dentro: lo pidió Juan (24 nov 2026).
+    // La del menú arranca 0,4 s dentro.
     src.start(t, d === 'menu' ? 0.4 : 0);
     src.stop(t + DURA_MUSICA);
     // Al acabar no entra otra: la página se queda en silencio (la pista sigue apuntada para no repetirla).

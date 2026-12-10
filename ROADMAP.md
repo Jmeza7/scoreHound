@@ -5,7 +5,7 @@
 > Las decisiones de producto ya están tomadas aquí; las técnicas (arquitectura, librerías, estructura) son tuyas, pero propónmelas antes de cambios grandes.
 
 ## Contexto
-- Web de resultados para Juan y un grupo de amigos. Pública, uso privado, no comercial, sin anuncios.
+- Web de resultados para un grupo de amigos. Pública, uso privado, no comercial, sin anuncios.
 - Competiciones: LaLiga, Premier League, Championship, Champions League, NFL, NBA.
 - Stack actual: Angular 22 (standalone, signals, `@if/@for`), TS estricto, SCSS + tokens en CSS custom properties (OKLCH). Sin librerías de componentes.
 - Deploy: Vercel Hobby (gratis), push a `main` = producción.
@@ -93,8 +93,8 @@ Crítica hecha con Design Critique. Skills: design-critique, frontend-design, im
 - 2026-11-17 · **Arquitectura de datos:** sync diario de ESPN con GitHub Actions (08:00 y 22:45 UTC) → JSON estáticos en `public/data/`; directo en `api/directo.mjs` con caché CDN de 30 s. Detalle en `docs/data-contract.md`.
 - 2026-11-17 · **Cutouts de fútbol:** fotos de Wikimedia Commons con el fondo quitado (CC BY-SA, con crédito). ESPN no tiene fotos de futbolistas.
 - 2026-11-17 · **Skill de diseño:** huashu-design para todo (portada, secciones e interiores), con las skills oficiales de GSAP para el movimiento. Hallmark retirada.
-- 2026-11-17 · **Cambio de skills (Juan):** taste (`design-taste-frontend`) para la página, Emil Kowalski (`emil-design-eng`) para el movimiento e Impeccable para revisar; huashu-design retirada. Estructura que se mantiene: inicio con lo más importante de cada liga, resultados con pestañas por deporte y jugadores de la jornada. Prototipo: `explorations/v3`.
-- 2026-11-18 · **Cambio de skills (Juan):** interface-design para la estructura (la portada es una pantalla tipo app), GSAP y Emil Kowalski para el movimiento, Impeccable para revisar. taste queda fuera de la estructura.
+- 2026-11-17 · **Cambio de skills:** taste (`design-taste-frontend`) para la página, Emil Kowalski (`emil-design-eng`) para el movimiento e Impeccable para revisar; huashu-design retirada. Estructura que se mantiene: inicio con lo más importante de cada liga, resultados con pestañas por deporte y jugadores de la jornada. Prototipo: `explorations/v3`.
+- 2026-11-18 · **Cambio de skills:** interface-design para la estructura (la portada es una pantalla tipo app), GSAP y Emil Kowalski para el movimiento, Impeccable para revisar. taste queda fuera de la estructura.
 - 2026-11-18 · **Sonido:** sintetizado en el navegador con Web Audio (paso de página, silbato, bote, bocina y aviso de tanto): sin grabaciones de terceros que acreditar.
 - 2026-11-18 · **Pasar página:** View Transitions del router de Angular; la página gira sobre su lomo izquierdo (420 ms) y, con movimiento reducido, un fundido.
 - 2026-11-18 · **Una sola interfaz:** fuera las secciones de deporte y la página de equipos del kit de taste (y el kit). Todo es la portada tipo app, Fantasy y Créditos, con la misma barra; el buscador de equipos abre la ficha en la portada.
@@ -102,11 +102,11 @@ Crítica hecha con Design Critique. Skills: design-critique, frontend-design, im
 
 ## Registro de cambios de alcance
 - 2026-11-17: Alcance v2 definido (4 fases).
-- 2026-11-18: Juan adelanta trabajo de las fases 2 y 3 mientras la 1 espera el deploy: partidos por jornada, semana o noche (antes en «Ideas»), ficha de equipo ampliada (fase 2) y cuadro de playoffs NBA y NFL (fase 3).
-- 2026-11-18: Juan pide para la fase 2 highlights de los partidos y la pestaña Fantasy con Sleeper (adelanta parte de la fase 4; el marcador de fantasy en directo sigue pendiente).
-- 2026-11-18: Juan pide el directo de fantasy (fase 4): puntos en vivo, todos los matchups uno a uno, rival y proyección de cada jugador, % de victoria, «Mis jugadores en directo» y avisos.
-- 2026-11-18: Juan pide las estadísticas de los partidos jugados (goles, asistencias, tarjetas, puntos, TD… de cada jugador) y que vayan a producción.
-- 2026-11-18: Tras probarla con amigos, Juan pide cerrar el proyecto con la fase 5: inicio tipo videojuego, menos sonidos, más movimiento, imágenes nítidas, rework visual de Fantasy y la pestaña de LoL (sale de «Ideas»). Antes, revisión de skills de diseño y animación.
-- 2026-11-18: Juan acota LoL a internacional (MSI y Mundial), LCS, LEC, LCK y LPL, pide los escudos de los equipos y que sea una pestaña más junto a fútbol, NBA y NFL con su misma estructura (se descarta la página /lol aparte y la liga española).
+- 2026-11-18: se adelanta trabajo de las fases 2 y 3 mientras la 1 espera el deploy: partidos por jornada, semana o noche (antes en «Ideas»), ficha de equipo ampliada (fase 2) y cuadro de playoffs NBA y NFL (fase 3).
+- 2026-11-18: se pide para la fase 2 highlights de los partidos y la pestaña Fantasy con Sleeper (adelanta parte de la fase 4; el marcador de fantasy en directo sigue pendiente).
+- 2026-11-18: se pide el directo de fantasy (fase 4): puntos en vivo, todos los matchups uno a uno, rival y proyección de cada jugador, % de victoria, «Mis jugadores en directo» y avisos.
+- 2026-11-18: se pide las estadísticas de los partidos jugados (goles, asistencias, tarjetas, puntos, TD… de cada jugador) y que vayan a producción.
+- 2026-11-18: Tras probarla con amigos, se decide cerrar el proyecto con la fase 5: inicio tipo videojuego, menos sonidos, más movimiento, imágenes nítidas, rework visual de Fantasy y la pestaña de LoL (sale de «Ideas»). Antes, revisión de skills de diseño y animación.
+- 2026-11-18: se acota LoL a internacional (MSI y Mundial), LCS, LEC, LCK y LPL, pide los escudos de los equipos y que sea una pestaña más junto a fútbol, NBA y NFL con su misma estructura (se descarta la página /lol aparte y la liga española).
 - 2026-11-19: Cierre de la fase 5: fotos de arena para LoL (Commons) y emblema propio de «Internacional»; PRODUCT.md al día; segunda crítica de diseño de toda la web (pestañas de la ficha que caben en el móvil, calendario de un mes con flechas, tarjetas compactas) y pasada de movimiento con ui-animation (salida de diálogos, contenido de pestañas, estrella de favorito, pulsación y filas de la clasificación); gráfica de cómo va el matchup en Fantasy. Queda un aviso inofensivo en la consola al saltar la transición de página entre vistas de la misma ruta.
-- 2026-11-19: Ideas elegidas por Juan tras la crítica: «Mientras dormías» en el menú del inicio (estilo videojuego), el partido de la lista que vuela al escenario (View Transition), el sabueso en los estados de espera y vacíos, y el momento del gol o TD en directo (`?demo=tanto` para verlo).
+- 2026-11-19: Ideas elegidas tras la crítica: «Mientras dormías» en el menú del inicio (estilo videojuego), el partido de la lista que vuela al escenario (View Transition), el sabueso en los estados de espera y vacíos, y el momento del gol o TD en directo (`?demo=tanto` para verlo).
