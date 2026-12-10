@@ -1,7 +1,7 @@
 # scoreHound v2 · la revista: spec y seis direcciones
 
 ## Spec (común a las tres)
-- **Qué es:** la portada y una sección de deporte de scoreHound v2, una web de resultados con formato de revista para Juan y sus amigos.
+- **Qué es:** la portada y una sección de deporte de scoreHound v2, una web de resultados con formato de revista para un grupo de amigos.
 - **Público y momento:** amigos futboleros, de NBA y de NFL que la abren en el móvil para ver «qué ha pasado» y «qué viene». Español de España.
 - **Mensajes:** 1) lo más relevante del momento (sus favoritos primero); 2) cada deporte es un mundo con identidad propia; 3) se pasa de página como en una revista.
 - **Tono:** extravagante, de quiosco, con energía. Nada de web hecha por IA.

@@ -1,4 +1,4 @@
-// Cuántos puestos movió a cada equipo su último partido (lo pidió Juan, 24 nov 2026): se compara la tabla nueva con la
+// Cuántos puestos movió a cada equipo su último partido: se compara la tabla nueva con la
 // del sync anterior. Si un equipo ha jugado desde entonces (le cambian los partidos jugados), su `mov` es el puesto que
 // tenía y el partido que lo movió; si no ha jugado, conserva el `mov` que ya tenía. Sin tabla anterior, sin `mov`.
 // Antes se recalculaba en la web restando el último resultado, y fallaba cuando la tabla ya contaba un partido reciente.

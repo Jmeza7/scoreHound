@@ -8,7 +8,7 @@
 // Node 22, sin dependencias.
 
 const API = 'https://lol.fandom.com/api.php';
-const UA = { 'user-agent': 'scorehound-sync/1.0 (resultados para un grupo de amigos; no comercial)' };
+const UA = { 'user-agent': 'scorehound-sync/1.0 (no comercial)' };
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 // Tiempo máximo para todo LoL en un sync: Leaguepedia frena mucho a los servidores de GitHub («ratelimited») y llegó a
 // tardar 6 min, con lo que el sync entero pasaba de su límite y no se guardaba nada (dic 2026). Si se acaba, LoL se

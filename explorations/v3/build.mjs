@@ -230,7 +230,7 @@ const html = `<!doctype html>
 </head>
 <body>
 <!-- type: software (una web de resultados: la app es el producto)
-     deal: hero product (re-repartido: Juan pidió volver a la foto a sangre y la luz de la versión de lujo), nav nav-mega, close close-type,
+     deal: hero product (re-repartido: se pidió volver a la foto a sangre y la luz de la versión de lujo), nav nav-mega, close close-type,
            footer footer-columns (re-repartido: el fondo iluminado de footer-statement choca con la noche de la marca), rhythm dark-band, buttons arrow,
            mark wordmark (el logotipo con ojos de scoreHound), ground sage
      palette: los colores del cliente (start.mjs brand): noche #0a0a09, marfil #ece9e2, rojo #d8232b; pairing instrument-serif (--force: el logotipo del cliente es una serif de alto contraste)
@@ -361,7 +361,7 @@ const html = `<!doctype html>
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top">${marca}</a>
-          <p class="footer__lede">Resultados de seis ligas para Juan y sus amigos. Sin anuncios y sin cuentas.</p>
+          <p class="footer__lede">Resultados de seis ligas. Sin anuncios y sin cuentas.</p>
         </div>
         <div class="span-4 footer__col"><h3>Deportes</h3><ul><li><a href="#tp-futbol">Fútbol</a></li><li><a href="#tp-nba">NBA</a></li><li><a href="#tp-nfl">NFL</a></li></ul></div>
         <div class="span-4 footer__col"><h3>Secciones</h3><ul><li><a href="#portada">Ligas</a></li><li><a href="#jugadores">Jugadores</a></li></ul></div>

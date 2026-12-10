@@ -84,7 +84,7 @@ function estrellaDesdeEspn(comp, deporte, stat = deporte === 'nba' ? 'points' : 
 }
 
 /**
- * El jugador que se salió, para el titular (lo pidió Juan, 20 nov 2026). Sin ninguno, null: el titular dice quién ganó.
+ * El jugador que se salió, para el titular. Sin ninguno, null: el titular dice quién ganó.
  * NBA, por este orden: más de 25 puntos, más de 15 asistencias, más de 20 rebotes.
  * NFL: más de 300 yardas de pase, más de 150 de carrera o de recepción, 3 sacks o 2 intercepciones (la defensa
  * la añade el sync desde el resumen del partido); si se salen varios, el que más se pasa de su límite.

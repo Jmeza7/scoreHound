@@ -10,7 +10,7 @@ Angular 22 (standalone, signals, `@if/@for`), TypeScript estricto, CSS con desig
 
 ## Users
 
-Juan (desarrollador senior de Angular) y un grupo de amigos. La abren **sobre todo desde el móvil**, a ratos: por la mañana para ver qué pasó, durante los partidos para seguir el directo y el fantasy, y cuando les apetece cotillear plantillas y fichajes de LoL. Primero quieren el marcador en unos segundos; luego, si hay rato, el resumen en vídeo, las estadísticas, la clasificación o la ficha de un equipo.
+Un grupo de amigos. La abren **sobre todo desde el móvil**, a ratos: por la mañana para ver qué pasó, durante los partidos para seguir el directo y el fantasy, y cuando les apetece cotillear plantillas y fichajes de LoL. Primero quieren el marcador en unos segundos; luego, si hay rato, el resumen en vídeo, las estadísticas, la clasificación o la ficha de un equipo.
 
 No hay un equipo favorito por defecto: cada uno puede marcar los suyos, y todas las competiciones pesan igual.
 

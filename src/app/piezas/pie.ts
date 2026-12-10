@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     <footer class="pie">
-      <span>scoreHound · resultados para Juan y sus amigos, sin anuncios</span>
+      <span>scoreHound · resultados de fútbol, NBA, NFL y LoL, sin anuncios</span>
       <span>Datos y vídeos de ESPN · fotos de Wikimedia Commons · <a routerLink="/creditos">Créditos</a></span>
     </footer>
   `,

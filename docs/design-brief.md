@@ -29,7 +29,7 @@ Que abrir la web por la mañana sea un pequeño placer: en 10 segundos ver lo im
 - Fotos de jugadores.
 
 ## Referencias para elegir dirección
-Antes de diseñar, propón **3 direcciones visuales distintas** (una frase + paleta + tipografías + boceto de la tarjeta de partido) y espera a que Juan elija una. Algunas ideas de partida, para inspirarse en el tono, no para copiar:
+Antes de diseñar, propón **3 direcciones visuales distintas** (una frase + paleta + tipografías + boceto de la tarjeta de partido) y espera a que se elija una. Algunas ideas de partida, para inspirarse en el tono, no para copiar:
 - Marcador de estadio / panel LED de los 80, reinterpretado moderno.
 - Revista deportiva editorial (tipografía grande y condensada, mucho aire).
 - App nativa iOS minimalista con un color por competición.

@@ -6,7 +6,7 @@
 - Primera ronda (móvil): 1 Quiosco, 2 Rejilla, 3 Neón, con capturas en `capturas/` y en `miniaturas.html`. Ninguna convenció; la más cercana fue Quiosco.
 - Segunda ronda (escritorio): A Recortes art-pop (`dir-4-recortes.html`), B Lujo (`dir-5-lujo.html`) y C Setenta maximalista (`dir-6-setenta.html`), comparadas en `ronda-2.html`. Capturas: `capturas/a-1440.jpg`, `b-1440.jpg`, `c-1440.jpg`.
 
-## Elección (palabras de Juan)
+## Elección
 > «Ok creo que de las 3 la que mas me gusto fue la 2. Pero quiero hacer una especie de cambio en tematica quiero que siga mas el estilo del nombre "ScoreHound" que sea mas oscura que la o en score y en hound sean ojos del hound, mas oscura mas estilo oscuridad y estamos dando la luz con informacion o rastreando la informacion como unos hounds»
 
 ## Qué significa
@@ -27,4 +27,4 @@ Hecho en `dir-7-rastreo.html` (la versión anterior está en `dir-7-rastreo-v1.h
 - Hay una página para cada deporte. Fútbol tiene pestañas por competición.
 
 ## Iteración 3: v3 con la skill taste (17 nov 2026)
-Juan cambió las skills (taste, Emil Kowalski, Impeccable). La primera v3 le pareció «muy seria»; pidió «un feel similar al que teníamos antes pero con la estructura de taste». Se rehízo: héroe «product» con la foto a sangre a oscuras y cursor-spotlight, Instrument Serif, ojos en el logotipo, rojo, fondo noche y voz con humor. Respuesta de Juan: «Sí, sigamos». Prototipo aprobado: `explorations/v3/index.html` (generado con `explorations/v3/build.mjs`).
+Se cambiaron las skills (taste, Emil Kowalski, Impeccable). La primera v3 le pareció «muy seria»; pidió «un feel similar al que teníamos antes pero con la estructura de taste». Se rehízo: héroe «product» con la foto a sangre a oscuras y cursor-spotlight, Instrument Serif, ojos en el logotipo, rojo, fondo noche y voz con humor. Respuesta: «Sí, sigamos». Prototipo aprobado: `explorations/v3/index.html` (generado con `explorations/v3/build.mjs`).

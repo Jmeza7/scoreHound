@@ -36,7 +36,7 @@
             <form class="fx__form" (submit)="conectar($event)">
               <label for="fx-usuario">Tu nombre de usuario en Sleeper</label>
               <div class="fx__fila">
-                <input id="fx-usuario" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" [value]="nombre()" (input)="leerNombre($event)" placeholder="por ejemplo, juanmeza" />
+                <input id="fx-usuario" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" [value]="nombre()" (input)="leerNombre($event)" placeholder="por ejemplo, usuario_demo" />
                 <button type="submit" class="fx__boton" [disabled]="sleeper.estado() === 'cargando' || !nombre().trim()">{{ sleeper.estado() === 'cargando' ? 'Buscando…' : 'Conectar' }}</button>
               </div>
               <p class="fx__nota">Solo lectura: Sleeper deja ver ligas y plantillas con el nombre de usuario, sin contraseña. Se guarda en este navegador.</p>

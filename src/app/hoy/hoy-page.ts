@@ -15,7 +15,7 @@ const fHoy = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekd
 
 /**
  * «Hoy»: todo lo que se juega hoy, sea del deporte que sea, en tarjetas: lo que está en juego, lo que queda y lo que ya
- * ha terminado (lo pidió Juan, 26 nov 2026). El día es el de Madrid; en NBA y NFL, la noche (un partido a las 2:00 es
+ * ha terminado. El día es el de Madrid; en NBA y NFL, la noche (un partido a las 2:00 es
  * de hoy hasta la mañana). Con el reloj de 30 s, al cambiar el día la página pasa sola al siguiente.
  */
 @Component({

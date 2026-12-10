@@ -144,7 +144,7 @@
 .capa--vacia { display: grid; place-items: center; color: var(--ceniza); }
 
 /* el zarpazo: la escena que se va se parte en diagonal en cinco tiras de borde irregular que caen hacia fuera,
-   girando, una detrás de otra (sin los tajos naranjas: Juan, 24 nov 2026). El borde claro y la sombra salen de un
+   girando, una detrás de otra (sin los tajos naranjas). El borde claro y la sombra salen de un
    drop-shadow en cada tira. Solo transform y opacity. */
 .desgarro { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
 .trozo { position: absolute; inset: 0; filter: drop-shadow(0 0 1px rgb(255 244 228 / .7)) drop-shadow(0 16px 26px rgb(0 0 0 / .75));
@@ -874,7 +874,7 @@ html[data-deporte="lol"] .app img[src*="nocookie"] { filter: drop-shadow(0 0 1px
 }
 
 /* ================================================================ pasada de movimiento (ui-animation, 19 nov 2026)
-   Primera versión demasiado sutil (Juan no la notaba): recorridos que se ven y una ease-out cúbica, porque la
+   Primera versión demasiado sutil (apenas se notaba): recorridos que se ven y una ease-out cúbica, porque la
    --ease del sistema (quint) hace el 90 % del recorrido en 60 ms y el ojo no llega a ver el movimiento. */
 /* 1. Los diálogos salen por donde entraron: la ficha se va a la derecha y los demás encogen y bajan */
 .ficha, .cuadro, .reproductor, .buscador {
@@ -1102,7 +1102,7 @@ sh-cuadro-lol { display: block; min-width: 0; max-width: 100%; }
 .partidos-dia__lado { margin-bottom: 8px; font: 600 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ceniza); }
 .partidos-dia__col--jugados .partidos-dia__lado { color: var(--sangre-txt); }
 .partidos-dia__col .jornada__h { font-size: 22px; }
-/* en el móvil, los resultados primero (Juan, 26 nov 2026): el selector de día o jornada, lo jugado, el calendario o
+/* en el móvil, los resultados primero: el selector de día o jornada, lo jugado, el calendario o
    las jornadas, y lo que queda por jugar */
 @media (max-width: 1023px) {
   .partidos-dia { display: flex; flex-direction: column; }
