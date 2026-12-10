@@ -3,7 +3,7 @@
 Resultados de LaLiga, Premier, Championship, Champions, NFL y NBA. https://scorehound.vercel.app
 
 - Alcance y fases: `ROADMAP.md` (fuente de verdad).
-- Temporadas pasadas (partidos y clasificaciones finales): `data/historico/`, con sus fuentes en `data/historico/FUENTES.json`.
+- Temporadas pasadas de fútbol (partidos CC0 y clasificaciones finales): `data/historico/`, con sus fuentes en `data/historico/FUENTES.json`.
 - Formato de los datos: `docs/data-contract.md`.
 
 ## Desarrollo
